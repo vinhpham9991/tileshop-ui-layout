@@ -242,6 +242,386 @@ body.notes-off #editNotes{display:none}
 .bprev .plat{width:170px;height:34px;margin-top:10px;border-radius:50%;background:radial-gradient(#ff9be8,#d02ca6 60%,transparent 62%);box-shadow:0 0 30px #ff4fc8}
 .bprev .nm{margin-top:10px;font-weight:900;font-size:17px}
 .bprev .st{font-size:13px;color:var(--mut)}
+/* v6.0+: User Profile 3 tab (Profile / Mission / Collection) + tab Event */
+#phone.v6 .ph6{padding:4px 16px 10px}
+#phone.v6 .ph6-id{display:flex;align-items:center;gap:12px}
+#phone.v6 .ph6-id .avw{position:relative;flex:none;width:84px;height:84px;margin:6px}
+#phone.v6 .ph6-id .avb{width:84px;height:84px;border-radius:22px;background-size:118%;background-position:center;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--fr,#7d2aa8)}
+#phone.v6 .ph6-id .aved{position:absolute;right:-12px;bottom:-12px;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00;box-shadow:0 0 0 2.5px #2a0640,0 2px 5px rgba(0,0,0,.45);cursor:pointer}
+#phone.v6 .ph6-id .aved::before{content:"";position:absolute;inset:-7px}
+#phone.v6 .ph6-id .aved svg{width:15px;height:15px}
+#phone.v6 .ph6-id .aved:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .ph6-id .grow{min-width:0;margin-left:4px}
+#phone.v6 .ph6-id .nm{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone.v6 .ph6-id small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+#phone.v6 .ph6-vip{margin-top:10px}
+#phone.v6 .ph6-vip .btn{margin:0}
+#phone.v6 .vchip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:8px;background:var(--vipbg);color:var(--vipink);font-size:10.5px;font-weight:900}
+#phone.v6 .vchip svg{width:11px;height:11px}
+#phone.v6 .ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;padding:4px;border-radius:16px;background:rgba(14,2,26,.55);box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.45)}
+#phone.v6 .ptabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.72);font-family:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+#phone.v6 .ptabs button svg{width:17px;height:17px}
+#phone.v6 .ptabs button.on{background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#phone.v6 .ptabs .dot,#phone.v6 .msub .dot{position:absolute;top:6px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
+#phone.v6 .ptabs button:focus-visible,#phone.v6 .msub button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .p6acts .pacts{padding:10px 16px 4px}
+#phone.v6 .msub{display:flex;gap:8px;padding:12px 16px 4px}
+#phone.v6 .msub button{position:relative;flex:1;height:36px;border:0;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#phone.v6 .msub button.on{background:linear-gradient(#8a3ee0,#5b1aa8);box-shadow:inset 0 0 0 1.5px #ffd84a}
+#phone.v6 .msub .dot{top:3px;right:8px}
+#phone.v6 .mhd{display:flex;align-items:center;gap:10px;padding:12px 16px 10px}
+#phone.v6 .mhd b{display:block;font-size:16px}
+#phone.v6 .mhd small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+#phone.v6 .mcnt{font-weight:900;color:#ffd84a}
+#phone.v6 .mnew{flex:none;padding:3px 8px;border-radius:8px;background:#3ddc84;color:#062a16;font-size:10.5px;font-weight:900;letter-spacing:.04em}
+#phone.v6 .dchest{display:flex;align-items:center;gap:12px;margin:4px 16px 14px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,200,60,.16),rgba(255,120,200,.1));box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.5)}
+#phone.v6 .dchest .gi{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00;flex:none}
+#phone.v6 .dchest .gi svg{width:24px;height:24px}
+#phone.v6 .dchest b{display:block}
+#phone.v6 .dchest small{display:block;font-size:12px;color:var(--mut);margin:2px 0 6px}
+#phone.v6 .chl{display:flex;align-items:center;gap:12px;margin:0 16px 10px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+#phone.v6 .chl.ready{background:linear-gradient(135deg,rgba(255,207,63,.18),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.7)}
+#phone.v6 .chl.earned{opacity:.8}
+#phone.v6 .chl-a{flex:none;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer}
+#phone.v6 .chl b{display:block;font-size:14.5px}
+#phone.v6 .chl small{display:block;font-size:12px;color:var(--mut);margin:1px 0 6px}
+#phone.v6 .chl em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:4px}
+#phone.v6 .chl .chl-ok{display:flex;align-items:center;gap:4px;color:#7dffb0;margin-top:2px}
+#phone.v6 .chl .chl-ok svg{width:13px;height:13px}
+#phone.v6 .hart{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+#phone.v6 .hart.locked .hb{filter:grayscale(1) brightness(.4)}
+#phone.v6 .hart.ready{filter:drop-shadow(0 0 8px rgba(255,216,74,.75))}
+#phone.v6 .colsum{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 4px}
+#phone.v6 .colsum>div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+#phone.v6 .colsum span{grid-row:span 2;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00}
+#phone.v6 .colsum span svg{width:22px;height:22px}
+#phone.v6 .colsum b{font-size:18px}
+#phone.v6 .colsum small{font-size:12px;color:var(--mut)}
+#phone.v6 .shelf{display:grid;grid-template-columns:repeat(3,1fr);row-gap:6px;margin:0 16px 8px;padding:10px 6px 4px;border-radius:16px;background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1.5px var(--stroke)}
+#phone.v6 .shelf .hc{padding-bottom:4px}
+#phone.v6 .shelf .hc .hart{width:64px;height:64px;position:relative;z-index:1}
+#phone.v6 .shelf .hc i.plank{display:block;width:calc(100% + 8px);height:7px;margin:-4px -4px 4px;border-radius:3px;background:linear-gradient(#8a4bd0,#4a1a80);box-shadow:0 4px 6px rgba(0,0,0,.45)}
+#phone.v6 .bdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 8px}
+#phone.v6 .hc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:0;background:none;color:#fff;font-family:inherit;cursor:pointer}
+#phone.v6 .bdg .hc .hart{width:58px;height:58px}
+#phone.v6 .hc span{font-size:11px;font-weight:800;line-height:1.15;text-align:center}
+#phone.v6 .hc.locked span{color:var(--mut)}
+#phone.v6 .hc.ready::before{content:"!";position:absolute;top:2px;right:8px;z-index:2;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ffd84a;color:#3a1a00;font-size:12px;font-weight:900;box-shadow:0 0 0 2px #2a0640;animation:hcPing 1.4s ease-in-out infinite}
+#phone.v6 .hc.nw::before{content:"NEW";position:absolute;top:0;right:2px;z-index:2;display:grid;place-items:center;height:16px;padding:0 5px;border-radius:8px;background:#ff3b5c;color:#fff;font-size:9.5px;font-weight:900}
+@keyframes hcPing{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#phone.v6 .hc.ready::before{animation:none}}
+#phone.v6 .hc:focus-visible,#phone.v6 .chl-a:focus-visible,#phone.v6 .col-empty{margin:0 16px;color:var(--mut);font-size:13px}
+#phone.v6 .hmod{text-align:center;padding:4px 0}
+#phone.v6 .hmod-art{width:120px;height:120px;margin:0 auto 10px}
+#phone.v6 .hmod h3{margin:0;font-size:19px}
+#phone.v6 .hmod p{margin:4px 0 10px;color:var(--mut);font-size:13.5px}
+#phone.v6 .hmod .bar{margin:0 20px}
+#phone.v6 .hmod-st{margin-top:8px;font-size:13px;font-weight:800;color:var(--mut)}
+#phone.v6 .hmod.ready .hmod-st{color:#ffd84a}
+#phone.v6 .hmod-st.ok{display:inline-flex;align-items:center;gap:5px;color:#7dffb0}
+#phone.v6 .hmod-st.ok svg{width:15px;height:15px}
+#phone.v6 .evgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 16px 12px}
+#phone.v6 .evc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px 12px;border:0;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);color:#fff;font-family:inherit;cursor:pointer}
+#phone.v6 .evc img{width:104px;height:91px;object-fit:contain}
+#phone.v6 .evc b{font-size:13.5px}
+#phone.v6 .evc .evt{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);font-weight:700}
+#phone.v6 .evc .evt svg{width:12px;height:12px}
+#phone.v6 .evc .dot{position:absolute;top:8px;right:10px;width:10px;height:10px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
+/* v6.0+: Profile v2 – check-in, 7-Day, Collection 2 tab + Showcase picker */
+#phone.v6 .cical{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 6px}
+#phone.v6 .cid{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);min-height:96px;box-sizing:border-box}
+#phone.v6 .cid.big{grid-column:span 2;background:linear-gradient(135deg,rgba(255,200,60,.2),rgba(255,120,200,.12))}
+#phone.v6 .cid small{font-size:11px;font-weight:800;color:var(--mut)}
+#phone.v6 .cid .cir{display:flex;align-items:center;gap:3px;font-size:15px;font-weight:900}
+#phone.v6 .cid .cir svg{width:18px;height:18px}
+#phone.v6 .cid.big .cir svg{width:26px;height:26px;color:#ffd84a}
+#phone.v6 .cid.today{background:linear-gradient(#7d34d6,#5317a3);box-shadow:inset 0 0 0 2px #ffd84a,0 0 12px rgba(255,216,74,.35)}
+#phone.v6 .cid.today small{color:#ffd84a}
+#phone.v6 .cid.got{opacity:.72}
+#phone.v6 .cid.next{opacity:.55}
+#phone.v6 .cid .cok{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11.5px;font-weight:800;color:#7dffb0}
+#phone.v6 .cid .cok svg,#phone.v6 .cid .clk svg{width:13px;height:13px}
+#phone.v6 .cid .clk{color:var(--mut)}
+#phone.v6 .cid button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:26px;padding:0 10px;border:0;border-radius:13px;font-family:inherit;font-weight:900;font-size:11.5px;cursor:pointer}
+#phone.v6 .cid button::before{content:"";position:absolute;inset:-9px -4px}
+#phone.v6 .cid .cinow{background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00}
+#phone.v6 .cid .ciad{background:var(--p2);color:#fff}
+#phone.v6 .cid .ciad svg{width:12px;height:12px}
+#phone.v6 .cid button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .cisub{margin:0 0 10px;color:var(--mut);font-size:13px;text-align:center}
+#phone.v6 .mcard .cical{padding:0}
+#phone.v6 .sdays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 16px 4px}
+#phone.v6 .sdc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:0;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);color:#fff;font-family:inherit;cursor:pointer}
+#phone.v6 .sdc span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.12);font-weight:900;font-size:14px}
+#phone.v6 .sdc span svg{width:15px;height:15px}
+#phone.v6 .sdc b{font-size:11.5px}
+#phone.v6 .sdc.on{background:linear-gradient(#7d34d6,#5317a3);box-shadow:inset 0 0 0 2px #ffd84a}
+#phone.v6 .sdc.done span{background:#1b8a4c;color:#fff}
+#phone.v6 .sdc.lk{opacity:.5}
+#phone.v6 .sdc.d7{grid-column:span 1}
+#phone.v6 .sdc.d7 span{background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00}
+#phone.v6 .sdc .dot{position:absolute;top:5px;right:8px;width:9px;height:9px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
+#phone.v6 .sdc:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .sdlock{display:flex;align-items:center;gap:8px;margin:0 16px 10px;padding:16px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px var(--stroke);color:var(--mut);font-size:13.5px;font-weight:700}
+#phone.v6 .sdlock svg{width:18px;height:18px}
+#phone.v6 .sdg{display:flex;align-items:center;gap:12px;margin:6px 16px 12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(255,200,60,.16),rgba(255,120,200,.1));box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.5)}
+#phone.v6 .sdg.rdy{box-shadow:inset 0 0 0 2px #ffd84a,0 0 14px rgba(255,216,74,.4)}
+#phone.v6 .sdg .gi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00;flex:none}
+#phone.v6 .sdg .gi svg{width:26px;height:26px}
+#phone.v6 .sdg b{display:block}
+#phone.v6 .sdg small{display:block;font-size:12px;color:var(--mut);margin:2px 0 6px}
+#phone.v6 .sdg .bar+small{margin:4px 0 0}
+#phone.v6 .colsum button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px;border:0;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);color:#fff;font-family:inherit;text-align:left;cursor:pointer}
+#phone.v6 .colsum button.on{box-shadow:inset 0 0 0 2px #ffd84a}
+#phone.v6 .ctabs{display:flex;gap:8px;padding:12px 16px 4px}
+#phone.v6 .ctabs button{flex:1;height:36px;border:0;border-radius:18px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#phone.v6 .ctabs button.on{background:linear-gradient(#8a3ee0,#5b1aa8);box-shadow:inset 0 0 0 1.5px #ffd84a}
+#phone.v6 .pickh{display:flex;align-items:center;gap:8px;padding:8px 16px 10px;font-size:12px;color:var(--mut)}
+#phone.v6 .pickh span{flex:1}
+#phone.v6 .pickh b{color:#ffd84a;font-size:13px}
+#phone.v6 .hcw{position:relative}
+#phone.v6 .hcw>.hc{width:100%}
+#phone.v6 .hpin{position:absolute;top:0;left:4px;z-index:3;display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(20,4,34,.85);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75);color:#3a1a00;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer}
+#phone.v6 .hpin::before{content:"";position:absolute;inset:-11px}
+#phone.v6 .hpin.on{background:linear-gradient(#ffe066,#ffb21e);box-shadow:0 0 0 2px #2a0640,0 0 8px rgba(255,216,74,.6)}
+#phone.v6 .hpin.demo{position:static;flex:none;width:16px;height:16px;cursor:default}
+#phone.v6 .hpin.demo::before{display:none}
+#phone.v6 .hpin:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .showc{display:grid;gap:10px;margin:0 16px 12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke)}
+#phone.v6 .shr>small{display:block;margin:0 0 6px 2px;font-size:12px;font-weight:800;color:var(--mut)}
+#phone.v6 .shs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#phone.v6 .shi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:0;border-radius:14px;background:rgba(14,2,26,.35);color:#fff;font-family:inherit;cursor:pointer;min-height:92px}
+#phone.v6 .shi .hart{width:52px;height:52px}
+#phone.v6 .shi span{font-size:11px;font-weight:800;text-align:center;line-height:1.15}
+#phone.v6 .shi.emp{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);outline:1.5px dashed rgba(255,255,255,.28);outline-offset:-5px;color:var(--mut)}
+#phone.v6 .shi.emp i{display:grid;place-items:center;width:52px;height:52px;font-style:normal;font-size:26px;font-weight:300}
+#phone.v6 .shi:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .hmod-st{display:inline-flex;align-items:center;gap:5px;margin:6px 0 10px;padding:4px 10px;border-radius:12px;font-size:12.5px;font-weight:800}
+#phone.v6 .hmod-st svg{width:14px;height:14px}
+#phone.v6 .hmod-st.ok{background:rgba(61,220,132,.16);color:#7dffb0}
+#phone.v6 .hmod-st.no{background:rgba(255,255,255,.08);color:var(--mut)}
+#phone.v6 .hmod-cond{margin:0 6px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);text-align:left}
+#phone.v6 .hmod-cond small{display:block;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+#phone.v6 .hmod-cond b{display:block;margin:2px 0 8px;font-size:14.5px}
+#phone.v6 .hmod-cond .bar{margin:0}
+#phone.v6 .hmod-cond em{display:block;margin-top:5px;font-style:normal;font-size:12px;color:var(--mut)}
+/* Profile v3 (v6.0+): tab lên đầu, login gọn, VIP nhỏ, Showcase ô trống tối, lịch check-in tháng, Collection 3 tab + bộ lọc */
+#phone.v6 .ph6{padding:8px 16px 10px}
+#phone.v6 .ph6>.ptabs{margin-top:0}
+#phone.v6 .ph6>.ph6-id{margin-top:6px}
+#phone.v6 .ph6-vip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:34px}
+#phone.v6 .ph6-vip .hvip{margin:0}
+#phone.v6 .psoc{display:flex;align-items:center;gap:6px;margin-left:auto;padding:3px 3px 3px 12px;border-radius:20px;background:rgba(14,2,26,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+#phone.v6 .psoc>span{margin-right:2px;font-size:12.5px;font-weight:900;color:#fff}
+#phone.v6 .psc{position:relative;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+#phone.v6 .psc::before{content:"";position:absolute;inset:-7px -3px}
+#phone.v6 .psc:active{transform:scale(.94)}
+#phone.v6 .psc:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .psc svg{width:17px;height:17px}
+#phone.v6 .psc.facebook{background:#1877f2}
+#phone.v6 .psc.facebook svg{width:30px;height:30px}
+#phone.v6 .psc.facebook svg circle{fill:#1877f2}
+#phone.v6 .psc.facebook svg path{fill:#fff}
+#phone.v6 .psc.apple{background:#000;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.3)}
+#phone.v6 .psc.google{background:#fff}
+#phone.v6 .p6gap{height:12px}
+#phone.v6 .cirow{display:flex;align-items:center;gap:12px;margin:0 16px 4px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);cursor:pointer}
+#phone.v6 .cirow.due{background:linear-gradient(100deg,rgba(138,62,224,.45),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1.5px rgba(255,216,74,.55)}
+#phone.v6 .cirow b{display:flex;align-items:center;gap:4px;font-size:14.5px}
+#phone.v6 .cirow b svg{width:15px;height:15px}
+#phone.v6 .cirow:not(.due) b svg{color:#7dffb0}
+#phone.v6 .cirow small{display:block;margin-top:3px;font-size:12px;color:var(--mut)}
+#phone.v6 .cirow>svg{flex:none;width:14px;height:14px;opacity:.7}
+#phone.v6 .chtop{height:12px}
+#phone.v6 .ph6 .cfbar{display:flex;align-items:center;gap:8px;padding:10px 0 0}
+#phone.v6 .ph6 .cfbar .cseg{flex:1}
+#phone.v6 .ph6 .cfbar .bfb{height:36px}
+#phone.v6 .cbgrid,#phone.v6 .layer.sub .content>.shelf:first-child,#phone.v6 .layer.sub .content>.bdg:first-child{margin-top:12px}
+#phone.v6 .layer.sub .content>.col-empty:first-child,#phone.v6 .cbgrid>.col-empty{margin-top:16px}
+#phone.v6 .cfdd .cfn{font-size:12px;font-weight:700;color:var(--mut)}
+#phone.v6 .bsi.u-not{background:#3a2a4e;color:#fff}
+#phone.v6 .ph6-vip .btn{height:40px;min-height:40px;padding:0 14px;font-size:15px}
+#phone.v6 .ph6-vip .btn svg{width:18px;height:18px}
+#phone.v6 .ph6-vip .btn .t{flex-direction:row;align-items:baseline;gap:6px}
+#phone.v6 .ph6-vip .btn .t small::before{content:"· "}
+#phone.v6 .ph6 .msub,#phone.v6 .ph6 .ctabs{padding:10px 0 0}
+#phone.v6 .ctabs button{position:relative}
+#phone.v6 .ctabs .dot{position:absolute;top:3px;right:10px;width:9px;height:9px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
+#phone.v6 .ctabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .ph6-id .avb.oth{display:grid;place-items:center;background:var(--c);box-shadow:0 0 0 3px #fff,0 0 0 7px #7d2aa8;color:#fff;font-size:38px;font-weight:900}
+#phone.v6 .p6acts{margin-top:-6px}
+#phone.v6 .p6acts .pacts{padding:2px 16px 0;margin-top:0;gap:6px}
+#phone.v6 .p6acts .plogin small{margin:0 0 6px}
+#phone.v6 .p6acts .lgn{position:relative;height:32px;padding:0 4px;gap:5px;border-radius:16px;font-size:12px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#phone.v6 .p6acts .lgn.apple{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.25)}
+#phone.v6 .p6acts .lgn svg{width:16px;height:16px}
+#phone.v6 .p6acts .lgn::before{content:"";position:absolute;inset:-6px 0}
+#phone.v6 .p6acts+*{margin-top:12px}
+#phone.v6 .shi.emp{background:rgba(6,0,14,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 6px 14px rgba(0,0,0,.35);outline:0;cursor:default}
+#phone.v6 .mcard .mfoot:empty{min-height:0;padding:0 0 12px}
+/* Daily: nút lịch check-in */
+#phone.v6 .cibtn{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:linear-gradient(#8a3ee0,#5b1aa8);box-shadow:inset 0 0 0 1.5px rgba(255,216,74,.75);color:#ffd84a;cursor:pointer}
+#phone.v6 .cibtn svg{width:22px;height:22px}
+#phone.v6 .cibtn .dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
+#phone.v6 .cibtn.due{animation:ciNudge 2.6s ease-in-out infinite}
+#phone.v6 .cibtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes ciNudge{0%,78%,100%{transform:none}84%{transform:rotate(-9deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+/* lịch tháng */
+@property --cia{syntax:'<angle>';inherits:false;initial-value:0deg}
+#phone.v6 .cim{padding:0}
+#phone.v6 .cimh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}
+#phone.v6 .cimh b{font-size:16px}
+#phone.v6 .cimh small{font-size:12px;color:var(--mut);font-weight:700}
+#phone.v6 .cimg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:3px}
+#phone.v6 .ciw{text-align:center;font-size:11px;font-weight:800;color:var(--mut)}
+#phone.v6 .cic{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;height:52px;padding:0 0 5px;border:0;border-radius:10px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--stroke);color:#fff;font-family:inherit;box-sizing:border-box}
+#phone.v6 .cic small{position:absolute;top:3px;left:5px;font-size:10px;font-weight:800;color:var(--mut)}
+#phone.v6 .cic .cir svg{display:block;width:16px;height:16px}
+#phone.v6 .cic b{font-size:11px;font-weight:900;line-height:1}
+#phone.v6 .cst{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;font-style:normal}
+#phone.v6 .cic .cst{position:absolute;top:2px;right:2px}
+#phone.v6 .cst svg{width:10px;height:10px}
+#phone.v6 .cst.ok{background:#2fbf71;color:#fff}
+#phone.v6 .cst.ad{background:var(--p2,#e6309a);color:#fff}
+#phone.v6 .cic.got{background:rgba(47,191,113,.13)}
+#phone.v6 .cic.got .cir,#phone.v6 .cic.got b{opacity:.5}
+#phone.v6 .cic.miss{background:rgba(255,255,255,.04);cursor:pointer}
+#phone.v6 .cic.miss .cir,#phone.v6 .cic.miss b{opacity:.55}
+#phone.v6 .cic.today{background:linear-gradient(#7d34d6,#5317a3);box-shadow:inset 0 0 0 2px #ffd84a,0 0 10px rgba(255,216,74,.45);cursor:pointer}
+#phone.v6 .cic.today small{color:#ffd84a}
+#phone.v6 .cic.next{opacity:.6}
+#phone.v6 .cic.tdy.got{box-shadow:inset 0 0 0 2px #ffd84a}
+#phone.v6 .cic.tdy small{color:#ffd84a}
+#phone.v6 .cic.ms{background:linear-gradient(160deg,rgba(255,216,74,.3),rgba(255,122,217,.18))}
+#phone.v6 .cic.ms.today{background:linear-gradient(160deg,#b36a10,#7d34d6)}
+#phone.v6 .cic.ms .cir svg{width:21px;height:21px;color:#ffd84a;filter:drop-shadow(0 0 4px rgba(255,216,74,.7))}
+#phone.v6 .cic.ms b{color:#ffe58a}
+#phone.v6 .cic.ms::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--cia),#ffd84a,#fff6c2 10%,#ff7ad9 22%,rgba(255,216,74,.25) 40%,#ffd84a 55%,#fff 66%,rgba(255,122,217,.4) 80%,#ffd84a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ciSpin 2.8s linear infinite;pointer-events:none}
+#phone.v6 .cic.ms.got::before{animation:none;opacity:.45}
+#phone.v6 .cic .spk{position:absolute;z-index:2;width:4px;height:4px;border-radius:50%;background:#fff6c2;box-shadow:0 0 5px 2px rgba(255,216,74,.9);pointer-events:none;opacity:0;animation:ciSpk 1.9s ease-out infinite}
+#phone.v6 .cic .spk.s1{top:-2px;left:18%;--dx:-2px;--dy:-6px}
+#phone.v6 .cic .spk.s2{top:-2px;right:22%;--dx:3px;--dy:-6px;animation-delay:-.6s}
+#phone.v6 .cic .spk.s3{top:40%;right:-2px;--dx:6px;--dy:-2px;animation-delay:-1.2s}
+#phone.v6 .cic .spk.s4{bottom:-2px;right:30%;--dx:2px;--dy:6px;animation-delay:-.3s}
+#phone.v6 .cic .spk.s5{bottom:-2px;left:25%;--dx:-3px;--dy:6px;animation-delay:-.95s}
+#phone.v6 .cic .spk.s6{top:35%;left:-2px;--dx:-6px;--dy:1px;animation-delay:-1.5s}
+@keyframes ciSpin{to{--cia:360deg}}
+@keyframes ciSpk{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1;transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.4)) scale(1.15)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+#phone.v6 .cic:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .cileg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 2px 0;font-size:11px;color:var(--mut);font-weight:700}
+#phone.v6 .cileg span{display:inline-flex;align-items:center;gap:4px}
+#phone.v6 .cileg-g{display:inline-grid;color:#ffd84a}
+#phone.v6 .cileg-g svg{width:14px;height:14px}
+@media (prefers-reduced-motion:reduce){#phone.v6 .cic.ms::before,#phone.v6 .cibtn.due{animation:none}#phone.v6 .cic .spk{animation:none;opacity:.8}}
+/* Collection: khung đếm chung + bộ lọc + lưới bóng */
+#phone.v6 .colsum1{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;padding:8px 0;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--stroke)}
+#phone.v6 .colsum1 .cs{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;justify-content:center;column-gap:8px;align-items:center}
+#phone.v6 .colsum1 .cs+.cs{border-left:1px solid rgba(255,255,255,.12)}
+#phone.v6 .colsum1 span{grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00}
+#phone.v6 .colsum1 span svg{width:18px;height:18px}
+#phone.v6 .colsum1 b{font-size:16px;line-height:1.1}
+#phone.v6 .colsum1 small{font-size:11px;color:var(--mut);font-weight:700}
+#phone.v6 .cfbar{padding:12px 16px 10px}
+#phone.v6 .cseg{display:flex;padding:3px;border-radius:14px;background:rgba(14,2,26,.5);box-shadow:inset 0 0 0 1px var(--stroke)}
+#phone.v6 .cseg button{position:relative;flex:1;height:30px;border:0;border-radius:11px;background:none;color:rgba(255,255,255,.72);font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+#phone.v6 .cseg button::before{content:"";position:absolute;inset:-7px 0}
+#phone.v6 .cseg button.on{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px #ffd84a}
+#phone.v6 .crar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#phone.v6 .crar button{position:relative;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:0;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--stroke);color:rgba(255,255,255,.8);font-family:inherit;font-weight:800;font-size:11.5px;cursor:pointer}
+#phone.v6 .crar button::before{content:"";position:absolute;inset:-8px -3px}
+#phone.v6 .crar button.on{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1.5px #ffd84a}
+#phone.v6 .crar i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--rl),var(--rd))}
+#phone.v6 .crar i.all{background:conic-gradient(#b4b9c6,#5ee07a,#4b9bff,#bf73ff,#ffd84a,#ff7a3a,#b4b9c6)}
+#phone.v6 .crar button:focus-visible,#phone.v6 .cseg button:focus-visible,#phone.v6 .cb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .cballs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 16px 14px}
+#phone.v6 .cb{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:14px;background:radial-gradient(circle at 50% 40%,var(--rl) 0%,var(--rd) 85%);box-shadow:inset 0 0 0 1.5px var(--rb);cursor:pointer}
+#phone.v6 .cb .bimg,#phone.v6 .bimod-art .bimg{position:absolute;inset:7%;border-radius:50%;background-size:118%;background-position:center}
+#phone.v6 .cb.lk{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rl) 45%,#1a0730) 0%,color-mix(in srgb,var(--rd) 45%,#0d0218) 85%)}
+#phone.v6 .cb.lk .bimg,#phone.v6 .bimod-art.lk .bimg{filter:hue-rotate(var(--hue,0deg)) grayscale(.7) brightness(.5)}
+#phone.v6 .cb .lkb{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1d0632;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);color:#fff}
+#phone.v6 .cb .lkb svg{width:10px;height:10px}
+#phone.v6 .bimod{text-align:center;padding:4px 0}
+#phone.v6 .bimod-art{position:relative;width:112px;height:112px;margin:0 auto 10px;border-radius:28px;background:radial-gradient(circle at 50% 40%,var(--rl) 0%,var(--rd) 85%);box-shadow:inset 0 0 0 2px var(--rb)}
+#phone.v6 .bimod h3{margin:0;font-size:19px}
+#phone.v6 .tb-title .lbmk{display:inline-grid;place-items:center;margin-left:7px;vertical-align:-3px;color:#ffd84a;filter:drop-shadow(0 0 4px rgba(255,216,74,.55))}
+#phone.v6 .tb-title .lbmk svg{width:20px;height:20px}
+#phone.v6 .cbw{position:relative;min-width:0}
+#phone.v6 .cbw>.cb{width:100%}
+#phone.v6 .cbw>.hpin{top:-5px;left:-5px}
+#phone.v6 .shb{position:relative;display:block;width:52px;height:52px;border-radius:14px;background:radial-gradient(circle at 50% 40%,var(--rl) 0%,var(--rd) 85%);box-shadow:inset 0 0 0 1.5px var(--rb)}
+#phone.v6 .shb .bimg{position:absolute;inset:6%;border-radius:50%;background-size:118%;background-position:center}
+#phone.v6 .ph6-id small.pjoin{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:12px;opacity:.85}
+#phone.v6 .ph6-id small.pjoin svg{width:13px;height:13px;flex:none}
+#phone.v6 .lbrow[data-act]{cursor:pointer}
+#phone.v6 .lbrow[data-act]:active{transform:scale(.98)}
+#phone.v6 .lbrow[data-act]:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* v6.0+: Ball Shop – cảnh nền phòng thu (STUDIO_BG) */
+#phone.v6 .sbg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0,#000 44%,rgba(0,0,0,.4) 56%,transparent 68%);mask-image:linear-gradient(#000 0,#000 44%,rgba(0,0,0,.4) 56%,transparent 68%)}
+#phone.v6 .sbg>svg,#phone.v6 .sbg>i{position:absolute;inset:0;width:100%;height:100%;display:block}
+#phone.v6 .sbg .sb0{background:radial-gradient(46% 22% at 50% 23%,rgba(190,80,255,.3),rgba(190,80,255,0) 72%),radial-gradient(120% 70% at 50% 28%,rgba(0,0,0,0) 50%,rgba(10,0,22,.55) 100%)}
+#phone.v6 .sbg .sb1{opacity:.34;filter:blur(1.8px)}
+#phone.v6 .sbg .sb2{opacity:.42;filter:blur(1px)}
+#phone.v6 .sbg .sb3{opacity:.45;mix-blend-mode:screen}
+#phone.v6 .sbg .sb4{opacity:.55;filter:blur(3.5px)}
+#phone.v6 .sbg .sb5 b{position:absolute;color:rgba(236,205,255,.5);font-weight:400;line-height:1;text-shadow:0 0 6px rgba(200,120,255,.6);opacity:0;animation:sbNote 18s linear infinite}
+#phone.v6 .sbg .sbb{animation:sbSway 11s ease-in-out infinite alternate}
+#phone.v6 .sbg .sbwf{transform-box:fill-box;transform-origin:center;animation:sbPulse .5s cubic-bezier(.2,.8,.3,1) infinite}
+#phone.v6 .sbg .sbm{transform-box:fill-box;transform-origin:50% 100%;animation:sbMeter 1.4s ease-in-out infinite}
+@keyframes sbSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes sbPulse{0%{transform:scale(1.05)}40%,100%{transform:scale(1)}}
+@keyframes sbMeter{0%,100%{transform:scaleY(.35)}20%{transform:scaleY(1)}45%{transform:scaleY(.55)}70%{transform:scaleY(.85)}}
+@keyframes sbNote{0%{transform:translate(0,0) rotate(-8deg);opacity:0}12%{opacity:.8}50%{transform:translate(10px,-130px) rotate(6deg)}85%{opacity:.5}100%{transform:translate(-6px,-250px) rotate(-4deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#phone.v6 .sbg .sbb,#phone.v6 .sbg .sbwf,#phone.v6 .sbg .sbm{animation:none}#phone.v6 .sbg .sb5 b{animation:none;opacity:.35}}
+/* v6.0+: Ball Shop – nền ô theo độ hiếm + 2 nút lọc 2 bên tên bóng */
+#phone.v6 .r-common{--rl:#b4b9c6;--rd:#555a68;--rb:rgba(220,225,235,.55)}
+#phone.v6 .r-uncommon{--rl:#5ee07a;--rd:#17702f;--rb:rgba(120,240,150,.6)}
+#phone.v6 .r-rare{--rl:#4b9bff;--rd:#1a46b0;--rb:rgba(130,185,255,.65)}
+#phone.v6 .r-epic{--rl:#bf73ff;--rd:#5d1bb8;--rb:rgba(215,160,255,.65)}
+#phone.v6 .r-legendary{--rl:#ffd84a;--rd:#b7780a;--rb:rgba(255,230,140,.75)}
+#phone.v6 .r-legacy{--rl:#ff7a3a;--rd:#bf2412;--rb:rgba(255,160,120,.7)}
+#phone.v6 .bt.rar{background:radial-gradient(circle at 50% 40%,var(--rl) 0%,var(--rd) 80%);box-shadow:inset 0 0 0 1.5px var(--rb)}
+#phone.v6 .bt.rar.sel{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--rl),0 0 16px var(--rl)}
+#phone.v6 .bprev .bnrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,164px) minmax(0,1fr);align-items:center;width:100%;margin-top:10px;padding:0 16px;box-sizing:border-box}
+#phone.v6 .bprev .bnrow .nm{margin:0;min-width:0;overflow:hidden;white-space:nowrap;text-align:center}
+#phone.v6 .bprev .nm .mqt{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+#phone.v6 .bprev .nm.mqon{text-align:left}
+#phone.v6 .bprev .nm .mqt.run{max-width:none;overflow:visible;padding-right:10px;animation:cardMq 8s linear infinite}
+@media (prefers-reduced-motion:reduce){#phone.v6 .bprev .nm .mqt.run{animation:none}}
+#phone.v6 .bprev .st{margin-top:3px}
+#phone.v6 .rchip{display:inline-block;margin-right:6px;padding:1px 7px 0;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(var(--rl),var(--rd));text-shadow:0 1px 1px rgba(0,0,0,.45);vertical-align:1px}
+#phone.v6 .bfw{position:relative;justify-self:start}
+#phone.v6 .bfw.r{justify-self:end}
+#phone.v6 .bfb{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:92px;box-sizing:border-box;gap:4px;height:34px;padding:0 8px 0 7px;border:0;border-radius:17px;background:rgba(22,4,40,.88);box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.75),0 2px 6px rgba(0,0,0,.4);color:#fff;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1;white-space:nowrap;cursor:pointer}
+#phone.v6 .bfb::before{content:"";position:absolute;inset:-5px -3px}
+#phone.v6 .bfb>svg{width:16px;height:16px;flex:none}
+#phone.v6 .bfb>svg.bfc{width:11px;height:11px;transform:rotate(90deg);opacity:.85;transition:transform .2s}
+#phone.v6 .bfb.open>svg.bfc{transform:rotate(-90deg)}
+#phone.v6 .bfb.on{background:linear-gradient(#7d34d6,#5317a3);box-shadow:inset 0 0 0 1.5px #ffd84a,0 0 10px rgba(190,110,255,.55)}
+#phone.v6 .bfb.open{box-shadow:inset 0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.4)}
+#phone.v6 .bfb .bfn{position:absolute;top:-7px;right:-5px;box-shadow:0 0 0 2px #2a0640;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#ffd84a;color:#3a1a00;font-size:10.5px}
+#phone.v6 .bfb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#phone.v6 .bfpop{position:absolute;top:calc(100% + 8px);left:0;z-index:40;display:grid;gap:2px;width:184px;padding:6px;box-sizing:border-box;border-radius:14px;background:rgba(30,7,52,.98);box-shadow:0 0 0 1.5px rgba(255,207,63,.55),0 14px 30px rgba(0,0,0,.65);transform-origin:top left;animation:bfIn .16s ease-out}
+#phone.v6 .bfw.r .bfpop{left:auto;right:0;transform-origin:top right}
+@keyframes bfIn{from{opacity:0;transform:scale(.92) translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#phone.v6 .bfpop{animation:none}}
+#phone.v6 .bfo{display:grid;grid-template-columns:20px minmax(0,1fr) auto 20px;align-items:center;gap:8px;height:38px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;line-height:1;text-align:left;cursor:pointer}
+#phone.v6 .bfo.ball{position:relative;margin-bottom:5px}
+#phone.v6 .bfo.ball::after{content:"";position:absolute;left:8px;right:8px;bottom:-4px;height:1px;background:rgba(255,255,255,.12)}
+#phone.v6 .bfo.on{background:rgba(255,255,255,.09)}
+#phone.v6 .bfo small{color:var(--mut);font-size:11.5px;font-weight:700}
+#phone.v6 .bfo .bfx{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+#phone.v6 .bfo.on .bfx{background:#ffd84a;color:#3a1a00;box-shadow:none}
+#phone.v6 .bfo .bfx svg{width:13px;height:13px}
+#phone.v6 .bfo:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#phone.v6 .bsw{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--rl),var(--rd));box-shadow:inset 0 0 0 1px var(--rb)}
+#phone.v6 .bsw.all{background:conic-gradient(#b4b9c6 0 60deg,#5ee07a 0 120deg,#4b9bff 0 180deg,#bf73ff 0 240deg,#ffd84a 0 300deg,#ff7a3a 0)}
+#phone.v6 .bsi{display:grid;place-items:center;width:20px;height:20px;border-radius:50%}
+#phone.v6 .bsi svg{width:12px;height:12px}
+#phone.v6 .bsi.u-gem{background:var(--bl2)}#phone.v6 .bsi.u-ad{background:var(--p2)}#phone.v6 .bsi.u-vip{background:var(--vipbg);color:var(--vipink)}#phone.v6 .bsi.u-event{background:#7a3cff}#phone.v6 .bsi.u-owned{background:#1b8a4c}
+#phone.v6 .bfbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0;font-size:12.5px;color:var(--mut)}
+#phone.v6 .bfbar b{color:#fff}
+#phone.v6 .bfbar button{height:30px;padding:0 4px;border:0;background:none;color:#ffd84a;font-family:inherit;font-weight:800;font-size:12.5px;line-height:1;cursor:pointer}
+#phone.v6 .bfempty{display:grid;justify-items:center;gap:14px;padding:48px 24px 90px;color:var(--mut);font-size:14px;text-align:center}
 .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px 16px}
 .bt{position:relative;aspect-ratio:1;border-radius:18px;border:0;padding:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke)}
 .bt .bimg{width:100%;height:100%;border-radius:50%;background-size:118%;background-position:center}
@@ -1740,6 +2120,51 @@ const BALLS = [
       price:how === 'gem' ? 100 + (i * 37) % 9 * 50 : undefined, ads:how === 'ad' ? 2 + i % 3 : how === 'gem' && i % 4 === 0 ? 3 : undefined});
   }
 })();
+/* v6.0+: Ball Shop chia độ hiếm + lọc. [GIẢ ĐỊNH-PROTO] độ hiếm mẫu: b1–b8 gán tay, b9–b50 theo cách mở khoá (VIP/Event thiên về hiếm cao). */
+const RARS = [['common', 'Common'], ['uncommon', 'Uncommon'], ['rare', 'Rare'], ['epic', 'Epic'], ['legendary', 'Legendary'], ['legacy', 'Legacy']];
+(() => {
+  const fix = {b1:'common', b2:'common', b3:'rare', b4:'uncommon', b5:'uncommon', b6:'common', b7:'epic', b8:'legendary'};
+  const BY = {gem:['common', 'uncommon', 'rare', 'epic', 'legendary'], ad:['common', 'uncommon', 'rare'], event:['rare', 'epic', 'legacy'], vip:['epic', 'legendary', 'legacy']};
+  BALLS.forEach((b, i) => { b.rar = fix[b.id] || BY[b.how][i % BY[b.how].length]; });
+})();
+const UNLK = [['gem', 'Gem', 'gem'], ['ad', 'Ad', 'video'], ['vip', 'VIP', 'crown'], ['event', 'Event', 'ticket'], ['owned', 'Owned', 'check']];
+const bfS = () => S.bf || (S.bf = {rar:{}, how:{}});
+// điều kiện mở khoá: Gem/Ad/VIP/Event = bóng chưa sở hữu mở bằng cách đó (bóng Gem có thêm lựa chọn xem QC thuộc cả Gem và Ad); Owned = đã sở hữu
+const unlockIs = (b, k) => S.owned[b.id] ? k === 'owned' : k === b.how || (k === 'ad' && b.how === 'gem' && !!b.ads);
+// trong một nút: OR giữa các mục đã chọn; giữa 2 nút: AND. Không chọn mục nào = All
+const bfMatch = b => { const f = bfS(), r = Object.keys(f.rar), h = Object.keys(f.how); return (!r.length || r.includes(b.rar)) && (!h.length || h.some(k => unlockIs(b, k))); };
+const bfOn = () => { const f = bfS(); return Object.keys(f.rar).length + Object.keys(f.how).length > 0; };
+const RICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="14" r="4.6" fill="#4fd06a"/><circle cx="17" cy="14" r="4.6" fill="#ffd54a"/><circle cx="12" cy="8.5" r="4.6" fill="#b366ff"/></svg>';
+const bfPop = k => {
+  const f = bfS()[k], all = !Object.keys(f).length;
+  const rows = k === 'rar' ? RARS.map(([id, n]) => [id, n, `<i class="bsw r-${id}"></i>`, BALLS.filter(b => b.rar === id).length])
+    : UNLK.map(([id, n, i]) => [id, n, `<i class="bsi u-${id}">${ic(i)}</i>`, BALLS.filter(b => unlockIs(b, id)).length]);
+  return `<div class="bfpop" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Unlock'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => {
+    const on = id === 'all' ? all : !!f[id];
+    return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="menuitemcheckbox" aria-checked="${on}" data-act="bf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`;
+};
+const bfBtnH = k => {
+  const n = Object.keys(bfS()[k]).length, open = S.bfOpen === k, lab = k === 'rar' ? 'Rarity' : 'Unlock';
+  return `<button class="bfb${n ? ' on' : ''}${open ? ' open' : ''}" data-act="bfOpen:${k}" aria-haspopup="true" aria-expanded="${open}" aria-label="Filter by ${k === 'rar' ? 'rarity' : 'unlock method'}${n ? ` – ${n} selected` : ' – all'}">${k === 'rar' ? RICON : ic('lock')}<span>${lab}</span>${n ? `<b class="bfn">${n}</b>` : ''}<svg class="bfc" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`;
+};
+const bfBtn = k => `<div class="bfw ${k === 'rar' ? 'l' : 'r'}">${bfBtnH(k)}${S.bfOpen === k ? bfPop(k) : ''}</div>`;
+/* cập nhật lọc tại chỗ thay vì vẽ lại cả tab: bảng lọc đang mở giữ nguyên phần tử (không chạy lại hiệu ứng mở → không nháy),
+   bóng xem trước không nhảy lại, focus giữ trên dòng vừa chạm. grid = vẽ lại lưới bóng (khi đổi mục lọc). */
+function bfSync(grid) {
+  const ws = document.querySelectorAll('#base .bfw');
+  if (S.tab !== 'ball' || ws.length !== 2) { renderBase(); return; }
+  ws.forEach(w => {
+    const k = w.classList.contains('l') ? 'rar' : 'how', b = w.querySelector('.bfb'), t = document.createElement('div'); t.innerHTML = bfBtnH(k);
+    const nb = t.firstElementChild; b.className = nb.className; b.setAttribute('aria-expanded', nb.getAttribute('aria-expanded')); b.setAttribute('aria-label', nb.getAttribute('aria-label')); b.innerHTML = nb.innerHTML;
+    const p = w.querySelector('.bfpop');
+    if (S.bfOpen !== k) { if (p) p.remove(); return; }
+    if (!p) { w.insertAdjacentHTML('beforeend', bfPop(k)); return; } // vừa mở: có hiệu ứng bfIn
+    const f = bfS()[k], all = !Object.keys(f).length;
+    p.querySelectorAll('.bfo').forEach(o => { const id = o.dataset.act.split(':')[2], on = id === 'all' ? all : !!f[id];
+      o.classList.toggle('on', on); o.setAttribute('aria-checked', on); o.querySelector('.bfx').innerHTML = on ? ic('check') : ''; });
+  });
+  if (grid) { const c = $('#base .content'); if (c) { c.innerHTML = TABS.ball.body(); c.scrollTop = 0; } }
+}
 const PACKS = [ // giá/gem giảm dần, "% thêm" so với gói 250 (96 đ/gem)
   {id:'g1',g:250,p:24000,b:0},{id:'g2',g:560,p:49000,b:10},{id:'g3',g:1240,p:99000,b:20},
   {id:'g4',g:2700,p:199000,b:30},{id:'g5',g:6550,p:449000,b:40},{id:'g6',g:15600,p:999000,b:50}
@@ -1799,11 +2224,212 @@ const LOGINS = [
   ['apple', 'Apple', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.7c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.9.7 1.9-1.1 2.6-2.2c.8-1.2 1.2-2.4 1.2-2.5 0 0-2.2-.9-2.2-3.5zM14.5 6.1c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" fill="currentColor"/></svg>'],
   ['google', 'Gmail', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285f4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.9 8.1 22 12 22z" fill="#34a853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6z" fill="#fbbc05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 3.1 14.7 2 12 2 8.1 2 4.7 4.1 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#ea4335"/></svg>']
 ];
-function profActs() {
+const crownN = () => Object.values(S.crowns || {}).reduce((a, n) => a + n, 0); // tổng vương miện Endless (♛) của mọi bài
+function profStats(noNote) { const t = scoreTotals(), r = rankOf(t.total), top = r.top < 1 ? r.top.toFixed(2).replace('.', ',') : Math.ceil(r.top);
+      return `<div class="stats">${[['Total score', fmt(t.total), '', '', 'sum', '#39dce5'], ['Rank', t.n ? '#' + fmt(r.rank) : '—', t.n ? `Top ${top}%` : 'No score yet', 'rk', 'trophy', '#ffcc32'], ['Best score', fmt(t.high), '', '', 'flame', '#ff8a3d'], ...(S.v6 ? [['Songs played', `${fmt(t.n)}/2.114`, '', '', 'music', '#e64cf5'], ['Stars', S.stars, '', '', 'star', '#ffd23f'], ['Crowns', crownN(), '', '', 'crown', '#ffb21e']] /* v6.0+: bỏ ô Joined (chuyển lên dưới ID), thêm Crowns cạnh Stars */
+        : [['Joined', '18/11/2026', '', '', 'calendar', '#b48cff'], ['Songs played', `${fmt(t.n)}/2.114`, '', '', 'music', '#e64cf5'], ['Stars', S.stars, '', '', 'star', '#ffd23f']])].map(([a, b, e, c, i, col]) => `<div class="stat${c ? ' ' + c : ''}"><span class="si" style="--c:${col}">${ic(i)}</span><small>${a}</small><b>${b}</b>${e ? `<em>${e}</em>` : ''}</div>`).join('')}</div>${noNote ? '' : `
+      <div class="rknote">Ranked by total score: each played song counts once with its best score; replays only count when the score is higher.</div>`}`; }
+/* ===== v6.0+: User Profile 3 tab – Profile / Mission (Daily · 7-Day · Challenge) / Collection (trophy · badge) =====
+   [GIẢ ĐỊNH-PROTO] danh sách thử thách, tiến độ và phần thưởng là dữ liệu mẫu. */
+const HONORS = [
+  {id:'h1', k:'badge', n:'First Beat', d:'Finish your first song', ic:'music', c:['#5ee07a', '#17702f'], m:1, p:() => 1},
+  {id:'h2', k:'badge', n:'Rising Star', d:'Get 3★ on 5 songs', ic:'star', c:['#ffd84a', '#b7780a'], m:5, p:() => SONGS.filter(x => (x.stars || 0) >= 3).length},
+  {id:'h3', k:'badge', n:'Fan Club', d:'Add 3 songs to Favorites', ic:'heart', c:['#ff7ad9', '#a8186f'], m:3, p:() => Object.keys(S.likes).length},
+  {id:'h4', k:'badge', n:'Collector', d:'Own 10 balls', ic:'ball', c:['#4b9bff', '#1a46b0'], m:10, p:() => Object.keys(S.owned).length},
+  {id:'h5', k:'badge', n:'Genre Explorer', d:'Play songs from 5 genres', ic:'compass', c:['#5fe0d0', '#0e6b63'], m:5, p:() => 3},
+  {id:'h6', k:'badge', n:'Night Owl', d:'Play 3 songs after 22:00', ic:'clock', c:['#9b8bff', '#3b2a9e'], m:3, p:() => 1},
+  {id:'h7', k:'badge', n:'Safe & Sound', d:'Log in to save your progress', ic:'shield', c:['#7fdcff', '#1d6f96'], m:1, p:() => S.login ? 1 : 0},
+  {id:'h8', k:'badge', n:'VIP Club', d:'Become a VIP member', ic:'crown', c:['#ffd36a', '#8a4b00'], m:1, p:() => S.vip ? 1 : 0},
+  {id:'t1', k:'trophy', tier:'bronze', n:'Endless Runner', d:'Score 1,000 in Endless mode', m:1000, p:() => 1240},
+  {id:'t2', k:'trophy', tier:'silver', n:'Endless Master', d:'Score 5,000 in Endless mode', m:5000, p:() => 1240},
+  {id:'t3', k:'trophy', tier:'gold', n:'Endless Legend', d:'Score 20,000 in Endless mode', m:20000, p:() => 1240},
+  {id:'t4', k:'trophy', tier:'bronze', n:'Star Hunter', d:'Collect 30 stars', m:30, p:() => S.stars},
+  {id:'t5', k:'trophy', tier:'silver', n:'Weekly Top 1,000', d:'Finish a week in the top 1,000', m:1, p:() => 0},
+  {id:'t6', k:'trophy', tier:'gold', n:'Season Champion', d:'Finish a season in the top 100', m:1, p:() => 0}
+];
+const TIERC = {bronze:['#f0a868', '#8a4a1e', 'Bronze'], silver:['#eef2f8', '#7c879a', 'Silver'], gold:['#ffe27a', '#b7780a', 'Gold']};
+const DAILY6 = [['md1', 'Play 2 songs', 2, 2, 10], ['md2', 'Watch 1 rewarded ad', 0, 1, 5], ['md3', 'Get 3★ on any song', 0, 1, 20]];
+// 7-Day (người chơi mới): mỗi ngày mở 3 nhiệm vụ, xong cả 21 → thưởng lớn; nhận thưởng lớn xong thì từ hôm sau tab 7-Day biến mất. [id, tên, mục tiêu, gem, tiến độ ban đầu]
+const SD = [
+  [['t1', 'Play 3 songs', 3, 15, 3], ['t2', 'Get at least 1★ on 2 songs', 2, 20, 1], ['t3', 'Finish 1 song', 1, 20, 0]],
+  [['sd21', 'Play 5 songs', 5, 20], ['sd22', 'Get 2★ on any song', 1, 20], ['sd23', 'Equip a new ball', 1, 15]],
+  [['sd31', 'Play a song in Endless mode', 1, 20], ['sd32', 'Get 3★ on any song', 1, 25], ['sd33', 'Add 2 songs to Favorites', 2, 15]],
+  [['sd41', 'Play 8 songs', 8, 25], ['sd42', 'Watch 1 rewarded ad', 1, 15], ['sd43', 'Score 1,000 in one song', 1, 25]],
+  [['sd51', 'Play songs from 2 genres', 2, 20], ['sd52', 'Get 3★ on 2 songs', 2, 30], ['sd53', 'Use a revive once', 1, 15]],
+  [['sd61', 'Play 10 songs', 10, 30], ['sd62', 'Score 2,000 in Endless mode', 1, 30], ['sd63', 'Log in with any account', 1, 20]],
+  [['sd71', 'Play 12 songs', 12, 35], ['sd72', 'Get 3★ on 3 songs', 3, 40], ['sd73', 'Finish 5 songs without failing', 5, 40]]
+];
+const simDay = () => Math.floor((S.clock || 0) / 24);
+const sdDay = () => Math.max(1, Math.min(7, simDay() + 1));
+const sdP = t => S.sdAll ? t[2] : Math.min(t[2], (S.sdProg || {})[t[0]] ?? (t[4] || 0));
+const sdN = () => SD.flat().filter(t => S.claimed[t[0]]).length;
+const sdVisible = () => !(S.claimed.sdg && simDay() > S.sdGrandDay);
+const dkey = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const today6 = () => { const d = new Date(simNow()); return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`; };
+// Check-in hằng ngày (v6.0+): lịch THÁNG chia ô theo ngày; hôm nay nhận miễn phí; ngày đã qua trong tháng chưa nhận → xem QC để nhận bù; ngày sau khoá.
+// Mốc mỗi 5 ngày (5, 10, 15, 20, 25, 30) là quà to, viền có hạt sáng chạy quanh. [GIẢ ĐỊNH-PROTO] mức thưởng; mốc theo ngày trong tháng
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const CI_MS = {5:50, 10:60, 15:80, 20:100, 25:120, 30:150};
+const ciMonth = () => { const t = new Date(simNow()); t.setHours(0, 0, 0, 0); const y = t.getFullYear(), m = t.getMonth(), n = new Date(y, m + 1, 0).getDate();
+  return Array.from({length:n}, (_, i) => { const d = new Date(y, m, i + 1); return {d, k:dkey(d), n:i + 1, r:CI_MS[i + 1] || 10, ms:!!CI_MS[i + 1], rel:Math.sign(d - t)}; }); };
+const ciS = () => { if (!S.ci) { S.ci = {}; ciMonth().forEach(x => { if (x.rel < 0 && x.n % 4) S.ci[x.k] = 'ok'; }); } return S.ci; }; // mẫu: các ngày đã qua đều nhận, trừ ngày 4, 8, … (bị lỡ)
+const ciToday = () => ciMonth().find(x => x.rel === 0);
+const ciDone = () => !!ciS()[ciToday().k];
+const ciLbl = x => `${MON[x.d.getMonth()].slice(0, 3)} ${x.n}`;
+const ciCal = () => { const M = ciMonth(), lead = (M[0].d.getDay() + 6) % 7, got = M.filter(x => ciS()[x.k]).length;
+  return `<div class="cim"><div class="cimh"><b>${MON[M[0].d.getMonth()]} ${M[0].d.getFullYear()}</b><small>${got}/${M.length} days checked in</small></div>
+  <div class="cimg">${WD.map(w => `<span class="ciw" aria-hidden="true">${w.slice(0, 2)}</span>`).join('')}${'<span class="cie" aria-hidden="true"></span>'.repeat(lead)}${M.map(x => {
+    const st = ciS()[x.k] ? 'got' : x.rel < 0 ? 'miss' : x.rel === 0 ? 'today' : 'next', act = st === 'miss' ? `ciAd:${x.k}` : st === 'today' ? 'ci' : '';
+    const lab = `${ciLbl(x)}: ${x.r} gems${x.ms ? ' (big gift)' : ''} – ${st === 'got' ? (ciS()[x.k] === 'ad' ? 'claimed with an ad' : 'claimed') : st === 'miss' ? 'missed, tap to watch an ad and claim' : st === 'today' ? 'tap to check in' : 'not yet'}`;
+    const inner = `<small>${x.n}</small><span class="cir">${x.ms ? ic('gift') : ic('gem')}</span><b>${x.r}</b>${st === 'got' ? `<em class="cst ok">${ic('check')}</em>` : st === 'miss' ? `<em class="cst ad">${ic('video')}</em>` : ''}${x.ms && st !== 'got' ? '<i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i><i class="spk s4"></i><i class="spk s5"></i><i class="spk s6"></i>' : ''}`;
+    const cl = `cic ${st}${x.ms ? ' ms' : ''}${x.rel === 0 ? ' tdy' : ''}`;
+    return act ? `<button class="${cl}" data-act="${act}" aria-label="${lab}">${inner}</button>` : `<div class="${cl}" role="img" aria-label="${lab}">${inner}</div>`; }).join('')}</div>
+  <div class="cileg"><span><em class="cst ok">${ic('check')}</em>Claimed</span><span><em class="cst ad">${ic('video')}</em>Missed · tap to claim with an ad</span><span><i class="cileg-g">${ic('gift')}</i>Big gift every 5 days</span></div></div>`; };
+const hon = () => S.honors || (S.honors = {h1:'18/11/2026'});
+const showS = () => { const x = S.show || (S.show = {trophy:[], badge:['h1']}); if (!x.ball) x.ball = ['b1']; return x; }; // v6.0+: Showcase có thêm hàng Ball (tối đa 3 bóng đã sở hữu)
+const hState = h => hon()[h.id] ? 'earned' : Math.min(h.p(), h.m) >= h.m ? 'ready' : 'locked';
+// tự nhận: đủ điều kiện là vào Collection ngay (không cần bấm Claim); còn chỗ thì tự đặt vào Showcase
+function honorSync() {
+  const fresh = [];
+  HONORS.forEach(h => { if (hon()[h.id] || Math.min(h.p(), h.m) < h.m) return;
+    hon()[h.id] = today6(); (S.honorNew || (S.honorNew = {}))[h.id] = 1; const L = showS()[h.k]; if (L.length < 3) L.push(h.id); fresh.push(h);
+    Telemetry('honor_auto_claim', {honor:h.id, kind:h.k, tier:h.tier || ''}); });
+  if (fresh.length && S.hsInit) toast(fresh.length > 1 ? `${fresh.length} new honors added to your Collection` : `${fresh[0].k === 'trophy' ? 'Trophy' : 'Badge'} unlocked: ${fresh[0].n}`);
+  S.hsInit = true;
+}
+const pt = () => S.profTab || 'profile';
+const mt = () => { const m = S.misTab; if (m === '7day' && !sdVisible()) return 'daily'; return m || (sdVisible() ? '7day' : 'daily'); };
+const taskReady = ([k, , p, m]) => p >= m && !S.claimed[k];
+const sdRow = t => [t[0], t[1], sdP(t), t[2], t[3]];
+const misDots = () => ({'7day':sdVisible() && (SD.slice(0, sdDay()).flat().map(sdRow).some(taskReady) || (sdN() === 21 && !S.claimed.sdg)),
+  daily:!ciDone() || DAILY6.some(taskReady) || (DAILY6.every(t => S.claimed[t[0]]) && !S.claimed.mdc), challenge:false});
+const starTxt = t => t.replace(/★/g, ST4);
+function honorArt(h, big, fs) { // fs: ép trạng thái (hồ sơ người khác = earned). trophy: cúp 3 hạng; badge: huy hiệu lục giác có icon. Chưa đạt: tối + ổ khoá
+  const st = fs || hState(h), uid = h.id + (big ? 'B' : 's');
+  const c = h.k === 'trophy' ? TIERC[h.tier] : h.c;
+  const body = h.k === 'trophy'
+    ? `<g class="hb"><path d="M16 9h32v12c0 11-7 19-16 19S16 32 16 21z" fill="url(#hg${uid})"/><path d="M16 13H8v4c0 7 4 11 10 12M48 13h8v4c0 7-4 11-10 12" fill="none" stroke="url(#hg${uid})" stroke-width="4" stroke-linecap="round"/>
+       <rect x="28" y="39" width="8" height="8" fill="url(#hg${uid})"/><rect x="19" y="47" width="26" height="9" rx="2.5" fill="url(#hg${uid})"/><rect x="24" y="50" width="16" height="3" rx="1.5" fill="rgba(0,0,0,.22)"/>
+       <path d="M22 13c0 9 3 15 8 18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-linecap="round"/><path d="M32 16l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="rgba(255,255,255,.75)"/></g>`
+    : `<g class="hb"><path d="M32 4l24 13.5v29L32 60 8 46.5v-29z" fill="url(#hg${uid})" stroke="rgba(255,255,255,.55)" stroke-width="2"/><path d="M32 11l18 10v22L32 53 14 43V21z" fill="rgba(0,0,0,.18)"/>
+       <g transform="translate(20 20)" color="#fff" fill="currentColor">${IC[h.ic]}</g></g>`;
+  return `<svg class="hart ${st}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>${body}${st === 'locked' ? `<g transform="translate(40 40)"><circle cx="10" cy="10" r="10" fill="#1d0632" stroke="rgba(255,255,255,.5)"/><g transform="translate(3.5 3.5) scale(.54)" color="#fff" fill="currentColor">${IC.lock}</g></g>` : ''}</svg>`;
+}
+const pTabs = () => { const d = misDots(), md = d.daily || d['7day'] || d.challenge, nw = Object.keys(S.honorNew || {}).length;
+  return `<div class="ptabs" role="tablist" aria-label="Profile sections">${[['profile', 'Profile', 'user'], ['mission', 'Mission', 'target'], ['collection', 'Collection', 'trophy']].map(([k, n, i]) => `<button role="tab" aria-selected="${pt() === k}" class="${pt() === k ? 'on' : ''}" data-act="ptab:${k}">${ic(i)}<span>${n}</span>${(k === 'mission' && md) || (k === 'collection' && nw && pt() !== 'collection') ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`; };
+// đầu trang cố định (v6.0+ Profile v3): thanh 3 tab ở trên cùng; tab Profile: avatar lớn + nút sửa nhỏ ở góc + nút Buy VIP gọn; tab Mission: tab con; tab Collection: khung đếm + tab con
+const avBlock = o => `<div class="ph6-id"><div class="avw">${o ? `<div class="avb oth" style="--c:${LB_AVC[o.av]}">${esc([...o.n][0])}</div>` : `<div class="avb" style="${bimg(S.avatar)};--fr:${FRAMES[S.frame]}"></div><button class="aved" data-act="open:editProfile" aria-label="Edit profile">${ic('pencil')}</button>`}</div><div class="grow"><div class="nm">${esc(o ? o.n : S.name)}${(o ? o.vip : S.vip) ? `<span class="vchip">${ic('crown')}VIP</span>` : ''}</div><small>${o ? 'ID: ' + o.id : S.login ? 'ID: 20261118-0042' : 'Guest player'}</small><small class="pjoin">${ic('calendar')}Joined ${o ? o.joined : '18/11/2026'}</small></div></div>`;
+const profHead6 = () => { const k = pt();
+  return `<div class="ph6">${pTabs()}${k === 'profile' ? avBlock() + vipSoc() : k === 'mission' ? misSub() : colHead()}</div>`; };
+// hàng dưới avatar: nút VIP gọn (giống Home, ẩn khi đã VIP) + 3 icon tròn đăng nhập (ẩn khi đã đăng nhập; trạng thái đã liên kết nằm trong nội dung)
+const vipSoc = () => { const v = S.vip ? '' : `<button class="hvip pv6" data-act="open:vip" data-tok="vip" aria-label="VIP plan – 3-day free trial"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>3-day free trial</small></span>${ic('chev')}</button>`;
+  const so = S.login ? '' : `<div class="psoc" role="group" aria-label="Log in to save your progress"><span aria-hidden="true">Login</span>${LOGINS.map(([k, n, svg]) => `<button class="psc ${k}" data-act="login:${k}" data-tok="login" aria-label="Log in with ${n} to save your progress">${svg}</button>`).join('')}</div>`;
+  return v || so ? `<div class="ph6-vip">${v}${so}</div>` : ''; };
+const task6 = ([k, n, p, m, r]) => `<div class="task"><div class="grow"><b>${starTxt(n)}</b><div class="bar"><i style="width:${Math.min(p / m, 1) * 100}%"></i></div><small>${Math.min(p, m)}/${m}</small></div><span class="rw">${ic('gem')}${r}</span>${S.claimed[k] ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : p >= m ? btn('primary', 'Claim', `claim:${k}:${r}`, {cls:'sm'}) : btn('sec', 'Go play', 'goPlay', {cls:'sm'})}</div>`;
+function sdBody() {
+  const cur = sdDay(), sel = Math.min(S.sdSel || cur, 7), n = sdN();
+  const chips = SD.map((ts, i) => { const d = i + 1, un = d <= cur, done = ts.every(t => S.claimed[t[0]]), rd = un && ts.map(sdRow).some(taskReady);
+    return `<button class="sdc${d === sel ? ' on' : ''}${done ? ' done' : ''}${un ? '' : ' lk'}${d === 7 ? ' d7' : ''}" data-act="sdSel:${d}" aria-label="Day ${d}${done ? ' – done' : un ? '' : ' – locked'}"><span>${done ? ic('check') : un ? (d === 7 ? ic('gift') : d) : ic('lock')}</span><b>Day ${d}</b>${rd ? '<i class="dot"></i>' : ''}</button>`; }).join('');
+  const day = sel <= cur ? SD[sel - 1].map(sdRow).map(task6).join('') : `<div class="sdlock">${ic('lock')}<span>Day ${sel} missions unlock in ${(sel - cur - 1) * 24 + 24 - Math.floor((S.clock || 0) % 24)}h</span></div>`;
+  const g = S.claimed.sdg;
+  return `<div class="mhd"><div class="grow"><b>7-Day Missions</b><small>Your first 7 days · 3 new missions every day</small></div><span class="mnew">NEW PLAYER</span></div>
+    <div class="sdays">${chips}</div>
+    <div class="sec-h">Day ${sel} <small>${SD[sel - 1].filter(t => S.claimed[t[0]]).length}/3 claimed</small></div>${day}
+    <div class="sdg${n === 21 && !g ? ' rdy' : ''}"><span class="gi">${ic('gift')}</span><div class="grow"><b>Grand reward</b><small>Claim all 21 missions → 500 gems + Legendary ball</small><div class="bar"><i style="width:${n / 21 * 100}%"></i></div><small>${n}/21 missions</small></div>${g ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : n === 21 ? btn('primary', 'Claim', 'sdGrand', {cls:'sm'}) : ''}</div>
+    ${g ? '<div class="note">7-Day Missions complete! This tab disappears from tomorrow – Daily and Challenges stay.</div>' : ''}`;
+}
+// tab con Mission nằm ở đầu trang cố định → cuộn danh sách Challenges/Daily/7-Day không làm mất tab con
+const misSub = () => { const d = misDots(), m = mt(), tabs = [...(sdVisible() ? [['7day', '7-Day']] : []), ['daily', 'Daily'], ['challenge', 'Challenges']];
+  return `<div class="msub" role="tablist" aria-label="Mission type">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${m === k}" class="${m === k ? 'on' : ''}" data-act="mtab:${k}">${n}${d[k] ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`; };
+const ciRow = () => { const d = ciDone(), t = ciToday(), M = ciMonth(), got = M.filter(x => ciS()[x.k]).length, nx = M.find(x => x.ms && x.rel >= 0 && !ciS()[x.k]);
+  return `<div class="mhd"><div class="grow"><b>Daily check-in</b></div></div><div class="cirow${d ? '' : ' due'}" data-act="open:checkin"><button class="cibtn${d ? '' : ' due'}" data-act="open:checkin" aria-label="Open the check-in calendar${d ? '' : ' – not checked in today'}">${ic('calendar')}${d ? '' : '<i class="dot"></i>'}</button><div class="grow"><b>${d ? `${ic('check')}Checked in today` : `Check in today · ${ic('gem')}${t.r}`}</b><small>${got}/${M.length} days this month${nx ? ` · big gift on ${ciLbl(nx)}` : ''}</small></div>${ic('chev')}</div>`; };
+function misBody6() {
+  const m = mt();
+  if (m === '7day') return sdBody();
+  if (m === 'daily') {
+    const now = new Date(simNow()), left = Math.max(0, (new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 6e4), done = DAILY6.filter(t => S.claimed[t[0]]).length;
+    return `${ciRow()}<div class="mhd"><div class="grow"><b>Daily missions</b><small>Resets in ${Math.floor(left / 60)}h ${Math.floor(left % 60)}m</small></div><span class="mcnt">${done}/${DAILY6.length}</span></div>${DAILY6.map(task6).join('')}
+      <div class="dchest${done === DAILY6.length ? ' full' : ''}"><span class="gi">${ic('gift')}</span><div class="grow"><b>Daily chest</b><small>Claim all ${DAILY6.length} missions → bonus 30 gems</small><div class="bar"><i style="width:${done / DAILY6.length * 100}%"></i></div></div>${S.claimed.mdc ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : done === DAILY6.length ? btn('primary', 'Open', 'claim:mdc:30', {cls:'sm'}) : `<span class="stl">${done}/${DAILY6.length}</span>`}</div>`;
+  }
+  const ord = {locked:0, ready:0, earned:1}, list = [...HONORS].sort((a, b) => ord[hState(a)] - ord[hState(b)]);
+  return `<div class="chtop"></div>${list.map(h => { const st = hState(h), pv = Math.min(h.p(), h.m);
+      return `<div class="chl ${st}"><button class="chl-a" data-act="honorView:${h.id}" aria-label="${h.n} – details">${honorArt(h)}</button><div class="grow"><b>${h.n}</b><small>${starTxt(h.d)}</small>${st === 'earned' ? `<em class="chl-ok">${ic('check')}Earned ${hon()[h.id]}</em>` : `<div class="bar"><i style="width:${pv / h.m * 100}%"></i></div><em>${fmt(pv)}/${fmt(h.m)} · ${h.k === 'trophy' ? TIERC[h.tier][2] + ' trophy' : 'Badge'}</em>`}</div></div>`; }).join('')}`;
+}
+// Collection: 1 khung đếm chung (Trophies · Badges · Balls) + 3 tab cùng cấu trúc; bộ lọc riêng từng tab (All / Owned / Not owned; tab Balls thêm độ hiếm), đổi tab → bộ lọc về mặc định
+const ct = () => S.colTab || 'trophy';
+const cfS = () => S.cf || (S.cf = {own:'all', rar:{}});
+const colHead = () => { const T = HONORS.filter(h => h.k === 'trophy'), B = HONORS.filter(h => h.k === 'badge'), got = h => !!hon()[h.id], nb = BALLS.filter(b => S.owned[b.id]).length;
+  return `<div class="colsum1" role="group" aria-label="Collection totals">${[['Trophies', 'trophy', T.filter(got).length, T.length], ['Badges', 'shield', B.filter(got).length, B.length], ['Balls', 'ball', nb, BALLS.length]].map(([n, i, a, b]) => `<div class="cs"><span>${ic(i)}</span><b>${a}/${b}</b><small>${n}</small></div>`).join('')}</div>
+    <div class="ctabs" role="tablist" aria-label="Collection type">${[['trophy', 'Trophies'], ['badge', 'Badges'], ['ball', 'Balls']].map(([k, n]) => `<button role="tab" aria-selected="${ct() === k}" class="${ct() === k ? 'on' : ''}" data-act="colTab:${k}">${n}${k !== 'ball' && Object.keys(S.honorNew || {}).some(id => (HONORS.find(h => h.id === id) || {}).k === k) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>${cfBar()}`; };
+// thanh lọc (cố định, không cuộn theo danh sách): All · Owned · Not owned cho cả 3 tab; tab Balls thêm nút [Rarity ▾]
+const cfBar = () => { const f = cfS();
+  return `<div class="cfbar"><div class="cseg" role="radiogroup" aria-label="Ownership filter">${[['all', 'All'], ['own', 'Owned'], ['not', 'Not owned']].map(([v, n]) => `<button role="radio" aria-checked="${f.own === v}" class="${f.own === v ? 'on' : ''}" data-act="cfOwn:${v}">${n}</button>`).join('')}</div>${ct() === 'ball' ? cfBtn('rar') : ''}</div>`; };
+function colBody6() {
+  const k = ct(), f = cfS();
+  if (k === 'ball') return `<div class="cbgrid">${ballGrid()}</div>`;
+  const ownOk = o => f.own === 'all' || (f.own === 'own') === o;
+  const none = `<p class="col-empty">Nothing here with this filter.</p>`;
+  const sh = showS()[k], L = HONORS.filter(h => h.k === k && ownOk(!!hon()[h.id]));
+  const cell = h => { const e = !!hon()[h.id], on = sh.includes(h.id);
+    return `<div class="hcw"><button class="hc ${hState(h)}${(S.honorNew || {})[h.id] ? ' nw' : ''}" data-act="honorView:${h.id}" aria-label="${h.n} – ${e ? 'earned' : 'not earned yet'}">${honorArt(h)}${k === 'trophy' ? '<i class="plank"></i>' : ''}<span>${h.n}</span></button>${e ? `<button class="hpin${on ? ' on' : ''}" data-act="pick:${h.id}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} Profile showcase – ${h.n}">${on ? sh.indexOf(h.id) + 1 : ''}</button>` : ''}</div>`; };
+  return (L.length ? `<div class="${k === 'trophy' ? 'shelf' : 'bdg'}">${L.map(cell).join('')}</div>` : none);
+}
+const cfB = cfS; // Balls: chung trạng thái lọc với thanh All/Owned/Not owned
+const CF_OWN = [['own', 'Owned', `<i class="bsi u-owned">${'CHECK'}</i>`], ['not', 'Not owned', `<i class="bsi u-not">${'LOCK'}</i>`]];
+const cfList = () => { const f = cfS(), r = Object.keys(f.rar); return BALLS.filter(b => (!r.length || r.includes(b.rar)) && (f.own === 'all' || (f.own === 'own') === !!S.owned[b.id])); };
+const ballGrid = () => { const L = cfList();
+  const sh = showS().ball;
+  return L.length ? `<div class="cballs">${L.map(b => { const own = !!S.owned[b.id], on = sh.includes(b.id);
+    return `<div class="cbw"><button class="cb r-${b.rar}${own ? '' : ' lk'}" data-act="ballInfo:${b.id}" aria-label="${esc(b.n)} – ${RARS.find(r => r[0] === b.rar)[1]}, ${own ? 'owned' : 'not owned'}"><span class="bimg" style="${bimg(b.id)}"></span>${own ? '' : `<i class="lkb">${ic('lock')}</i>`}</button>${own ? `<button class="hpin${on ? ' on' : ''}" data-act="pickB:${b.id}" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} Profile showcase – ${esc(b.n)}">${on ? sh.indexOf(b.id) + 1 : ''}</button>` : ''}</div>`; }).join('')}</div>` : '<p class="col-empty">Nothing here with this filter.</p>'; };
+const cfPop = k => { const f = cfB()[k], all = !Object.keys(f).length;
+  const rows = k === 'rar' ? RARS.map(([id, n]) => [id, n, `<i class="bsw r-${id}"></i>`, BALLS.filter(b => b.rar === id).length])
+    : CF_OWN.map(([id, n, sw]) => [id, n, sw.replace('CHECK', ic('check')).replace('LOCK', ic('lock')), BALLS.filter(b => !!S.owned[b.id] === (id === 'own')).length]);
+  return `<div class="bfpop" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Status'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => { const on = id === 'all' ? all : !!f[id];
+    return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="menuitemcheckbox" aria-checked="${on}" data-act="cf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`; };
+const cfBtnH = k => { const n = Object.keys(cfB()[k]).length, open = S.cfOpen === k;
+  return `<button class="bfb${n ? ' on' : ''}${open ? ' open' : ''}" data-act="cfOpen:${k}" aria-haspopup="true" aria-expanded="${open}" aria-label="Filter by ${k === 'rar' ? 'rarity' : 'status'}${n ? ` – ${n} selected` : ' – all'}">${k === 'rar' ? RICON : ic('check')}<span>${k === 'rar' ? 'Rarity' : 'Status'}</span>${n ? `<b class="bfn">${n}</b>` : ''}<svg class="bfc" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`; };
+const cfBtn = k => `<div class="bfw cfw r" data-k="${k}">${cfBtnH(k)}${S.cfOpen === k ? cfPop(k) : ''}</div>`;
+// cập nhật tại chỗ (giống bfSync của Ball Shop): danh sách lọc đang mở giữ nguyên phần tử → không nháy; grid = vẽ lại lưới bóng + số đếm
+function cfSync(grid) {
+  const l = $('#layers').lastElementChild, ws = l ? l.querySelectorAll('.cfw') : [];
+  if (!ws.length) { paint(false); return; }
+  ws.forEach(w => { const k = w.dataset.k, b = w.querySelector('.bfb'), t = document.createElement('div'); t.innerHTML = cfBtnH(k);
+    const nb = t.firstElementChild; b.className = nb.className; b.setAttribute('aria-expanded', nb.getAttribute('aria-expanded')); b.setAttribute('aria-label', nb.getAttribute('aria-label')); b.innerHTML = nb.innerHTML;
+    const p = w.querySelector('.bfpop');
+    if (S.cfOpen !== k) { if (p) p.remove(); return; }
+    if (!p) { w.insertAdjacentHTML('beforeend', cfPop(k)); return; }
+    const f = cfB()[k], all = !Object.keys(f).length;
+    p.querySelectorAll('.bfo').forEach(o => { const id = o.dataset.act.split(':')[2], on = id === 'all' ? all : !!f[id];
+      o.classList.toggle('on', on); o.setAttribute('aria-checked', on); o.querySelector('.bfx').innerHTML = on ? ic('check') : ''; }); });
+  if (grid) { const g = l.querySelector('.cbgrid'); if (g) g.innerHTML = ballGrid(); }
+}
+// Showcase: ô trống chỉ là ô tối (không bấm được). o = hồ sơ người chơi khác (chỉ xem)
+const showcase6 = o => `<div class="sec-h">Showcase</div><div class="showc">${['trophy', 'badge', 'ball'].map(k => `<div class="shr"><small>${k === 'trophy' ? 'Trophies' : k === 'badge' ? 'Badges' : 'Balls'}</small><div class="shs">${[0, 1, 2].map(i => { const id = (o ? o.show : showS())[k][i], h = id && HONORS.find(x => x.id === id), b = k === 'ball' && id && BALLS.find(x => x.id === id);
+  if (b) return `<button class="shi" data-act="${o ? `ballP:${b.id}|${o.i}` : `ballInfo:${b.id}`}" aria-label="${esc(b.n)} – details"><span class="shb r-${b.rar}"><span class="bimg" style="${bimg(b.id)}"></span></span><span>${esc(b.n)}</span></button>`;
+  return h ? `<button class="shi" data-act="${o ? `honorP:${h.id}|${o.i}` : `honorView:${h.id}`}" aria-label="${h.n} – details">${honorArt(h, 0, o ? 'earned' : '')}<span>${h.n}</span></button>` : '<div class="shi emp" role="img" aria-label="Empty slot"></div>'; }).join('')}</div></div>`).join('')}</div>`;
+function profInfo6() { return `${S.login ? `<div class="p6acts">${profActs('login')}</div>` : '<div class="p6gap"></div>'}${vipBanner()}${profStats(1)}${showcase6()}`; }
+const profBody6 = () => pt() === 'mission' ? misBody6() : pt() === 'collection' ? colBody6() : profInfo6();
+// hồ sơ người chơi khác (mở từ hàng trong Leaderboard): chỉ xem – không có tab, không nút sửa, không nút bỏ Showcase. [GIẢ ĐỊNH-PROTO] số liệu sinh theo tên
+function plData(i) {
+  i = +i || 0; const n = LB_NAMES[i % LB_NAMES.length]; let h = 7; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const r = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const pick = (a, k) => { a = [...a]; for (let j = a.length - 1; j > 0; j--) { const q = Math.floor(r() * (j + 1)); [a[j], a[q]] = [a[q], a[j]]; } return a.slice(0, k); };
+  const total = 20000 + Math.floor(r() * 900000), played = 12 + Math.floor(r() * 400);
+  return {i, n, av:i % LB_AVC.length, vip:r() < .35, id:`2026${pad2(1 + Math.floor(r() * 11))}${pad2(1 + Math.floor(r() * 28))}-${1000 + Math.floor(r() * 9000)}`, total, played,
+    rank:Math.max(1, Math.round(4e6 / (total / 1000 + 1))), best:2000 + Math.floor(r() * 6000), stars:Math.floor(played * (1 + r() * 1.6)), crowns:Math.floor(played * r() * .5), joined:`${pad2(1 + Math.floor(r() * 28))}/${pad2(1 + Math.floor(r() * 11))}/2026`,
+    show:{trophy:pick(HONORS.filter(x => x.k === 'trophy').map(x => x.id), 1 + Math.floor(r() * 3)), badge:pick(HONORS.filter(x => x.k === 'badge').map(x => x.id), Math.floor(r() * 4)), ball:pick(BALLS.map(x => x.id), 1 + Math.floor(r() * 3))}};
+}
+const plHead = i => `<div class="ph6">${avBlock(plData(i))}</div>`;
+const plBody = i => { const o = plData(i);
+  return `<div class="stats pls">${[['Total score', fmt(o.total), 'sum', '#39dce5'], ['Rank', '#' + fmt(o.rank), 'trophy', '#ffcc32'], ['Best score', fmt(o.best), 'flame', '#ff8a3d'], ['Songs played', `${fmt(o.played)}/2.114`, 'music', '#e64cf5'], ['Stars', fmt(o.stars), 'star', '#ffd23f'], ['Crowns', fmt(o.crowns), 'crown', '#ffb21e']].map(([a, b, ii, col]) => `<div class="stat"><span class="si" style="--c:${col}">${ic(ii)}</span><small>${a}</small><b>${b}</b></div>`).join('')}</div>${showcase6(o)}`; };
+// Ball (Collection): chỉ icon + thông tin mở khoá
+const ballHow = b => b.how === 'own' ? 'Default ball – yours from the start' : b.how === 'gem' ? `Buy for ${fmt(b.price)} gems${b.ads ? ` or watch ${b.ads} ads` : ''} in the Ball Shop` : b.how === 'ad' ? `Watch ${b.ads} ads in the Ball Shop` : b.how === 'vip' ? 'Included with VIP membership' : 'Reward from a live event (e.g. Beat Parade)';
+function profActs(part) {
   const vip = S.vip ? '' : btn('vip', 'Buy VIP', 'open:vip', {cls:'block pvip', sub:'3-day free trial'});
   const l = LOGINS.find(x => x[0] === S.login);
   const login = l ? `<div class="plinked" role="status">${ic('check')}<span>Progress saved via <b>${l[1]}</b></span><button data-act="logout">Log out</button></div>`
     : `<div class="plogin"><small>Log in to save your progress</small><div class="lgrid">${LOGINS.map(([k, n, svg]) => `<button class="lgn ${k}" data-act="login:${k}" aria-label="Log in with ${n}">${svg}<span>${n}</span></button>`).join('')}</div></div>`;
+  if (part === 'login') return `<div class="pacts" data-slot="log in">${login}</div>`; // v6.0+: Buy VIP nằm ở đầu trang cố định
   return `<div class="pacts" data-slot="Buy VIP + log in (right under name/ID)">${vip}${login}</div>`;
 }
 function vipBanner() {
@@ -1937,12 +2563,15 @@ function swap8(k, dir, fromTf, via) {
 }
 // S5 song card v2.0: vùng chữ nền đặc, bìa trong nhãn đĩa, hàng tag (độ khó · QC · ★ · %)
 const PODIUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l1.05 2.1 2.3.33-1.67 1.62.4 2.3L12 6.86 9.92 7.95l.4-2.3L8.65 4.03l2.3-.33z" fill="#ffd84a"/><rect x="8.5" y="9" width="7" height="13" rx="1.2" fill="#ffcf3f"/><rect x="1.5" y="13" width="7" height="9" rx="1.2" fill="#dfe3ee"/><rect x="15.5" y="15.5" width="7" height="6.5" rx="1.2" fill="#e8945a"/><path d="M11.2 12.2l1.3-.8v4.6" fill="none" stroke="#7a4a00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// v6.0+: nút Leaderboard trên song card đổi icon theo chế độ đang chọn – Casual = bục + sao (PODIUM), Endless = bục + vương miện (PODIUM_C)
+const PODIUM_C = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 7.9L7.9 2.7l2.3 1.9L12 1.3l1.8 3.3 2.3-1.9-.7 5.2z" fill="#ffd84a" stroke="#b7780a" stroke-width=".5" stroke-linejoin="round"/><rect x="8.5" y="9" width="7" height="13" rx="1.2" fill="#ffcf3f"/><rect x="1.5" y="13" width="7" height="9" rx="1.2" fill="#dfe3ee"/><rect x="15.5" y="15.5" width="7" height="6.5" rx="1.2" fill="#e8945a"/><path d="M11.2 12.2l1.3-.8v4.6" fill="none" stroke="#7a4a00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const lbIco = en => S.v6 && en ? PODIUM_C : PODIUM;
 /* v3.0+: tag đặc biệt DELUXE / CHRISTMAS / PREMIUM – gán ngẫu nhiên cho ~1/3 số bài mỗi lần mở prototype (không phải mọi thẻ);
    nằm bên trái tag HOT/NEW, hoặc đứng một mình ở góc trên-phải khi bài không có tag HOT/NEW. [GIẢ ĐỊNH-PROTO] */
 const SPTAG = (() => { const t = ['DELUXE', 'CHRISTMAS', 'PREMIUM'], o = {}; SONGS.forEach(s => { if (Math.random() < .35) o[s.id] = t[Math.floor(Math.random() * t.length)]; }); if (!Object.keys(o).length) o.s3 = 'DELUXE'; return o; })();
 // v6.0: vị trí nút Favorite – 'inline' = sau tên bài (mặc định), 'corner' = cạnh nút Leaderboard ở góc trên-trái (khung bo tròn có viền, cùng cỡ 32×24)
 // v7.0: song card không có đĩa nhạc. Bài free / đã mở khoá: cụm dọc 2 nút cùng kiểu [Leaderboard] [Favorite] ở đầu trái thẻ; bài khoá QC: thẻ ảnh dài trọn, không cụm nút
-const v7Side = (s, lk) => !S.v7 ? '' : lk ? (S.lk7 === 'off' ? '' : `<span class="s7lk ${S.lk7 === 'badge' ? 'badge' : 'glyph'}" aria-hidden="true">${ic('clef')}</span>`) : `<span class="s7side"><button class="s7b slb7" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${enSel(s) ? ' (Endless)' : ''}">${PODIUM}</button><button class="s7b sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button></span>`;
+const v7Side = (s, lk, en) => !S.v7 ? '' : lk ? (S.lk7 === 'off' ? '' : `<span class="s7lk ${S.lk7 === 'badge' ? 'badge' : 'glyph'}" aria-hidden="true">${ic('clef')}</span>`) : `<span class="s7side"><button class="s7b slb7" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${(en ?? enSel(s)) ? ' (Endless)' : ''}">${lbIco(en ?? enSel(s))}</button><button class="s7b sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button></span>`;
 const favCorner = () => S.v6 && !S.v7 && S.favPos === 'corner';
 // v6.0: chế độ Leaderboard – 'corner' = nút ở góc (mặc định), 'card' = bỏ nút, chạm song card mở Leaderboard, chỉ chạm đĩa mới nghe thử (bài khoá QC: chạm thẻ vẫn nghe thử vì chưa có Leaderboard)
 const lbCard = s => S.v6 && !S.v7 && S.lbMode === 'card' && (!isLocked(s) || hasEndless(s));
@@ -1951,7 +2580,7 @@ const songRow2 = (s, mode) => {
   const ft = !!s.ftut, lk = isLocked(s), pv = S.pv === s.id, m = typeof mode === 'string' ? mode : '', en = m === 'endless' || m === 'endlessFixed';
   const lab = s.img ? `background-image:url(${A[s.img]});background-size:auto 100%;background-position:-${Math.round(s.x * 30 / 198)}px 0` : `background:linear-gradient(135deg,${s.c[0]},${s.c[1]})`;
   return `<div class="sc v2c${S.v3 && s.card ? ' art' : ''}${S.v7 ? (isLocked(s) || ft ? ' s7full' : ' s7own') : ''}${ft ? ' ftut' : ''}${en ? ' me' : m === 'casual' ? ' mc' : ''}${pv ? ' pv' : ''}${S.current === s.id ? ' cur' : ''}" ${lbCard(s) ? `data-sid="${s.id}" data-act="lb:${s.id}" data-tok="leaderboard" role="button" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">` : `data-sid="${s.id}" data-act="pv:${s.id}" data-tok="preview" role="button" aria-pressed="${pv}" aria-label="${pv ? 'Stop preview' : 'Preview'} ${esc(s.t)}${en ? ' (Endless)' : ''}">`}
-    <div class="sface"${S.v3 && s.card ? ` style="--art:url(${A[s.card]})"` : ''}></div>${en ? EFX : ''}${ft ? '' : S.v3 && (s.tag || SPTAG[s.id]) ? `<span class="stags">${SPTAG[s.id] ? `<span class="stag sp ${SPTAG[s.id].toLowerCase()}">${SPTAG[s.id]}</span>` : ''}${s.tag ? `<span class="stag">${s.tag}</span>` : ''}</span>` : s.tag ? `<span class="stag">${s.tag}</span>` : ''}${ft ? `<span class="s7lk glyph" aria-hidden="true">${ic('clef')}</span>` : v7Side(s, lk)}${S.v3 && !S.v7 && (!lk || hasEndless(s)) && !lbCard(s) ? `<button class="slb" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${PODIUM}</button>` : ''}${favCorner() && favOK(s) ? `<button class="sfav sfc${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
+    <div class="sface"${S.v3 && s.card ? ` style="--art:url(${A[s.card]})"` : ''}></div>${en ? EFX : ''}${ft ? '' : S.v3 && (s.tag || SPTAG[s.id]) ? `<span class="stags">${SPTAG[s.id] ? `<span class="stag sp ${SPTAG[s.id].toLowerCase()}">${SPTAG[s.id]}</span>` : ''}${s.tag ? `<span class="stag">${s.tag}</span>` : ''}</span>` : s.tag ? `<span class="stag">${s.tag}</span>` : ''}${ft ? `<span class="s7lk glyph" aria-hidden="true">${ic('clef')}</span>` : v7Side(s, lk, en)}${S.v3 && !S.v7 && (!lk || hasEndless(s)) && !lbCard(s) ? `<button class="slb" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${lbIco(en)}</button>` : ''}${favCorner() && favOK(s) ? `<button class="sfav sfc${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
     <button class="sdisc" data-act="pv:${s.id}" data-tok="preview" aria-label="${pv ? 'Stop preview' : 'Preview'}"><span class="vin"></span><span class="lab" style="${lab}">${s.img ? '' : esc(s.t[0])}</span>${pv ? '<span class="eqb"><b></b><b></b><b></b></span>' : ic('music')}</button>${isDone(s) && !en && !S.v3 ? doneBadge : ''}
     <div class="stx"><b${S.v3 && favOK(s) && !favCorner() && !S.v7 ? ' class="hasfav"' : ''}><span class="mqt">${esc(s.t)}</span></b>${S.v3 && favOK(s) && !favCorner() && !S.v7 ? `<button class="sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}<small>${genreChip(s)}<span class="sa"><span class="mqt">${esc(s.a)}</span></span></small><span class="tags"><i class="dt ${DIFF[s.d][0]}">${DIFF[s.d][1]}</i>${lk && !S.v3 ? '<i class="lk">AD</i>' : ''}${S.v3 ? (lk || ft ? '' : en ? `${rateTag(s, true, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : rateTag(s, false, true)) /* v3.0/v4.0: khoá QC → không sao/tiến độ; đã mở → luôn có sao + điểm (chưa chơi: sao tối, 0); bỏ % */ : en ? `${rateTag(s, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : `${s.stars || s.best ? rateTag(s, false) : ''}${s.pct && !isDone(s) ? `<i class="pc">${s.pct}%</i>` : ''}`}</span></div>
     <button class="shex ${lk ? 'ad' : 'play'}${en ? ' en' : ''}" data-act="play:${s.id}"${en ? ' data-mode="endless"' : ''} data-tok="${lk ? 'ad' : 'primary'}" aria-label="${lk ? 'Watch an ad to play ' : 'Play '}${en ? 'Endless ' : ''}${esc(s.t)}">${ic(lk ? 'video' : en ? 'infin' : 'play')}${lk ? '<small>AD</small>' : ''}</button>
@@ -2052,7 +2681,7 @@ function featOnScreen() {
   lastTop = top;
 }
 function nav() {
-  const v2 = S.ver === '2.0', items = NAV; // D-05 (đã chốt 19/11): giữ 5 tab, Trang chủ ở giữa
+  const v2 = S.ver === '2.0', items = S.v6 ? NAV.map(n => n[0] === 'collection' ? ['events', 'calendar', 'Event'] : n) : NAV; // v6.0+: tab Collection → Event (Collection vào Profile) // D-05 (đã chốt 19/11): giữ 5 tab, Trang chủ ở giữa
   return `<nav class="nav" data-slot="bottom-nav">${items.map(([id, i, l]) => S.v3 && id === 'home' && S.tab === 'home' ? navPlay() : `<button class="${S.tab === id ? 'on' : ''}" data-act="tab:${id}" aria-current="${S.tab === id ? 'page' : 'false'}">${ic(i)}<span>${l}</span>${(id === 'shop' && !S.claimed.daily) || (v2 && id === 'ball' && Object.keys(S.newBalls).length) ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
 }
 
@@ -2180,8 +2809,19 @@ const TABS = {
   ball:{title:'Balls', head:() => {
     const b = BALLS.find(x => x.id === S.preview);
     const st = S.owned[b.id] ? (S.ball === b.id ? 'In use' : S.ver === '2.0' && S.newBalls[b.id] ? 'Just received · not equipped' : 'Owned') : ({gem:`Unlock with ${b.price} gems${b.ads ? ` or ${b.ads} ads` : ''}`, ad:`Watch ${b.ads} ads to unlock`, event:'Beat Parade event reward', vip:'VIP only'})[b.how];
+    if (S.v6) return `<div class="bprev"><div class="bimg" style="${bimg(b.id)}"></div><div class="plat"></div><div class="bnrow">${bfBtn('rar')}<div class="nm"><span class="mqt">${b.n}</span></div>${bfBtn('how')}</div><div class="st"><span class="rchip r-${b.rar}">${RARS.find(r => r[0] === b.rar)[1]}</span>${st}</div></div>`;
     return `<div class="bprev"><div class="bimg" style="${bimg(b.id)}"></div><div class="plat"></div><div class="nm">${b.n}</div><div class="st">${st}</div></div>`;
   }, body:() => {
+    if (S.v6) { // v6.0+: nền theo độ hiếm + lọc Rarity / Unlock
+      const xs = ballOrder().filter(bfMatch), on = bfOn();
+      const bar = on ? `<div class="bfbar"><span>Showing <b>${xs.length}</b> of ${BALLS.length} balls</span>${xs.length ? '<button data-act="bfClear">Clear filters</button>' : ''}</div>` : ''; // không còn bóng nào: chỉ giữ nút Clear lớn ở giữa
+      if (!xs.length) return bar + `<div class="bfempty"><p>No balls match these filters.</p><button class="bfb" data-act="bfClear"><span>Clear filters</span></button></div>`;
+      return bar + `<div class="bgrid">${xs.map(x => {
+        const own = S.owned[x.id], w = own ? (S.ball === x.id ? 'use' : 'own') : x.how;
+        const wi = {use:'check', own:'check', gem:'gem', ad:'video', vip:'crown', event:'ticket'}[w];
+        return `<button class="bt rar r-${x.rar}${S.preview === x.id ? ' sel' : ''}${own ? '' : ' locked'}" data-act="preview:${x.id}" aria-label="${x.n} – ${RARS.find(r => r[0] === x.rar)[1]}"><span class="bimg" style="display:block;${bimg(x.id)}"></span><span class="why ${w}">${ic(wi)}</span></button>`;
+      }).join('')}</div>`;
+    }
     return `<div class="bgrid">${ballOrder().map(x => {
         const own = S.owned[x.id]; const w = own ? (S.ball === x.id ? 'use' : 'own') : x.how;
         if (S.ver === '2.0') return ballTile2(x);
@@ -2210,6 +2850,12 @@ const TABS = {
     <div class="card"><div class="bar" style="height:10px"><i style="width:${Object.keys(S.owned).length / BALLS.length * 100}%"></i></div><p style="margin-top:6px">New tab based on Discovery Revamp v0.4 – simulated content.</p></div>
     <div class="sec-h">Beat Parade event</div>
     <div class="card"><div class="row"><img src="${A.dolls}" alt="" style="width:90px;border-radius:12px"><div class="grow"><h3>3 magic balls</h3><p>Unlocked ${S.owned.b7 ? 1 : 0}/3 · ends 24/11</p></div>${btn('sec', 'See', 'open:event', {cls:'sm'})}</div></div>`},
+  events:{title:'Events', body:() => `
+    <div class="sec-h">Featured</div>
+    <div class="card evfeat"><div class="row"><img src="${A.dolls}" alt="" style="width:90px;border-radius:12px"><div class="grow"><h3>Beat Parade</h3><p>3 magic balls · unlocked ${S.owned.b7 ? 1 : 0}/3 · ends 24/11</p></div>${btn('primary', 'See', 'open:event', {cls:'sm'})}</div></div>
+    <div class="sec-h">Live events <small>${HOME_EV.length}</small></div>
+    <div class="evgrid">${HOME_EV.map(e => `<button class="evc" data-act="${e.act}"><img src="${e.img}" alt=""><b>${e.lb}</b><span class="evt">${ic('clock')}${typeof e.tm === 'function' ? e.tm() : e.tm}</span>${e.dot && e.dot() ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
+    <div class="note">[PROTO ASSUMPTION] v6.0+: the BottomNav “Collection” tab is now “Event” – the featured event + every live event from the Home rail. Favorite songs, owned balls and honors moved to Profile › Collection.</div>`},
   discover:{title:'Discover', body:() => `<div class="dscslot" data-slot="Discovery Revamp v${DSC_VER}">Loading Discover…</div>`}
 };
 
@@ -2263,7 +2909,8 @@ function lbRows(sid, scope, period, en) {
 const lbAv = r => r.me ? `<span class="lbav me" style="${bimg(S.avatar)}"></span>` : r.av == null ? `<span class="lbav def">${ic('user')}</span>` : `<span class="lbav" style="background:${LB_AVC[r.av]}">${esc([...r.n][0])}</span>`;
 const lbRank = i => i < 3 ? `<span class="lbmed m${i + 1}" aria-label="Rank ${i + 1}">${i + 1}</span>` : `<span class="lbn">${i + 1}</span>`;
 function lbRow(r, i, lab) {
-  return `<div class="lbrow${i < 3 ? ' lbr' + (i + 1) : ''}${r.me ? ' me' : ''}">${r.rank != null ? (typeof r.rank === 'number' ? lbRank(r.rank) : `<span class="lbn sm">${r.rank}</span>`) : lbRank(i)}${lbAv(r)}<div class="lbtx"><b>${esc(r.n)}</b><small>${r.sub || `${lab}: ${fmt(r.s)}`}</small></div>${r.me ? '<span class="lbyou">You</span>' : ''}</div>`;
+  const pl = S.v6 && !r.me && LB_NAMES.includes(r.n);
+  return `<div class="lbrow${i < 3 ? ' lbr' + (i + 1) : ''}${r.me ? ' me' : ''}"${pl ? ` role="button" tabindex="0" data-act="player:${LB_NAMES.indexOf(r.n)}" aria-label="${esc(r.n)} – view profile"` : ''}>${r.rank != null ? (typeof r.rank === 'number' ? lbRank(r.rank) : `<span class="lbn sm">${r.rank}</span>`) : lbRank(i)}${lbAv(r)}<div class="lbtx"><b>${esc(r.n)}</b><small>${r.sub || `${lab}: ${fmt(r.s)}`}</small></div>${r.me ? '<span class="lbyou">You</span>' : ''}</div>`;
 }
 function lbHead(id) {
   const {s, st} = lbState(id);
@@ -2314,7 +2961,7 @@ function tokEvBar() {
    Rail trái = icon Event (tối đa 4 ô, lấy theo thứ tự danh sách trong số sự kiện đang bật ở panel); rail phải = icon gói IAP.
    [GIẢ ĐỊNH-PROTO] tên, thời gian và hành động của từng sự kiện/gói là giả lập. */
 const HOME_EV = [
-  {id:'achievement', img:'homeicon/ev-achievement.png', lb:'Achievements', tm:'Day 1', act:'open:missions', dot:() => S.rewardReady && !S.claimed.t1},
+  {id:'achievement', img:'homeicon/ev-achievement.png', lb:'Achievements', tm:() => !S.v6 ? 'Day 1' : sdVisible() ? `Day ${sdDay()}` : 'Daily', act:'open:missions', dot:() => S.rewardReady && !S.claimed.t1},
   {id:'starrush', img:'homeicon/ev-star-rush.png', lb:'Star Rush', tm:'2d 5h', act:'toast:Star Rush – collect stars before time runs out (simulated)'},
   {id:'chest', img:'homeicon/ev-chest.png', lb:'Treasure Chest', tm:() => `${S.le.e2 || 0}/15`, act:'toast:Treasure Chest – win songs to fill the chest, milestone 15 → 💎 (simulated)'},
   {id:'season', img:'homeicon/ev-season-pass.png', lb:'Season Pass', tm:'12d', act:'toast:Season Pass – play to level up the pass (simulated)'},
@@ -2372,7 +3019,7 @@ function homeV2(cs) {
 function cardMarquee(root) {
   if (!S.v3 || !root) return;
   const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  root.querySelectorAll('.sc.v2c .stx .mqt, .hero h2 .mqt, .hero .har .mqt, #phone.v6 .rnext .rn-tx .mqt').forEach(t => { // + tên bài / nghệ sĩ trên đĩa lớn Trang chủ
+  root.querySelectorAll('.sc.v2c .stx .mqt, .hero h2 .mqt, .hero .har .mqt, #phone.v6 .rnext .rn-tx .mqt, #phone.v6 .bprev .nm .mqt').forEach(t => { // + tên bài / nghệ sĩ trên đĩa lớn Trang chủ
     const box = t.parentElement; t.classList.remove('run'); box.classList.remove('mqon');
     const d = t.scrollWidth - box.clientWidth;
     if (d > 1 && !rm) { t.style.setProperty('--mq', -(d + 8) + 'px'); t.style.animationDuration = (6 + d / 16).toFixed(1) + 's'; t.classList.add('run'); box.classList.add('mqon'); }
@@ -2381,12 +3028,17 @@ function cardMarquee(root) {
 /* v3.0+: nền Trang chủ có chiều sâu + chuyển động nền (không parallax), giữ tông tím:
    (0) quầng sáng sau đĩa + viền tối, (1) bụi sao lấp lánh trôi lên chậm, (5) tia sáng mảnh xoay rất chậm sau đĩa, (2) đốm sáng mờ trôi,
    (3) 3 vòng sóng lan ra từ đĩa nối tiếp nhau, (4) dải sương tím đung đưa. Reduced motion: đứng yên. */
+/* v6.0+: cảnh nền Ball Shop – phòng thu âm nhạc, nhẹ và mờ như nền Trang chủ, chia lớp để có chiều sâu:
+   sb0 quầng sáng + viền tối; sb1 xa (tường tiêu âm, cửa kính phòng điều khiển) mờ nhiều; sb2 giữa (2 loa kiểm âm, bàn mixer, đèn VU, sàn phối cảnh);
+   sb3 chùm đèn spot đung đưa; sb4 gần (mic treo cần, đốm bokeh) mờ mạnh như ngoài vùng nét; sb5 nốt nhạc trôi lên. Reduced motion: đứng yên. */
+const STUDIO_BG = `<div class="sbg" aria-hidden="true"><i class="sb0"></i><svg class="sb1" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sbW0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c2ff" stop-opacity=".34"/><stop offset=".5" stop-color="#e2c2ff" stop-opacity=".08"/><stop offset=".5" stop-color="#0a0016" stop-opacity=".4"/><stop offset="1" stop-color="#0a0016" stop-opacity=".1"/></linearGradient><linearGradient id="sbW1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c2ff" stop-opacity=".3"/><stop offset=".5" stop-color="#e2c2ff" stop-opacity=".06"/><stop offset=".5" stop-color="#0a0016" stop-opacity=".4"/><stop offset="1" stop-color="#0a0016" stop-opacity=".1"/></linearGradient><linearGradient id="sbGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0530"/><stop offset="1" stop-color="#3a1260"/></linearGradient><clipPath id="sbWin"><rect x="117" y="100" width="159" height="150" rx="12"/></clipPath></defs><rect x="4" y="91" width="101" height="160" rx="6" fill="rgba(20,4,34,.55)" stroke="rgba(226,190,255,.28)" stroke-width="1.5"/><rect x="9" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="9" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="32" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="55" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="78" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="9" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="9" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="32" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="55" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="78" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="9" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="9" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="32" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="55" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="78" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="9" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="290" y="91" width="99" height="160" rx="6" fill="rgba(20,4,34,.55)" stroke="rgba(226,190,255,.28)" stroke-width="1.5"/><rect x="295" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="295" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="318" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="341" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="364" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="295" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="295" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="318" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="341" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="364" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="295" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="295" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="318" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="341" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="364" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="295" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="117" y="100" width="159" height="150" rx="12" fill="url(#sbGl)" stroke="rgba(236,205,255,.42)" stroke-width="2.5"/><g clip-path="url(#sbWin)"><circle cx="140" cy="128" r="7" fill="#ff7ad9" opacity=".5"/><circle cx="252" cy="138" r="9" fill="#7fdcff" opacity=".4"/><circle cx="160" cy="222" r="6" fill="#ffd36a" opacity=".45"/><circle cx="240" cy="214" r="5" fill="#ff7ad9" opacity=".4"/><circle cx="262" cy="182" r="4" fill="#b98bff" opacity=".6"/><polygon points="128,100 158,100 118,170 117,150" fill="#fff" opacity=".1"/><polygon points="236,250 276,180 276,205 252,250" fill="#fff" opacity=".07"/></g><line x1="0" y1="296" x2="393" y2="296" stroke="rgba(226,190,255,.25)" stroke-width="1.5"/></svg><svg class="sb2" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sbCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43196a"/><stop offset="1" stop-color="#1b0631"/></linearGradient><radialGradient id="sbWf"><stop offset=".3" stop-color="#3b1462"/><stop offset=".75" stop-color="#1a0630"/><stop offset="1" stop-color="#5a2290"/></radialGradient><linearGradient id="sbDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1c78"/><stop offset="1" stop-color="#1c0632"/></linearGradient><linearGradient id="sbMt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6dffa0"/><stop offset=".6" stop-color="#ffe066"/><stop offset="1" stop-color="#ff5fb8"/></linearGradient></defs><g stroke="rgba(206,150,255,.3)" stroke-width="1" fill="none"><line x1="181.4" y1="296" x2="-560" y2="852"/><line x1="183.8" y1="296" x2="-440" y2="852"/><line x1="186.2" y1="296" x2="-320" y2="852"/><line x1="188.6" y1="296" x2="-200" y2="852"/><line x1="191.0" y1="296" x2="-80" y2="852"/><line x1="193.4" y1="296" x2="40" y2="852"/><line x1="195.8" y1="296" x2="160" y2="852"/><line x1="198.2" y1="296" x2="280" y2="852"/><line x1="200.6" y1="296" x2="400" y2="852"/><line x1="203.0" y1="296" x2="520" y2="852"/><line x1="205.4" y1="296" x2="640" y2="852"/><line x1="207.8" y1="296" x2="760" y2="852"/><line x1="210.2" y1="296" x2="880" y2="852"/><line x1="0" y1="306" x2="393" y2="306"/><line x1="0" y1="320" x2="393" y2="320"/><line x1="0" y1="340" x2="393" y2="340"/><line x1="0" y1="368" x2="393" y2="368"/><line x1="0" y1="406" x2="393" y2="406"/><line x1="0" y1="456" x2="393" y2="456"/><line x1="0" y1="520" x2="393" y2="520"/></g><ellipse cx="196.5" cy="300" rx="170" ry="22" fill="rgba(255,90,210,.12)"/><g transform="translate(10,158)"><rect x="24" y="100" width="6" height="74" fill="rgba(30,8,48,.9)"/><ellipse cx="27" cy="174" rx="20" ry="4" fill="rgba(10,0,20,.6)"/><rect x="0" y="0" width="54" height="102" rx="8" fill="url(#sbCab)" stroke="rgba(226,190,255,.42)" stroke-width="1.5"/><circle cx="27" cy="24" r="9" fill="#12031d" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><circle cx="27" cy="24" r="3" fill="rgba(255,255,255,.35)"/><g class="sbwf"><circle cx="27" cy="66" r="20" fill="url(#sbWf)" stroke="rgba(255,140,230,.55)" stroke-width="2"/><circle cx="27" cy="66" r="7" fill="#2a0b44" stroke="rgba(255,255,255,.22)"/></g><rect x="8" y="92" width="6" height="3" rx="1.5" fill="#7dffb0" opacity=".8"/></g><g transform="translate(329,158)"><rect x="24" y="100" width="6" height="74" fill="rgba(30,8,48,.9)"/><ellipse cx="27" cy="174" rx="20" ry="4" fill="rgba(10,0,20,.6)"/><rect x="0" y="0" width="54" height="102" rx="8" fill="url(#sbCab)" stroke="rgba(226,190,255,.42)" stroke-width="1.5"/><circle cx="27" cy="24" r="9" fill="#12031d" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><circle cx="27" cy="24" r="3" fill="rgba(255,255,255,.35)"/><g class="sbwf"><circle cx="27" cy="66" r="20" fill="url(#sbWf)" stroke="rgba(255,140,230,.55)" stroke-width="2"/><circle cx="27" cy="66" r="7" fill="#2a0b44" stroke="rgba(255,255,255,.22)"/></g><rect x="40" y="92" width="6" height="3" rx="1.5" fill="#7dffb0" opacity=".8"/></g><rect x="124" y="248" width="145" height="18" rx="4" fill="rgba(16,2,30,.75)" stroke="rgba(226,190,255,.3)"/><rect class="sbm" x="128" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.00s"/><rect class="sbm" x="135" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.37s"/><rect class="sbm" x="142" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.74s"/><rect class="sbm" x="149" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-1.11s"/><rect class="sbm" x="239" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.08s"/><rect class="sbm" x="246" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.45s"/><rect class="sbm" x="253" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.82s"/><rect class="sbm" x="260" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-1.19s"/><polygon points="60,266 333,266 364,302 29,302" fill="url(#sbDk)" stroke="rgba(226,190,255,.35)" stroke-width="1.2"/><polygon points="60,266 333,266 338,272 55,272" fill="rgba(236,205,255,.3)"/><rect x="44" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="41" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="56" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="53" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="68" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="65" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="80" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="77" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="92" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="89" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="104" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="101" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="291" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="288" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="303" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="300" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="315" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="312" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="327" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="324" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="339" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="336" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="351" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="348" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><g fill="#ff7ad9"><circle cx="118" cy="296" r="1.6"/><circle cx="276" cy="296" r="1.6" fill="#7fdcff"/></g></svg><svg class="sb3" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sbBm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6ff" stop-opacity=".5"/><stop offset=".6" stop-color="#e59cff" stop-opacity=".12"/><stop offset="1" stop-color="#e59cff" stop-opacity="0"/></linearGradient></defs><g class="sbb" style="transform-origin:58px 40px;animation-delay:-2s"><polygon points="53,44 63,44 196,300 104,300" fill="url(#sbBm)" opacity="0.55"/><rect x="50" y="34" width="16" height="11" rx="3" fill="#1d0632" stroke="rgba(226,190,255,.45)"/><ellipse cx="58" cy="45" rx="5" ry="1.8" fill="#fff3ff"/></g><g class="sbb" style="transform-origin:335px 40px;animation-delay:-7s"><polygon points="330,44 340,44 289,300 197,300" fill="url(#sbBm)" opacity="0.55"/><rect x="327" y="34" width="16" height="11" rx="3" fill="#1d0632" stroke="rgba(226,190,255,.45)"/><ellipse cx="335" cy="45" rx="5" ry="1.8" fill="#fff3ff"/></g><g class="sbb" style="transform-origin:196.5px 40px;animation-delay:-4s"><polygon points="191.5,44 201.5,44 260.5,300 132.5,300" fill="url(#sbBm)" opacity="0.35"/><rect x="188.5" y="34" width="16" height="11" rx="3" fill="#1d0632" stroke="rgba(226,190,255,.45)"/><ellipse cx="196.5" cy="45" rx="5" ry="1.8" fill="#fff3ff"/></g></svg><svg class="sb4" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><line x1="393" y1="56" x2="356" y2="84" stroke="#3a1560" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-28 352 128)"><rect x="334" y="80" width="36" height="78" rx="18" fill="#3d1666" stroke="rgba(236,205,255,.6)" stroke-width="2"/><g stroke="rgba(236,205,255,.35)" stroke-width="1.4"><line x1="337" y1="94" x2="367" y2="94"/><line x1="337" y1="100" x2="367" y2="100"/><line x1="337" y1="106" x2="367" y2="106"/><line x1="337" y1="112" x2="367" y2="112"/><line x1="337" y1="118" x2="367" y2="118"/><line x1="337" y1="124" x2="367" y2="124"/></g><rect x="331" y="128" width="42" height="7" rx="3" fill="#5b2394"/><rect x="345" y="158" width="14" height="22" rx="3" fill="#2b0b48"/></g><circle cx="18" cy="128" r="24" fill="#ff6fd6" opacity=".22"/><circle cx="384" cy="292" r="16" fill="#7fdcff" opacity=".18"/><circle cx="30" cy="372" r="13" fill="#b98bff" opacity=".2"/><circle cx="300" cy="66" r="9" fill="#ffd36a" opacity=".16"/></svg><i class="sb5"><b style="left:9%;top:300px;font-size:15px;animation-duration:16s;animation-delay:-3s">♪</b><b style="left:27%;top:280px;font-size:12px;animation-duration:19s;animation-delay:-11s">♫</b><b style="left:73%;top:290px;font-size:16px;animation-duration:17s;animation-delay:-6s">♪</b><b style="left:88%;top:270px;font-size:12px;animation-duration:21s;animation-delay:-14s">♬</b><b style="left:50%;top:120px;font-size:11px;animation-duration:18s;animation-delay:-9s">♪</b></i></div>`;
 const HBG = `<div class="hbg" aria-hidden="true"><i class="hb0"></i><i class="hb1"></i><i class="hb1 b"></i><i class="hb5"></i><i class="hb2"><b></b><b></b><b></b><b></b><b></b></i><i class="hb3"><s></s><s></s><s></s></i><i class="hb4"></i></div>`;
 function renderBase() {
+  if (S.v6) honorSync();
   featOnScreen();
   const b = $('#base'); const c = b.querySelector('.content'); const sc = c ? c.scrollTop : 0; const same = b.dataset.tab === S.tab;
   const t = TABS[S.tab];
-  b.innerHTML = (S.v3 && S.tab === 'home' ? HBG : '') + topTab() + (t.head ? `<div class="subhead tabhead" data-slot="fixed area">${t.head()}</div>` : '') + `<div class="content" data-slot="content">${t.body()}</div>` + (t.action ? `<div class="actionbar" data-slot="action-bar">${t.action()}</div>` : '') + nav();
+  b.innerHTML = (S.v3 && S.tab === 'home' ? HBG : '') + (S.v6 && S.tab === 'ball' ? STUDIO_BG : '') + topTab() + (t.head ? `<div class="subhead tabhead" data-slot="fixed area">${t.head()}</div>` : '') + `<div class="content" data-slot="content">${t.body()}</div>` + (t.action ? `<div class="actionbar" data-slot="action-bar">${t.action()}</div>` : '') + nav();
   b.dataset.tab = S.tab;
   { const np = b.querySelector('.navplay'); if (np) { if (np.dataset.sid !== navSid) np.classList.add('pop'); navSid = np.dataset.sid; npMarquee(np); } else navSid = null; }
   if (same) b.querySelector('.content').scrollTop = sc;
@@ -2407,13 +3059,11 @@ const L = {
       ${S.ver === '2.0' ? (S.claimed[k] ? '<span class="stl ok">✓ Claimed</span>' : p >= m ? btn('primary', 'Claim', `claim:${k}:${r}`, {cls:'sm'}) : '<span class="stl">In progress</span>') : S.claimed[k] ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : p >= m ? btn('primary', 'Claim', `claim:${k}:${r}`, {cls:'sm'}) : btn('sec', 'Go play', 'goPlay', {cls:'sm'})}</div>`).join('')}
     ${S.ver === '2.0' ? '<div class="note">Only missions that are complete have a <b>Claim</b> button; “In progress” and “Claimed” are status labels, not buttons (DSR §5.7).</div>' : '<div class="note">Button states: <b>Claim</b> (yellow – free) · <b>Go play</b> (secondary – navigation) · <b>Claimed</b> (disabled, labeled).</div>'}`},
   // avatar · tên · ID cố định (head); VIP, thống kê và các mục bên dưới cuộn (body)
-  leaderboard:{type:'sub', title:'Leaderboard', head:lbHead, body:lbBody},
-  profile:{type:'sub', title:'Profile', head:() => `<div class="prof"><div class="avb" style="${bimg(S.avatar)};--fr:${FRAMES[S.frame]}">${S.vip ? `<span class="vbadge vav">${ic('crown')}VIP</span>` : ''}</div>
-      <div class="nm">${esc(S.name)}<button class="ib" data-act="open:editProfile" aria-label="Edit profile">${ic('pencil')}</button></div>${S.login ? '<div class="id">ID: 20261118-0042</div>' : ''}${profActs()}</div>`, body:() => `
+  leaderboard:{type:'sub', title:id => { if (!S.v6) return 'Leaderboard'; const {st} = lbState(id), en = st.scope !== 'all' && st.en; return `Leaderboard<span class="lbmk ${en ? 'en' : 'ca'}" role="img" aria-label="${en ? 'Endless' : 'Casual'}">${ic(en ? 'crown' : 'star')}</span>`; }, head:lbHead, body:lbBody},
+  profile:{type:'sub', title:'Profile', head:() => S.v6 ? profHead6() : `<div class="prof"><div class="avb" style="${bimg(S.avatar)};--fr:${FRAMES[S.frame]}">${S.vip ? `<span class="vbadge vav">${ic('crown')}VIP</span>` : ''}</div>
+      <div class="nm">${esc(S.name)}<button class="ib" data-act="open:editProfile" aria-label="Edit profile">${ic('pencil')}</button></div>${S.login ? '<div class="id">ID: 20261118-0042</div>' : ''}${profActs()}</div>`, body:() => S.v6 ? profBody6() : `
     ${vipBanner()}
-    ${(() => { const t = scoreTotals(), r = rankOf(t.total), top = r.top < 1 ? r.top.toFixed(2).replace('.', ',') : Math.ceil(r.top);
-      return `<div class="stats">${[['Total score', fmt(t.total), '', '', 'sum', '#39dce5'], ['Rank', t.n ? '#' + fmt(r.rank) : '—', t.n ? `Top ${top}%` : 'No score yet', 'rk', 'trophy', '#ffcc32'], ['Best score', fmt(t.high), '', '', 'flame', '#ff8a3d'], ['Joined', '18/11/2026', '', '', 'calendar', '#b48cff'], ['Songs played', `${fmt(t.n)}/2.114`, '', '', 'music', '#e64cf5'], ['Stars', S.stars, '', '', 'star', '#ffd23f']].map(([a, b, e, c, i, col]) => `<div class="stat${c ? ' ' + c : ''}"><span class="si" style="--c:${col}">${ic(i)}</span><small>${a}</small><b>${b}</b>${e ? `<em>${e}</em>` : ''}</div>`).join('')}</div>
-      <div class="rknote">Ranked by total score: each played song counts once with its best score; replays only count when the score is higher.</div>`; })()}
+    ${profStats()}
     ${S.ver === '2.0' ? `<div class="sec-h">Up next</div>
     <div class="goal"><span class="gi">${ic('star')}</span><div class="grow"><b>Get 3${ST4} on “2 Phút Hơn”</b><small>Currently 2${ST4} · 1${ST4}</small></div>${btn('primary', '', 'play:s1', {cls:'sm', icon:'play', aria:'Play 2 Phút Hơn'})}</div>
     <div class="goal"><span class="gi">${ic('gift')}</span><div class="grow"><b>Day 1 missions</b><small>${S.claimed.t1 ? 'Today\'s gift claimed' : '15 💎 gift waiting to be claimed'}</small></div>${S.claimed.t1 ? '<span class="stl ok">✓</span>' : btn('sec', 'See', 'open:missions', {cls:'sm'})}</div>` : ''}
@@ -2430,6 +3080,24 @@ const L = {
   credits:{type:'modal', size:'set', title:'Credits', body:() => `<h3 style="margin:0 0 6px;font-size:16px;text-align:center">A design experience by INWAVE with content by AMANOTES</h3><p style="margin:0;color:var(--mut);text-align:center">Team list kept as in the original (#31).</p><p style="margin:10px 0 0;text-align:center;color:var(--mut)">Version 99.81</p>`},
 
   /* ----- modals ----- */
+  honor:{type:'modal', title:a => { const h = HONORS.find(x => x.id === String(a).split('|')[0]); return h.k === 'trophy' ? TIERC[h.tier][2] + ' trophy' : 'Badge'; },
+    body:a => { const [id, oi] = String(a).split('|'), o = oi != null ? plData(oi) : null, h = HONORS.find(x => x.id === id), st = o ? 'earned' : hState(h), pv = Math.min(h.p(), h.m), on = !o && showS()[h.k].includes(id);
+      return `<div class="hmod ${st}"><div class="hmod-art">${honorArt(h, 1, o ? 'earned' : '')}</div><h3>${h.n}</h3>
+        <div class="hmod-st ${st === 'earned' ? 'ok' : 'no'}">${o ? `${ic('check')}Earned · in ${esc(o.n)}'s Showcase` : st === 'earned' ? `${ic('check')}Earned on ${hon()[h.id]}${on ? ' · in your Showcase' : ''}` : `${ic('lock')}Not earned yet`}</div>
+        <div class="hmod-cond"><small>How to get</small><b>${starTxt(h.d)}</b>${st === 'earned' ? '' : `<div class="bar"><i style="width:${pv / h.m * 100}%"></i></div><em>Progress ${fmt(pv)}/${fmt(h.m)}</em>`}</div></div>`; },
+    foot:a => { const [id, oi] = String(a).split('|'); if (oi != null) return ''; // xem hồ sơ người khác: không có nút bỏ Showcase
+      const h = HONORS.find(x => x.id === id), st = hState(h), L = showS()[h.k], on = L.includes(id);
+      return st === 'earned' ? (on ? btn('sec', 'Remove from Showcase', 'pick:' + id, {cls:'block'}) : L.length >= 3 ? btn('sec', 'Showcase full (3/3)', '', {cls:'block', dis:true, sub:'Remove one in Collection first'}) : btn('primary', 'Add to Showcase', 'pick:' + id, {cls:'block'})) : btn('sec', 'Go to challenge', 'honorGo', {cls:'block'}); }},
+  ballInfo:{type:'modal', title:a => RARS.find(r => r[0] === BALLS.find(b => b.id === String(a).split('|')[0]).rar)[1] + ' ball',
+    body:a => { const [id, oi] = String(a).split('|'), o = oi != null ? plData(oi) : null, b = BALLS.find(x => x.id === id), own = o ? true : !!S.owned[id], on = !o && showS().ball.includes(id);
+      return `<div class="bimod"><div class="bimod-art r-${b.rar}${own ? '' : ' lk'}"><span class="bimg" style="${bimg(id)}"></span></div><h3>${esc(b.n)}</h3>
+        <div class="hmod-st ${own ? 'ok' : 'no'}">${o ? `${ic('check')}Owned · in ${esc(o.n)}'s Showcase` : own ? `${ic('check')}Owned${S.ball === id ? ' · in use' : ''}${on ? ' · in your Showcase' : ''}` : `${ic('lock')}Not owned yet`}</div>
+        <div class="hmod-cond"><small>${own ? 'Unlocked by' : 'How to unlock'}</small><b>${ballHow(b)}</b></div></div>`; },
+    foot:a => { const [id, oi] = String(a).split('|'); if (oi != null || !S.owned[id]) return ''; // người khác xem / bóng chưa sở hữu: không có nút
+      const L = showS().ball; return L.includes(id) ? btn('sec', 'Remove from Showcase', 'pickB:' + id, {cls:'block'}) : L.length >= 3 ? btn('sec', 'Showcase full (3/3)', '', {cls:'block', dis:true, sub:'Remove one in Collection first'}) : btn('primary', 'Add to Showcase', 'pickB:' + id, {cls:'block'}); }},
+  player:{type:'sub', title:'Profile', head:plHead, body:plBody},
+  checkin:{type:'modal', title:'Daily check-in', body:() => `<p class="cisub">Check in every day to get gems. Missed a day? Watch an ad to claim it.</p>${ciCal()}`,
+    foot:() => ciDone() ? btn('primary', 'Done', 'close:done_button', {cls:'block'}) : btn('primary', `Check in · +${ciToday().r} gems`, 'ci', {cls:'block'}) + btn('sec', 'Later', 'close:later_button', {cls:'block'})},
   editProfile:{type:'modal', title:'Edit profile', body:() => {
     const av = S.editAv || S.avatar, fr = S.editFr ?? S.frame;
     return `<div class="row" style="margin-bottom:12px"><div class="prof" style="padding:0"><div class="avb" style="width:64px;height:64px;border-radius:16px;${bimg(av)};--fr:${FRAMES[fr]}"></div></div><div class="grow"><small style="color:var(--mut)">Display name</small><div class="lrow" style="margin:2px 0 0;width:100%;min-height:44px"><span class="grow"><b>${esc(S.name)}</b></span><span class="li" style="width:32px;height:32px">${ic('pencil')}</span></div></div></div>
@@ -3180,6 +3848,7 @@ function layerHTML(id, arg) {
   return `<div class="layer full ${t}">${d.html(arg)}</div>`;
 }
 function paint(anim) {
+  if (S.v6) honorSync(); // v6.0+: đủ điều kiện → vinh danh tự vào Collection
   const host = $('#layers');
   const keep = [...host.children].map(e => [...e.querySelectorAll('.content,.mbody,.obody,.agscr')].map(x => x.scrollTop));
   host.innerHTML = stack.map(s => layerHTML(s.id, s.arg)).join('');
@@ -3204,6 +3873,9 @@ function paint(anim) {
 const curId = () => stack.length ? stack[stack.length - 1].id : S.tab;
 function typeOf(id) { return L[id] ? L[id].type : 'tab'; }
 function push(id, arg) {
+  if (S.v6 && id === 'missions') { S.profTab = 'mission'; S.misTab = sdVisible() ? '7day' : 'daily'; id = 'profile'; } // v6.0+: 7-Day Missions nằm trong Profile › Mission
+  else if (S.v6 && id === 'profile') S.profTab = 'profile';
+  if (S.v6 && id === 'profile') S.cfOpen = null;
   if (id === 'settings') S.dRot = G().min;
   if (id === 'result') S.rs = null; // mỗi lần vào Kết quả là 1 phiên mới (2 bước bắt đầu lại từ bước 1)
   stack.push({id, arg}); paint(true);
@@ -3373,6 +4045,7 @@ function runQueue(reason = 'session_start') {
   S.tab = 'home'; paint(false);
   const c = [
     {id:'system', pri:'1 · System', ok:S.sysMsg, why:S.sysMsg ? 'Maintenance notice active' : 'No notice'},
+    ...(S.v6 ? [{id:'checkin', pri:'2 · Check-in', ok:!ciDone() && S.ciShown !== ciToday().k, why:ciDone() ? 'Checked in today' : S.ciShown === ciToday().k ? 'Already shown today' : 'First open today, not checked in'}] : []),
     {id:'rewardNotice', pri:'2 · Rewards', ok:S.rewardReady && !S.claimed.t1 && !snoozed('rewardNotice'), why:S.claimed.t1 ? 'Claimed' : snoozed('rewardNotice') ? 'Snoozed for 24 hours' : 'Unclaimed mission gift'},
     {id:'event', pri:'3 · Event', ok:!S.seenEvent && !snoozed('event') && !S.owned.b7, why:S.owned.b7 ? 'Pack claimed' : S.seenEvent ? 'Already seen this session' : snoozed('event') ? 'Snoozed for 24 hours' : 'New event not seen yet'},
     {id:'vip', pri:'4 · IAP', ok:S.firstSongDone && !S.lastFail && !S.vip && !snoozed('vip'), why:!S.firstSongDone ? 'First song not finished → blocked' : S.lastFail ? 'Just failed → no IAP offer' : S.vip ? 'Already VIP' : snoozed('vip') ? 'Snoozed for 24 hours' : 'Eligible'},
@@ -3382,6 +4055,7 @@ function runQueue(reason = 'session_start') {
   c.forEach(x => x.res = x === shown ? 'SHOWN' : x.ok ? 'Snoozed → still on the rail' : '—');
   lastQueue = {reason, c, clock:S.clock};
   Telemetry('popup_queue', {reason, shown:shown ? shown.id : null, deferred:c.filter(x => x.ok && x !== shown).map(x => x.id)});
+  if (shown && shown.id === 'checkin') S.ciShown = ciToday().k; // chỉ tự hiện 1 lần mỗi ngày (lần mở game đầu tiên)
   if (shown) setTimeout(() => push(shown.id), 250);
   renderPanel();
 }
@@ -3557,6 +4231,14 @@ const ACT = {
     paint(false); toast('3-day VIP trial started (simulated)'); // popup VIP ở lại và hiện “Đã nhận”
   },
   daily:() => runAd('daily_gems', () => { S.gems += 20; S.claimed.daily = 1; paint(false); toast('+20 gems'); }),
+  bfOpen:k => { S.bfOpen = S.bfOpen === k ? null : k; bfSync(false); Telemetry('ball_filter_open', {kind:k === 'rar' ? 'rarity' : 'unlock', open:S.bfOpen === k}); },
+  bf:arg => { // tap một mục: bật/tắt; All = tắt hết (hiện tất cả); chọn ≥ 1 mục thì All tự tắt; bỏ hết mục thì All tự bật
+    const [k, id] = arg.split(':'), f = bfS()[k];
+    if (id === 'all') Object.keys(f).forEach(x => delete f[x]); else if (f[id]) delete f[id]; else f[id] = 1;
+    bfSync(true);
+    Telemetry('ball_filter', {kind:k === 'rar' ? 'rarity' : 'unlock', value:id, selected:Object.keys(f).join(',') || 'all', shown:BALLS.filter(bfMatch).length});
+  },
+  bfClear:() => { S.bf = {rar:{}, how:{}}; S.bfOpen = null; bfSync(true); Telemetry('ball_filter', {kind:'both', value:'clear', selected:'all', shown:BALLS.length}); },
   preview:id => { S.preview = id; if (S.newBalls[id]) { delete S.newBalls[id]; Telemetry('ball_new_seen', {ball:id}); } paint(false); },
   ballEquip:id => { S.ball = id; delete S.newBalls[id]; pop('equip_button'); toast(`Equipped ${BALLS.find(x => x.id === id).n} – used from your next song`); Telemetry('ball_reward_action', {ball_id:id, action:'equip', equipped_after:true}); },
   ballLater:id => { pop('later_button'); toast('Saved – the new ball is at the top of the Balls tab'); Telemetry('ball_reward_action', {ball_id:id, action:'later', equipped_after:false}); },
@@ -3565,6 +4247,31 @@ const ACT = {
   adBall:id => runAd('ball_unlock', () => { const b = BALLS.find(x => x.id === id); S.adProg[id] = (S.adProg[id] || 0) + 1; if (S.adProg[id] >= b.ads) { gotBall(id); Telemetry('ball_unlock', {ball:id, via:'ad'}); } paint(false); }),
   claim:(a) => { const [k, r] = a.split(':'); S.claimed[k] = 1; S.gems += +r; paint(false); toast(`+${r} gems`); Telemetry('mission_claim', {task:k, gems:+r}); },
   claimFromNotice:() => { pop('cta'); push('missions'); },
+  ptab:k => { S.profTab = k; S.cf = null; S.cfb = null; S.cfOpen = null; paint(false); const c = $('#layers').lastElementChild.querySelector('.content'); if (c) c.scrollTop = 0; Telemetry('profile_tab', {tab:k}); },
+  mtab:k => { S.misTab = k; paint(false); const c = $('#layers').lastElementChild.querySelector('.content'); if (c) c.scrollTop = 0; Telemetry('mission_tab', {tab:k}); },
+  honorView:id => { if (S.honorNew) delete S.honorNew[id]; push('honor', id); Telemetry('honor_view', {honor:id, state:hState(HONORS.find(x => x.id === id))}); },
+  honorGo:() => { pop('go_button'); S.profTab = 'mission'; S.misTab = 'challenge'; paint(false); },
+  pick:id => { const h = HONORS.find(x => x.id === id); if (!hon()[id]) return; const L = showS()[h.k], i = L.indexOf(id);
+    if (i >= 0) L.splice(i, 1); else if (L.length >= 3) { toast(`Showcase is full – unpick a ${h.k} first (max 3)`); return; } else L.push(id);
+    Telemetry('showcase_pick', {honor:id, kind:h.k, on:i < 0, count:L.length}); paint(false); },
+  colTab:k => { S.colTab = k; S.cf = null; S.cfb = null; S.cfOpen = null; paint(false); const c = $('#layers').lastElementChild.querySelector('.content'); if (c) c.scrollTop = 0; Telemetry('collection_tab', {tab:k}); },
+  showPick:k => { S.colTab = k; ACT.ptab('collection'); },
+  sdSel:d => { d = +d; if (d > sdDay()) { toast(`Day ${d} unlocks in ${(d - sdDay() - 1) * 24 + 24 - Math.floor((S.clock || 0) % 24)}h`); return; } S.sdSel = d; paint(false); },
+  sdGrand:() => { if (sdN() < 21 || S.claimed.sdg) return; S.claimed.sdg = 1; S.sdGrandDay = simDay(); S.gems += 500; toast('Grand reward: +500 gems + Legendary ball'); Telemetry('seven_day_grand', {day:sdDay()}); paint(false); },
+  ci:() => { const t = ciToday(); if (ciS()[t.k]) return; ciS()[t.k] = 'ok'; S.gems += t.r; toast(`Checked in · +${t.r} gems`); Telemetry('checkin', {day:t.k, via:'free', gems:t.r}); paint(false); },
+  ciAd:k => runAd('checkin_recover', () => { const x = ciMonth().find(y => y.k === k); if (!x || ciS()[k] || x.rel >= 0) return; ciS()[k] = 'ad'; S.gems += x.r; toast(`Claimed ${ciLbl(x)} · +${x.r} gems`); Telemetry('checkin', {day:k, via:'ad', gems:x.r}); paint(false); }),
+  colBalls:() => { clearStack(); S.tab = 'ball'; paint(false); },
+  cfOpen:k => { S.cfOpen = S.cfOpen === k ? null : k; cfSync(false); Telemetry('collection_filter_open', {kind:k, open:S.cfOpen === k}); },
+  cf:arg => { const [k, id] = arg.split(':'), f = cfB(); if (id === 'all') f[k] = {}; else if (f[k][id]) delete f[k][id]; else f[k][id] = 1;
+    cfSync(true); Telemetry('collection_filter', {tab:'ball', kind:k, value:id, selected:Object.keys(f[k]).join(',') || 'all', shown:cfList().length}); },
+  cfOwn:v => { cfS().own = v; S.cfOpen = null; paint(false); const c = $('#layers').lastElementChild.querySelector('.content'); if (c) c.scrollTop = 0; Telemetry('collection_filter', {tab:ct(), own:v}); },
+  pickB:id => { if (!S.owned[id]) return; const L = showS().ball, i = L.indexOf(id);
+    if (i >= 0) L.splice(i, 1); else if (L.length >= 3) { toast('Showcase is full – unpick a ball first (max 3)'); return; } else L.push(id);
+    Telemetry('showcase_pick', {ball:id, kind:'ball', on:i < 0, count:L.length}); paint(false); },
+  ballP:a => { push('ballInfo', a); Telemetry('collection_ball_view', {ball:a.split('|')[0], other:true}); },
+  ballInfo:id => { push('ballInfo', id); Telemetry('collection_ball_view', {ball:id, owned:!!S.owned[id]}); },
+  player:i => { push('player', i); Telemetry('profile_view_other', {from:curId()}); },
+  honorP:a => { push('honor', a); Telemetry('honor_view', {honor:a.split('|')[0], other:true}); },
   offStep:d => { const k = S.audioDev; S.offsets[k] = Math.max(-300, Math.min(300, (S.offsets[k] || 0) + +d)); paint(false); Telemetry('setting_change', {key:'audio_offset', device:k, val:S.offsets[k]}); },
   calStart:() => calStart(),
   calStop:() => { clearTimeout(calTimer); S.cal.state = 'idle'; paint(false); },
@@ -3594,6 +4301,18 @@ document.addEventListener('pointerdown', e => { // v8/v9 FTUE: giữ trên đư�
   if (!ftOn() || S.ft8.held || !e.target.closest || !e.target.closest('#phone .layer.play .track')) return;
   S.ft8.held = true; const h = document.querySelector('#phone .layer.play .fthint'); if (h) h.classList.add('go'); Telemetry('ftue_hold_start', {song_id:S.current});
 });
+document.addEventListener('click', e => { // v6.0+ Ball Shop: chạm ra ngoài danh sách lọc → đóng; chạm vào lưới/đầu trang chỉ đóng, không chọn bóng
+  if (!S.bfOpen || !e.target.closest || e.target.closest('.bfw')) return;
+  const eat = !!e.target.closest('#base .content, #base .tabhead'); S.bfOpen = null; bfSync(false);
+  if (eat) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.bfOpen) { S.bfOpen = null; bfSync(false); } });
+document.addEventListener('click', e => { // v6.0+ Collection › Balls: chạm ra ngoài danh sách lọc → đóng; chạm vào lưới chỉ đóng, không mở bóng
+  if (!S.cfOpen || !e.target.closest || e.target.closest('.cfw')) return;
+  const eat = !!e.target.closest('#layers .content'); S.cfOpen = null; cfSync(false);
+  if (eat) { e.stopPropagation(); e.preventDefault(); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.cfOpen) { S.cfOpen = null; cfSync(false); e.stopImmediatePropagation(); } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
   const raw = el.dataset.act; if (!raw) return;
@@ -3662,7 +4381,7 @@ const META = {
   result:{orig:[7,9], f:['L4','X5'], fx:['[Next Song]: 1) first OPEN song (unlocked – free / unlocked with ads / VIP) not yet played in list order; 2) none → a locked VIDEO song needing < 2 ads; (fallback: next song in the list)','Inline-expanding · Tutorial version (pick in the panel): like current_result but Step 1 has no rewards/7-Day Missions and instead shows “Congrats, you finished the tutorial”; Step 2 has no Live Event cells; no tokens added, no interstitial ad','Inline-expanding version (pick in the panel, based on current_result.png): first time reaching 3★ → Step 2 shows “Endless unlocked!” + the song card in Endless mode at the top of the list (scrolls with the list; only TopBar + song name + stars + score + event icons stay fixed); Step 1 = song name + status + stars + score + 7-Day Missions card (7 day cells, “Play 3 songs” 💎15, progress bar animates; Step 1 only) + gold “YOUR REWARDS” band per reward_ui.png (1–3 tokens ×amount = number of stars; whole group centered, text shifts with the number of tokens; the panel picks 1–3 events); tap = show everything, tap again / after 3 s → Step 2 on the SAME screen: the info block shrinks and slides up, 20 suggestions slide in below, the [Home] [Next Song] [∞ Endless | Play Again | Retry] bar rises; fail: no rewards; non-VIP/no Remove Ads: a simulated video ad between the 2 steps; Step 2: rewards switch to Live Event cells like the 2-step version (progress runs on entering Step 2, AD +2)','2-step version (pick in the panel): Step 1 → simulated interstitial ad (non-VIP/no Remove Ads; ✕ after 5 s) → Step 2. Step 1 follows result_sample.png – info pushed to the top, 6 separate blocks: ① song name + status ② 3 stars (bigger middle) ③ score band + New best/Best ④ Rewards = 3 Live Event cells right under the score band (Missions cell removed) per LE-Reward.png (reward icon + token icon + progress ring; cell 2 has a watch-ad +2 token button; cell 3 only amount + token; the panel can toggle progress (off = every cell only token + amount); win: +1 token, progress ring animates; fail: 3 static cells, title “Events running”, no ad button) ⑤ “Tap anywhere” (no countdown – only moves on after a tap); tapping while animating = show everything at once, tap again = go to Step 2. Step 2 = no song info, suggestions only: win + song already 3★ → Endless unlock notice + that song\'s card in Endless (pinned, no scroll) + 20 suggestions (only this part scrolls); not 3★ or fail → suggestions only; bar [Home] [Next Song] [∞ Endless (win + 3★) | Play Again (win) | Retry (fail)]','One frame for win and fail: [Home] [Play Again] [Next Song] in fixed positions, only the emphasized button changes','x1/x2 buttons removed (unclear function, different style)','No VIP offer right after failing; buttons needing an ad are always pink + video icon']}
 };
 const FIND = {L1:'≥ 7 kinds of exit buttons',L2:'4 tabs, Home off-center',L3:'Inconsistent TopBar',L4:'Win/fail results use different layouts',L5:'Inconsistent rails',L6:'Shop inside Settings',L7:'Blurred overlay over the list',L8:'Confusing grey/green Apply button',L9:'Ball action button moves around',L10:'Tutorial lacks a confirm button',U1:'One color, many meanings',U2:'Small, low-contrast ✕',U3:'Secondary text too small',U4:'Mixed languages',U6:'Low contrast',U7:'Song rows: labels/badges',X1:'Paywall before the first song',X2:'“Free revive” = VIP trial',X3:'NoAds: closed by wording, strikethrough price',X4:'No popup queue',X5:'VIP pushed right after failing',X6:'Settings need “OK”',X7:'Profile carries too many purposes',X8:'Endless can only be turned off in Settings',X9:'Inconsistent price per gem'};
-const NAMES = {leaderboard:'Leaderboard', ballReward:'New ball received',calib:'Latency calibration',calibAsk:'Ask to calibrate before playing',home:'Home',shop:'Shop',ball:'Balls',collection:'Collection',discover:'Discover',missions:'7-Day Missions',profile:'Profile',settings:'Settings',gameSettings:'Game Settings',language:'Language',credits:'Credits',editProfile:'Edit profile',join:'Community',tutorial:'How to play',track:'New song popup',purchase:'Confirm purchase',pause:'Paused',revive:'Revive',rewardNotice:'Gift waiting',system:'System notice',vip:'Offer VIP',noads:'No Ads offer',event:'Event Beat Parade',genre:'FTUE · Genres',firstSong:'FTUE · First song',play:'Gameplay',result:'Result'};
+const NAMES = {checkin:'Daily check-in', player:'Other player profile', ballInfo:'Ball info', events:'Event', honor:'Trophy / badge', leaderboard:'Leaderboard', ballReward:'New ball received',calib:'Latency calibration',calibAsk:'Ask to calibrate before playing',home:'Home',shop:'Shop',ball:'Balls',collection:'Collection',discover:'Discover',missions:'7-Day Missions',profile:'Profile',settings:'Settings',gameSettings:'Game Settings',language:'Language',credits:'Credits',editProfile:'Edit profile',join:'Community',tutorial:'How to play',track:'New song popup',purchase:'Confirm purchase',pause:'Paused',revive:'Revive',rewardNotice:'Gift waiting',system:'System notice',vip:'Offer VIP',noads:'No Ads offer',event:'Event Beat Parade',genre:'FTUE · Genres',firstSong:'FTUE · First song',play:'Gameplay',result:'Result'};
 const TYPEN = {tab:'Tab',sub:'Trang con',modal:'Popup',offer:'Popup offer',disc:'Disc menu',flow:'Flow',play:'Gameplay',result:'Result'};
 let panelTab = 'screens';
 $('#ptabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; panelTab = b.dataset.p; renderPanel(); };
@@ -3694,7 +4413,7 @@ function jumpTo(id) {
 }
 
 // DSR §2.1: L1 Immediate Play · L2 Engagement · L3 Deep Management
-const TIER = {leaderboard:'L2', home:'L1', play:'L1', result:'L1', revive:'L1', pause:'L1', ballReward:'L1', discover:'L2', ball:'L2', missions:'L2', collection:'L2', event:'L2', shop:'L3', profile:'L3', editProfile:'L3', settings:'L3', gameSettings:'L3', language:'L3', calib:'L3', join:'L3', tutorial:'L3', credits:'L3', vip:'L3', noads:'L3', purchase:'L3'};
+const TIER = {checkin:'L1', player:'L3', ballInfo:'L1', events:'L2', honor:'L1', leaderboard:'L2', home:'L1', play:'L1', result:'L1', revive:'L1', pause:'L1', ballReward:'L1', discover:'L2', ball:'L2', missions:'L2', collection:'L2', event:'L2', shop:'L3', profile:'L3', editProfile:'L3', settings:'L3', gameSettings:'L3', language:'L3', calib:'L3', join:'L3', tutorial:'L3', credits:'L3', vip:'L3', noads:'L3', purchase:'L3'};
 function renderPanel() {
   document.querySelectorAll('#ptabs button').forEach(b => b.classList.toggle('on', b.dataset.p === panelTab));
   const id = curId(), m = META[id] || {orig:[], f:[], fx:[]};
@@ -3704,16 +4423,17 @@ function renderPanel() {
   let h = '';
   if (panelTab === 'screens') {
     const grp = [
-      ['Tab (TopBar + BottomNav)', ['home','shop','ball','collection','discover']],
-      ['Sub pages (‹ top-left)', ['missions','profile', ...(S.v3 ? ['leaderboard'] : [])]],
+      ['Tab (TopBar + BottomNav)', ['home','shop','ball',S.v6 ? 'events' : 'collection','discover']],
+      ['Sub pages (‹ top-left)', [...(S.v6 ? ['profile', 'prof:mission', 'prof:collection'] : ['missions', 'profile']), ...(S.v3 ? ['leaderboard'] : [])]],
       ['Settings disc menu (80% mask)', ['settings1','settings2','settings3','settings4']],
       ['Popups (#000 80% mask, ✕ top-right)', ['gameSettings','calib','language','credits','editProfile','track','join','tutorial','purchase','revive']],
       ['Offer popups (✕, no more “Later”)', ['event','noads','vip']],
       ['Gameplay flow', ['play','resultWin','resultFail']]
     ];
-    const nm = {resultWin:'Result · win', resultFail:'Result · fail', settings1:'v1 · Right edge', settings2:'v2 · Top-right corner', settings3:'v3 · Big disc, right edge', settings4:'v4 · Big disc, top-right corner'};
+    const nm = {'prof:mission':'Profile › Mission', 'prof:collection':'Profile › Collection', resultWin:'Result · win', resultFail:'Result · fail', settings1:'v1 · Right edge', settings2:'v2 · Top-right corner', settings3:'v3 · Big disc, right edge', settings4:'v4 · Big disc, top-right corner'};
     h += `<h4>Now viewing</h4>${curBox}`;
     h += `<h4>Scenarios</h4><div class="jump">${S.ver === '2.0' ? '<button class="scn" data-j="ballMilestone">🎁 Ball after 3 interstitials</button>' : ''}<button class="scn" data-j="ftue">▶ New player (FTUE)</button>${S.v8 ? `<span style="display:flex;flex-wrap:wrap;gap:6px;width:100%">${[['logo', '1 Logo'], ['load', '2 Loading'], ['vip', '3 VIP'], ['genre', '4 Genre'], ['song', '5 Song'], ['play', '6 Play'], ['result', '7 Result']].map(([k, t]) => `<button class="scn" data-j="ft:${k}">FTUE ${t}</button>`).join('')}</span>` : ''}<button class="scn" data-j="queue">⟳ Open game – popup queue</button><button class="scn" data-j="play">▶ Play 1 song</button><button class="scn" data-j="btplay">🎧 Switch audio device, then play</button></div>`;
+    if (S.v6) h += `<h4>Profile simulation (v6.0+)</h4><div class="jump"><button data-j="+24">+24 hours (next day)</button><button data-j="sd:all">7-Day: finish all 21 missions</button><button data-j="ci:pop">Check-in popup</button><button data-j="ci:reset">Reset check-in</button><button data-j="pl:view">Another player's profile</button></div>`;
     grp.forEach(([g, ids]) => { h += `<h4>${g}</h4><div class="jump">${ids.map(x => `<button data-j="${x}" class="${(x === id || (id === 'settings' && x === 'settings' + S.discVer.slice(1)) || (id === 'result' && x === (stack[stack.length - 1].arg === 'win' ? 'resultWin' : 'resultFail'))) ? 'cur' : ''}">${nm[x] || NAMES[x]}</button>`).join('')}</div>`; });
     h += `<h4>Result screen version</h4><div class="jump"><button data-j="resv2" class="${S.resVer === '2step' ? 'cur' : ''}">2 steps: score → suggestions</button><button data-j="resv3" class="${S.resVer === 'inline' ? 'cur' : ''}">Inline-expanding (current_result)</button><button data-j="resv4" class="${S.resVer === 'inlineTut' ? 'cur' : ''}">Inline-expanding · Tutorial</button><button data-j="resv1" class="${S.resVer === '1step' ? 'cur' : ''}">1 screen (current)</button></div>
       <div class="opt">Events running <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px">${[1,2,3].map(n => `<button data-j="lec${n}" class="${(S.leCount || 3) === n ? 'cur' : ''}">${n}</button>`).join('')}</span></div>
@@ -3776,8 +4496,13 @@ $('#pbody').addEventListener('click', e => {
   if (z) { const d = document.createElement('div'); d.className = 'zoom'; d.innerHTML = `<img src="${TH[z.dataset.z]}" alt="">`; d.onclick = () => d.remove(); document.body.appendChild(d); return; }
   const b = e.target.closest('[data-j]'); if (!b) return; const j = b.dataset.j;
   if (j === 'queue') { $('#queueBtn').click(); return; }
+  if (j === 'prof:mission' || j === 'prof:collection') { clearStack(); paint(false); push('profile'); ACT.ptab(j.slice(5)); return; }
   if (j === 'btplay') { clearStack(); S.tab = 'home'; paint(false); setDevice(S.audioDev === 'bth' ? 'bts' : 'bth', 'panel'); ACT.play(S.current); return; }
-  if (j === '+24') { S.clock += 24; toast('+24 hours: snoozes have expired'); renderBase(); renderPanel(); return; }
+  if (j === '+24') { S.clock += 24; toast('+24 hours: snoozes have expired'); paint(false); renderPanel(); return; }
+  if (j === 'sd:all') { S.sdAll = 1; SD.flat().forEach(t => S.claimed[t[0]] = 1); toast('7-Day: all 21 missions done & claimed – claim the grand reward'); paint(false); renderPanel(); return; }
+  if (j === 'ci:pop') { push('checkin'); return; }
+  if (j === 'pl:view') { push('player', 3); return; }
+  if (j === 'ci:reset') { S.ci = null; S.ciShown = null; toast('Check-in reset'); paint(false); renderPanel(); return; }
   if (j === 'reset') { location.reload(); return; }
   if (j === 'ballMilestone') { S.inter = 2; startPlay(S.current); setTimeout(() => finishSong(3), window.__fast ? 0 : 500); return; }
   if (j === 'csv' || j === 'json') { exportLog(j); return; }
@@ -3816,7 +4541,7 @@ const V3FX = {home:['v3.0: 2 text headers All Song / My Song centered right abov
 const V9FX = ['v9.0: Casual / Endless pair – only the selected-mode card shows, at normal size (361×84 pt, same slot as any card); the other-mode card is hidden', 'Slide arrows: 3 large chevrons (16×64 pt, stroke 4) parallel to the card’s pointed right edge, tucked UNDER the card; tips 2 / 6.5 / 11 pt past the edge (4.5 pt apart). Each slides out from under the card, lights up, then fades – inner → outer, 1.5 s loop. Color option orange-yellow (default) / purple; reduced motion = static light → dark', 'Swap: swipe left / right on the card, tap the right-edge strip (x 366–393, right of the Play button) or arrow keys – the old card slides out in the swipe direction and fades, the new card slides in from the other side; first 3★: arrows fade in and the card nudges left twice as a swipe hint'];
 const V8FX = ['FTUE (v8.0 / v9.0, from Layout UI/FTUE Tutorial): Logo → Loading (ball hopping on 5 tiles) → VIP subscription (✕ → Genre) → Genre (8 photo cards) → Song (‹ Back, tutorial cards with treble clef, first song previews automatically) → Play (Hold to start hint + Skip → Result) → Result 2 steps: step 1 shows the equipped ball with “Congratulations! You have finished the tutorial!” instead of the token bar / Live Event → interstitial ad → step 2. “Skip tutorial” on Genre and Song goes straight Home. Panel: FTUE 1–7 jump buttons', 'v8.0: 3★ songs (Endless unlocked) = a stack of 2 full song cards: Casual (▶) and Endless (∞, crowns, glowing border); the front card is the selected mode, the back card is dimmed and not tappable', 'Layout: front card shifted 10 pt left, back card 10 pt right + 14 pt down (stack 98 pt tall, spans x 6–387) – not aligned with normal cards on purpose', 'Swipe left or right (≥ 36 pt) on the stack: the front card follows the finger, slides out in the swipe direction and drops behind; the back card comes forward. A short drag snaps back. Arrow keys ← / → do the same when the stack is focused', 'Tapping the visible part of the back card (right edge 26 pt, bottom edge 24 pt incl. 10 pt of the gap below) also swaps the cards, with the same animation (front card slides out to the left); the back card brightens on press', 'No mode switch track and no tap-to-change; the Play button on the front card plays that mode; BottomNav Play follows the front card', 'First 3★ on a song: when you return to Home the single card splits into the two cards (once)', 'Leaderboard / Favorite on the front card (Leaderboard opens the board of the front mode); tags, treble clef icon and text alignment as in v7.0'];
 const V7FX = ['v7.0: song cards have no music disc and no colored left band – the art covers the whole card', 'Swipe to change mode (v7.0 only; v8/v9 swipe the card stack): on a card with the Casual / Endless switch, a horizontal swipe anywhere on the card toggles the mode – left or right both work. The card itself stays still; only the ▶/∞ button (the switch knob) moves toward the other end as you drag (34 pt × drag / 72: past the middle at the 36 pt threshold, where it also glows). Release ≥ 36 pt: the button continues to the other end and the mode switches; < 36 pt: it springs back. Direction locks at 6 pt (|dx| > |dy| = swipe, else the list scrolls). Tapping the switch still toggles, tapping the card still previews. Telemetry songcard_mode via card_swipe_left / card_swipe_right', 'Free / unlocked songs: vertical pair of 36×30 pt buttons (icons 25×23 / 21 pt) at the left end – Leaderboard (podium) on top, Favorite (heart) below – same dark rounded style with a gold ring; Favorite turns pink-red when on', 'Ad-locked songs: full-width art card, no Leaderboard/Favorite; text column aligned with free / unlocked cards (title, genre + artist, difficulty all start at x 66) so the whole list reads from one left edge', 'Ad-locked cards: the empty left strip (where free cards have Leaderboard + Favorite) shows a passive treble clef (𝄞) icon, centered on the same column – panel option: 1 · faded 28 pt clef with no frame (default), 2 · smaller clef in a faint circle, 3 · empty. Not tappable; tapping there = preview like the card body', 'Tags (HOT/NEW + DELUXE/CHRISTMAS/PREMIUM) and the Play button sliding on the mode switch are the same as v6.0; tapping the card body = preview', 'The v6.0 panel options for Leaderboard / Favorite position do not apply to v7.0'];
-const V6FX = ['BottomNav Play CTA (v6.0, v7.0, v8.0): art from Home Icon/Home Button Play – button_play_01 (gold) for free / Endless songs, button_play_02 (pink) when the song needs an ad; 116×85 pt, cover + ▶/∞/🎬 + song name on the screen face', 'v6.0: 84 pt song cards (v3–v5: 75.7 pt following the 510×107 art) – 72 pt disc, 60×52 pt Play button, 84×28 pt switch track; card art covers the frame (cover), trimming the 2 pointed ends, no distortion', 'v6.0 (per demo switch button.png): 3★ cards have a dark gold-bordered track behind the hexagon Play button; the Play button is the switch knob', 'Casual card: Play ▶ at the right end of the track (center 41 pt from the card\'s right edge, like every Play/Ad button), faded ∞ visible at the left end. Endless card: Play ∞ at the left end (center 73 pt), faded ▶ visible at the right end (swapped from demo switch button.png as requested)', 'Tap the visible part of the track or swipe (left → Endless, right → Casual): the Play button changes icon and slides 32 pt to the other end (0.3 s), the card switches mode in place without playing; tap the Play button = play the shown mode; telemetry songcard_mode.via = slide | swipe', 'The switch group takes 88 pt on the right of the card; text area right 108 pt; ∞ hidden in the tag row', 'Everything else as in v5.0'];
+const V6FX = ['User Profile (v6.0+): the 3 tabs Profile · Mission · Collection sit at the very top of the fixed header. Profile tab header: big avatar (84 pt) with a small ✎ button (30 pt, 44 pt touch area) on its bottom-right corner, name + ID, then one row: the compact VIP button from Home (28 pt, 👑 VIP · 3-day free trial ›, hidden when VIP) on the left and one framed group on the right: “Login” + 3 round icons Facebook · Apple · Gmail (30 pt, 44 pt touch area; hidden once logged in). Content: “Progress saved via … · Log out” only when logged in, VIP status, 6 stat boxes – Total score · Rank · Best score / Songs played · Stars · Crowns (no explanation text under them; “Joined dd/mm/yyyy” moved under the name/ID as text), Showcase = 3 trophy slots + 3 badge slots + 3 ball slots picked in Collection; an empty slot is just a dark slot (not tappable). Tapping a showcased item opens its details with “Remove from Showcase”', 'Other players (v6.0+): tap a row in a Leaderboard → that player\'s profile (view only: avatar, name, ID, stats, Showcase – no tabs, no ✎, no Buy VIP); tapping their trophy/badge shows the details without any Showcase button. [PROTO ASSUMPTION] generated sample data', 'Mission: sub-tabs 7-Day (first) · Daily · Challenges are part of the fixed header, so they never scroll away. 7-Day = first 7 days of a new player, 3 new missions each day (21 in all), Day chips (done / today / locked), grand reward when all 21 are claimed; after claiming it, the 7-Day tab disappears from the next day. Daily = 2 sections: “Daily check-in” (a card with the calendar icon button – red dot + small shake until checked in today – today’s reward or “Checked in today”, days checked in this month and the next big gift; tap = calendar) and “Daily missions” (x/3 counter, reset timer, 3 missions + daily chest). The calendar button opens the check-in calendar: the whole month in a 7-column grid by date – today = check in free, a missed day this month = watch an ad to claim it, future days locked; every 5th day (5, 10, 15, 20, 25, 30) is a big gift with light particles running around its border. The calendar also pops up on the first app open of each day (popup queue, after System). Challenges: no header/description text, just the list; no Claim – reaching the goal adds the honor automatically', 'Collection: one plain counter frame (Trophies · Badges · Balls), then 3 tabs Trophies / Badges / Balls with the same structure: a filter bar and the item grid. Trophies/Badges: All · Owned · Not owned. The filter bar is part of the fixed header (the list scrolls under it). All 3 tabs: All · Owned · Not owned; the Balls tab adds one [Rarity ▾] dropdown like the Ball Shop (All + 6 rarities, multi-select, All clears); the open list updates in place (no flicker), tapping outside / Esc closes it. No “N of 50” counter. Each tab has its own filters; switching tab resets them. Earned trophies/badges have a circle: tap it to pick up to 3 per type for the Profile Showcase (number = slot). Tapping an item opens a popup with its status and how to get it. Balls are icons only (no big preview like the Ball Shop); owned balls have the same circle to pick up to 3 for the Showcase; tap = icon + how to unlock + Add/Remove Showcase (owned only). Honors are claimed automatically when the goal is reached (toast + NEW label; free showcase slots fill automatically). [PROTO ASSUMPTION] challenge list, 7-Day missions, check-in rewards are sample data; panel: +24 hours, 7-Day finish all, Check-in popup / reset, Another player\'s profile', 'BottomNav (v6.0+): the Collection tab became Event – featured Beat Parade + all live events from the Home rail', 'Ball Shop background (v6.0+): a light, blurred music-studio scene in layers for depth, like the Home background – far: acoustic foam panels + control-room window (most blur); middle: two studio monitors with pulsing woofers (120 BPM), mixing desk with VU meters and faders behind the ball platform, perspective floor grid; 3 ceiling spotlights with slowly swaying beams; near (out of focus): boom mic top-right + bokeh dots; music notes drift up. The scene fades out where the ball grid starts; reduced motion = static', 'Ball Shop (v6.0+): each ball tile has a background by rarity – gray Common, green Uncommon, blue Rare, purple Epic, gold Legendary, orange-red Legacy; the selected ball shows a rarity chip before its status. [PROTO ASSUMPTION] sample rarities (b1–b8 set by hand, b9–b50 by unlock method)', 'Ball Shop filters: two toggle buttons on either side of the ball name (same 16 pt margins, name box 164 pt, long names scroll) – left [Rarity ▾]: All / Common / Uncommon / Rare / Epic / Legendary / Legacy; right [Unlock ▾]: All / Gem / Ad / VIP / Event / Owned. Tap a row to turn it on/off; several rows can be on; All clears every row; turning on any row turns All off; turning off the last row turns All back on. OR inside one button, AND between the two. Gem balls that also allow ads count as Gem and Ad; Gem/Ad/VIP/Event = balls not owned yet. The button fills purple with a count badge when filtered; a “Showing N of 50 · Clear filters” line sits above the grid; tapping outside closes the list (a tap on the grid only closes it). Telemetry ball_filter_open, ball_filter', 'BottomNav Play CTA (v6.0, v7.0, v8.0): art from Home Icon/Home Button Play – button_play_01 (gold) for free / Endless songs, button_play_02 (pink) when the song needs an ad; 116×85 pt, cover + ▶/∞/🎬 + song name on the screen face', 'v6.0: 84 pt song cards (v3–v5: 75.7 pt following the 510×107 art) – 72 pt disc, 60×52 pt Play button, 84×28 pt switch track; card art covers the frame (cover), trimming the 2 pointed ends, no distortion', 'v6.0 (per demo switch button.png): 3★ cards have a dark gold-bordered track behind the hexagon Play button; the Play button is the switch knob', 'Casual card: Play ▶ at the right end of the track (center 41 pt from the card\'s right edge, like every Play/Ad button), faded ∞ visible at the left end. Endless card: Play ∞ at the left end (center 73 pt), faded ▶ visible at the right end (swapped from demo switch button.png as requested)', 'Tap the visible part of the track or swipe (left → Endless, right → Casual): the Play button changes icon and slides 32 pt to the other end (0.3 s), the card switches mode in place without playing; tap the Play button = play the shown mode; telemetry songcard_mode.via = slide | swipe', 'The switch group takes 88 pt on the right of the card; text area right 108 pt; ∞ hidden in the tag row', 'Everything else as in v5.0'];
 const V5FX = ['v5.0: two-mode cards have 1 hexagon Play button in the standard position (center 41 pt from the right edge, like every card) + a 50×26 pt toggle switch right to its left (44 pt tall touch area)', 'Switch: dark gold-bordered track with faded ▶ (left) and ∞ (right) icons; 22 pt round yellow knob with the current mode\'s icon. Off = knob left = Casual (Play ▶); on = knob right = Endless (Play ∞); the track keeps the same dark background in both states, only the knob moves + changes icon', 'Tap or swipe (right → Endless, left → Casual) to toggle: the knob slides, the Play button changes icon in place, the card switches mode (VFX border, ♛/★, score) without playing; the BottomNav Play button follows; telemetry songcard_mode.via = switch | swipe', 'Everything else as in v4.0 (card art, cut disc, button alignment, tags, Leaderboard, BottomNav…)'];
 const V4FX = ['v4.0 (per sample.png): two-mode cards no longer have the switch on the edge; 2 fixed-position hexagon buttons – ▶ Casual in the right slot (near the card\'s right edge, like a normal card\'s Play), ∞ Endless in the left slot, offset left with the same vertical center', 'Current mode = big 66×56 pt hexagon, bright (yellow; ad pink if ad-locked), in front, tap = play that mode; the other mode = small 52×44 pt gold-outlined hexagon with a dark purple fill behind, icon centered in the visible part', 'Casual card: big ▶ on the right, small ∞ behind on the left (exactly sample.png). Endless card: big ∞ on the left, small ▶ behind on the right', 'Tap the small button: no play; the 2 buttons do NOT swap places – the newly selected one grows + lights up in place, the deselected one shrinks + darkens in place (0.34 s); the card switches mode in place, scroll position kept; the BottomNav Play button follows ∞/▶; telemetry songcard_mode.via = mini_hex', 'The card\'s text area is narrowed on the right (right 128 pt) so it never touches the 2 buttons; small button touch area ~46×56 pt on its visible side', 'Everything else stays as in v3.0'];
 const V3ALL = ['v3.0: this screen is the same as v2.3; the middle BottomNav slot (if any) is Home – it only becomes the Play button while on Home'];
