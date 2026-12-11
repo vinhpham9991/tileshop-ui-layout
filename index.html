@@ -2226,7 +2226,8 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .hero .tarm.on{transform:rotate(22deg)}
 #phone.v10 #base .hero .tarm svg{display:block}
 /* v10.0 (11/12/2026): Leaderboard (tab BottomNav) – 2 tab chế độ ở đáy, 1 banner chia đôi chéo: Casual (tím, sao vàng) | Endless (cam, ∞); nửa đang chọn sáng + nổi, nửa kia tối */
-#phone.v10 #base[data-tab="lbt"] .lbme{bottom:62px;padding-bottom:6px}
+#phone.v10 .bfb>.bsw,#phone.v10 .bfb>.bsi{width:17px;height:17px;flex:none;box-sizing:border-box} #phone.v10 .bfb>.bsw,#phone.v10 .bfb>.bsi{box-shadow:inset 0 0 0 1px var(--rb,transparent),0 0 0 1.5px rgba(255,255,255,.85),0 1px 3px rgba(0,0,0,.5)} #phone.v10 .bfb>.bsi svg{width:10px;height:10px} /* v10: icon nút lọc theo mục đang chọn */
+#phone.v10 #base[data-tab="lbt"] .lbme:has(+.lbmode){bottom:62px;padding-bottom:6px} /* biến thể gộp (không banner) giữ đáy mặc định */
 #phone.v10 #base[data-tab="lbt"] .lblogin{margin-top:10px} /* v10: bỏ HUD sao/vé/kim cương ở Leaderboard -> chừa khoảng dưới status bar */
 #phone.v10 .lbmode{position:sticky;bottom:0;z-index:3;display:flex;padding:6px 16px 10px;background:linear-gradient(rgba(36,8,53,0),var(--bg0) 26%)}
 #phone.v10 .lbmode button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0;border:0;color:#fff;font:inherit;font-size:15px;font-weight:900;letter-spacing:.3px;cursor:pointer;opacity:.5;filter:saturate(.45) brightness(.8);transition:opacity .2s,filter .2s,transform .12s;-webkit-tap-highlight-color:transparent}
@@ -2439,11 +2440,13 @@ const bfPop = k => {
     : UNLK.map(([id, n, i]) => [id, n, `<i class="bsi u-${id}">${ic(i)}</i>`, BALLS.filter(b => unlockIs(b, id)).length]);
   return `<div class="bfpop" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Status'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => {
     const on = id === 'all' ? all : !!f[id];
-    return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="menuitemcheckbox" aria-checked="${on}" data-act="bf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`;
+    return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="${S.v10 ? 'menuitemradio' : 'menuitemcheckbox'}" aria-checked="${on}" data-act="bf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`;
 };
 const bfBtnH = k => {
   const n = Object.keys(bfS()[k]).length, open = S.bfOpen === k, lab = k === 'rar' ? 'Rarity' : 'Status';
-  return `<button class="bfb${n ? ' on' : ''}${open ? ' open' : ''}" data-act="bfOpen:${k}" aria-haspopup="true" aria-expanded="${open}" aria-label="Filter by ${k === 'rar' ? 'rarity' : 'status'}${n ? ` – ${n} selected` : ' – all'}">${k === 'rar' ? RICON : ic('lock')}<span>${lab}</span>${n ? `<b class="bfn">${n}</b>` : ''}<svg class="bfc" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`;
+  const sel = S.v10 && n ? Object.keys(bfS()[k])[0] : null, u = sel && k === 'how' && UNLK.find(x => x[0] === sel); // v10.0 (11/12/2026): icon của nút = icon của mục đang chọn
+  const ico = sel ? (k === 'rar' ? `<i class="bsw r-${sel}"></i>` : `<i class="bsi u-${sel}">${ic(u ? u[2] : 'lock')}</i>`) : k === 'rar' ? RICON : ic('lock');
+  return `<button class="bfb${n ? ' on' : ''}${open ? ' open' : ''}" data-act="bfOpen:${k}" aria-haspopup="true" aria-expanded="${open}" aria-label="Filter by ${k === 'rar' ? 'rarity' : 'status'}${n ? ` – ${n} selected` : ' – all'}">${ico}<span>${lab}</span>${n ? `<b class="bfn">${n}</b>` : ''}<svg class="bfc" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`;
 };
 const bfBtn = k => `<div class="bfw ${k === 'rar' ? 'l' : 'r'}">${bfBtnH(k)}${S.bfOpen === k ? bfPop(k) : ''}</div>`;
 /* cập nhật lọc tại chỗ thay vì vẽ lại cả tab: bảng lọc đang mở giữ nguyên phần tử (không chạy lại hiệu ứng mở → không nháy),
@@ -3312,9 +3315,9 @@ function lbState(id) {
   return {s, st:S.lb};
 }
 function lbRows(sid, scope, period, en) {
-  let h = 0; for (const c of sid + scope + period + (en ? 'e' : '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  let h = 0; for (const c of sid + scope + period + (en === 'mix' ? 'm' : en ? 'e' : '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296;
-  const top = scope === 'all' ? Math.round({d:28600, w:146200, g:2384000}[period] * (en ? 1.9 : 1)) : Math.round({d:3712, w:3986, g:4420}[period] * (en ? 1.9 : 1));
+  const top = scope === 'all' ? Math.round({d:28600, w:146200, g:2384000}[period] * (en === 'mix' ? 2.9 : en ? 1.9 : 1)) : Math.round({d:3712, w:3986, g:4420}[period] * (en ? 1.9 : 1));
   const names = [...LB_NAMES]; for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
   let sc = top;
   return names.map((n, i) => { if (i) sc -= Math.max(1, Math.round(top * (.004 + rnd() * .03))); return {n, s:sc, av:rnd() < .35 ? null : i % LB_AVC.length}; });
@@ -3337,19 +3340,25 @@ function lbHead(id) {
    Giữ 3 kỳ Daily / Weekly / All time; dữ liệu = bảng All Song · Casual của trang Leaderboard theo bài (cùng hạt giả lập). Kỳ đang chọn: S.lbtP. */
 function lbtHead() {
   return `${S.login ? '' : `<div class="lblogin" data-slot="log in"><span>Log in to save your score</span>${LOGINS.map(([k, n, svg]) => `<button class="lblg ${k}" data-act="login:${k}" data-tok="login" aria-label="Log in with ${n}">${svg}</button>`).join('')}</div>`}
-    ${S.lbtM === 'en' ? `<div class="lbtt" data-slot="board: Endless · total of all songs"><span class="lbmk en" role="img" aria-label="Endless">${ic('infin')}</span><b>Endless</b><small>Total score · all songs</small></div>`
-      : `<div class="lbtt" data-slot="board: Casual · total of all songs"><span class="lbmk ca" role="img" aria-label="Casual">${ic('star')}</span><b>Casual</b><small>Total score · all songs</small></div>`}
+    ${lbtMix() ? '' /* 11/12/2026: bảng gộp không có dòng tiêu đề */
+      : S.lbtM === 'en' ? `<div class="lbtt" data-slot="board: Endless · total of all songs"><span class="lbmk en" role="img" aria-label="Endless">${ic('infin')}</span><b>Endless</b>${S.v10 ? '' : '<small>Total score · all songs</small>'}</div>`
+      : `<div class="lbtt" data-slot="board: Casual · total of all songs"><span class="lbmk ca" role="img" aria-label="Casual">${ic('star')}</span><b>Casual</b>${S.v10 ? '' : '<small>Total score · all songs</small>'}</div>`}
     <div class="lbper" role="tablist" aria-label="Period" data-slot="period: day / week / all time">${LB_PER.map(([k, i, l]) => `<button role="tab" class="${S.lbtP === k ? 'on' : ''}" aria-selected="${S.lbtP === k}" data-act="lbtset:${k}" data-tok="tab">${ic(i)}<span>${l}</span></button>`).join('')}</div>`;
 }
 /* v10.0 (11/12/2026): đáy trang Leaderboard (trên BottomNav) có 2 tab chế độ Casual | Endless dạng 1 banner chia đôi theo đường chéo; bảng = tổng điểm cao nhất mọi bài
    của chế độ đang chọn (Endless = tổng điểm Endless). Chế độ: S.lbtM ('ca' mặc định / 'en'); giữ kỳ Daily/Weekly/All time khi đổi chế độ. Dòng hạng của bạn neo ngay trên banner. */
-const lbtBody = () => lbBodyOf(null, {scope:'all', period:S.lbtP || 'd', en:S.lbtM === 'en'}) + (S.v10 ? `<div class="lbmode" role="tablist" aria-label="Leaderboard mode" data-slot="mode tabs: Casual / Endless (split banner)">${[['ca', 'star', 'Casual'], ['en', 'infin', 'Endless']].map(([k, i, l]) => `<button role="tab" class="lbm-${k}${(S.lbtM || 'ca') === k ? ' on' : ''}" aria-selected="${(S.lbtM || 'ca') === k}" data-act="lbtmode:${k}" data-tok="tab">${ic(i)}<span>${l}</span></button>`).join('')}</div>` : '');
+/* v10.0 (11/12/2026): biến thể Leaderboard chọn ở panel – 'split' (mặc định: banner Casual | Endless) / 'mix' (1 bảng gộp, điểm = tổng Casual + tổng Endless, không banner).
+   Bỏ chữ nhỏ “Total score · all songs” cạnh tên bảng ở v10. */
+const lbtMix = () => S.v10 && S.lbt10 === 'mix';
+const lbtModeT = () => lbtMix() ? 'casual_endless' : S.lbtM === 'en' ? 'endless' : 'casual';
+const lbtBody = () => lbBodyOf(null, {scope:'all', period:S.lbtP || 'd', en:S.lbtM === 'en', mix:lbtMix()}) + (S.v10 && !lbtMix() ? `<div class="lbmode" role="tablist" aria-label="Leaderboard mode" data-slot="mode tabs: Casual / Endless (split banner)">${[['ca', 'star', 'Casual'], ['en', 'infin', 'Endless']].map(([k, i, l]) => `<button role="tab" class="lbm-${k}${(S.lbtM || 'ca') === k ? ' on' : ''}" aria-selected="${(S.lbtM || 'ca') === k}" data-act="lbtmode:${k}" data-tok="tab">${ic(i)}<span>${l}</span></button>`).join('')}</div>` : '');
 function lbBody(id) { const {s, st} = lbState(id); return lbBodyOf(s, st); }
 function lbBodyOf(s, st) {
-  const all = st.scope === 'all', en = st.en && (!all || S.v6); // v6.0+: All Song giữ mode lúc mở (Endless → tổng điểm Endless, Casual → tổng điểm Casual)
+  const all = st.scope === 'all', mix = all && st.mix, en = !mix && st.en && (!all || S.v6); // mix (v10 bảng gộp): tổng Casual + Endless // v6.0+: All Song giữ mode lúc mở (Endless → tổng điểm Endless, Casual → tổng điểm Casual)
   const lab = all ? (en ? 'Total Endless score' : 'Total score') : en ? 'Endless score' : 'Score';
-  const rows = lbRows(all ? 'all' : s.id, st.scope, st.period, en);
-  const mine = all ? (en ? Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0) : scoreTotals().total) : en ? (S.ebest[s.id] || 0) : (s.best || 0);
+  const rows = lbRows(all ? 'all' : s.id, st.scope, st.period, mix ? 'mix' : en);
+  const eSum = () => Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0);
+  const mine = mix ? scoreTotals().total + eSum() : all ? (en ? Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0) : scoreTotals().total) : en ? (S.ebest[s.id] || 0) : (s.best || 0);
   const name = S.login ? S.name : 'You (guest)';
   let me, list = rows;
   if (!mine) me = {me:1, n:name, rank:'—', sub:all ? `No ${en ? 'Endless ' : ''}score yet – play 1 song${en ? ' in Endless' : ''} to get on the board` : `No score yet – play “${esc(s.t)}”${en ? ' Endless' : ''} to get on the board`};
@@ -3360,7 +3369,7 @@ function lbBodyOf(s, st) {
     else { const last = rows[rows.length - 1].s, r = rows.length + 1 + Math.round(Math.max(0, last - mine) / last * LB_POP[st.period]); me = {me:1, n:name, s:mine, rank:'#' + fmt(r)}; }
   }
   const note = st.period === 'g' ? 'All-time ranking' : `Refreshes in ${st.period === 'd' ? '9h 12m' : '3d 9h'}`;
-  return `<div class="lbnote">${note}${all ? ` · sum of best ${en ? 'Endless ' : ''}scores of every song` : ''}</div>
+  return `<div class="lbnote">${note}${mix ? ' · sum of best Casual + Endless scores' : all ? ` · sum of best ${en ? 'Endless ' : ''}scores of every song` : ''}</div>
     <div class="lblist" data-slot="ranking list">${list.map((r, i) => lbRow(r, i, lab)).join('')}</div>
     <div class="lbme" data-slot="your rank (sticky bottom)">${lbRow(me, typeof me.rank === 'number' ? me.rank : 99, lab)}</div>`;
 }
@@ -4745,7 +4754,7 @@ const ACT = {
   pv:id => { if (S.pv === id) stopPreview('tap'); else startPreview(id); },
   lb:id => { const s = songById(id); S.lb = {id, scope:'song', period:'d', en:enSel(s)}; stopPreview('leaderboard', true); push('leaderboard', id); Telemetry('leaderboard_open', {song_id:id, mode:S.lb.en ? 'endless' : 'casual', from:curId(), ui_variant:UIV()}); },
   lbtmode:k => { if (!['ca', 'en'].includes(k) || (S.lbtM || 'ca') === k) return; S.lbtM = k; Telemetry('leaderboard_tab', {scope:'all_total', period:S.lbtP || 'd', mode:k === 'en' ? 'endless' : 'casual', via:'nav_mode'}); paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; },
-  lbtset:k => { if (!LB_PER.some(p => p[0] === k) || S.lbtP === k) return; S.lbtP = k; Telemetry('leaderboard_tab', {scope:'all_total', period:k, mode:S.lbtM === 'en' ? 'endless' : 'casual', via:'nav'}); paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; },
+  lbtset:k => { if (!LB_PER.some(p => p[0] === k) || S.lbtP === k) return; S.lbtP = k; Telemetry('leaderboard_tab', {scope:'all_total', period:k, mode:lbtModeT(), via:'nav'}); paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; },
   lbset:kv => {
     const [k, v] = kv.split('='); if (!S.lb || S.lb[k] === v) return;
     S.lb[k] = v; Telemetry('leaderboard_tab', {song_id:S.lb.id, scope:S.lb.scope, period:S.lb.period, mode:S.lb.en ? 'endless' : 'casual'}); paint(false);
@@ -4870,7 +4879,8 @@ const ACT = {
   bfOpen:k => { S.bfOpen = S.bfOpen === k ? null : k; bfSync(false); Telemetry('ball_filter_open', {kind:k === 'rar' ? 'rarity' : 'unlock', open:S.bfOpen === k}); },
   bf:arg => { // tap một mục: bật/tắt; All = tắt hết (hiện tất cả); chọn ≥ 1 mục thì All tự tắt; bỏ hết mục thì All tự bật
     const [k, id] = arg.split(':'), f = bfS()[k];
-    if (id === 'all') Object.keys(f).forEach(x => delete f[x]); else if (f[id]) delete f[id]; else f[id] = 1;
+    if (S.v10) { Object.keys(f).forEach(x => delete f[x]); if (id !== 'all') f[id] = 1; S.bfOpen = null; } // v10.0 (11/12/2026): chọn 1 mục duy nhất → đóng bảng lọc và áp dụng ngay
+    else if (id === 'all') Object.keys(f).forEach(x => delete f[x]); else if (f[id]) delete f[id]; else f[id] = 1;
     bfSync(true);
     Telemetry('ball_filter', {kind:k === 'rar' ? 'rarity' : 'unlock', value:id, selected:Object.keys(f).join(',') || 'all', shown:BALLS.filter(bfMatch).length});
   },
@@ -5085,6 +5095,7 @@ function renderPanel() {
       ${S.ver === '2.0' ? `<label class="opt"><input type="checkbox" data-o="adReady" ${S.adReady ? 'checked' : ''}>Ad ready (uncheck = no-fill)</label><div class="opt">Interstitials watched (milestone 3 = ball) <b>${(S.inter || 0) % 3}/3</b></div>` : ''}
       <label class="opt"><input type="checkbox" data-o="vip" ${S.vip ? 'checked' : ''}>Is VIP</label>
       ${S.v3 ? `<label class="opt"><input type="checkbox" data-o="tokEv" ${S.tokEv ? 'checked' : ''}>Token collection event (progress bar on Home)</label>
+      ${S.v10 ? `<div class="opt">v10 Leaderboard tab: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lbt10:split" class="${S.lbt10 !== 'mix' ? 'cur' : ''}">1 · Split Casual / Endless (banner)</button><button data-j="lbt10:mix" class="${S.lbt10 === 'mix' ? 'cur' : ''}">2 · Merged (Casual + Endless)</button></span></div>` : ''}
       ${S.v9 ? `<div class="opt">v9 slide arrows color: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="arw9:orange" class="${S.arw9 === 'orange' ? 'cur' : ''}">1 · Orange-yellow</button><button data-j="arw9:purple" class="${S.arw9 === 'purple' ? 'cur' : ''}">2 · Purple</button></span></div>` : ''}
       ${S.v7 ? `<div class="opt">Ad-locked card, left strip: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lk7:glyph" class="${S.lk7 === 'glyph' ? 'cur' : ''}">1 · Faded treble clef, no frame</button><button data-j="lk7:badge" class="${S.lk7 === 'badge' ? 'cur' : ''}">2 · Treble clef in circle</button><button data-j="lk7:off" class="${S.lk7 === 'off' ? 'cur' : ''}">3 · Empty</button></span></div>` : ''}
       ${S.v6 && !S.v7 ? `<div class="opt">Leaderboard: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lbm:corner" class="${S.lbMode !== 'card' ? 'cur' : ''}">1 · Corner button</button><button data-j="lbm:card" class="${S.lbMode === 'card' ? 'cur' : ''}">2 · Tap card (disc = preview)</button></span></div>` : ''}
@@ -5158,6 +5169,7 @@ $('#pbody').addEventListener('click', e => {
     else { SONGS.forEach(x => { x.stars = S.e10Bak[x.id]; }); S.e10Bak = null; S.v8Fresh = {}; S.e10Won = {}; toast('Sample stars restored (6 songs ★★★ → Endless tab shown)'); }
     Telemetry('option_change', {key:'v10_endless_demo', val:j.slice(4)}); clearStack(); S.tab = 'home'; paint(false); return;
   }
+  if (j === 'lbt10:split' || j === 'lbt10:mix') { S.lbt10 = j.slice(6); Telemetry('option_change', {key:'v10_leaderboard_mode', val:S.lbt10}); clearStack(); S.tab = 'lbt'; paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; return; }
   if (j === 'arw9:orange' || j === 'arw9:purple') { S.arw9 = j.slice(5); Telemetry('option_change', {key:'v9_arrow_color', val:S.arw9}); paint(false); return; }
   if (j === 'lk7:badge' || j === 'lk7:glyph' || j === 'lk7:off') { S.lk7 = j.slice(4); Telemetry('option_change', {key:'v7_locked_icon', val:S.lk7}); paint(false); return; }
   if (j === 'lbm:corner' || j === 'lbm:card') { S.lbMode = j.slice(4); stopPreview('option', true); Telemetry('option_change', {key:'leaderboard_mode', val:S.lbMode}); paint(false); return; }
