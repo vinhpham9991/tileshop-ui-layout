@@ -4,7 +4,7 @@ Prototype layout UI tĩnh (HTML + JS thuần, một file), giao diện tiếng A
 
 ## Chạy
 - Mở `index.html` bằng trình duyệt, hoặc phục vụ thư mục này bằng web server tĩnh bất kỳ (Netlify, `npx serve`, `python -m http.server`).
-- Bộ chọn phiên bản: v5.0, v6.0 (mặc định), v7.0, v8.0, v9.0. Panel bên cạnh có nút nhảy tới từng màn.
+- Bộ chọn phiên bản: v7.0, v8.0, v9.0, v10.0 (mặc định; v5.0, v6.0 đã gỡ 11/12/2026, link #v1–#v6 chuyển sang v10.0). Panel bên cạnh có nút nhảy tới từng màn.
 - v8/v9 có luồng FTUE: Logo → Loading → VIP → Genre → Song → Play → Result (2 bước, có quảng cáo xen giữa).
 
 ## Cấu trúc

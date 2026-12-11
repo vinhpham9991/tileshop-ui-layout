@@ -2291,7 +2291,7 @@ body.mobable #fullBtn{display:inline-flex}
 
   <aside class="panel" id="panel">
     <div class="phd"><h1>Layout UI sync</h1><button class="clp" id="panelTgl" aria-expanded="true" aria-controls="panel"><i>▾</i><span>Hide editor</span></button></div>
-    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="5.0">v5.0 · Mode switch</button><button data-v="6.0">v6.0 · Play slides on switch</button><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button></div>
+    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button></div>
     <div class="vtabs" id="ptabs" role="tablist">
       <button data-p="screens" class="on">Screens</button>
       <button data-p="rules">UI rules</button>
@@ -4572,31 +4572,32 @@ function kickAmp() {
 /* v10.0 (11/12/2026): cần đĩa than bên phải đĩa Home. Bắt đầu nghe thử: kim nhấc lên, xoay vào đĩa (22°), hạ xuống (~0,62 s) rồi mới phát nhạc;
    dừng nghe thử: kim nhấc lên, xoay về chỗ cũ, hạ xuống. Trạng thái cuối do class .on (CSS); chuyển động là Web Animation chạy sau khi vẽ.
    Đổi bài khi đang nghe thử: kim nằm yên trên đĩa, phát ngay. Reduced motion: không chuyển động, phát ngay. */
-const ARM_MS = 620, ARM_LAND = 560;
-let pvArmT = 0;
+const ARM_MS = 440, ARM_LAND = 400; // 11/12/2026: kim nhanh hơn (620 → 440 ms); tiếng bắt đầu ngay khi kim chạm đĩa (~91% hành trình) và fade in 500 ms; tắt: kim nhấc lên ngay lúc tiếng fade out
+let pvArmT = 0, pvArmN = 0;
 function armAnim(on) {
   const a = S.v10 && document.querySelector('#base .hero .tarm'); if (!a || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const R = 'rotate(22deg)', Z = 'rotate(0deg)', up = 'drop-shadow(0 9px 6px rgba(0,0,0,.45))', dn = 'drop-shadow(0 3px 2px rgba(0,0,0,.55))';
   const k = on ? [{transform:Z, filter:dn}, {transform:Z + ' scale(1.06)', filter:up, offset:.16}, {transform:R + ' scale(1.06)', filter:up, offset:.8}, {transform:R, filter:dn}]
     : [{transform:R, filter:dn}, {transform:R + ' scale(1.06)', filter:up, offset:.16}, {transform:Z + ' scale(1.06)', filter:up, offset:.84}, {transform:Z, filter:dn}];
-  a.getAnimations().forEach(x => x.cancel()); a.animate(k, {duration:ARM_MS, easing:'ease-in-out'});
+  a.getAnimations().forEach(x => x.cancel()); return a.animate(k, {duration:ARM_MS, easing:'cubic-bezier(.4,0,.3,1)'}); // khởi động êm, hạ kim chậm dần – nhanh mà không giật
 }
 function startPreview(id) {
   const sw = !!S.pv;
   stopPreview('switch', true);
   const arm = S.v10 && !sw && S.tab === 'home' && !stack.length && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   S.pv = id;
-  if (arm) { try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) {} pvArmT = setTimeout(() => { if (S.pv === id) pvSound(id); }, ARM_LAND); } // mở âm thanh ngay trong cú chạm (iOS), phát khi kim chạm đĩa
+  if (arm) { try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) {} } // mở âm thanh ngay trong cú chạm (iOS), phát khi kim chạm đĩa (hẹn giờ ở dưới, tính từ lúc kim thực sự bắt đầu chạy)
   else pvSound(id);
   if (S.v3) S.feat = id; // v3.0: đĩa lớn + nút Play đổi sang bài vừa nghe thử
   if (sw) pvAmp.hero = 0; // đổi bài: đĩa lớn hiện bài mới → sóng quanh đĩa tăng lại từ 0
   kickAmp();
   pvTimer = setTimeout(() => stopPreview('auto_15s'), 15000);
-  Telemetry('preview_start', {song:id, screen:curId()}); paint(false); if (arm) armAnim(true);
+  Telemetry('preview_start', {song:id, screen:curId()}); paint(false);
+  if (arm) { const n = ++pvArmN, an = armAnim(true), go = () => { if (n === pvArmN && S.pv === id) pvArmT = setTimeout(() => { if (n === pvArmN && S.pv === id) pvSound(id); }, ARM_LAND); }; an && an.ready ? an.ready.then(go, go) : go(); } // 11/12/2026: đếm ARM_LAND từ khung hình đầu của kim → tiếng luôn khớp lúc kim chạm đĩa dù máy chậm
 }
 function stopPreview(reason, noPaint) {
   if (!S.pv) return;
-  Telemetry('preview_stop', {song:S.pv, reason}); S.pv = null; pvSilence(); clearTimeout(pvTimer); clearTimeout(pvArmT); kickAmp();
+  Telemetry('preview_stop', {song:S.pv, reason}); S.pv = null; pvSilence(); clearTimeout(pvTimer); clearTimeout(pvArmT); pvArmN++; kickAmp();
   if (!noPaint) { paint(false); armAnim(false); }
 }
 
@@ -5249,7 +5250,7 @@ function e10Def(on) {
   else if (S.e10Bak) { SONGS.forEach(x => { x.stars = Math.max(x.stars || 0, S.e10Bak[x.id] || 0); }); S.e10Bak = null; }
 }
 function setVer(v, via) {
-  if (!['5.0', '6.0', '7.0', '8.0', '9.0', '10.0'].includes(v)) v = '6.0'; // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
+  if (!['7.0', '8.0', '9.0', '10.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
   S.ver = ['2.0', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0'].includes(v) ? '2.0' : '1.0'; S.v3 = ['3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0'].includes(v); S.v4 = v === '4.0'; S.v5 = v === '5.0'; S.v6 = ['6.0', '7.0', '8.0', '9.0', '10.0'].includes(v); S.v7 = ['7.0', '8.0', '9.0', '10.0'].includes(v); S.v8 = ['8.0', '9.0', '10.0'].includes(v); S.v9 = v === '9.0' || v === '10.0'; S.v10 = v === '10.0'; /* v10.0 = v9.0 + S.v10 (song card: bỏ Leaderboard/Favorite, chữ sát trái, độ khó = ruy băng chéo góc trên-trái, thể loại xuống dòng sao/điểm) */ /* v9.0 = v8.0 + S.v9 (thẻ sau ngay dưới + mũi tên slide) */ // v8.0 = v7.0 + S.v8 (cặp thẻ Casual/Endless xếp chồng) // v7.0 = v6.0 + S.v7 (song card không đĩa) // v3.0/v4.0 kế thừa toàn bộ v2.3 (S.ver = '2.0'); v4.0 kế thừa v3.0
   { const tip = document.querySelector('#phone .e10tip'); if (tip) tip.remove(); }
   e10Def(S.v10); // v10.0: mặc định chưa bài nào ★★★ → không có Endless; rời v10 trả sao mẫu
@@ -5322,10 +5323,10 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
   pb.onclick = () => { st.panel = !st.panel; save(); apply(); };
   apply();
 })();
-let initVer = '6.0'; // v1.0 và v2.3 đã gỡ khỏi bộ chọn (07/12/2026): mở mặc định v6.0; link / lựa chọn cũ #v1, #v2 chuyển sang v6.0
+let initVer = '10.0'; // 11/12/2026: v5.0 / v6.0 đã gỡ, mặc định v10.0; link cũ #v1–#v6 chuyển sang v10.0 // v1.0 và v2.3 đã gỡ khỏi bộ chọn (07/12/2026): mở mặc định v6.0; link / lựa chọn cũ #v1, #v2 chuyển sang v6.0
 try { initVer = localStorage.getItem('tileshop-layout-ver') || initVer; } catch (_) {}
-if (!['5.0', '6.0', '7.0', '8.0', '9.0', '10.0'].includes(initVer)) initVer = '6.0';
-if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (location.hash === '#v6') initVer = '6.0'; else if (location.hash === '#v5') initVer = '5.0'; else if (location.hash === '#v4' || location.hash === '#v3') initVer = '6.0'; else if (location.hash === '#v2' || location.hash === '#v1') initVer = '6.0';
+if (!['7.0', '8.0', '9.0', '10.0'].includes(initVer)) initVer = '10.0';
+if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
 setVer(initVer);
 Telemetry('session_start', {proto:'tileshop-ui-sync', version:'2026-11-19', layout:UIV()});
 paint(false);
