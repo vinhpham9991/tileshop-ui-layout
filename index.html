@@ -2227,6 +2227,7 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .hero .tarm svg{display:block}
 /* v10.0 (11/12/2026): Leaderboard (tab BottomNav) – 2 tab chế độ ở đáy, 1 banner chia đôi chéo: Casual (tím, sao vàng) | Endless (cam, ∞); nửa đang chọn sáng + nổi, nửa kia tối */
 #phone.v10 #base[data-tab="lbt"] .lbme{bottom:62px;padding-bottom:6px}
+#phone.v10 #base[data-tab="lbt"] .lblogin{margin-top:10px} /* v10: bỏ HUD sao/vé/kim cương ở Leaderboard -> chừa khoảng dưới status bar */
 #phone.v10 .lbmode{position:sticky;bottom:0;z-index:3;display:flex;padding:6px 16px 10px;background:linear-gradient(rgba(36,8,53,0),var(--bg0) 26%)}
 #phone.v10 .lbmode button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0;border:0;color:#fff;font:inherit;font-size:15px;font-weight:900;letter-spacing:.3px;cursor:pointer;opacity:.5;filter:saturate(.45) brightness(.8);transition:opacity .2s,filter .2s,transform .12s;-webkit-tap-highlight-color:transparent}
 #phone.v10 .lbmode button svg{width:18px;height:18px;flex:none}
@@ -3025,7 +3026,7 @@ function topTab() {
    Khám phá không có TopBar (search là đầu trang); Cửa hàng chỉ 💎; Bộ sưu tập ⭐ + 💎 */
 function topTabV2() {
   const t = S.tab, home = t === 'home', av = home || t === 'ball';
-  const cur = t === 'discover' ? [] : t === 'shop' ? ['gem'] : S.v3 ? ['star', 'ticket', 'gem'] : ['star', 'gem']; // v3.0: thêm ô vé
+  const cur = t === 'discover' || (S.v10 && t === 'lbt') ? [] : t === 'shop' ? ['gem'] : S.v3 ? ['star', 'ticket', 'gem'] : ['star', 'gem']; // v3.0: thêm ô vé
   if (!av && !cur.length) return '';
   const pill = k => k === 'star' ? `<span class="pill">${ic('star')}${S.stars}</span>`
     : k === 'ticket' ? `<button class="pill tk" data-act="toast:Event tickets: ${S.tickets} tickets – used to enter events / challenges (simulated)" aria-label="Tickets: ${S.tickets}">${ic('ticket')}${S.tickets}</button>`
