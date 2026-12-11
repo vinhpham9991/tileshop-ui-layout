@@ -2226,6 +2226,13 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .hero .tarm.on{transform:rotate(22deg)}
 #phone.v10 #base .hero .tarm svg{display:block}
 /* v10.0 (11/12/2026): Leaderboard (tab BottomNav) – 2 tab chế độ ở đáy, 1 banner chia đôi chéo: Casual (tím, sao vàng) | Endless (cam, ∞); nửa đang chọn sáng + nổi, nửa kia tối */
+/* v10 (11/12/2026): 2 bảng lọc gọn hơn – hàng 38 → 31 pt, hẹp hơn, chấm màu / huy hiệu nhỏ lại */
+#phone.v10 .bfpop{width:166px;padding:4px;gap:1px;border-radius:12px} #phone.v10 .bfpop.one{width:146px}
+#phone.v10 .bfpop .bfo{grid-template-columns:16px minmax(0,1fr) auto 18px;gap:7px;height:31px;padding:0 8px;border-radius:8px;font-size:13px}
+#phone.v10 .bfpop .bfo.ball{margin-bottom:3px} #phone.v10 .bfpop .bfo.ball::after{bottom:-2px}
+#phone.v10 .bfpop .bsw{width:15px;height:15px} #phone.v10 .bfpop .bsi{width:16px;height:16px} #phone.v10 .bfpop .bsi svg{width:10px;height:10px}
+#phone.v10 .bfpop .bfx{width:18px;height:18px;border-radius:5px} #phone.v10 .bfpop .bfx svg{width:12px;height:12px} #phone.v10 .bfpop .bfo small{font-size:11px}
+#phone.v10 .bfpop.one .bfo{grid-template-columns:16px minmax(0,1fr) auto} #phone.v10 .bfpop.one .bfx{display:none} #phone.v10 .bfpop.one .bfo.on{background:rgba(255,216,74,.14);box-shadow:inset 0 0 0 1.5px rgba(255,216,74,.55)} /* v10 chọn 1: không ô tích, chạm là đổi; mục đang dùng tô viền vàng */
 #phone.v10 .bfb>.bsw,#phone.v10 .bfb>.bsi{width:17px;height:17px;flex:none;box-sizing:border-box} #phone.v10 .bfb>.bsw,#phone.v10 .bfb>.bsi{box-shadow:inset 0 0 0 1px var(--rb,transparent),0 0 0 1.5px rgba(255,255,255,.85),0 1px 3px rgba(0,0,0,.5)} #phone.v10 .bfb>.bsi svg{width:10px;height:10px} /* v10: icon nút lọc theo mục đang chọn */
 #phone.v10 #base[data-tab="lbt"] .lbme:has(+.lbmode){bottom:62px;padding-bottom:6px} /* biến thể gộp (không banner) giữ đáy mặc định */
 #phone.v10 #base[data-tab="lbt"] .lblogin{margin-top:10px} /* v10: bỏ HUD sao/vé/kim cương ở Leaderboard -> chừa khoảng dưới status bar */
@@ -2439,7 +2446,7 @@ const bfPop = k => {
   const f = bfS()[k], all = !Object.keys(f).length;
   const rows = k === 'rar' ? RARS.map(([id, n]) => [id, n, `<i class="bsw r-${id}"></i>`, BALLS.filter(b => b.rar === id).length])
     : UNLK.map(([id, n, i]) => [id, n, `<i class="bsi u-${id}">${ic(i)}</i>`, BALLS.filter(b => unlockIs(b, id)).length]);
-  return `<div class="bfpop" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Status'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => {
+  return `<div class="bfpop${bf1() ? ' one' : ''}" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Status'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => {
     const on = id === 'all' ? all : !!f[id];
     return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="${bf1() ? 'menuitemradio' : 'menuitemcheckbox'}" aria-checked="${on}" data-act="bf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`;
 };
