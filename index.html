@@ -2898,7 +2898,7 @@ setInterval(() => {
 // v5.0 = v4.0 nhưng nút đổi chế độ là công tắc gạt trái-phải (S.v3 bật, S.v4 tắt, S.v5 bật)
 // v6.0 = v5.0 nhưng công tắc theo Layout UI/demo switch button.png: nút Play lục giác của thẻ là núm, trượt qua lại trên rãnh
 const UIV = () => S.ver === '2.0' ? (S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : S.v6 ? 'v6.0' : S.v5 ? 'v5.0' : S.v4 ? 'v4.0' : S.v3 ? 'v3.0' : 'v2.3') : 'v1.0';
-const isLocked = s => s.lock === 'ad' && !S.unlocked[s.id] && !S.vip;
+const isLocked = s => (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const SBG = {s1:'#a8861f', s2:'#0e5a55', s3:'#2a98a8', s4:'#c8487a'};
 const WAVE = Array.from({length:46}, (_, i) => `<i style="--h:${88 + Math.round(((i * 37) % 72) * 20 / 71)}px;animation-delay:${(-i * .055).toFixed(3)}s"></i>`).join('');
@@ -3794,7 +3794,7 @@ function resultV2(s, nx, win) {
    3. [dự phòng prototype] bài kế trong danh sách Trang chủ.
    [GIẢ ĐỊNH-PROTO] "đã chơi" = có điểm / sao / % tiến độ; số QC cần để mở (ads) gán mẫu cho bài VIDEO. */
 const played = s => (s.best || 0) > 0 || (s.stars || 0) > 0 || (s.pct || 0) > 0;
-const isOpen = s => s.lock === 'ad' ? !isLocked(s) : s.lock === 'vip' ? !!S.vip : true;
+const isOpen = s => s.lock === 'vip' ? !!S.vip : !isLocked(s);
 // v6.0: [Next Song] ở Kết quả = random Free (chơi ngay) hoặc Ads (cần xem QC) mỗi lần ra Kết quả; chọn 1 lần / lượt (S.rs.v6nx) để vẽ lại không đổi bài
 function v6NextPick() {
   const R = S.rs; if (R && R.v6nx && songById(R.v6nx.song.id)) return R.v6nx;
@@ -5357,6 +5357,8 @@ function applyV3Songs(on) {
 /* v10.0 (11/12/2026): mặc định người chơi chưa có bài ★★★ → Home chỉ 2 tab (All Song / My Song). Vào v10: lưu sao mẫu (S.e10Bak), hạ bài ≥ 3★ xuống 2★
    (trừ bài đã đạt 3★ khi chơi ở v10, S.e10Won). Rời v10: trả sao mẫu (lấy max với sao vừa chơi) để v5–v9 giữ dữ liệu mẫu. */
 function e10Def(on) {
+  /* v10: lúc đầu All Song không bài nào mở sẵn; My Song có đúng 2 bài mở sẵn (đã chơi + mở khoá). Rời v10 trả danh sách mở khoá cũ */
+  if (on && !S.unlBak) { S.unlBak = S.unlocked; S.unlocked = {s1:1, s10:1}; } else if (!on && S.unlBak) { S.unlocked = S.unlBak; S.unlBak = null; }
   if (on) { if (S.e10Bak) return; S.e10Bak = Object.fromEntries(SONGS.map(x => [x.id, x.stars || 0])); const w = S.e10Won || {}; SONGS.forEach(x => { if ((x.stars || 0) >= 3 && !w[x.id]) x.stars = 2; }); S.v8Fresh = {}; if (S.homeTab === 'endless' && !SONGS.some(hasEndless)) S.homeTab = 'all'; }
   else if (S.e10Bak) { SONGS.forEach(x => { x.stars = Math.max(x.stars || 0, S.e10Bak[x.id] || 0); }); S.e10Bak = null; }
 }
