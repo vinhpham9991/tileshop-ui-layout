@@ -1308,6 +1308,71 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v7 .sc>.s7lk.glyph{left:16px;width:48px;height:48px;margin-top:-24px;color:rgba(236,224,255,.4)} /* 08/12/2026: khoá Sol to hơn – ô 48 pt cùng tâm x 40 (cột Leaderboard + Favorite), nét khoá cao ~38 pt */
 #phone.v7 .sc>.s7lk.glyph svg{width:44px;height:44px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 #phone.v7 .s7b:focus-visible{box-shadow:0 0 0 2px #fff,0 2px 5px rgba(0,0,0,.45)}
+/* ===== v10 (14/12/2026) DEMO: Game Settings "âm nhạc hơn" – bàn mixer DJ trong khung đĩa than =====
+   Ý tưởng: popup là một mặt đĩa than đen (rãnh đĩa mờ) · 3 kênh Music / Sound / Vibration = channel strip có đèn VU nhảy theo nhịp khi bật + nút nguồn tròn
+   · Control sensitivity & Audio offset = fader mixer có vạch chia + màn LCD · Auto calibrate = nút REC có vòng xung. Chỉ áp dụng ở v10 (khối .gs10). */
+.mcard:has(.gs10){background:radial-gradient(circle at 50% 120%,rgba(255,111,207,.32),transparent 55%),repeating-radial-gradient(circle at 50% 120%,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),linear-gradient(#2a0a42,#12041f);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 0 0 3px rgba(255,111,207,.25),0 18px 40px rgba(0,0,0,.6)}
+.mcard:has(.gs10) .mhead{padding-left:20px;padding-right:56px;justify-content:flex-start}
+.gs10-t{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:.06em}
+.gs10-vin{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,#16061f 15% 17%,#0b0212 18%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 2px rgba(255,255,255,.35),0 0 12px rgba(255,111,207,.7);animation:gs10spin 3.2s linear infinite;position:relative}
+.gs10-vin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent,rgba(255,255,255,.4) 10%,transparent 24%,transparent 55%,rgba(255,255,255,.25) 65%,transparent 78%)}
+@keyframes gs10spin{to{transform:rotate(360deg)}}
+.mcard.setpop:has(.gs10){height:640px}
+.gs10{display:flex;flex-direction:column;gap:9px;padding:0 2px 4px}
+.gs10-k{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#d9a8ff}
+.gs10-k svg{width:15px;height:15px;color:#ff79cf}
+.gs10-k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,168,255,.55),transparent)}
+/* 3 kênh */
+.gs10-chs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gs10-ch{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 8px;border-radius:16px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.35)}
+.gs10-ch.on{box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.7),0 0 16px rgba(255,111,207,.28),inset 0 -10px 18px rgba(0,0,0,.35)}
+.gs10-ci{display:grid;place-items:center;width:26px;height:26px;color:#c9a3ee}
+.gs10-ci svg{width:22px;height:22px}
+.gs10-ch.on .gs10-ci{color:#fff}
+.gs10-ch>b{font-size:12.5px;font-weight:800;letter-spacing:.03em}
+.gs10-vu{display:flex;flex-direction:column-reverse;gap:2px;width:26px;padding:4px;border-radius:7px;background:#0b0212;box-shadow:inset 0 1px 4px #000}
+.gs10-vu i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
+.gs10-ch.on .gs10-vu i{background:#3be07a}
+.gs10-ch.on .gs10-vu i:nth-child(n+4){background:#ffd23f}
+.gs10-ch.on .gs10-vu i:nth-child(n+6){background:#ff4d7d}
+.gs10-ch.on .gs10-vu i{animation:gs10vu .9s ease-in-out infinite;animation-delay:calc(var(--j) * -.13s)}
+.gs10-ch:nth-child(2).on .gs10-vu i{animation-duration:.7s}
+.gs10-ch:nth-child(3).on .gs10-vu i{animation-duration:1.15s}
+@keyframes gs10vu{0%,100%{opacity:1}45%{opacity:.18}}
+.gs10-pwr{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;padding:0;color:#9b86b8;background:radial-gradient(circle at 35% 28%,#5a3a80,#241038);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.28),0 0 0 3px #0b0212;transition:transform .12s}
+.gs10-pwr svg{width:22px;height:22px}
+.gs10-pwr:active{transform:scale(.92)}
+.gs10-ch.on .gs10-pwr{color:#fff;background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 3px #0b0212,0 0 14px rgba(255,111,207,.9)}
+.gs10-ch>em{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8d78a8}
+.gs10-ch.on>em{color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
+/* fader + LCD */
+.gs10-fd,.gs10-lat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:16px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.35)}
+.gs10-lcd{display:inline-grid;place-items:center;align-self:center;margin:0;min-width:64px;height:30px;padding:0 10px;border-radius:8px;background:#06120a;box-shadow:inset 0 1px 5px #000,0 0 0 2px #2a0f40;font:900 17px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85)}
+.gs10-fd>.grow{flex:1;min-width:0}.gs10-fd .gs10-fn{display:block;font-size:13.5px;font-weight:800}
+.gs10-fdw{position:relative;flex-basis:100%;height:32px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 1.5px,transparent 1.5px calc(10% - .15px)) 0 100%/100% 7px no-repeat}
+.gs10-fdw::before{content:"";position:absolute;left:0;right:0;top:9px;height:8px;border-radius:4px;background:#0b0212;box-shadow:inset 0 1px 4px #000}
+.gs10-fdw::after{content:"";position:absolute;left:0;top:9px;height:8px;width:var(--p,50%);border-radius:4px;background:linear-gradient(90deg,#d4249c,#ff79cf 60%,#ffd23f);box-shadow:0 0 10px rgba(255,111,207,.7)}
+.gs10 input[type=range]{position:relative;z-index:1;-webkit-appearance:none;appearance:none;display:block;width:100%;height:26px;margin:0;background:transparent}
+.gs10 input[type=range]::-webkit-slider-runnable-track{height:26px;background:transparent}
+.gs10 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:28px;margin-top:-1px;border-radius:5px;background:linear-gradient(90deg,#d8d0e6,#fff 45%,#bdb2d2);box-shadow:0 3px 6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.25);background-image:linear-gradient(90deg,transparent 46%,#ff4d7d 46% 54%,transparent 54%),linear-gradient(90deg,#d8d0e6,#fff 45%,#bdb2d2)}
+.gs10 input[type=range]::-moz-range-track{height:26px;background:transparent}
+.gs10 input[type=range]::-moz-range-thumb{width:20px;height:28px;border:0;border-radius:5px;background:linear-gradient(90deg,#d8d0e6,#fff 45%,#bdb2d2)}
+.gs10 .gs10-lcd{display:flex;align-items:center;justify-content:center;line-height:1;color:#3be07a;font-size:17px;opacity:1}
+.gs10-lat>.gs10-lcd{min-width:118px;font-size:15px;white-space:nowrap}
+.gs10-lat>.grow{flex:1}
+.gs10-kn{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;padding:0;font-size:22px;font-weight:900;line-height:1;color:#fff;background:radial-gradient(circle at 35% 28%,#5a3a80,#241038);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.3),0 0 0 3px #0b0212}
+.gs10-kn:active{transform:scale(.92)}
+/* nút REC Auto calibrate */
+.gs10 .btn.b-primary{position:relative;margin-top:2px;box-shadow:0 0 0 0 rgba(255,210,63,.55);animation:gs10rec 1.8s ease-out infinite}
+@keyframes gs10rec{0%{box-shadow:0 0 0 0 rgba(255,210,63,.55)}70%,100%{box-shadow:0 0 0 12px rgba(255,210,63,0)}}
+/* đầu mhead: 4 thanh EQ */
+.gs10-eq{display:inline-flex;align-items:flex-end;gap:2px;height:16px;margin-left:2px}
+.gs10-eq i{width:3px;border-radius:1px;background:#ff79cf;animation:gs10eq .8s ease-in-out infinite}
+.gs10-eq i:nth-child(1){height:60%;animation-delay:-.1s}.gs10-eq i:nth-child(2){height:100%;animation-delay:-.4s}.gs10-eq i:nth-child(3){height:45%;animation-delay:-.7s}.gs10-eq i:nth-child(4){height:80%;animation-delay:-.25s}
+@keyframes gs10eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.gs10-eq i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.gs10-vin,.gs10-ch.on .gs10-vu i,.gs10-eq i,.gs10 .btn.b-primary{animation:none!important}}
+
 /* ===== v10 (14/12/2026): đĩa nhạc mở khoá bài hát ở Kết quả bước 1 ===== */
 .unl{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(14,3,26,.95);overflow:hidden;animation:unlBg .3s ease-out both;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes unlBg{from{opacity:0}}
@@ -2224,10 +2289,10 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .tki.ph>.pkb{top:9px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background-size:cover;background-position:center}
 #phone.v10 #base .tki .tm:empty{display:none}
 /* 11/12/2026: icon event / gói bán ở 2 bên (rail + 2 icon cạnh thanh Event) thêm lớp bóng đổ thứ 2 rộng, lệch xuống dưới → icon nổi khỏi nền; lớp 1 sát viền giữ nét */
-#phone.v10 #base .hero .ri.art .hic,#phone.v10 #base .tki>img,#phone.v10 #base .tki.ph>.pko{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(0 8px 6px rgba(6,0,14,.8))}
+#phone.v10 #base .hero .ri.art .hic,#phone.v10 #base .tki>img,#phone.v10 #base .tki.ph>.pko{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5)) drop-shadow(0 3px 4px rgba(6,0,14,.7))} /* 14/12/2026: bóng bám sau icon (lệch y 8 → 3 pt), không còn bóng đổ xuống đế */
 /* + bóng nền hình elip dưới chân icon (lớp dưới cùng, vẽ trước ảnh) */
-#phone.v10 #base .hero .ri.art .ic::before,#phone.v10 #base .tki::before{content:"";position:absolute;left:50%;bottom:-7px;width:58px;height:14px;margin-left:-29px;border-radius:50%;background:radial-gradient(closest-side,rgba(4,0,10,.7),rgba(4,0,10,.35) 55%,rgba(4,0,10,0));pointer-events:none}
-#phone.v10 #base .tki::before{bottom:-1px;width:64px;margin-left:-32px}
+#phone.v10 #base .hero .ri.art .ic::before,#phone.v10 #base .tki::before{content:"";position:absolute;left:50%;bottom:-1px;width:46px;height:6px;margin-left:-23px;border-radius:50%;background:radial-gradient(closest-side,rgba(4,0,10,.5),rgba(4,0,10,.2) 55%,rgba(4,0,10,0));pointer-events:none}
+#phone.v10 #base .tki::before{bottom:0;width:50px;margin-left:-25px}
 /* v10.0: 11/12/2026 – mỗi bên còn 4 icon → bỏ ghi đè bước rail 66,25 pt, khoảng cách icon về như v9 (62,7 pt) */
 /* v10.0: nút Favorite tròn bên trái tên ca sĩ trên song card (chỉ bài Favorite được – không khoá QC) */
 #phone.v10 .sc.v2c>.s10f{position:absolute;z-index:3;left:13px;top:calc(50% - 9px);width:18px;height:18px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(22,4,40,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:#d8cce8;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,color .15s,box-shadow .15s} /* 10/12/2026: nút Favorite ra sát mép trái thẻ (x 10–28, ngang dòng ca sĩ), tên ca sĩ thẳng cột tên bài (x 32); nằm ngoài .stx vì .stx cắt tràn */
@@ -3159,6 +3224,23 @@ let calAC = null, calTimer = null;
 function devSelect(attr) {
   return `<select class="dsel" ${attr} aria-label="Audio device">${Object.entries(DEVS).map(([k, d]) => `<option value="${k}"${S.audioDev === k ? ' selected' : ''}>${d.n}</option>`).join('')}</select>`;
 }
+/* v10 DEMO (14/12/2026): Game Settings dạng bàn mixer – xem CSS .gs10 */
+function gs10Body() {
+  const PWR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const chs = [['music', 'Music', 'music'], ['speaker', 'Sound', 'sound'], ['vib', 'Vibration', 'vib']].map(([i, n, k]) => { const on = !!S.set[k];
+    return `<div class="gs10-ch${on ? ' on' : ''}"><span class="gs10-ci">${ic(i)}</span><b>${n}</b><span class="gs10-vu" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(j => `<i style="--j:${j}"></i>`).join('')}</span><button class="gs10-pwr" data-act="set:${k}" role="switch" aria-checked="${on}" aria-label="${n}">${PWR}</button><em>${on ? 'On' : 'Off'}</em></div>`; }).join('');
+  const sp = (S.set.sens - 10) / 90 * 100, v = S.offsets[S.audioDev] || 0, op = (v + 300) / 600 * 100;
+  return `<div class="gs10">
+    <div class="gs10-k">${ic('sliders')}Channels</div>
+    <div class="gs10-chs">${chs}</div>
+    <div class="gs10-k">${ic('target')}Control sensitivity</div>
+    <div class="lrow gs10-fd" style="--p:${sp}%"><span class="grow"><b class="gs10-fn">Touch response</b></span><small class="gs10-lcd">${S.set.sens}%</small><div class="gs10-fdw"><input type="range" min="10" max="100" value="${S.set.sens}" data-set="sens" aria-label="Sensitivity"></div></div>
+    <div class="gs10-k">${ic('clock')}Audio latency</div>
+    <div class="gs10-lat" style="--p:${op}%"><small class="gs10-lcd" id="offTxt">${offTxt(v)}</small><span class="grow"></span><button class="gs10-kn" data-act="offStep:-5" aria-label="Decrease 5 ms">−</button><button class="gs10-kn" data-act="offStep:5" aria-label="Increase 5 ms">+</button>
+      <div class="gs10-fdw"><input type="range" min="-300" max="300" step="5" value="${v}" data-off="1" aria-label="Audio offset (ms)"></div></div>
+    ${btn('primary', 'Auto calibrate', 'open:calib', {cls:'block sm', icon:'target'})}
+  </div>`;
+}
 function offsetBlock() {
   const v = S.offsets[S.audioDev];
   return `<div class="sec-h" style="padding:10px 0 6px">Audio latency</div>
@@ -3611,7 +3693,7 @@ const L = {
     <div class="goal"><span class="gi">${ic('gift')}</span><div class="grow"><b>Day 1 missions</b><small>${S.claimed.t1 ? 'Today\'s gift claimed' : '15 💎 gift waiting to be claimed'}</small></div>${S.claimed.t1 ? '<span class="stl ok">✓</span>' : btn('sec', 'See', 'open:missions', {cls:'sm'})}</div>` : ''}
     <div class="note">The [Buy VIP] and login (Facebook · Apple · Gmail) buttons sit right under the name; the ID only appears after logging in. Community links are in Settings.</div>`},
   settings:{type:'disc'},
-  gameSettings:{type:'modal', size:'set', title:'Game Settings', body:() => [
+  gameSettings:{type:'modal', size:'set', title:() => S.v10 ? `<span class="gs10-t"><i class="gs10-vin"></i><span>Game Settings</span><span class="gs10-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>` : 'Game Settings', body:() => S.v10 ? gs10Body() : [
       ['music','Music','music'],['speaker','Sound effects','sound'],['vib','Rung','vib']
     ].map(([i, n, k]) => `<div class="lrow"><span class="li">${ic(i)}</span><span class="grow"><b>${n}</b></span><span class="tstate${S.set[k] ? ' on' : ''}">${S.set[k] ? 'On' : 'Off'}</span><button class="tog${S.set[k] ? ' on' : ''}" data-act="set:${k}" role="switch" aria-checked="${S.set[k]}" aria-label="${n}"></button></div>`).join('') +
     `
@@ -5068,7 +5150,7 @@ document.addEventListener('click', e => {
   }
   if (ACT[a]) ACT[a](arg, el);
 });
-document.addEventListener('input', e => { if (e.target.dataset.off) { S.offsets[S.audioDev] = +e.target.value; const t = $('#offTxt'); if (t) t.textContent = offTxt(+e.target.value); return; } const k = e.target.dataset.set; if (!k) return; S.set[k] = +e.target.value; const sm = e.target.closest('.lrow').querySelector('small'); if (sm) sm.textContent = S.set[k] + '%'; });
+document.addEventListener('input', e => { if (e.target.type === 'range' && e.target.closest('.gs10')) e.target.closest('.gs10-fd,.gs10-lat').style.setProperty('--p', ((e.target.value - e.target.min) / (e.target.max - e.target.min) * 100) + '%'); if (e.target.dataset.off) { S.offsets[S.audioDev] = +e.target.value; const t = $('#offTxt'); if (t) t.textContent = offTxt(+e.target.value); return; } const k = e.target.dataset.set; if (!k) return; S.set[k] = +e.target.value; const sm = e.target.closest('.lrow').querySelector('small'); if (sm) sm.textContent = S.set[k] + '%'; });
 document.addEventListener('change', e => { if (e.target.dataset.dev) { setDevice(e.target.value, 'settings'); return; } if (e.target.dataset.off) { toast('Saved'); Telemetry('setting_change', {key:'audio_offset', device:S.audioDev, val:S.offsets[S.audioDev]}); return; } const k = e.target.dataset.set; if (!k) return; toast('Saved'); Telemetry('setting_change', {key:k, val:S.set[k]}); });
 function androidBack(fromFrame) {
   { const tip = $('#phone .e10tip'); if (tip && tip._close) { tip._close('android_back'); return; } } // v10: hướng dẫn tab Endless đang hiện → Back chỉ tắt hướng dẫn
