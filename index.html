@@ -676,6 +676,8 @@ body.notes-off #editNotes{display:none}
 .layer.enter.modal .mcard{animation:pop .2s ease-out}
 .layer.enter.offer{animation:fadeUp .25s ease-out}
 @keyframes slideIn{from{transform:translateX(40%);opacity:.3}}
+.layer.enter.full.pf-ltr{animation:slideInL .26s ease-out}
+@keyframes slideInL{from{transform:translateX(-40%);opacity:.3}}
 @keyframes pop{from{transform:translateY(-50%) scale(.9);opacity:0}}
 @keyframes fadeUp{from{transform:translateY(30px);opacity:0}}
 .layer.modal .backdrop,.layer.discmenu .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.8)}
@@ -1324,7 +1326,7 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .gs10-k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,168,255,.55),transparent)}
 /* 3 kênh */
 .gs10-chs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.gs10-ch{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 8px;border-radius:16px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.35)}
+.gs10-ch{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 8px;border-radius:16px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.35)}
 .gs10-ch.on{box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.7),0 0 16px rgba(255,111,207,.28),inset 0 -10px 18px rgba(0,0,0,.35)}
 .gs10-ci{display:grid;place-items:center;width:26px;height:26px;color:#c9a3ee}
 .gs10-ci svg{width:22px;height:22px}
@@ -1341,7 +1343,7 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 @keyframes gs10vu{0%,100%{opacity:1}45%{opacity:.18}}
 .gs10-pwr{display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;padding:0;color:#9b86b8;background:radial-gradient(circle at 35% 28%,#5a3a80,#241038);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.28),0 0 0 3px #0b0212;transition:transform .12s}
 .gs10-pwr svg{width:22px;height:22px}
-.gs10-pwr:active{transform:scale(.92)}
+.gs10-ch:active .gs10-pwr{transform:scale(.92)}.gs10-ch:active{transform:scale(.98)}
 .gs10-ch.on .gs10-pwr{color:#fff;background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 3px #0b0212,0 0 14px rgba(255,111,207,.9)}
 .gs10-ch>em{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8d78a8}
 .gs10-ch.on>em{color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
@@ -1372,6 +1374,366 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 @keyframes gs10eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
 .gs10-eq i{transform-origin:bottom}
 @media (prefers-reduced-motion:reduce){.gs10-vin,.gs10-ch.on .gs10-vu i,.gs10-eq i,.gs10 .btn.b-primary{animation:none!important}}
+
+/* ----- v10: transition mở popup từ đĩa menu – "thả kim đĩa" (đĩa nảy ra, vòng sóng nhạc, track rơi vào theo nhịp) ----- */
+.layer.enter.modal:has(.gs10) .mcard{animation:gs10in .66s cubic-bezier(.2,1.25,.35,1) both;transform-origin:50% 0}
+@keyframes gs10in{
+  0%{transform:translateY(-50%) translateY(-70px) scale(.5,.2) rotate(-5deg);opacity:0;filter:brightness(2.2) saturate(1.6)}
+  35%{transform:translateY(-50%) scale(1.05,.97) rotate(1.2deg);opacity:1;filter:brightness(1.5) saturate(1.3)}
+  55%{transform:translateY(-50%) scale(.985,1.015) rotate(-.5deg);filter:none}
+  75%{transform:translateY(-50%) scale(1.01) rotate(.2deg)}
+  100%{transform:translateY(-50%);opacity:1;filter:none}}
+/* vòng sóng âm lan từ giữa popup */
+.layer.enter.modal:has(.gs10) .backdrop::before,.layer.enter.modal:has(.gs10) .backdrop::after{content:"";position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;pointer-events:none;border:3px solid rgba(255,111,207,.9);box-shadow:0 0 24px rgba(255,111,207,.7),inset 0 0 24px rgba(255,111,207,.5);opacity:0;animation:gs10ring .9s cubic-bezier(.15,.7,.3,1) both}
+.layer.enter.modal:has(.gs10) .backdrop::after{border-color:rgba(255,210,63,.85);box-shadow:0 0 24px rgba(255,210,63,.6),inset 0 0 24px rgba(255,210,63,.4);animation-delay:.14s}
+@keyframes gs10ring{0%{transform:scale(.3);opacity:.95}100%{transform:scale(7.5);opacity:0;border-width:1px}}
+/* đĩa ở tiêu đề quay vọt rồi chậm dần về tốc độ thường */
+.layer.enter.modal:has(.gs10) .mhead .gs10-vin{animation:gs10spinin 1s cubic-bezier(.1,.7,.2,1) both,gs10spin 3.2s 1s linear infinite}
+@keyframes gs10spinin{0%{transform:rotate(-900deg) scale(.2)}55%{transform:rotate(30deg) scale(1.35)}100%{transform:rotate(0) scale(1)}}
+.layer.enter.modal:has(.gs10) .mhead .gs10-t>span:nth-child(2){animation:gs10tit .5s .12s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gs10tit{from{opacity:0;transform:translateX(-26px) skewX(-14deg);letter-spacing:.5em}to{opacity:1;transform:none}}
+/* EQ nhảy mạnh lúc mở */
+.layer.enter.modal:has(.gs10) .mhead .gs10-eq i{animation-duration:.28s;animation-iteration-count:4}
+/* nội dung rơi vào như từng track được "drop" theo nhịp (~0.07s/nhịp) */
+.layer.enter.modal:has(.gs10) .gs10>*,.layer.enter.modal:has(.gs10) .gs10-chs>*,.layer.enter.modal:has(.gs10) .gs10-pl>*,.layer.enter.modal:has(.gs10) .gs10-chips>*,.layer.enter.modal:has(.gs10) .gs10-rate>*{animation:gs10drop .46s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.2s + var(--i,0) * .07s)}
+@keyframes gs10drop{0%{opacity:0;transform:translateY(26px) scale(.82)}60%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:none}}
+.layer.enter.modal:has(.gs10) .gs10-pl>:nth-child(1),.gs10-chs>:nth-child(1),.gs10-chips>:nth-child(1),.gs10-rate>:nth-child(1){--i:1}
+.layer.enter.modal:has(.gs10) .gs10>:nth-child(1){--i:0}
+.layer.enter.modal:has(.gs10) .gs10>:nth-child(2){--i:3}
+.layer.enter.modal:has(.gs10) .gs10>:nth-child(3){--i:5}
+.layer.enter.modal:has(.gs10) .gs10>:nth-child(4){--i:7}
+.layer.enter.modal:has(.gs10) .gs10>:nth-child(5){--i:9}
+.layer.enter.modal:has(.gs10) .gs10>:nth-child(n+6){--i:11}
+.layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(2){--i:4}
+.layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(3){--i:5}
+.layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(4){--i:6}
+.layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(5){--i:7}
+.layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(6){--i:8}
+.layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(n+7){--i:9}
+.layer.enter.modal:has(.gs10) .gs10-pl>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-chs>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-chips>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-rate>:nth-child(1){--i:3}
+@media (prefers-reduced-motion:reduce){.layer.enter.modal:has(.gs10) :is(.mcard,.backdrop::before,.backdrop::after,.gs10-vin,.gs10>*,.gs10 *){animation:none!important}}
+
+/* ----- v10: animation riêng cho từng banner ở User Profile (scope .pf-ltr) ----- */
+/* 1) Banner người chơi: vệt sáng quét chéo + vòng sáng khung avatar nhịp thở */
+.pf-ltr .ph6-id.bnr::after{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 48%,rgba(255,111,207,.18) 52%,transparent 65%) no-repeat;background-size:260% 100%;background-position:130% 0;animation:pfshine 5.2s 1s ease-in-out infinite}
+@keyframes pfshine{0%{background-position:130% 0}38%,100%{background-position:-60% 0}}
+.pf-ltr .ph6-id.bnr .avw{animation:pfbreath 2.6s ease-in-out infinite}
+@keyframes pfbreath{0%,100%{filter:drop-shadow(0 0 0 rgba(255,111,207,0))}50%{filter:drop-shadow(0 0 10px rgba(255,111,207,.75))}}
+.pf-ltr.enter .ph6-id.bnr{animation:pfbnr .6s .12s cubic-bezier(.2,1.2,.35,1) both}
+@keyframes pfbnr{from{opacity:0;transform:translateX(-36px) scale(.96)}to{opacity:1;transform:none}}
+/* 2) Banner VIP: nút nhấp nhô nhẹ, vệt sáng vàng quét, vương miện lắc */
+.pf-ltr .hvip.pv6{position:relative;overflow:hidden;animation:pfvip 2.2s ease-in-out infinite}
+@keyframes pfvip{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.pf-ltr .hvip.pv6::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.65) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:pfvipsh 3.4s .6s ease-in-out infinite}
+@keyframes pfvipsh{0%{background-position:150% 0}45%,100%{background-position:-70% 0}}
+.pf-ltr .hvip.pv6 svg:first-child{transform-origin:50% 90%;animation:pfcrown 2.2s ease-in-out infinite}
+@keyframes pfcrown{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg) scale(1.15)}80%{transform:rotate(12deg) scale(1.15)}90%{transform:rotate(-5deg)}}
+/* 3) Banner Login: 3 nút nhún lần lượt như phím đàn */
+.pf-ltr .psoc .psc{animation:pfkey 2.4s ease-in-out infinite}
+.pf-ltr .psoc .psc:nth-of-type(2){animation-delay:.16s}.pf-ltr .psoc .psc:nth-of-type(3){animation-delay:.32s}
+@keyframes pfkey{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-6px) scale(1.1)}88%{transform:translateY(0) scale(.96)}}
+/* 4) 6 ô chỉ số: lật vào lần lượt, icon nảy theo sóng, ô Rank viền vàng nhấp nháy */
+.pf-ltr.enter .stat{animation:pfstat .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.3s + var(--n,0) * .07s)}
+@keyframes pfstat{from{opacity:0;transform:perspective(500px) rotateX(-70deg) translateY(16px)}to{opacity:1;transform:none}}
+.pf-ltr .stat:nth-child(1){--n:0}.pf-ltr .stat:nth-child(2){--n:1}.pf-ltr .stat:nth-child(3){--n:2}.pf-ltr .stat:nth-child(4){--n:3}.pf-ltr .stat:nth-child(5){--n:4}.pf-ltr .stat:nth-child(6){--n:5}
+.pf-ltr .stat .si{animation:pfico 3.6s ease-in-out infinite;animation-delay:calc(var(--n,0) * .22s)}
+@keyframes pfico{0%,78%,100%{transform:none}86%{transform:translateY(-5px) scale(1.14) rotate(-6deg)}94%{transform:translateY(0) scale(.97)}}
+.pf-ltr .stat.rk{animation:pfrk 2.4s ease-in-out infinite}
+@keyframes pfrk{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.55),0 0 0 rgba(255,207,63,0)}50%{box-shadow:inset 0 0 0 1.5px rgba(255,207,63,1),0 0 16px rgba(255,207,63,.55)}}
+/* 5) Showcase: từng hàng trượt vào, cúp lơ lửng */
+.pf-ltr.enter .showc .shr{animation:pfshr .5s cubic-bezier(.2,1.2,.4,1) both}
+.pf-ltr.enter .showc .shr:nth-child(1){animation-delay:.75s}.pf-ltr.enter .showc .shr:nth-child(2){animation-delay:.87s}.pf-ltr.enter .showc .shr:nth-child(3){animation-delay:.99s}
+@keyframes pfshr{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.pf-ltr .showc .shs>*:not(:empty) svg,.pf-ltr .showc .shs img{animation:pffloat 3s ease-in-out infinite}
+@keyframes pffloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.pf-ltr :is(.ph6-id.bnr,.ph6-id.bnr::after,.avw,.hvip.pv6,.hvip.pv6::after,.hvip svg,.psc,.stat,.stat .si,.showc .shr,.showc svg,.showc img){animation:none!important}}
+
+/* ----- v10: banner động trong Profile / Edit profile (mỗi banner một kiểu chuyển động) ----- */
+.bnfx{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;border-radius:inherit}
+.bnfx *{transform-box:fill-box;transform-origin:center}
+.row.epv{position:relative;isolation:isolate;overflow:hidden}
+/* n0 Night Stage – sóng thở lệch pha */
+.bnfx-waves path{animation:bnw 3.2s ease-in-out infinite}
+.bnfx-waves path:nth-of-type(2){animation-delay:-.45s}.bnfx-waves path:nth-of-type(3){animation-delay:-.9s}.bnfx-waves path:nth-of-type(4){animation-delay:-1.35s}.bnfx-waves path:nth-of-type(5){animation-delay:-1.8s}.bnfx-waves path:nth-of-type(6){animation-delay:-2.25s}.bnfx-waves path:nth-of-type(7){animation-delay:-2.7s}
+@keyframes bnw{0%,100%{transform:scaleY(.55) translateX(-5px)}50%{transform:scaleY(1.2) translateX(5px)}}
+/* n1 Equalizer – thanh nhảy theo nhịp */
+.bnfx-eq rect{transform-origin:50% 50%;animation:bneq .9s ease-in-out infinite}
+.bnfx-eq rect:nth-of-type(3n){animation-duration:.7s;animation-delay:-.2s}.bnfx-eq rect:nth-of-type(3n+1){animation-duration:1.1s;animation-delay:-.5s}.bnfx-eq rect:nth-of-type(5n){animation-duration:.6s;animation-delay:-.35s}
+@keyframes bneq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1.25)}}
+.bnfx .tw{animation:bntw 1.8s ease-in-out infinite}.bnfx .tw:nth-of-type(2n){animation-delay:-.9s}
+@keyframes bntw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+/* n2 Golden Hour – tia nắng xoay, mặt trời phập phồng */
+.bnfx-rays .rr{transform-origin:340px 60px;transform-box:view-box;animation:bnspin 28s linear infinite}
+.bnfx-rays .sun{animation:bnsun 3s ease-in-out infinite;transform-box:view-box;transform-origin:340px 60px}
+@keyframes bnspin{to{transform:rotate(360deg)}}
+@keyframes bnsun{0%,100%{transform:scale(.9)}50%{transform:scale(1.12)}}
+/* n3 Piano Pink – phím ấn xuống lần lượt */
+.bnfx-keys .wk{transform-origin:50% 0;animation:bnkey 2.6s ease-in-out infinite}
+.bnfx-keys .wk:nth-of-type(1){animation-delay:0s}.bnfx-keys .wk:nth-of-type(2){animation-delay:.2s}.bnfx-keys .wk:nth-of-type(3){animation-delay:.4s}.bnfx-keys .wk:nth-of-type(4){animation-delay:.6s}.bnfx-keys .wk:nth-of-type(5){animation-delay:.8s}.bnfx-keys .wk:nth-of-type(6){animation-delay:1s}.bnfx-keys .wk:nth-of-type(7){animation-delay:1.2s}.bnfx-keys .wk:nth-of-type(8){animation-delay:1.4s}.bnfx-keys .wk:nth-of-type(9){animation-delay:1.6s}.bnfx-keys .wk:nth-of-type(10){animation-delay:1.8s}.bnfx-keys .wk:nth-of-type(11){animation-delay:2s}.bnfx-keys .wk:nth-of-type(12){animation-delay:2.2s}
+@keyframes bnkey{0%,14%,100%{transform:translateY(0);opacity:.5}6%{transform:translateY(7px);opacity:1;filter:brightness(1.8)}}
+/* n4 Vinyl Sunset – đĩa quay, nốt nhạc bay */
+.bnfx-vinyl .vd{transform-origin:318px 60px;transform-box:view-box;animation:bnspin 5s linear infinite}
+.bnfx-vinyl .nt{animation:bnnote 3.4s ease-in-out infinite}.bnfx-vinyl .nt:last-of-type{animation-delay:-1.7s}
+@keyframes bnnote{0%{transform:translate(0,10px);opacity:0}30%{opacity:.9}100%{transform:translate(14px,-22px) rotate(12deg);opacity:0}}
+/* n5 Neon Hex – ô lục giác sáng nhấp nháy lệch pha */
+.bnfx-hex .hf0,.bnfx-hex .hf1,.bnfx-hex .hf2{animation:bnhex 2.4s ease-in-out infinite}.bnfx-hex .hf1{animation-delay:-.8s}.bnfx-hex .hf2{animation-delay:-1.6s}
+@keyframes bnhex{0%,100%{opacity:.1;transform:scale(.8)}50%{opacity:1;transform:scale(1.08);filter:brightness(1.6)}}
+/* n6 Party Pop – confetti rơi, xoay */
+.bnfx-confetti [class^=cf]{animation:bncf 3.2s linear infinite}
+.bnfx-confetti .cf1{animation-duration:2.6s;animation-delay:-.7s}.bnfx-confetti .cf2{animation-duration:3.8s;animation-delay:-1.5s}.bnfx-confetti .cf3{animation-duration:2.9s;animation-delay:-2.1s}.bnfx-confetti .cf4{animation-duration:3.4s;animation-delay:-.3s}
+@keyframes bncf{0%{transform:translateY(-14px) rotate(0)}100%{transform:translateY(26px) rotate(300deg)}}
+/* n7 Cosmic Beat – sao lấp lánh, hành tinh lắc, mặt trăng quay quanh */
+.bnfx-space [class^=s]{animation:bntw 2.2s ease-in-out infinite}.bnfx-space .s1{animation-delay:-.5s}.bnfx-space .s2{animation-delay:-1.1s}.bnfx-space .s3{animation-delay:-1.7s}
+.bnfx-space .pl{animation:bnpl 4s ease-in-out infinite}
+@keyframes bnpl{0%,100%{transform:translateY(-3px) rotate(-3deg)}50%{transform:translateY(3px) rotate(3deg)}}
+.bnfx-space .moon{animation:bnmoon 5s ease-in-out infinite}
+@keyframes bnmoon{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,12px) scale(1.3)}}
+/* g0–g7: banner màu trơn – dải màu chảy chậm + nhịp sáng */
+.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v11 .lbrow.bnr[data-bn^=g]{background-size:240% 100%!important;background-position:0 50%;animation:bnflow 6s ease-in-out infinite alternate}
+.bnt[data-bn=g1],.ph6-id.bnr[data-bn=g1],.row.epv[data-bn=g1]{animation-duration:7s}
+.bnt[data-bn=g2],.ph6-id.bnr[data-bn=g2],.row.epv[data-bn=g2]{animation-duration:5s}
+.bnt[data-bn=g3],.ph6-id.bnr[data-bn=g3],.row.epv[data-bn=g3]{animation-duration:8s}
+.bnt[data-bn=g4],.ph6-id.bnr[data-bn=g4],.row.epv[data-bn=g4]{animation-duration:4.5s}
+.bnt[data-bn=g5],.ph6-id.bnr[data-bn=g5],.row.epv[data-bn=g5]{animation:bnflow 2.4s ease-in-out infinite alternate,bnlava 1.6s ease-in-out infinite}
+.bnt[data-bn=g6],.ph6-id.bnr[data-bn=g6],.row.epv[data-bn=g6]{animation-duration:5.5s}
+.bnt[data-bn=g7],.ph6-id.bnr[data-bn=g7],.row.epv[data-bn=g7]{animation-duration:9s}
+@keyframes bnflow{from{background-position:0 50%}to{background-position:100% 50%}}
+@keyframes bnlava{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.25)}}
+#phone.v11 .lbrow.bnr{isolation:isolate}
+@media (prefers-reduced-motion:reduce){.bnfx *,#phone.v11 .lbrow.bnr[data-bn^=g],.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v11 .lbrow.bnr[data-bn^=g]{animation:none!important}}
+
+/* ===== v11.0 (14/12/2026): clone v10.0 – User Profile thiết kế lại theo ngôn ngữ "bàn mixer / đĩa than" như Game Settings ===== */
+/* Tab: nút transport hồng, đèn nhịp */
+#phone.v11 .ptabs{background:linear-gradient(#12041f,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.4),inset 0 3px 8px rgba(0,0,0,.55)}
+#phone.v11 .ptabs button.on{color:#fff;background:linear-gradient(#ff79cf,#c81f92);box-shadow:0 0 0 1.5px #0b0212,0 0 16px rgba(255,111,207,.7),inset 0 1.5px 0 rgba(255,255,255,.45);text-shadow:0 1px 2px rgba(80,0,60,.6)}
+#phone.v11 .ptabs button.on svg{animation:v11pulse 1.2s ease-in-out infinite}
+@keyframes v11pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+/* Banner = bìa đĩa; đĩa than quay lòi ra sau avatar */
+#phone.v11 .ph6-id.bnr{box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(255,111,207,.18)}
+#phone.v11 .ph6-id .avw .v11disc{position:absolute;left:13px;top:-13px;width:110px;height:110px;border-radius:50%;z-index:0;background:radial-gradient(circle,#ff79cf 0 9%,#16061f 10% 12%,transparent 13%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 16px rgba(255,111,207,.65),0 4px 14px rgba(0,0,0,.6);animation:gs10spin 4.2s linear infinite}
+#phone.v11 .ph6-id .avw .v11disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.18) 11%,transparent 15% 58%,rgba(255,255,255,.14) 62%,transparent 66%)}
+#phone.v11 .ph6-id .avb{z-index:1}
+#phone.v11 .ph6-id .aved{z-index:2}
+#phone.v11 .showc *{animation:none!important}
+#phone.v11 .v11np{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px 0 6px;margin-bottom:3px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40}
+#phone.v11 .v11np b{font:900 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.8)}
+#phone.v11 .v11np .gs10-eq{height:12px;margin:0}
+#phone.v11 .v11np .gs10-eq i{background:#3be07a;width:2.5px}
+#phone.v11 .ph6-id .nm{font-size:23px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+/* VIP + Login */
+#phone.v11 .ph6-vip .psoc{background:linear-gradient(#12041f,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.5),inset 0 2px 6px rgba(0,0,0,.6)}
+#phone.v11 .ph6-vip .psoc>span{font:900 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
+/* 6 ô chỉ số = kênh mixer: nhãn nhỏ, số LCD xanh, đèn VU */
+#phone.v11 .stats{gap:8px}
+#phone.v11 .stat{position:relative;padding:9px 6px 8px;border-radius:16px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.35)}
+#phone.v11 .stat small{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#b49ad2}
+#phone.v11 .stat .si{width:30px;height:30px;margin-bottom:3px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 0 10px color-mix(in srgb,var(--c) 40%,transparent)}
+#phone.v11 .stat b{display:block;margin:4px auto 5px;max-width:92%;padding:4px 4px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 15px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8);white-space:nowrap}
+#phone.v11 .stat.rk{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.8),0 0 16px rgba(255,210,63,.3),0 4px 10px rgba(0,0,0,.35)}
+#phone.v11 .stat.rk b{color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.85)}
+#phone.v11 .stat em{margin:-1px 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+#phone.v11 .vu6{display:flex;justify-content:center;gap:2.5px;height:8px}
+#phone.v11 .vu6 i{width:8px;border-radius:2px;background:rgba(255,255,255,.12)}
+#phone.v11 .vu6 i.on{background:#3be07a;animation:v11vu 1.1s ease-in-out infinite;animation-delay:calc(var(--k) * -.17s)}
+#phone.v11 .vu6 i.on:nth-child(n+4){background:#ffd23f}
+#phone.v11 .vu6 i.on:nth-child(n+6){background:#ff4d7d}
+@keyframes v11vu{0%,100%{opacity:1}50%{opacity:.35}}
+#phone.v11 .rknote{font-size:11px;color:#9b86b8}
+/* Showcase = kệ đĩa */
+#phone.v11 .pf-ltr .sec-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#d9b6ff}
+#phone.v11 .pf-ltr .sec-h::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,#16061f 15% 17%,#0b0212 18%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 0 10px rgba(255,111,207,.6);animation:gs10spin 3.2s linear infinite}
+#phone.v11 .pf-ltr .sec-h::after{content:"";flex:1;height:2px;margin-left:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,111,207,.7),transparent)}
+#phone.v11 .showc{background:linear-gradient(#26103d,#170626);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -12px 22px rgba(0,0,0,.35)}
+#phone.v11 .shr>small{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ff9de0}
+#phone.v11 .shi{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+#phone.v11 .shi:not(.emp){box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),0 0 12px rgba(255,111,207,.22)}
+#phone.v11 .shi.emp{background:radial-gradient(circle at 50% 46%,transparent 0 9%,#120620 10% 11%,transparent 12%),repeating-radial-gradient(circle at 50% 46%,#1a0a28 0 2px,#0d0316 2px 4px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);opacity:.85}
+/* vào màn: kênh mixer rơi vào theo nhịp, kệ đĩa trượt lên */
+#phone.v11 .pf-ltr.enter .stat{animation:gs10drop .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.35s + var(--n,0) * .08s)}
+#phone.v11 .pf-ltr.enter .ph6-id .avw .v11disc{animation:gs10spinin 1.1s .25s cubic-bezier(.1,.7,.2,1) both,gs10spin 4.2s 1.35s linear infinite}
+@media (prefers-reduced-motion:reduce){#phone.v11 :is(.v11disc,.sec-h::before,.vu6 i,.ptabs button.on svg,.v11np .gs10-eq i){animation:none!important}}
+
+/* ===== v11: Mission + Collection đồng bộ với Profile (mixer / LCD / đĩa than) ===== */
+/* tab con: dải LCD – tab đang chọn là màn LCD xanh */
+#phone.v11.v6 .ph6 :is(.msub,.ctabs){gap:8px;height:38px;padding:0 16px}
+#phone.v11.v6 :is(.msub,.ctabs) button{flex:1;height:32px;border-radius:10px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);font:900 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a58bc6}
+#phone.v11.v6 :is(.msub,.ctabs) .dot{top:-3px;right:6px}
+#phone.v11.v6 :is(.msub,.ctabs) button.on{background:#06120a;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 14px rgba(59,224,122,.35)}
+/* tiêu đề mục */
+#phone.v11 .mhd b{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#d9b6ff}
+#phone.v11 .mhd small{font:700 11.5px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#8fe9b0;letter-spacing:.03em}
+#phone.v11 .mcnt,#phone.v11 .mnew{padding:5px 9px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
+/* thẻ nhiệm vụ / thử thách / rương / check-in = kênh mixer */
+#phone.v11 .task,#phone.v11 .chl,#phone.v11 .dchest,#phone.v11 .sdg,#phone.v11 .cirow{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.3)}
+#phone.v11 .task b,#phone.v11 .chl b{font-size:14.5px}
+#phone.v11 .chl.ready,#phone.v11 .cirow.due,#phone.v11 .dchest.full,#phone.v11 .sdg.rdy{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.8),0 0 16px rgba(255,111,207,.3),0 4px 10px rgba(0,0,0,.3)}
+#phone.v11 .dchest,#phone.v11 .sdg{box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.55),inset 0 -10px 18px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.3)}
+#phone.v11 .chl.earned{opacity:1;box-shadow:inset 0 0 0 1.5px rgba(59,224,122,.5),inset 0 -10px 18px rgba(0,0,0,.28)}
+/* thanh tiến độ = fader */
+#phone.v11 .bar{height:10px;border-radius:5px;background:#0b0212;box-shadow:inset 0 1px 4px #000,0 0 0 1px rgba(255,255,255,.1)}
+#phone.v11 .bar i{border-radius:5px;background:linear-gradient(90deg,#d4249c,#ff79cf 55%,#ffd23f);box-shadow:0 0 8px rgba(255,111,207,.6)}
+/* số đếm / điểm thưởng = LCD */
+#phone.v11 .task small,#phone.v11 .chl em,#phone.v11 .sdg small:last-child{font:800 11.5px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#8fe9b0;letter-spacing:.04em}
+#phone.v11 .task .rw{padding:4px 8px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.7)}
+#phone.v11 .chl .chl-ok{color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.6)}
+/* 7 ngày: ô ngày = kênh nhỏ */
+#phone.v11 .sdc{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
+#phone.v11 .sdc span{background:radial-gradient(circle,#ff79cf 0 12%,#16061f 13% 15%,transparent 16%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.3);color:#fff;font-weight:900}
+#phone.v11 .sdc.on{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 2px #ff79cf,0 0 14px rgba(255,111,207,.5)}
+#phone.v11 .sdc.on span{animation:gs10spin 3.2s linear infinite}
+#phone.v11 .sdc.done span{background:#1b8a4c;box-shadow:0 0 10px rgba(59,224,122,.6)}
+#phone.v11 .sdc b{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+#phone.v11 .sdc.d7 span{background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00}
+/* Collection: bảng đếm LCD */
+#phone.v11 .colsum1{background:linear-gradient(#26103d,#170626);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.3)}
+#phone.v11 .colsum1 span{border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,transparent 15%),linear-gradient(#ffe066,#ffb21e);box-shadow:0 0 0 2px #0b0212,0 0 10px rgba(255,210,63,.5)}
+#phone.v11 .colsum1 b{display:block;padding:2px 7px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 15px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
+#phone.v11 .colsum1 small{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#b49ad2}
+/* thanh lọc */
+#phone.v11 .cseg{background:linear-gradient(#12041f,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.35),inset 0 2px 6px rgba(0,0,0,.6)}
+#phone.v11 .cseg button{font:900 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#phone.v11 .cseg button.on{background:#06120a;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 12px rgba(59,224,122,.3)}
+/* kệ cúp / huy hiệu = kệ đĩa */
+#phone.v11 .shelf{background:linear-gradient(#26103d,#170626);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -12px 22px rgba(0,0,0,.35)}
+#phone.v11 .shelf .hc i.plank{height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#ff79cf 0 6px,#a8157a 6px 8px);box-shadow:0 3px 8px rgba(255,111,207,.45)}
+#phone.v11 .hc span{letter-spacing:.02em}
+#phone.v11 .hc.locked .hart{opacity:.8}
+#phone.v11 .bdg .hc{border-radius:14px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+#phone.v11 .cbgrid .cb{box-shadow:0 3px 8px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){#phone.v11 .sdc.on span{animation:none}}
+
+/* ===== v11: BottomNav + thẻ menu Setting (đĩa menu) đồng bộ phong cách mixer ===== */
+/* BottomNav = bảng phím: nền tối có vạch chia fader, mỗi tab là 1 phím, tab đang chọn sáng hồng + đèn LED */
+#phone.v11 .nav{background:linear-gradient(#26083d,#12031d);box-shadow:0 -2px 0 rgba(255,111,207,.6),0 -10px 24px rgba(255,111,207,.2)}
+#phone.v11 .nav::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:3px;border-radius:2px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,111,207,.45) 0 2px,transparent 2px 9px);opacity:.7}
+#phone.v11 .nav>button:not(.navplay){margin:7px 4px 0;border-radius:15px;background:linear-gradient(#3a1560,#1f0836);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.3),0 3px 0 #0a0212;color:#b9a2d6;transition:transform .08s,box-shadow .08s}
+#phone.v11 .nav>button:not(.navplay):active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.3),0 1px 0 #0a0212}
+#phone.v11 .nav>button:not(.navplay).on{color:#fff;background:linear-gradient(#ff79cf,#c81f92);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 0 0 1.5px #0b0212,0 0 16px rgba(255,111,207,.75),0 3px 0 #0a0212}
+#phone.v11 .nav>button:not(.navplay).on svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.7));animation:v11pulse 1.2s ease-in-out infinite}
+#phone.v11 .nav>button:not(.navplay)::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:rgba(255,255,255,.14)}
+#phone.v11 .nav>button:not(.navplay).on::after{background:#fff;box-shadow:0 0 8px #fff,0 0 14px rgba(255,255,255,.7)}
+#phone.v11 .nav>button:not(.navplay) svg{margin-top:-4px}
+/* Thẻ menu Setting trên đĩa than = kênh mixer: nút nguồn hồng + LCD */
+#phone.v10 .layer.discmenu .ditem{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),inset 0 -8px 14px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.55),0 0 14px rgba(255,111,207,.22);overflow:hidden}
+#phone.v10 .layer.discmenu .ditem::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(circle at 12% 50%,rgba(255,255,255,.05) 0 1px,transparent 1px 5px)}
+#phone.v10 .layer.discmenu .ditem .li{position:relative;width:42px;height:42px;background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:0 0 0 2.5px #0b0212,0 0 12px rgba(255,111,207,.85),inset 0 1.5px 0 rgba(255,255,255,.5);color:#fff}
+#phone.v10 .layer.discmenu .ditem b{font-size:14.5px;font-weight:900;letter-spacing:.01em}
+#phone.v10 .layer.discmenu .ditem small{align-self:flex-start;max-width:100%;margin-top:3px;padding:2px 6px;border-radius:5px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
+#phone.v10 .layer.discmenu .ditem:active{filter:brightness(1.2);box-shadow:inset 0 0 0 1.5px #ff79cf,0 0 18px rgba(255,111,207,.55)}
+#phone.v11 .layer.discmenu .sdisc{filter:drop-shadow(0 0 18px rgba(255,111,207,.28))}
+@media (prefers-reduced-motion:reduce){#phone.v11 .nav>button.on svg{animation:none}}
+
+/* ===== v11: Leaderboard – bảng xếp hạng kiểu "chart" nhạc: LCD + phím + huy chương đĩa ===== */
+#phone.v11 .lblogin{background:linear-gradient(#12041f,#1d0833);color:#3be07a;font:900 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 8px rgba(59,224,122,.7);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),inset 0 2px 6px rgba(0,0,0,.6),0 0 14px rgba(255,111,207,.2)}
+#phone.v11 .lblg{box-shadow:0 0 0 2px #0b0212,0 0 10px rgba(255,111,207,.4)}
+/* kỳ: Daily / Weekly / All time = dải phím LCD */
+#phone.v11 .lbper{justify-content:stretch;gap:8px;margin:8px 16px 0;border-bottom:0}
+#phone.v11 .lbper button{flex:1;justify-content:center;height:36px;padding:0;border-radius:10px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);color:#a58bc6;font:900 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+#phone.v11 .lbper button.on{background:#06120a;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 14px rgba(59,224,122,.35)}
+#phone.v11 .lbper button.on::after{display:none}
+#phone.v11 .lbnote{margin:10px 16px 2px;padding:6px 10px;border-radius:8px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:800 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8fe9b0}
+/* hàng: số hạng = màn LCD, điểm = chip LCD */
+#phone.v11 .lbrow{box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.35),0 4px 10px rgba(0,0,0,.35)}
+#phone.v11 .lbn{width:42px;padding:5px 0;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 15px/1 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
+#phone.v11 .lbn.sm{font-size:12px}
+#phone.v11 .lbtx small{display:inline-block;max-width:100%;margin-top:3px;padding:2px 8px;border-radius:5px;background:rgba(6,18,10,.92);box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
+/* Top 3: huy chương đĩa sáng + viền vàng/bạc/đồng */
+#phone.v11 .lbmed{box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(0,0,0,.2),0 0 0 2.5px #0b0212,0 0 14px var(--mg,#ffcc32)}
+#phone.v11 .lbmed.m1{--mg:rgba(255,204,50,.95)}#phone.v11 .lbmed.m2{--mg:rgba(200,215,240,.85)}#phone.v11 .lbmed.m3{--mg:rgba(232,148,90,.85)}
+#phone.v11 .lbrow.lbr1{box-shadow:inset 0 0 0 2px #ffd23f,0 0 18px rgba(255,210,63,.45),0 4px 10px rgba(0,0,0,.35);animation:v11lb1 2.2s ease-in-out infinite}
+#phone.v11 .lbrow.lbr2{box-shadow:inset 0 0 0 2px #d8e0f0,0 0 14px rgba(200,215,240,.3),0 4px 10px rgba(0,0,0,.35)}
+#phone.v11 .lbrow.lbr3{box-shadow:inset 0 0 0 2px #e8945a,0 0 14px rgba(232,148,90,.3),0 4px 10px rgba(0,0,0,.35)}
+@keyframes v11lb1{0%,100%{box-shadow:inset 0 0 0 2px #ffd23f,0 0 10px rgba(255,210,63,.3),0 4px 10px rgba(0,0,0,.35)}50%{box-shadow:inset 0 0 0 2px #ffe680,0 0 22px rgba(255,210,63,.65),0 4px 10px rgba(0,0,0,.35)}}
+/* hàng của mình: viền hồng, thẻ "YOU" = LCD */
+#phone.v11 .lbrow.me{box-shadow:inset 0 0 0 2px #ff79cf,0 0 18px rgba(255,111,207,.55),0 4px 10px rgba(0,0,0,.4)}
+#phone.v11 .lbyou{background:#06120a;color:#3be07a;box-shadow:inset 0 1px 3px #000,0 0 0 1.5px #2a0f40;font:900 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 8px rgba(59,224,122,.8)}
+/* 2 phím chế độ Casual | Endless ở đáy: thêm viền sáng */
+#phone.v11 .lbmode button.on{filter:drop-shadow(0 0 8px rgba(255,111,207,.7))}
+@media (prefers-reduced-motion:reduce){#phone.v11 .lbrow.lbr1{animation:none}}
+
+/* ===== v11: HUD (thanh trên cùng) kiểu bàn mixer: tiền tệ = màn LCD, nút = phím hồng ===== */
+#phone.v11 .topbar .pill{height:36px;border-radius:11px;background:linear-gradient(#0a1a10,#06120a);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 10px rgba(59,224,122,.18);font:900 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
+#phone.v11 .topbar .pill svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.25))}
+#phone.v11 .topbar .pill .plus{border-radius:8px;background:linear-gradient(#ff79cf,#c81f92);color:#fff;text-shadow:0 1px 2px rgba(80,0,60,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 0 10px rgba(255,111,207,.7)}
+#phone.v11 button.pill:active{transform:scale(.96)}
+/* avatar = phím có viền hồng phát sáng */
+#phone.v11 .topbar .ib.av{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px #0b0212,0 0 14px rgba(255,111,207,.7),0 4px 10px rgba(0,0,0,.4)}
+/* menu burger = nút nguồn hồng; nút Back = phím tối viền hồng */
+#phone.v11 .topbar .ib.sq{background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 2.5px #0b0212,0 0 16px rgba(255,111,207,.75),0 4px 10px rgba(0,0,0,.4);color:#fff}
+#phone.v11 .topbar .ib:not(.av):not(.sq){background:linear-gradient(#3a1560,#1f0836);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 3px 0 #0a0212,0 0 10px rgba(255,111,207,.2)}
+#phone.v11 .topbar .ib:not(.av):not(.sq):active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 1px 0 #0a0212}
+/* tiêu đề màn con */
+#phone.v11 .topbar .tb-title{font-weight:900;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,111,207,.8),0 2px 4px rgba(0,0,0,.5)}
+
+/* ===== v11: IAP Shop + Ball Shop đồng bộ mixer ===== */
+#phone.v11 #base[data-tab="shop"] .sec-h{align-items:center;justify-content:flex-start;gap:8px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#d9b6ff}
+#phone.v11 #base[data-tab="shop"] .sec-h::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,#16061f 15% 17%,#0b0212 18%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 0 10px rgba(255,111,207,.6);animation:gs10spin 3.2s linear infinite}
+#phone.v11 #base[data-tab="shop"] .sec-h:not(:has(small))::after{content:"";flex:1;height:2px;margin-left:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,111,207,.7),transparent)}
+#phone.v11 #base[data-tab="shop"] .sec-h small{margin-left:auto;padding:3px 8px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1.5px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:none;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
+/* thẻ gói = kênh mixer */
+#phone.v11 #base[data-tab="shop"] :is(.offer,.pack,.card){background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.3)}
+#phone.v11 #base[data-tab="shop"] .offer:first-of-type{box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.7),0 0 16px rgba(255,210,63,.25),0 4px 10px rgba(0,0,0,.3)}
+#phone.v11 #base[data-tab="shop"] .offer h3{font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+#phone.v11 #base[data-tab="shop"] .offer .ent{padding:3px 8px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
+#phone.v11 #base[data-tab="shop"] .offer .ben li::marker{color:#ff79cf}
+#phone.v11 #base[data-tab="shop"] .pack b{display:block;margin:2px auto 0;padding:3px 10px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 14.5px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
+#phone.v11 #base[data-tab="shop"] .pack .bon{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ff9de0}
+#phone.v11 #base[data-tab="shop"] .pack .gemart{filter:drop-shadow(0 0 8px rgba(80,190,255,.6))}
+/* nút mua = phím nổi có đáy */
+#phone.v11 #base[data-tab="shop"] .btn.b-iap{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 3px 0 #0a3d22,0 0 12px rgba(59,224,122,.35)}
+#phone.v11 #base[data-tab="shop"] .btn.b-iap:active{transform:translateY(2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 0 #0a3d22}
+/* Ball Shop: nút lọc = phím LCD, tên bóng, chip độ hiếm, nút hành động */
+#phone.v11 #base[data-tab="ball"] .bfb{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 3px 0 #0a0212;font-weight:900;letter-spacing:.04em}
+#phone.v11 #base[data-tab="ball"] .bfb:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 1px 0 #0a0212}
+#phone.v11 #base[data-tab="ball"] .bnrow .nm{font-size:20px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,111,207,.8),0 2px 4px rgba(0,0,0,.5)}
+#phone.v11 #base[data-tab="ball"] .bprev .st{font:800 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#8fe9b0}
+#phone.v11 #base[data-tab="ball"] .rchip{font:900 10.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;box-shadow:0 0 10px currentColor}
+#phone.v11 #base[data-tab="ball"] .bgrid .bt{box-shadow:0 3px 8px rgba(0,0,0,.4)}
+#phone.v11 #base[data-tab="ball"] .bgrid .bt.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff79cf,0 0 18px rgba(255,111,207,.8)}
+#phone.v11 #base[data-tab="ball"] .actionbar .btn{border-radius:16px;background:linear-gradient(#3a1560,#1f0836);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),0 3px 0 #0a0212,0 0 14px rgba(255,111,207,.25);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+#phone.v11 #base[data-tab="ball"] .actionbar .btn.b-primary,#phone.v11 #base[data-tab="ball"] .actionbar .btn.b-iap{background:linear-gradient(#ff79cf,#c81f92);color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 3px 0 #6a0b48,0 0 16px rgba(255,111,207,.6)}
+@media (prefers-reduced-motion:reduce){#phone.v11 #base[data-tab="shop"] .sec-h::before{animation:none}}
+
+/* ----- v10 DEMO: Language / Community / Rate cùng phong cách mixer ----- */
+.mcard.setpop:has(.gs10) .mbin{margin:0;padding-top:6px}
+.gs10-ticker{margin-bottom:10px}
+.gs10-trk .btn{flex:none}
+.gs10-rate+.gs10-ticker{margin:6px 0 4px}
+.gs10 .btn.block{margin-top:14px}
+.gs10-ticker{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:9px;overflow:hidden;background:#06120a;box-shadow:inset 0 1px 5px #000,0 0 0 2px #2a0f40;font:900 12.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);white-space:nowrap}
+.gs10-ticker>span{display:inline-block;animation:gs10tk 14s linear infinite;padding-left:100%}
+.gs10-ticker.st>span{animation:none;padding-left:0}
+@keyframes gs10tk{to{transform:translateX(-100%)}}
+.gs10-ticker b{color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.8)}
+.gs10-pl{display:flex;flex-direction:column;gap:6px}
+.gs10-tr{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:14px;color:#efe4ff;text-align:left;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.gs10-tr:active{transform:scale(.985)}
+.gs10-tr .n{flex:none;width:26px;font:900 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#8d78a8}
+.gs10-tr .nm{flex:1;font-size:15px;font-weight:800}
+.gs10-tr .st{flex:none;display:grid;place-items:center;width:26px;height:26px}
+.gs10-tr .st .gs10-vin{width:24px;height:24px;animation-play-state:paused;opacity:.55}
+.gs10-tr.on{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.75),0 0 14px rgba(255,111,207,.3)}
+.gs10-tr.on .n{color:#ff79cf}
+.gs10-tr.on .st .gs10-vin{animation-play-state:running;opacity:1}
+.gs10-tr.on .gs10-eq{margin:0}
+.gs10-tr .gs10-eq{margin-right:4px}
+.gs10-ci2{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;background:radial-gradient(circle,#16061f 0 18%,transparent 19%),conic-gradient(from 30deg,#d4249c,#7a2bd6,#2a9df4,#d4249c);box-shadow:0 0 0 2px #0b0212,0 2px 6px rgba(0,0,0,.5)}
+.gs10-ci2 svg{width:18px;height:18px}
+.gs10-trk{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.gs10-trk.done{box-shadow:inset 0 0 0 1.5px rgba(59,224,122,.55)}
+.gs10-trk .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gs10-trk .tx b{font-size:14.5px;font-weight:800}.gs10-trk .tx small{font-size:12px;color:#b9a2d6}
+/* Rate */
+.gs10-rate{display:flex;justify-content:center;gap:8px;padding:6px 0 2px}
+.gs10-rate button{position:relative;flex:none;width:52px;height:52px;border:0;border-radius:50%;padding:0;background:repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 2px rgba(255,255,255,.18),0 3px 6px rgba(0,0,0,.55);opacity:.55;transition:transform .12s,opacity .15s}
+.gs10-rate button::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#3b2a52;box-shadow:inset 0 0 0 2px #0b0212}
+.gs10-rate button.on{opacity:1;box-shadow:0 0 0 2px #ffd23f,0 0 16px rgba(255,210,63,.75),0 3px 6px rgba(0,0,0,.55);animation:gs10spin 3.2s linear infinite}
+.gs10-rate button.on::before{background:#ffd23f;box-shadow:inset 0 0 0 2px #7a4a00}
+.gs10-rate button:active{transform:scale(.92)}
+.gs10-chips{display:flex;flex-wrap:wrap;gap:8px}
+.gs10-chip{height:34px;padding:0 14px;border:0;border-radius:17px;font-size:13px;font-weight:800;color:#d9c4f2;background:#26103d;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.gs10-chip.on{color:#fff;background:linear-gradient(#d4249c,#a8157a);box-shadow:0 0 12px rgba(255,111,207,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+@media (prefers-reduced-motion:reduce){.gs10-ticker>span,.gs10-rate button.on{animation:none!important;padding-left:0}}
 
 /* ===== v10 (14/12/2026): đĩa nhạc mở khoá bài hát ở Kết quả bước 1 ===== */
 .unl{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(14,3,26,.95);overflow:hidden;animation:unlBg .3s ease-out both;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2398,7 +2760,7 @@ body.mobable #fullBtn{display:inline-flex}
 
   <aside class="panel" id="panel">
     <div class="phd"><h1>Layout UI sync</h1><button class="clp" id="panelTgl" aria-expanded="true" aria-controls="panel"><i>▾</i><span>Hide editor</span></button></div>
-    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button></div>
+    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · Mixer-style User Profile</button></div>
     <div class="vtabs" id="ptabs" role="tablist">
       <button data-p="screens" class="on">Screens</button>
       <button data-p="rules">UI rules</button>
@@ -2589,7 +2951,7 @@ const S = {
   ball:'b1', preview:'b1', owned:{b1:1}, adProg:{}, unlocked:{s6:1,s7:1,s8:1}, eventAds:0,
   firstSongDone:true, lastFail:false, rewardReady:true, claimed:{}, sysMsg:false,
   snooze:{}, seenEvent:false, clock:0, current:'s1', revived:false, runStars:0, endless:false, resVer:'2step', rs:null, login:null, le:{e1:2, e2:2, e3:14}, leProg:true, leCount:3, casualSel:{}, crowns:{s1:1, s7:2, s8:3, s9:1, s10:2}, ebest:{s1:1847, s7:3260, s8:5120, s9:980, s10:2415},
-  ver:'1.0', tokEv:true, favPos:'inline', lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
+  ver:'1.0', tokEv:true, favPos:'inline', lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
 };
 
 /* ================= telemetry ================= */
@@ -2634,10 +2996,11 @@ const LOGINS = [
   ['apple', 'Apple', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 12.7c0-2.2 1.8-3.2 1.9-3.3-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.7-.4 6.6 1.1 8.8.7 1.1 1.6 2.2 2.7 2.2s1.5-.7 2.8-.7 1.7.7 2.9.7 1.9-1.1 2.6-2.2c.8-1.2 1.2-2.4 1.2-2.5 0 0-2.2-.9-2.2-3.5zM14.5 6.1c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" fill="currentColor"/></svg>'],
   ['google', 'Gmail', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285f4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.9 8.1 22 12 22z" fill="#34a853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1C2.4 8.8 2 10.4 2 12s.4 3.2 1.1 4.6z" fill="#fbbc05"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 3.1 14.7 2 12 2 8.1 2 4.7 4.1 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#ea4335"/></svg>']
 ];
+const vu6 = (n, k) => `<span class="vu6" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(j => `<i${j < n ? ' class="on"' : ''} style="height:${40 + j * 12}%;--k:${(j + k) % 6}"></i>`).join('')}</span>`;
 const crownN = () => Object.values(S.crowns || {}).reduce((a, n) => a + n, 0); // tổng vương miện Endless (♛) của mọi bài
 function profStats(noNote) { const t = scoreTotals(), r = rankOf(t.total), top = r.top < 1 ? r.top.toFixed(2).replace('.', ',') : Math.ceil(r.top);
       return `<div class="stats">${[['Total score', fmt(t.total), '', '', 'sum', '#39dce5'], ['Rank', t.n ? '#' + fmt(r.rank) : '—', t.n ? `Top ${top}%` : 'No score yet', 'rk', 'trophy', '#ffcc32'], ['Best score', fmt(t.high), '', '', 'flame', '#ff8a3d'], ...(S.v6 ? [['Songs played', `${fmt(t.n)}/2.114`, '', '', 'music', '#e64cf5'], ['Stars', S.stars, '', '', 'star', '#ffd23f'], ['Crowns', crownN(), '', '', 'crown', '#ffb21e']] /* v6.0+: bỏ ô Joined (chuyển lên dưới ID), thêm Crowns cạnh Stars */
-        : [['Joined', '18/11/2026', '', '', 'calendar', '#b48cff'], ['Songs played', `${fmt(t.n)}/2.114`, '', '', 'music', '#e64cf5'], ['Stars', S.stars, '', '', 'star', '#ffd23f']])].map(([a, b, e, c, i, col]) => `<div class="stat${c ? ' ' + c : ''}"><span class="si" style="--c:${col}">${ic(i)}</span><small>${a}</small><b>${b}</b>${e ? `<em>${e}</em>` : ''}</div>`).join('')}</div>${noNote ? '' : `
+        : [['Joined', '18/11/2026', '', '', 'calendar', '#b48cff'], ['Songs played', `${fmt(t.n)}/2.114`, '', '', 'music', '#e64cf5'], ['Stars', S.stars, '', '', 'star', '#ffd23f']])].map(([a, b, e, c, i, col], ix) => `<div class="stat${c ? ' ' + c : ''}" style="--n:${ix}"><span class="si" style="--c:${col}">${ic(i)}</span><small>${a}</small><b>${b}</b>${e ? `<em>${e}</em>` : ''}</div>`).join('')}</div>${noNote ? '' : `
       <div class="rknote">Ranked by total score: each played song counts once with its best score; replays only count when the score is higher.</div>`}`; }
 /* ===== v6.0+: User Profile 3 tab – Profile / Mission (Daily · 7-Day · Challenge) / Collection (trophy · badge) =====
    [GIẢ ĐỊNH-PROTO] danh sách thử thách, tiến độ và phần thưởng là dữ liệu mẫu. */
@@ -2799,30 +3162,35 @@ const BN_PAT = {
       s += `<path d='${d}' fill='none' stroke='${C[k]}' stroke-width='${k % 3 ? 2 : 3.4}' stroke-linecap='round' opacity='${(.5 + .07 * k).toFixed(2)}'/>`; } return s; },
   eq:() => { let s = `<defs><linearGradient id='g' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#3ad2ff'/><stop offset='.6' stop-color='#a46bff'/><stop offset='1' stop-color='#ff4fc8'/></linearGradient></defs>`;
     for (let i = 0; i < 17; i++) { const x = 140 + i * 13, t = i / 16, h = (14 + 84 * t) * (.5 + .5 * Math.abs(Math.sin(i * 1.7 + .4))); s += `<rect x='${x}' y='${(60 - h / 2).toFixed(1)}' width='8' height='${h.toFixed(1)}' rx='4' fill='url(#g)' opacity='${(.35 + .65 * t).toFixed(2)}'/>`; }
-    return s + `<circle cx='330' cy='22' r='3' fill='#fff' opacity='.8'/><circle cx='300' cy='100' r='2' fill='#fff' opacity='.6'/>`; },
+    return s + `<circle class='tw' cx='330' cy='22' r='3' fill='#fff' opacity='.8'/><circle class='tw' cx='300' cy='100' r='2' fill='#fff' opacity='.6'/>`; },
   rays:() => { let s = `<defs><radialGradient id='g' cx='340' cy='60' r='150' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#fff3b0'/><stop offset='.35' stop-color='#ffd84a' stop-opacity='.7'/><stop offset='1' stop-color='#ffd84a' stop-opacity='0'/></radialGradient></defs>`;
-    for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9, b = a + Math.PI / 22, R = 360; s += `<path d='M340 60L${(340 + R * Math.cos(a)).toFixed(1)} ${(60 + R * Math.sin(a)).toFixed(1)}L${(340 + R * Math.cos(b)).toFixed(1)} ${(60 + R * Math.sin(b)).toFixed(1)}Z' fill='#ffe27a' opacity='${i % 2 ? .18 : .34}'/>`; }
-    return s + `<circle cx='340' cy='60' r='150' fill='url(#g)'/><circle cx='340' cy='60' r='26' fill='#fff6c8'/>` + [[250, 24], [280, 96], [214, 70], [300, 14]].map(([x, y], i) => `<path d='M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 7} ${y}L${x + 2} ${y + 2}L${x} ${y + 7}L${x - 2} ${y + 2}L${x - 7} ${y}L${x - 2} ${y - 2}Z' fill='#fff' opacity='${.9 - i * .15}'/>`).join(''); },
+    s += `<g class='rr'>`; for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9, b = a + Math.PI / 22, R = 360; s += `<path d='M340 60L${(340 + R * Math.cos(a)).toFixed(1)} ${(60 + R * Math.sin(a)).toFixed(1)}L${(340 + R * Math.cos(b)).toFixed(1)} ${(60 + R * Math.sin(b)).toFixed(1)}Z' fill='#ffe27a' opacity='${i % 2 ? .18 : .34}'/>`; }
+    return s + `</g><circle class='sun' cx='340' cy='60' r='150' fill='url(#g)'/><circle class='sun' cx='340' cy='60' r='26' fill='#fff6c8'/>` + [[250, 24], [280, 96], [214, 70], [300, 14]].map(([x, y], i) => `<path class='tw' d='M${x} ${y - 7}L${x + 2} ${y - 2}L${x + 7} ${y}L${x + 2} ${y + 2}L${x} ${y + 7}L${x - 2} ${y + 2}L${x - 7} ${y}L${x - 2} ${y - 2}Z' fill='#fff' opacity='${.9 - i * .15}'/>`).join(''); },
   keys:() => { let s = `<g transform='rotate(-20 300 60)'>`; const B = [1, 1, 0, 1, 1, 1, 0];
-    for (let i = 0; i < 12; i++) { const x = 170 + i * 22; s += `<rect x='${x}' y='-60' width='20' height='240' rx='3' fill='#fff' opacity='${(.25 + .06 * i).toFixed(2)}'/>`; }
-    for (let i = 0; i < 11; i++) if (B[i % 7]) s += `<rect x='${170 + i * 22 + 14}' y='-60' width='13' height='150' rx='2' fill='#2a0628' opacity='.9'/>`;
+    for (let i = 0; i < 12; i++) { const x = 170 + i * 22; s += `<rect class='wk' x='${x}' y='-60' width='20' height='240' rx='3' fill='#fff' opacity='${(.25 + .06 * i).toFixed(2)}'/>`; }
+    for (let i = 0; i < 11; i++) if (B[i % 7]) s += `<rect class='bk' x='${170 + i * 22 + 14}' y='-60' width='13' height='150' rx='2' fill='#2a0628' opacity='.9'/>`;
     return s + `</g><circle cx='196' cy='26' r='4' fill='#fff' opacity='.7'/>`; },
-  vinyl:() => { let s = `<circle cx='318' cy='60' r='96' fill='#120812'/>`;
+  vinyl:() => { let s = `<g class='vd'><circle cx='318' cy='60' r='96' fill='#120812'/>`;
     for (let r = 30; r <= 92; r += 5) s += `<circle cx='318' cy='60' r='${r}' fill='none' stroke='#3a2430' stroke-width='1.4'/>`;
-    return s + `<path d='M318 -36A96 96 0 0 1 404 18' fill='none' stroke='#fff' stroke-width='5' opacity='.25' stroke-linecap='round'/><circle cx='318' cy='60' r='26' fill='#ff7a3c'/><circle cx='318' cy='60' r='26' fill='none' stroke='#ffd0a0' stroke-width='2'/><circle cx='318' cy='60' r='4' fill='#120812'/>`
-      + `<text x='190' y='46' font-size='30' fill='#ffd0a0' opacity='.75' font-family='Arial'>♪</text><text x='210' y='96' font-size='22' fill='#fff' opacity='.5' font-family='Arial'>♫</text>`; },
+    return s + `<path d='M318 -36A96 96 0 0 1 404 18' fill='none' stroke='#fff' stroke-width='5' opacity='.25' stroke-linecap='round'/><circle cx='318' cy='60' r='26' fill='#ff7a3c'/><circle cx='318' cy='60' r='26' fill='none' stroke='#ffd0a0' stroke-width='2'/><circle cx='318' cy='60' r='4' fill='#120812'/></g>`
+      + `<text class='nt' x='190' y='46' font-size='30' fill='#ffd0a0' opacity='.75' font-family='Arial'>♪</text><text class='nt' x='210' y='96' font-size='22' fill='#fff' opacity='.5' font-family='Arial'>♫</text>`; },
   hex:() => { let s = ''; const H = (x, y, r) => Array.from({length:6}, (_, k) => { const a = Math.PI / 3 * k + Math.PI / 6; return (k ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); }).join('') + 'Z';
     for (let row = -1; row < 6; row++) for (let col = 0; col < 12; col++) { const x = 150 + col * 19.5 + (row % 2 ? 9.75 : 0), y = row * 17, t = (x - 150) / 230; if (t < 0) continue;
-      const f = (col * 7 + row * 3) % 5 === 0; s += `<path d='${H(x, y, 10)}' fill='${f ? '#3be0c0' : 'none'}' stroke='#5cf5d6' stroke-width='1.5' opacity='${(f ? .25 + .55 * t : .15 + .7 * t).toFixed(2)}'/>`; } return s; },
+      const f = (col * 7 + row * 3) % 5 === 0; s += `<path${f ? ` class='hf${col % 3}'` : ''} d='${H(x, y, 10)}' fill='${f ? '#3be0c0' : 'none'}' stroke='#5cf5d6' stroke-width='1.5' opacity='${(f ? .25 + .55 * t : .15 + .7 * t).toFixed(2)}'/>`; } return s; },
   confetti:() => { let h = 9, s = ''; const r = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296, C = ['#ffd84a', '#ff4fc8', '#3ad2ff', '#7dff9a', '#fff', '#ff8a3c'];
     for (let i = 0; i < 64; i++) { const x = 120 + 250 * Math.sqrt(r()), y = r() * 120, c = C[i % 6], a = Math.round(r() * 180), o = (.35 + .65 * (x - 120) / 250).toFixed(2);
-      s += i % 3 ? `<rect x='${x.toFixed(1)}' y='${y.toFixed(1)}' width='${4 + (i % 4) * 2}' height='4' rx='1' fill='${c}' opacity='${o}' transform='rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})'/>` : `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='${2 + i % 3}' fill='${c}' opacity='${o}'/>`; } return s; },
+      s += i % 3 ? `<rect class='cf${i % 5}' x='${x.toFixed(1)}' y='${y.toFixed(1)}' width='${4 + (i % 4) * 2}' height='4' rx='1' fill='${c}' opacity='${o}' transform='rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})'/>` : `<circle class='cf${i % 5}' cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='${2 + i % 3}' fill='${c}' opacity='${o}'/>`; } return s; },
   space:() => { let h = 5, s = `<defs><radialGradient id='p' cx='.35' cy='.35'><stop offset='0' stop-color='#ffb0f0'/><stop offset='1' stop-color='#6a2ad0'/></radialGradient></defs>`; const r = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296;
-    for (let i = 0; i < 46; i++) { const x = 110 + 260 * Math.sqrt(r()), y = r() * 120; s += `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='${(.6 + r() * 1.6).toFixed(1)}' fill='#fff' opacity='${(.3 + .7 * (x - 110) / 260).toFixed(2)}'/>`; }
-    return s + `<circle cx='306' cy='62' r='34' fill='url(#p)'/><ellipse cx='306' cy='62' rx='58' ry='12' fill='none' stroke='#ffd84a' stroke-width='3' opacity='.85' transform='rotate(-18 306 62)'/><circle cx='230' cy='30' r='8' fill='#3ad2ff' opacity='.8'/>`; }};
+    for (let i = 0; i < 46; i++) { const x = 110 + 260 * Math.sqrt(r()), y = r() * 120; s += `<circle class='s${i % 4}' cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='${(.6 + r() * 1.6).toFixed(1)}' fill='#fff' opacity='${(.3 + .7 * (x - 110) / 260).toFixed(2)}'/>`; }
+    return s + `<g class='pl'><circle cx='306' cy='62' r='34' fill='url(#p)'/><ellipse cx='306' cy='62' rx='58' ry='12' fill='none' stroke='#ffd84a' stroke-width='3' opacity='.85' transform='rotate(-18 306 62)'/></g><circle class='moon' cx='230' cy='30' r='8' fill='#3ad2ff' opacity='.8'/>`; }};
 const BN_IMG = {};
+let bnFxN = 0;
+// v10: banner có họa tiết động (SVG nội tuyến, dùng chung hình với bản tĩnh) – chỉ ở Hồ sơ/Edit profile
+const bnFx = id => { if (!S.v10) return ''; const b = bnOf(id); if (!b.p) return ''; const u = 'f' + (++bnFxN);
+  const shapes = BN_PAT[b.p]().replace(/id='(\w+)'/g, `id='$1-${u}'`).replace(/url\(#(\w+)\)/g, `url(#$1-${u})`);
+  return `<svg class="bnfx bnfx-${b.p}" viewBox="0 0 360 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="fg-${u}" x1="0" x2="1"><stop offset=".36" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff"/></linearGradient><mask id="fm-${u}"><rect width="360" height="120" fill="url(#fg-${u})"/></mask></defs><g mask="url(#fm-${u})">${shapes}</g></svg>`; };
 const bnOf = id => BANNERS.find(b => b.id === id) || BANNERS[0];
-const bnStyle = id => { const b = bnOf(id); if (!b.p) return `background-image:${b.bg}`; if (!BN_IMG[b.id]) BN_IMG[b.id] = `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120' preserveAspectRatio='xMaxYMid slice'><defs><linearGradient id='fg' x1='0' x2='1'><stop offset='.36' stop-color='#fff' stop-opacity='0'/><stop offset='.78' stop-color='#fff'/></linearGradient><mask id='fm'><rect width='360' height='120' fill='url(#fg)'/></mask></defs><g mask='url(#fm)'>${BN_PAT[b.p]()}</g></svg>`).replace(/'/g, '%27')}')`; // nháy đơn: chuỗi nằm trong style="…"
+const bnStyle = (id, fx) => { const b = bnOf(id); if (!b.p || (fx && S.v10)) return `background-image:${b.bg}`; if (!BN_IMG[b.id]) BN_IMG[b.id] = `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 120' preserveAspectRatio='xMaxYMid slice'><defs><linearGradient id='fg' x1='0' x2='1'><stop offset='.36' stop-color='#fff' stop-opacity='0'/><stop offset='.78' stop-color='#fff'/></linearGradient><mask id='fm'><rect width='360' height='120' fill='url(#fg)'/></mask></defs><g mask='url(#fm)'>${BN_PAT[b.p]()}</g></svg>`).replace(/'/g, '%27')}')`; // nháy đơn: chuỗi nằm trong style="…"
   return `background-image:${BN_IMG[b.id]},${b.bg}`; };
 const lbBn = i => BANNERS[(i * 3 + 1) % BANNERS.length].id; // banner mẫu của người chơi khác (theo chỉ số LB_NAMES) – dùng chung Hồ sơ + Leaderboard
 const bnOwn = b => !b.how || (b.how === 'vip' && S.vip) || (S.bnOwned || {})[b.id];
@@ -2833,7 +3201,7 @@ const profDot = () => profNew() ? '<i class="dot" aria-hidden="true"></i>' : '';
 const pTabs = () => { const d = misDots(), md = d.daily || d['7day'] || d.challenge, nw = Object.keys(S.honorNew || {}).length;
   return `<div class="ptabs" role="tablist" aria-label="Profile sections">${[['profile', 'Profile', 'user'], ['mission', 'Mission', 'target'], ['collection', 'Collection', 'trophy']].map(([k, n, i]) => `<button role="tab" aria-selected="${pt() === k}" class="${pt() === k ? 'on' : ''}" data-act="ptab:${k}">${ic(i)}<span>${n}</span>${(k === 'mission' && md) || (k === 'collection' && nw && pt() !== 'collection') || (k === 'profile' && pt() !== 'profile' && editNew()) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`; };
 // đầu trang cố định (v6.0+ Profile v3): thanh 3 tab ở trên cùng; tab Profile: avatar lớn + nút sửa nhỏ ở góc + nút Buy VIP gọn; tab Mission: tab con; tab Collection: khung đếm + tab con
-const avBlock = o => `<div class="ph6-id bnr" style="${bnStyle(o ? o.bn : S.banner)}" data-slot="Profile banner (flag) – change in Edit profile"><div class="avw">${o ? `<div class="avb oth" style="--c:${LB_AVC[o.av]}">${esc([...o.n][0])}${o.vip ? VRIB : ''}</div>` : `<div class="avb" style="${bimg(S.avatar)};--fr:${FRAMES[S.frame]}">${S.vip ? VRIB : ''}</div><button class="aved" data-act="open:editProfile" aria-label="Edit profile${editNew() ? ' – new avatar, frame or banner' : ''}">${ic('pencil')}${editNew() ? '<i class="dot"></i>' : ''}</button>`}</div><div class="grow"><div class="nm">${esc(o ? o.n : S.name)}${(o ? o.vip : S.vip) ? `<span class="vchip">${ic('crown')}VIP</span>` : ''}</div><small>${o ? 'ID: ' + o.id : S.login ? 'ID: 20261118-0042' : 'Guest player'}</small><small class="pjoin">${ic('calendar')}Joined ${o ? o.joined : '18/11/2026'}</small></div></div>`;
+const avBlock = o => `<div class="ph6-id bnr" data-bn="${o ? o.bn : S.banner}" style="${bnStyle(o ? o.bn : S.banner, 1)}" data-slot="Profile banner (flag) – change in Edit profile">${bnFx(o ? o.bn : S.banner)}<div class="avw">${o ? `<div class="avb oth" style="--c:${LB_AVC[o.av]}">${esc([...o.n][0])}${o.vip ? VRIB : ''}</div>` : `<div class="avb" style="${bimg(S.avatar)};--fr:${FRAMES[S.frame]}">${S.vip ? VRIB : ''}</div><button class="aved" data-act="open:editProfile" aria-label="Edit profile${editNew() ? ' – new avatar, frame or banner' : ''}">${ic('pencil')}${editNew() ? '<i class="dot"></i>' : ''}</button>`}</div><div class="grow"><div class="nm">${esc(o ? o.n : S.name)}${(o ? o.vip : S.vip) ? `<span class="vchip">${ic('crown')}VIP</span>` : ''}</div><small>${o ? 'ID: ' + o.id : S.login ? 'ID: 20261118-0042' : 'Guest player'}</small><small class="pjoin">${ic('calendar')}Joined ${o ? o.joined : '18/11/2026'}</small></div></div>`;
 const profHead6 = () => { const k = pt();
   return `<div class="ph6">${pTabs()}${k === 'profile' ? avBlock() + vipSoc() : k === 'mission' ? misSub() : colHead()}</div>`; };
 // hàng dưới avatar: nút VIP gọn (giống Home, ẩn khi đã VIP) + 3 icon tròn đăng nhập (ẩn khi đã đăng nhập; trạng thái đã liên kết nằm trong nội dung)
@@ -2962,7 +3330,7 @@ setInterval(() => {
 // v4.0 = v3.0 + nút đổi chế độ Cơ bản/Vô Hạn nằm dưới nút Play của song card (S.v3 vẫn bật để kế thừa toàn bộ v3.0)
 // v5.0 = v4.0 nhưng nút đổi chế độ là công tắc gạt trái-phải (S.v3 bật, S.v4 tắt, S.v5 bật)
 // v6.0 = v5.0 nhưng công tắc theo Layout UI/demo switch button.png: nút Play lục giác của thẻ là núm, trượt qua lại trên rãnh
-const UIV = () => S.ver === '2.0' ? (S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : S.v6 ? 'v6.0' : S.v5 ? 'v5.0' : S.v4 ? 'v4.0' : S.v3 ? 'v3.0' : 'v2.3') : 'v1.0';
+const UIV = () => S.ver === '2.0' ? (S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : S.v6 ? 'v6.0' : S.v5 ? 'v5.0' : S.v4 ? 'v4.0' : S.v3 ? 'v3.0' : 'v2.3') : 'v1.0';
 const isLocked = s => (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const SBG = {s1:'#a8861f', s2:'#0e5a55', s3:'#2a98a8', s4:'#c8487a'};
@@ -3224,11 +3592,32 @@ let calAC = null, calTimer = null;
 function devSelect(attr) {
   return `<select class="dsel" ${attr} aria-label="Audio device">${Object.entries(DEVS).map(([k, d]) => `<option value="${k}"${S.audioDev === k ? ' selected' : ''}>${d.n}</option>`).join('')}</select>`;
 }
+const gs10Title = n => S.v10 ? `<span class="gs10-t"><i class="gs10-vin"></i><span>${n}</span><span class="gs10-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>` : n;
+const GS_LANGS = ['Tiếng Việt', 'English', 'Español', 'Français', 'Deutsch', 'Português', 'Русский', '한국어', '日本語', '简体中文', 'Bahasa Indonesia', 'العربية'];
+function gs10Lang() {
+  return `<div class="gs10"><div class="gs10-ticker st"><span>NOW PLAYING · <b>${esc(S.lang)}</b></span></div><div class="gs10-pl">${GS_LANGS.map((l, i) => { const on = S.lang === l;
+    return `<button class="gs10-tr${on ? ' on' : ''}" data-act="lang:${l}" role="radio" aria-checked="${on}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="nm">${l}</span>${on ? '<span class="gs10-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' : ''}<span class="st"><i class="gs10-vin"></i></span></button>`; }).join('')}</div></div>`;
+}
+function gs10Join() {
+  const ch = [['Facebook', 'Official page'], ['Facebook Group', 'Player group'], ['YouTube', 'New song videos'], ['TikTok', 'Short clips']];
+  return `<div class="gs10"><div class="gs10-ticker"><span>Follow for new song news · <b>+10 gems</b> per channel (once) · Follow for new song news · <b>+10 gems</b> per channel (once)</span></div><div class="gs10-pl">${ch.map(([n, s], i) => { const d = !!S.claimed['c' + i];
+    return `<div class="gs10-trk${d ? ' done' : ''}"><span class="gs10-ci2">${ic('users')}</span><span class="tx"><b>${n}</b><small>${s}</small></span>${d ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : btn('primary', '+10', `follow:${i}`, {cls:'sm', icon:'gem'})}</div>`; }).join('')}</div></div>`;
+}
+const RATE_MSG = ['Tap a record to rate', 'We will do better', 'Could be better', 'Not bad', 'Great beats!', 'Love it!'];
+function gs10Rate() {
+  const R = S.rate = S.rate || {n:0, tags:{}}, TG = ['Songs', 'Gameplay', 'Controls', 'Ads', 'Balls'];
+  return `<div class="gs10"><div class="gs10-k">${ic('star')}Your rating</div>
+    <div class="gs10-rate" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map(i => `<button class="${i <= R.n ? 'on' : ''}" data-act="rateSet:${i}" role="radio" aria-checked="${i === R.n}" aria-label="${i} of 5"></button>`).join('')}</div>
+    <div class="gs10-ticker st" style="justify-content:center"><span>${RATE_MSG[R.n]}</span></div>
+    <div class="gs10-k">${ic('sliders')}What stood out?</div>
+    <div class="gs10-chips">${TG.map(k => `<button class="gs10-chip${R.tags[k] ? ' on' : ''}" data-act="rateTag:${k}" aria-pressed="${!!R.tags[k]}">${k}</button>`).join('')}</div>
+    ${btn('primary', R.n >= 4 ? 'Rate on the store' : 'Send feedback', 'rateSend', {cls:'block sm', dis:!R.n})}</div>`;
+}
 /* v10 DEMO (14/12/2026): Game Settings dạng bàn mixer – xem CSS .gs10 */
 function gs10Body() {
   const PWR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const chs = [['music', 'Music', 'music'], ['speaker', 'Sound', 'sound'], ['vib', 'Vibration', 'vib']].map(([i, n, k]) => { const on = !!S.set[k];
-    return `<div class="gs10-ch${on ? ' on' : ''}"><span class="gs10-ci">${ic(i)}</span><b>${n}</b><span class="gs10-vu" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(j => `<i style="--j:${j}"></i>`).join('')}</span><button class="gs10-pwr" data-act="set:${k}" role="switch" aria-checked="${on}" aria-label="${n}">${PWR}</button><em>${on ? 'On' : 'Off'}</em></div>`; }).join('');
+    return `<div class="gs10-ch${on ? ' on' : ''}" data-act="set:${k}" role="switch" tabindex="0" aria-checked="${on}" aria-label="${n}"><span class="gs10-ci">${ic(i)}</span><b>${n}</b><span class="gs10-pwr" aria-hidden="true">${PWR}</span><em>${on ? 'On' : 'Off'}</em></div>`; }).join('');
   const sp = (S.set.sens - 10) / 90 * 100, v = S.offsets[S.audioDev] || 0, op = (v + 300) / 600 * 100;
   return `<div class="gs10">
     <div class="gs10-k">${ic('sliders')}Channels</div>
@@ -3452,7 +3841,7 @@ const lbVip = r => S.v6 && (r.me ? S.vip : LB_NAMES.includes(r.n) && plData(LB_N
 const lbRank = i => i < 3 ? `<span class="lbmed m${i + 1}" aria-label="Rank ${i + 1}">${i + 1}</span>` : `<span class="lbn">${i + 1}</span>`;
 function lbRow(r, i, lab) {
   const pl = S.v6 && !r.me && LB_NAMES.includes(r.n), bn = !S.v6 ? null : r.me ? S.banner : pl ? lbBn(LB_NAMES.indexOf(r.n)) : null; // v6.0+: banner/flag của người chơi làm nền hàng
-  return `<div class="lbrow${i < 3 ? ' lbr' + (i + 1) : ''}${r.me ? ' me' : ''}${bn ? ' bnr' : ''}"${bn ? ` style="${bnStyle(bn)}"` : ''}${pl ? ` role="button" tabindex="0" data-act="player:${LB_NAMES.indexOf(r.n)}" aria-label="${esc(r.n)} – view profile"` : ''}>${r.rank != null ? (typeof r.rank === 'number' ? lbRank(r.rank) : `<span class="lbn sm">${r.rank}</span>`) : lbRank(i)}${lbAv(r)}<div class="lbtx"><b>${esc(r.n)}</b><small>${r.sub || `${lab}: ${fmt(r.s)}`}</small></div>${r.me ? '<span class="lbyou">You</span>' : ''}${lbVip(r) ? VRIB : ''}</div>`; // dải VIP chéo ở góc trên-trái của khung banner
+  return `<div class="lbrow${i < 3 ? ' lbr' + (i + 1) : ''}${r.me ? ' me' : ''}${bn ? ' bnr' : ''}"${bn ? ` data-bn="${bn}" style="${bnStyle(bn, S.v11)}"` : ''}${pl ? ` role="button" tabindex="0" data-act="player:${LB_NAMES.indexOf(r.n)}" aria-label="${esc(r.n)} – view profile"` : ''}>${bn && S.v11 ? bnFx(bn) : ''}${r.rank != null ? (typeof r.rank === 'number' ? lbRank(r.rank) : `<span class="lbn sm">${r.rank}</span>`) : lbRank(i)}${lbAv(r)}<div class="lbtx"><b>${esc(r.n)}</b><small>${r.sub || `${lab}: ${fmt(r.s)}`}</small></div>${r.me ? '<span class="lbyou">You</span>' : ''}${lbVip(r) ? VRIB : ''}</div>`; // dải VIP chéo ở góc trên-trái của khung banner
 }
 function lbHead(id) {
   const {s, st} = lbState(id);
@@ -3693,14 +4082,14 @@ const L = {
     <div class="goal"><span class="gi">${ic('gift')}</span><div class="grow"><b>Day 1 missions</b><small>${S.claimed.t1 ? 'Today\'s gift claimed' : '15 💎 gift waiting to be claimed'}</small></div>${S.claimed.t1 ? '<span class="stl ok">✓</span>' : btn('sec', 'See', 'open:missions', {cls:'sm'})}</div>` : ''}
     <div class="note">The [Buy VIP] and login (Facebook · Apple · Gmail) buttons sit right under the name; the ID only appears after logging in. Community links are in Settings.</div>`},
   settings:{type:'disc'},
-  gameSettings:{type:'modal', size:'set', title:() => S.v10 ? `<span class="gs10-t"><i class="gs10-vin"></i><span>Game Settings</span><span class="gs10-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>` : 'Game Settings', body:() => S.v10 ? gs10Body() : [
+  gameSettings:{type:'modal', size:'set', title:() => gs10Title('Game Settings'), body:() => S.v10 ? gs10Body() : [
       ['music','Music','music'],['speaker','Sound effects','sound'],['vib','Rung','vib']
     ].map(([i, n, k]) => `<div class="lrow"><span class="li">${ic(i)}</span><span class="grow"><b>${n}</b></span><span class="tstate${S.set[k] ? ' on' : ''}">${S.set[k] ? 'On' : 'Off'}</span><button class="tog${S.set[k] ? ' on' : ''}" data-act="set:${k}" role="switch" aria-checked="${S.set[k]}" aria-label="${n}"></button></div>`).join('') +
     `
     <div class="lrow" style="flex-wrap:wrap"><span class="li">${ic('target')}</span><span class="grow"><b>Control sensitivity</b><small>${S.set.sens}%</small></span><input type="range" min="10" max="100" value="${S.set.sens}" data-set="sens" aria-label="Sensitivity"></div>
     ${offsetBlock()}
 `},
-  language:{type:'modal', size:'set', title:'Language', body:() => ['Tiếng Việt','English','Español','Français','Deutsch','Português','Русский','한국어','日本語','简体中文','Bahasa Indonesia','العربية'].map(l => `<button class="lrow" data-act="lang:${l}" style="min-height:52px"><span class="grow"><b>${l}</b></span><span class="radio${S.lang === l ? ' on' : ''}">${S.lang === l ? ic('check') : ''}</span></button>`).join('')},
+  language:{type:'modal', size:'set', title:() => gs10Title('Language'), body:() => S.v10 ? gs10Lang() : ['Tiếng Việt','English','Español','Français','Deutsch','Português','Русский','한국어','日本語','简体中文','Bahasa Indonesia','العربية'].map(l => `<button class="lrow" data-act="lang:${l}" style="min-height:52px"><span class="grow"><b>${l}</b></span><span class="radio${S.lang === l ? ' on' : ''}">${S.lang === l ? ic('check') : ''}</span></button>`).join('')},
   credits:{type:'modal', size:'set', title:'Credits', body:() => `<h3 style="margin:0 0 6px;font-size:16px;text-align:center">A design experience by INWAVE with content by AMANOTES</h3><p style="margin:0;color:var(--mut);text-align:center">Team list kept as in the original (#31).</p><p style="margin:10px 0 0;text-align:center;color:var(--mut)">Version 99.81</p>`},
 
   /* ----- modals ----- */
@@ -3738,17 +4127,18 @@ const L = {
     const av = S.editAv || S.avatar, fr = S.editFr ?? S.frame, bn = S.editBn || S.banner, an = S.avNew || {}, fn = S.frNew || {}, nn = S.bnNew || {};
     if (S.v6) (S.edSeen || (S.edSeen = {}))[S.editTab] = 1;
     const tdot = t => S.v6 && S.editTab !== t && Object.keys(t === 'av' ? an : t === 'bn' ? nn : fn).length ? '<i class="dot"></i>' : '';
-    return `<div class="row${S.v6 ? ' epv' : ''}" style="margin-bottom:12px${S.v6 ? ';' + bnStyle(bn) : ''}"><div class="prof" style="padding:0"><div class="avb" style="width:64px;height:64px;border-radius:16px;${bimg(av)};--fr:${FRAMES[fr]}"></div></div><div class="grow"><small style="color:var(--mut)">Display name</small><div class="lrow" style="margin:2px 0 0;width:100%;min-height:44px"><span class="grow"><b>${esc(S.name)}</b></span><span class="li" style="width:32px;height:32px">${ic('pencil')}</span></div></div></div>
+    return `<div class="row${S.v6 ? ' epv' : ''}" data-bn="${bn}" style="margin-bottom:12px${S.v6 ? ';' + bnStyle(bn, 1) : ''}">${S.v6 ? bnFx(bn) : ''}<div class="prof" style="padding:0"><div class="avb" style="width:64px;height:64px;border-radius:16px;${bimg(av)};--fr:${FRAMES[fr]}"></div></div><div class="grow"><small style="color:var(--mut)">Display name</small><div class="lrow" style="margin:2px 0 0;width:100%;min-height:44px"><span class="grow"><b>${esc(S.name)}</b></span><span class="li" style="width:32px;height:32px">${ic('pencil')}</span></div></div></div>
     <div class="tabs2"><button class="${S.editTab === 'av' ? 'on' : ''}" data-act="etab:av">Avatar${tdot('av')}</button><button class="${S.editTab === 'fr' ? 'on' : ''}" data-act="etab:fr">Frame${tdot('fr')}</button>${S.v6 ? `<button class="${S.editTab === 'bn' ? 'on' : ''}" data-act="etab:bn">Banner${tdot('bn')}</button>` : ''}</div>
     <div class="agbox${S.editTab !== 'fr' ? ' av' : ''}"><div class="agrid"${S.editTab !== 'fr' ? ' aria-hidden="true"' : ''}>${FRAMES.map((c, i) => `<button class="frame${fr === i ? ' sel' : ''}" data-act="efr:${i}" style="--c:${c}" aria-label="Khung ${i + 1}${fn[i] ? ' – new' : ''}"><i></i>${S.v6 && fn[i] ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
     ${S.editTab === 'av' ? `<div class="agscr"><div class="agrid">${BALLS.map(b => `<button class="bt${av === b.id ? ' sel' : ''}${S.owned[b.id] ? '' : ' locked'}" data-act="${S.owned[b.id] ? 'eav:' + b.id : 'toast:Unlock this ball in the Balls tab'}" aria-label="${b.n}${an[b.id] ? ' – new' : ''}"><span class="bimg" style="display:block;${bimg(b.id)}"></span>${S.v6 && an[b.id] ? '<i class="dot"></i>' : ''}${S.owned[b.id] ? (av === b.id ? `<span class="why use">${ic('check')}</span>` : '') : `<span class="why ${b.how}">${ic('lock')}</span>`}</button>`).join('')}</div></div>` : ''}${S.editTab === 'bn' ? `<div class="agscr"><div class="bngrid">${BANNERS.map(b => { const own = bnOwn(b);
-      return `<button class="bnt${bn === b.id ? ' sel' : ''}${own ? '' : ' locked'}" data-act="${own ? 'ebn:' + b.id : 'toast:' + (b.how === 'vip' ? 'VIP banner – become VIP to use it' : 'Event banner – win it in a Live Event')}" style="${bnStyle(b.id)}" aria-label="Banner ${b.n}${nn[b.id] ? ' – new' : ''}${own ? '' : ' – locked'}"><span class="bnn">${b.n}</span>${nn[b.id] ? '<i class="dot"></i>' : ''}${own ? (bn === b.id ? `<span class="bwy use">${ic('check')}</span>` : '') : `<span class="bwy ${b.how}">${b.how === 'vip' ? ic('crown') : ic('lock')}</span>`}</button>`; }).join('')}</div></div>` : ''}</div>`;
+      return `<button class="bnt${bn === b.id ? ' sel' : ''}${own ? '' : ' locked'}" data-act="${own ? 'ebn:' + b.id : 'toast:' + (b.how === 'vip' ? 'VIP banner – become VIP to use it' : 'Event banner – win it in a Live Event')}" data-bn="${b.id}" style="${bnStyle(b.id, 1)}" aria-label="Banner ${b.n}${nn[b.id] ? ' – new' : ''}${own ? '' : ' – locked'}">${bnFx(b.id)}<span class="bnn">${b.n}</span>${nn[b.id] ? '<i class="dot"></i>' : ''}${own ? (bn === b.id ? `<span class="bwy use">${ic('check')}</span>` : '') : `<span class="bwy ${b.how}">${b.how === 'vip' ? ic('crown') : ic('lock')}</span>`}</button>`; }).join('')}</div></div>` : ''}</div>`;
   }, foot:() => {
     const ch = (S.editAv && S.editAv !== S.avatar) || (S.editFr != null && S.editFr !== S.frame) || (S.editBn && S.editBn !== S.banner);
     return btn('sec', 'Cancel', 'close:cancel_button') + btn('primary', ch ? 'Apply' : 'No changes yet', 'applyProfile', {dis:!ch});
   }, onClose:() => { const sn = S.edSeen || {}; if (sn.av) S.avNew = {}; if (sn.fr) S.frNew = {}; if (sn.bn) S.bnNew = {}; S.edSeen = {}; S.editAv = null; S.editFr = null; S.editBn = null; S.editTab = 'av'; }},
-  join:{type:'modal', size:'set', title:'Community', body:() => `<p style="margin:0 0 10px;color:var(--mut);text-align:center">Follow for new song news · +10 gems per channel (once)</p>` +
+  join:{type:'modal', size:'set', title:() => gs10Title('Community'), body:() => S.v10 ? gs10Join() : `<p style="margin:0 0 10px;color:var(--mut);text-align:center">Follow for new song news · +10 gems per channel (once)</p>` +
     [['Facebook','Official page'],['Facebook Group','Player group'],['YouTube','New song videos'],['TikTok','Short clips']].map(([n, s], i) => `<div class="lrow" style="margin:0 0 8px;width:100%"><span class="li">${ic('users')}</span><span class="grow"><b>${n}</b><small>${s}</small></span>${S.claimed['c' + i] ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : btn('primary', '+10', `follow:${i}`, {cls:'sm', icon:'gem'})}</div>`).join('')},
+  rateGame:{type:'modal', size:'set', title:() => gs10Title('Rate the game'), body:() => gs10Rate()},
   tutorial:{type:'modal', size:'set', title:'How to play', body:() => {
     const st = [['Hold and drag','Drag your finger left/right to steer the ball.'],['Land on the tiles','Hit the center of a tile for a higher score.'],['Collect gems','Gems unlock balls and songs.']][S.tutStep];
     return `<div style="text-align:center;padding:10px 0"><div class="ri" style="margin:0 auto;width:auto"><span class="ic" style="width:96px;height:96px;border-radius:28px">${ic(['sliders','target','gem'][S.tutStep])}</span></div><h3 style="margin:14px 0 4px;font-size:18px">${st[0]}</h3><p style="margin:0;color:var(--mut)">${st[1]}</p><div class="steps">${[0,1,2].map(i => `<i class="${i === S.tutStep ? 'on' : ''}"></i>`).join('')}</div></div>`;
@@ -4244,7 +4634,7 @@ const DITEMS = [
   ['sliders','Game Settings',() => 'Sound, vibration, Endless','open:gameSettings'],
   ['globe','Language',() => S.lang,'open:language'],
   ['users','Community',() => 'Get more gems','open:join'],
-  ['star','Rate the game',() => 'Send us feedback','toast:Open the rating page (simulated)'],
+  ['star','Rate the game',() => 'Send us feedback','rateGame'],
   ['book','How to play',() => 'How to play','open:tutorial'],
   ['info','Support',() => 'Contact the team','toast:Open the support page (simulated)'],
   ['restore','Restore purchases',() => 'Previously bought plans','toast:Restored (simulated)'],
@@ -4571,7 +4961,7 @@ addEventListener('message', e => {
 const stack = [];
 function layerHTML(id, arg) {
   const d = L[id], t = d.type;
-  if (t === 'sub') return `<div class="layer full sub${S.v6 && (id === 'profile' || id === 'player') ? ' pfbg' : ''}">${S.v6 && (id === 'profile' || id === 'player') ? PROF_BG : ''}${topSub(v(d.title, arg), d.cur)}${d.head ? `<div class="subhead" data-slot="fixed area">${d.head(arg)}</div>` : ''}<div class="content" data-slot="content">${d.body(arg)}</div></div>`;
+  if (t === 'sub') return `<div class="layer full sub${S.v6 && (id === 'profile' || id === 'player') ? ' pfbg' : ''}${S.v10 && id === 'profile' ? ' pf-ltr' : ''}">${S.v6 && (id === 'profile' || id === 'player') ? PROF_BG : ''}${topSub(v(d.title, arg), d.cur)}${d.head ? `<div class="subhead" data-slot="fixed area">${d.head(arg)}</div>` : ''}<div class="content" data-slot="content">${d.body(arg)}</div></div>`;
   if (t === 'modal') return `<div class="layer modal"><div class="backdrop"${d.blocking ? '' : ' data-act="close:backdrop_tap"'}></div><div class="mcard${d.size === 'set' ? ' setpop' : ''}" role="dialog" aria-modal="true"><div class="mhead" data-slot="modal-head">${v(d.title, arg)}${d.blocking ? '' : closeX()}</div><div class="mbody">${d.size === 'set' ? `<div class="mbin">${d.body(arg)}</div>` : d.body(arg)}</div>${d.foot ? `<div class="mfoot" data-slot="modal-foot">${d.foot(arg)}</div>` : '<div style="height:10px;flex:none"></div>'}</div></div>`;
   if (t === 'offer') return `<div class="layer modal offerpop"><div class="backdrop" data-act="close:backdrop_tap"></div><div class="mcard ocard" role="dialog" aria-modal="true">${closeX()}<div class="ohero">${d.hero(arg)}</div><div class="obody">${d.body(arg)}</div><div class="ofoot" data-slot="offer-foot">${d.foot(arg)}</div></div></div>`;
   if (t === 'disc') return discHTML();
@@ -5116,6 +5506,9 @@ const ACT = {
   efr:i => { S.editFr = +i; if (S.frNew) delete S.frNew[i]; paint(false); },
   ebn:id => { S.editBn = id; if (S.bnNew) delete S.bnNew[id]; paint(false); },
   applyProfile:() => { if (S.editAv) S.avatar = S.editAv; if (S.editFr != null) S.frame = S.editFr; if (S.editBn) S.banner = S.editBn; pop('apply_button'); toast('Profile saved'); },
+  rateSet:n => { (S.rate = S.rate || {n:0, tags:{}}).n = +n; paint(false); },
+  rateTag:k => { const R = S.rate = S.rate || {n:0, tags:{}}; R.tags[k] = !R.tags[k]; paint(false); },
+  rateSend:() => { const R = S.rate || {n:0}; Telemetry('rate_game', {stars:R.n, tags:Object.keys((S.rate || {}).tags || {}).filter(k => S.rate.tags[k]).join(',')}); S.rate = null; pop('x_button'); toast(R.n >= 4 ? 'Thanks! Open the store page (simulated)' : 'Thanks for the feedback (simulated)'); },
   follow:i => { S.claimed['c' + i] = 1; S.gems += 10; paint(false); toast('+10 gems'); },
   tut:d => { S.tutStep = Math.max(0, Math.min(2, S.tutStep + +d)); paint(false); },
   genre:i => { if (S.genres[i]) delete S.genres[i]; else S.genres[i] = 1; paint(false); },
@@ -5371,6 +5764,7 @@ function exportLog(kind) {
 
 /* ================= phiên bản layout: v1.0 Đồng bộ · v2.0 Content First ================= */
 const VNOTE = {
+  '11.0': 'v11.0 — <b>clone of v10.0</b>; only the <b>User Profile</b> is redesigned in the music-deck language of Game Settings: banner = record sleeve with a <b>spinning vinyl</b> sliding out behind the avatar + green LCD “NOW PLAYING” tag; the 6 stats are <b>mixer channels</b> (LCD numbers + VU lights); Showcase is a <b>record crate</b>; tabs are pink transport buttons.',
   '10.0': 'v10.0 — <b>clone of v9.0</b>; only the song card changes: <b>no Leaderboard / Favorite buttons</b>, title / artist / stars + score start <b>at the card’s left edge</b>, difficulty chip removed – only <b>Hard</b> songs get a red <b>HARD ribbon</b> tucked into the top-left corner and the <b>genre chip</b> moves down to the old difficulty slot, next to the stars / crown + score. BottomNav: <b>Event → Leaderboard</b> (Casual, total of all songs). Home gets a 3rd tab <b>Endless</b> holding every Endless-ready song; the Casual ⇄ Endless switch on the card is gone.',
   '9.0': 'v9.0 — <b>clone of v8.0</b>; only the Casual / Endless pair changes: the other-mode card is <b>fully hidden</b> (normal-size card, one slot) and <b>3 large slide arrows</b> run out from <b>under the card’s right edge</b> with a fade (orange-yellow or purple, per <span class="kbd">fade arrow.png</span>). Swipe left / right on the card or tap the right edge to swap Casual ⇄ Endless.',
   '8.0': 'v8.0 — <b>clone of v7.0</b>; only songs with <b>Endless unlocked</b> (3★) change: instead of one card with a mode switch, they show <b>two separate cards – Casual and Endless – stacked</b>, slightly offset diagonally and wider than the other cards (front shifted left, back shifted right + down). <b>Swipe left or right</b> on the stack – or <b>tap the back card</b> – to bring the other card to the front (the front card slides out the way you swipe and goes behind). No mode switch button. The first time a song reaches 3★, the stack splits apart when you get back to Home.',
@@ -5445,23 +5839,23 @@ function e10Def(on) {
   else if (S.e10Bak) { SONGS.forEach(x => { x.stars = Math.max(x.stars || 0, S.e10Bak[x.id] || 0); }); S.e10Bak = null; }
 }
 function setVer(v, via) {
-  if (!['7.0', '8.0', '9.0', '10.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
-  S.ver = ['2.0', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0'].includes(v) ? '2.0' : '1.0'; S.v3 = ['3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0'].includes(v); S.v4 = v === '4.0'; S.v5 = v === '5.0'; S.v6 = ['6.0', '7.0', '8.0', '9.0', '10.0'].includes(v); S.v7 = ['7.0', '8.0', '9.0', '10.0'].includes(v); S.v8 = ['8.0', '9.0', '10.0'].includes(v); S.v9 = v === '9.0' || v === '10.0'; S.v10 = v === '10.0'; /* v10.0 = v9.0 + S.v10 (song card: bỏ Leaderboard/Favorite, chữ sát trái, độ khó = ruy băng chéo góc trên-trái, thể loại xuống dòng sao/điểm) */ /* v9.0 = v8.0 + S.v9 (thẻ sau ngay dưới + mũi tên slide) */ // v8.0 = v7.0 + S.v8 (cặp thẻ Casual/Endless xếp chồng) // v7.0 = v6.0 + S.v7 (song card không đĩa) // v3.0/v4.0 kế thừa toàn bộ v2.3 (S.ver = '2.0'); v4.0 kế thừa v3.0
+  if (!['7.0', '8.0', '9.0', '10.0', '11.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
+  S.ver = ['2.0', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0', '11.0'].includes(v) ? '2.0' : '1.0'; S.v3 = ['3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0', '11.0'].includes(v); S.v4 = v === '4.0'; S.v5 = v === '5.0'; S.v6 = ['6.0', '7.0', '8.0', '9.0', '10.0', '11.0'].includes(v); S.v7 = ['7.0', '8.0', '9.0', '10.0', '11.0'].includes(v); S.v8 = ['8.0', '9.0', '10.0', '11.0'].includes(v); S.v9 = v === '9.0' || v === '10.0' || v === '11.0'; S.v10 = v === '10.0' || v === '11.0'; S.v11 = v === '11.0'; /* v11.0 = v10.0 + S.v11 (User Profile thiết kế lại kiểu mixer / đĩa than) */ /* v10.0 = v9.0 + S.v10 (song card: bỏ Leaderboard/Favorite, chữ sát trái, độ khó = ruy băng chéo góc trên-trái, thể loại xuống dòng sao/điểm) */ /* v9.0 = v8.0 + S.v9 (thẻ sau ngay dưới + mũi tên slide) */ // v8.0 = v7.0 + S.v8 (cặp thẻ Casual/Endless xếp chồng) // v7.0 = v6.0 + S.v7 (song card không đĩa) // v3.0/v4.0 kế thừa toàn bộ v2.3 (S.ver = '2.0'); v4.0 kế thừa v3.0
   { const tip = document.querySelector('#phone .e10tip'); if (tip) tip.remove(); }
   e10Def(S.v10); // v10.0: mặc định chưa bài nào ★★★ → không có Endless; rời v10 trả sao mẫu
   if (S.tab === 'lbt' && !S.v10) S.tab = S.v6 ? 'events' : 'collection'; else if (S.tab === 'events' && S.v10) S.tab = 'lbt'; // v10.0: ô thứ 4 của BottomNav = Leaderboard thay Event
-  const vk = S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver;
+  const vk = S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver;
   applyV3Songs(S.v3); // v3.0/v4.0: ảnh + tên bài theo song card demo
-  $('#phone').classList.toggle('v2', S.ver === '2.0'); $('#phone').classList.toggle('v3', S.v3); $('#phone').classList.toggle('v4', S.v4); $('#phone').classList.toggle('v5', S.v5); $('#phone').classList.toggle('v6', S.v6); $('#phone').classList.toggle('v7', S.v7); $('#phone').classList.toggle('v8', S.v8); $('#phone').classList.toggle('v9', S.v9); $('#phone').classList.toggle('v10', S.v10);
+  $('#phone').classList.toggle('v2', S.ver === '2.0'); $('#phone').classList.toggle('v3', S.v3); $('#phone').classList.toggle('v4', S.v4); $('#phone').classList.toggle('v5', S.v5); $('#phone').classList.toggle('v6', S.v6); $('#phone').classList.toggle('v7', S.v7); $('#phone').classList.toggle('v8', S.v8); $('#phone').classList.toggle('v9', S.v9); $('#phone').classList.toggle('v10', S.v10); $('#phone').classList.toggle('v11', S.v11);
   document.querySelectorAll('#vers button').forEach(b => b.classList.toggle('on', b.dataset.v === vk));
   $('#vnote').innerHTML = VNOTE[vk];
   $('#verTag').textContent = UIV();
   try { localStorage.setItem('tileshop-layout-ver', vk); } catch (_) {}
-  try { history.replaceState(null, '', S.v10 ? '#v10' : S.v9 ? '#v9' : S.v8 ? '#v8' : S.v7 ? '#v7' : S.v6 ? '#v6' : S.v5 ? '#v5' : S.v4 ? '#v4' : S.v3 ? '#v3' : S.ver === '2.0' ? '#v2' : '#v1'); } catch (_) {}
+  try { history.replaceState(null, '', S.v11 ? '#v11' : S.v10 ? '#v10' : S.v9 ? '#v9' : S.v8 ? '#v8' : S.v7 ? '#v7' : S.v6 ? '#v6' : S.v5 ? '#v5' : S.v4 ? '#v4' : S.v3 ? '#v3' : S.ver === '2.0' ? '#v2' : '#v1'); } catch (_) {}
   dscPost('theme', {v:S.ver}); if (typeof covT !== 'undefined') { fit(); coverSync(); }
   if (via) { stopPreview('version_change', true); Telemetry('layout_version', {v:vk, via}); paint(false); }
 }
-$('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && b.dataset.v !== (S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver)) setVer(b.dataset.v, 'panel'); };
+$('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && b.dataset.v !== (S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver)) setVer(b.dataset.v, 'panel'); };
 
 /* ================= tiêu đề + ghi chú dưới điện thoại ================= */
 const topArg = () => (stack[stack.length - 1] || {}).arg;
@@ -5520,8 +5914,8 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
 })();
 let initVer = '10.0'; // 11/12/2026: v5.0 / v6.0 đã gỡ, mặc định v10.0; link cũ #v1–#v6 chuyển sang v10.0 // v1.0 và v2.3 đã gỡ khỏi bộ chọn (07/12/2026): mở mặc định v6.0; link / lựa chọn cũ #v1, #v2 chuyển sang v6.0
 try { initVer = localStorage.getItem('tileshop-layout-ver') || initVer; } catch (_) {}
-if (!['7.0', '8.0', '9.0', '10.0'].includes(initVer)) initVer = '10.0';
-if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
+if (!['7.0', '8.0', '9.0', '10.0', '11.0'].includes(initVer)) initVer = '10.0';
+if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
 setVer(initVer);
 Telemetry('session_start', {proto:'tileshop-ui-sync', version:'2026-11-19', layout:UIV()});
 paint(false);
