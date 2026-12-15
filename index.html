@@ -1489,7 +1489,7 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .bnfx-space .moon{animation:bnmoon 5s ease-in-out infinite}
 @keyframes bnmoon{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,12px) scale(1.3)}}
 /* g0–g7: banner màu trơn – dải màu chảy chậm + nhịp sáng */
-.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v11 .lbrow.bnr[data-bn^=g]{background-size:240% 100%!important;background-position:0 50%;animation:bnflow 6s ease-in-out infinite alternate}
+.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v10 .lbrow.bnr[data-bn^=g]{background-size:240% 100%!important;background-position:0 50%;animation:bnflow 6s ease-in-out infinite alternate}
 .bnt[data-bn=g1],.ph6-id.bnr[data-bn=g1],.row.epv[data-bn=g1]{animation-duration:7s}
 .bnt[data-bn=g2],.ph6-id.bnr[data-bn=g2],.row.epv[data-bn=g2]{animation-duration:5s}
 .bnt[data-bn=g3],.ph6-id.bnr[data-bn=g3],.row.epv[data-bn=g3]{animation-duration:8s}
@@ -1499,8 +1499,8 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .bnt[data-bn=g7],.ph6-id.bnr[data-bn=g7],.row.epv[data-bn=g7]{animation-duration:9s}
 @keyframes bnflow{from{background-position:0 50%}to{background-position:100% 50%}}
 @keyframes bnlava{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.25)}}
-#phone.v11 .lbrow.bnr{isolation:isolate}
-@media (prefers-reduced-motion:reduce){.bnfx *,#phone.v11 .lbrow.bnr[data-bn^=g],.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v11 .lbrow.bnr[data-bn^=g]{animation:none!important}}
+#phone.v10 .lbrow.bnr{isolation:isolate}
+@media (prefers-reduced-motion:reduce){.bnfx *,#phone.v10 .lbrow.bnr[data-bn^=g],.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v10 .lbrow.bnr[data-bn^=g]{animation:none!important}}
 
 /* ===== v11.0 (14/12/2026): clone v10.0 – User Profile thiết kế lại theo ngôn ngữ "bàn mixer / đĩa than" như Game Settings ===== */
 /* Tab: nút transport hồng, đèn nhịp */
@@ -1735,6 +1735,29 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .gs10-chip.on{color:#fff;background:linear-gradient(#d4249c,#a8157a);box-shadow:0 0 12px rgba(255,111,207,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){.gs10-ticker>span,.gs10-rate button.on{animation:none!important;padding-left:0}}
 
+/* ===== v10 (15/12/2026): Kết quả bước 1 – mini ranking Daily (số người vừa vượt) ===== */
+.rs-rk{align-self:stretch;margin-top:0;animation:none!important;text-align:left}
+.rs-rk .rk-msg{margin:12px 0 2px;text-align:center;font-size:14px;font-weight:700;color:#e8d8ff}
+.rs-rk .rk-note{margin:2px 0 0;text-align:center;font-size:12px;font-weight:600;color:#c8a8f0;opacity:.6}
+.rs-rk .rk-msg b{color:#5be38e;font-size:16px}
+.rs-rk h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#d9b6ff}
+.rs-rk h4::after{content:"";flex:1;order:1;height:1.5px;background:linear-gradient(90deg,rgba(228,140,255,.8),transparent)}
+.rs-rk .rk-no{order:2;min-width:64px;padding:2px 7px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1.5px #2a0f40;font:900 13px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8);font-variant-numeric:tabular-nums;transition:transform .16s}
+.rs-rk .rk-no.tick{transform:scale(1.18)}
+.rs-rk h4>span,.rs-rk h4>small{order:0}
+.rs-rk .rk-up{order:3;font-style:normal;padding:2px 8px;border-radius:10px;background:linear-gradient(#5be38e,#1fae5a);color:#04210f;font-size:12px;letter-spacing:0;animation:rkUp .5s cubic-bezier(.2,1.6,.4,1) both}
+.rs-rk h4 small{order:3;font-size:11px;letter-spacing:0;text-transform:none;font-weight:800;color:#9a86b8}
+@keyframes rkUp{from{opacity:0;transform:scale(.3)}}
+.rs-rk .rk-list{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.rs-rk .rk-r{position:absolute;left:0;right:0;height:42px;display:flex;align-items:center;gap:11px;padding:0 14px 0 6px;border-radius:13px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+#phone .rs-rk .rk-r .lbav{width:32px;height:32px;border-radius:10px;font-size:15px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+#phone .rs-rk .rk-r .lbav.def svg{width:20px;height:20px}
+.rs-rk .rk-r b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800}
+.rs-rk .rk-r em{font:800 14px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#c8a8f0;font-variant-numeric:tabular-nums}
+.rs-rk .rk-r.me{z-index:2;background:linear-gradient(90deg,rgba(255,111,207,.4),rgba(255,111,207,.16)),#4a1566;box-shadow:inset 0 0 0 2px #ff79cf,0 0 16px rgba(255,111,207,.55)}
+.rs-rk .rk-r.me em{color:#fff;font-size:15px}
+.rs-rk .rk-r.me b{font-size:17px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.rs-rk .rk-r,.rs-rk .rk-up{animation:none!important}}
 /* ===== v10 (14/12/2026): đĩa nhạc mở khoá bài hát ở Kết quả bước 1 ===== */
 .unl{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(14,3,26,.95);overflow:hidden;animation:unlBg .3s ease-out both;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes unlBg{from{opacity:0}}
@@ -3841,7 +3864,7 @@ const lbVip = r => S.v6 && (r.me ? S.vip : LB_NAMES.includes(r.n) && plData(LB_N
 const lbRank = i => i < 3 ? `<span class="lbmed m${i + 1}" aria-label="Rank ${i + 1}">${i + 1}</span>` : `<span class="lbn">${i + 1}</span>`;
 function lbRow(r, i, lab) {
   const pl = S.v6 && !r.me && LB_NAMES.includes(r.n), bn = !S.v6 ? null : r.me ? S.banner : pl ? lbBn(LB_NAMES.indexOf(r.n)) : null; // v6.0+: banner/flag của người chơi làm nền hàng
-  return `<div class="lbrow${i < 3 ? ' lbr' + (i + 1) : ''}${r.me ? ' me' : ''}${bn ? ' bnr' : ''}"${bn ? ` data-bn="${bn}" style="${bnStyle(bn, S.v11)}"` : ''}${pl ? ` role="button" tabindex="0" data-act="player:${LB_NAMES.indexOf(r.n)}" aria-label="${esc(r.n)} – view profile"` : ''}>${bn && S.v11 ? bnFx(bn) : ''}${r.rank != null ? (typeof r.rank === 'number' ? lbRank(r.rank) : `<span class="lbn sm">${r.rank}</span>`) : lbRank(i)}${lbAv(r)}<div class="lbtx"><b>${esc(r.n)}</b><small>${r.sub || `${lab}: ${fmt(r.s)}`}</small></div>${r.me ? '<span class="lbyou">You</span>' : ''}${lbVip(r) ? VRIB : ''}</div>`; // dải VIP chéo ở góc trên-trái của khung banner
+  return `<div class="lbrow${i < 3 ? ' lbr' + (i + 1) : ''}${r.me ? ' me' : ''}${bn ? ' bnr' : ''}"${bn ? ` data-bn="${bn}" style="${bnStyle(bn, S.v10)}"` : ''}${pl ? ` role="button" tabindex="0" data-act="player:${LB_NAMES.indexOf(r.n)}" aria-label="${esc(r.n)} – view profile"` : ''}>${bn && S.v10 ? bnFx(bn) : ''}${r.rank != null ? (typeof r.rank === 'number' ? lbRank(r.rank) : `<span class="lbn sm">${r.rank}</span>`) : lbRank(i)}${lbAv(r)}<div class="lbtx"><b>${esc(r.n)}</b><small>${r.sub || `${lab}: ${fmt(r.s)}`}</small></div>${r.me ? '<span class="lbyou">You</span>' : ''}${lbVip(r) ? VRIB : ''}</div>`; // dải VIP chéo ở góc trên-trái của khung banner
 }
 function lbHead(id) {
   const {s, st} = lbState(id);
@@ -3872,7 +3895,9 @@ function lbBodyOf(s, st) {
   const lab = all ? (en ? 'Total Endless score' : 'Total score') : en ? 'Endless score' : 'Score';
   const rows = lbRows(all ? 'all' : s.id, st.scope, st.period, mix ? 'mix' : en);
   const eSum = () => Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0);
-  const mine = mix ? scoreTotals().total + eSum() : all ? (en ? Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0) : scoreTotals().total) : en ? (S.ebest[s.id] || 0) : (s.best || 0);
+  let mine = mix ? scoreTotals().total + eSum() : all ? (en ? Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0) : scoreTotals().total) : en ? (S.ebest[s.id] || 0) : (s.best || 0);
+  const rkS = S.v10 && all && st.period === 'd' && S.rkDaily && S.rkDaily.key === (mix ? 'mix' : en ? 'e' : 'c') ? S.rkDaily.mine : 0; // v10: kỳ Daily sau popup mini ranking dùng điểm/hạng mô phỏng của popup
+  if (rkS) mine = rkS;
   const name = S.login ? S.name : 'You (guest)';
   let me, list = rows;
   if (!mine) me = {me:1, n:name, rank:'—', sub:all ? `No ${en ? 'Endless ' : ''}score yet – play 1 song${en ? ' in Endless' : ''} to get on the board` : `No score yet – play “${esc(s.t)}”${en ? ' Endless' : ''} to get on the board`};
@@ -4072,6 +4097,7 @@ const L = {
     ${S.ver === '2.0' ? '<div class="note">Only missions that are complete have a <b>Claim</b> button; “In progress” and “Claimed” are status labels, not buttons (DSR §5.7).</div>' : '<div class="note">Button states: <b>Claim</b> (yellow – free) · <b>Go play</b> (secondary – navigation) · <b>Claimed</b> (disabled, labeled).</div>'}`},
   // avatar · tên · ID cố định (head); VIP, thống kê và các mục bên dưới cuộn (body)
   evlist:{type:'sub', title:'Events', body:() => TABS.events.body()}, // v10.0: danh sách sự kiện dạng trang con (tab Event đã thành Leaderboard)
+  lbFull:{type:'sub', title:'Leaderboard', head:() => lbtHead(), body:() => lbtBody()}, // v10: mở từ popup mini ranking ở Kết quả (cùng bảng với tab Leaderboard, Back về Kết quả)
   leaderboard:{type:'sub', title:id => { if (!S.v6) return 'Leaderboard'; const {st} = lbState(id), en = st.en; return `Leaderboard<span class="lbmk ${en ? 'en' : 'ca'}" role="img" aria-label="${en ? 'Endless' : 'Casual'}">${ic(en ? 'crown' : 'star')}</span>`; }, head:lbHead, body:lbBody},
   profile:{type:'sub', title:'Profile', head:() => S.v6 ? profHead6() : `<div class="prof"><div class="avb" style="${bimg(S.avatar)};--fr:${FRAMES[S.frame]}">${S.vip ? `<span class="vbadge vav">${ic('crown')}VIP</span>` : ''}</div>
       <div class="nm">${esc(S.name)}<button class="ib" data-act="open:editProfile" aria-label="Edit profile">${ic('pencil')}</button></div>${S.login ? '<div class="id">ID: 20261118-0042</div>' : ''}${profActs()}</div>`, body:() => S.v6 ? profBody6() : `
@@ -4152,6 +4178,8 @@ const L = {
     foot:a => btn('sec', 'Cancel', 'close:cancel_button') + btn('iap', `Buy ${fmt(SKU[a].p)} VND`, 'confirmBuy:' + a)},
   pause:{type:'modal', title:'Paused', body:() => `<p style="text-align:center;margin:0 0 6px;color:var(--mut)">${esc(songById(S.current).t)} · tap outside to resume</p>`,
     foot:() => `<div style="display:grid;gap:10px;width:100%">${btn('primary', 'Resume', 'close:resume_button', {icon:'play', cls:'block'})}<div style="display:flex;gap:10px">${btn('sec', 'Play Again', 'play:' + S.current, {icon:'replay', cls:'grow'})}${btn('sec', 'Home', 'goHome', {icon:'home', cls:'grow'})}</div></div>`},
+  rkPop:{type:'modal', title:'Daily ranking', body:() => rkBody(S.rs.rk),
+    foot:() => btn('primary', 'View leaderboard', 'rkLb', {icon:'trophy', cls:'block'})}, // v10 (15/12/2026): popup mini ranking sau Kết quả bước 1; ✕ = đóng, nút = mở Leaderboard (Daily)
   ballReward:{type:'modal', title:'New ball received', body:id => { const b = BALLS.find(x => x.id === id); return `<div style="text-align:center;padding:4px 0"><div style="width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background-size:118%;background-position:center;${bimg(id)};box-shadow:0 0 24px rgba(230,76,245,.35)"></div><h3 style="margin:0;font-size:18px">${b.n}</h3><p style="margin:4px 0 0;color:var(--mut);font-size:13px">Reward for 3 interstitial ads · saved to your ball collection</p></div>`; },
     foot:id => btn('primary', 'Equip', 'ballEquip:' + id, {icon:'check', cls:'block'}),
     onClose:m => { if (DISMISS.includes(m)) { const id = (stackTopArg || {}).ball; toast('Saved – the new ball is at the top of the Balls tab'); Telemetry('ball_reward_action', {ball_id:id, action:'later', via:m, equipped_after:false}); } }},
@@ -4343,8 +4371,74 @@ function leItem(e, x, R, d, el, t, noProg) {
     <div class="le-top"><div class="le-c${e.rew === 'jar' ? ' jar' : ''}" role="img" aria-label="${e.n}${prog ? ` – progress ${Math.min(x.now, e.need)}/${e.need}` : ` – ${x.now} token`}">${ring}<span class="le-rw">${rw}</span></div>${prog ? `<span class="le-tokr" style="--la:${ang(x.now)}deg;--la0:${ang(x.prev)}deg;${ringDelay}" aria-hidden="true"><span class="le-tok" style="color:${e.c}">${ic(e.tok)}</span></span>` : ''}${more}</div>
     <span class="le-lb">${lb}</span>${plus}</div>`;
 }
+/* ----- v10 (15/12/2026): mini ranking ở Kết quả bước 1 – số hạng Daily vừa vượt được -----
+   Nguồn = bảng Daily của tab Leaderboard (cùng lbRows / công thức điểm như lbBodyOf; v10 mặc định bảng gộp Casual+Endless).
+   Vượt được người nào thì dòng "You" trượt lên qua từng người, số hạng đếm ngược theo; không vượt ai (N = 0) thì chỉ hiện hạng hiện tại, KHÔNG chạy lên.
+   [GIẢ ĐỊNH-PROTO] mỗi lượt chơi vượt 3–4 người (xen kẽ theo số lượt) để test; panel có nút "0" để xem trạng thái không vượt ai. */
+const RK_AHEAD = 6, RK_BELOW = 2, RK_H = 46, RK_STEP = .3; // cửa sổ 9 hàng cao 46: dòng You CỐ ĐỊNH ở hàng 7 (6 hàng trên, 2 hàng dưới); danh sách chạy xuống qua dòng You
+function rsRkInit(R) {
+  if (R.rk !== undefined) return;
+  R.rk = null; if (!S.v10 || R.tut) return;
+  const mix = lbtMix(), en = !mix && !!R.en, eSum = Object.values(S.ebest || {}).reduce((n, v) => n + (v || 0), 0);
+  const rows = lbRows('all', 'all', 'd', mix ? 'mix' : en);
+  // [GIẢ ĐỊNH-PROTO] mỗi lượt chơi: hạng Daily sau lượt = ngẫu nhiên 4–20 (khoảng chạy trong 30 người của bảng); điểm "You" đặt giữa 2 người kề để bảng đúng thứ tự; Leaderboard (kỳ Daily) dùng cùng điểm này (S.rkDaily)
+  const N = S.rkOvt === 0 ? 0 : 3 + ((S.plays || 0) % 2), after = 4 + Math.floor(Math.random() * 17), i = after - 1;
+  const mine = rows[i].s + Math.max(1, Math.floor((rows[i - 1].s - rows[i].s) / 2));
+  S.rkDaily = {mine, key:mix ? 'mix' : en ? 'e' : 'c'};
+  const dlt = Math.max(1, Math.round(mine * .012 + 7));
+  const ps = Array.from({length:N}, (_, k) => i >= 0 && i + k < rows.length ? rows[i + k] : {n:LB_NAMES[(after * 7 + k * 5) % LB_NAMES.length], s:Math.max(0, mine - (k + 1) * dlt), av:(after + k) % LB_AVC.length});
+  const used = new Set(ps.map(r => r.n)), syn = (k, sc) => { let x = (after * 7 + k * 5 + 3 + 4 * LB_NAMES.length) % LB_NAMES.length; while (used.has(LB_NAMES[x])) x = (x + 1) % LB_NAMES.length; used.add(LB_NAMES[x]); return {n:LB_NAMES[x], s:Math.max(0, sc), av:(after + k + 2) % LB_AVC.length}; }; // người mô phỏng khi hạng nằm ngoài top 30
+  const A = i >= 0 ? Math.min(RK_AHEAD, i) : RK_AHEAD; // những người đứng trên (lấp các hàng phía trên You khi danh sách chạy xuống)
+  const ah = Array.from({length:A}, (_, a) => i >= 0 ? rows[i - A + a] : syn(-1 - a, mine + (A - a) * dlt));
+  const bl = Array.from({length:RK_BELOW}, (_, j) => i >= 0 && i + N + j < rows.length ? rows[i + N + j] : syn(N + 1 + j, mine - (N + 1 + j) * dlt)); // người đứng dưới lúc đầu
+  const dur = RK_DUR(N), t1 = .7; // giây tính từ lúc popup mở: đợi popup hiện xong rồi mới trượt lên
+  R.rk = {N, after, before:after + N, mine, ps, ah, bl, dur, t1};
+}
+/* Chuyển động danh sách: thời lượng tỉ lệ TUYẾN TÍNH với số hạng dịch chuyển (N); vận tốc dạng hình thang = tăng tốc đều (quán tính) → chạy đều → giảm tốc đều.
+   Thời gian tăng/giảm tốc = RK_ACC của tổng thời lượng nên lượt vượt nhiều hạng có quán tính dài hơn. ez(x) dùng chung cho CSS (linear()) và bộ đếm hạng. */
+const RK_ACC = .25, RK_DUR = n => n ? .45 + .32 * n : .01;
+const rkEz = x => { const a = RK_ACC, v = 1 / (1 - a); x = Math.max(0, Math.min(1, x)); return x < a ? v * x * x / (2 * a) : x <= 1 - a ? v * (a / 2 + x - a) : 1 - v * (1 - x) * (1 - x) / (2 * a); };
+const RK_EZ = `linear(${Array.from({length:41}, (_, k) => rkEz(k / 40).toFixed(4)).join(',')})`;
+// số hạng đang hiển thị tại thời điểm el: mỗi người bị vượt = −1 đúng lúc dòng "You" đi qua hàng đó
+/* Hình học: N hạng dịch chuyển tương đối = x (0 → N, x = N·ez(t)). Danh sách chỉ chạy xuống tới khi người đứng #1 chạm mép trên cửa sổ (Ds = tối đa số hàng đó), phần còn lại dòng You tự chạy lên.
+   P0 = hàng You lúc đầu = min(P, số người đứng trên lúc đầu + RK_TOP) → #1 không bao giờ nằm cao hơn hàng RK_TOP (chừa 1 hàng trống phía trên để tránh vùng mờ của mép). */
+const RK_TOP = 1; // hàng nhỏ nhất mà người #1 được dừng (hàng 0 bị lớp mờ của mép trên che) → #1 luôn nhìn rõ hoàn toàn khi danh sách dừng
+const rkGeom = K => { const A = K.ah.length, m = A + K.N, P0 = Math.min(RK_AHEAD, m + RK_TOP), Ds = Math.min(K.N, m + RK_TOP - P0); return {A, m, P0, Ds}; };
+const rsRkNo = (K, el) => { const x = K.N * rkEz((el - K.t1) / K.dur); let c = 0; for (let k = 0; k < K.N; k++) if (x >= K.N - k - .5 - 1e-9) c++; return K.before - c; }; // người bị vượt k bị You đi qua ở x = N−k−½
+function rkBody(K) {
+  if (!K.ms) K.ms = Date.now(); // mốc mở popup (vẽ lại giữa chừng vẫn giữ đúng tiến độ)
+  const el = (Date.now() - K.ms) / 1000, N = K.N, H = RK_H, P = RK_AHEAD, W = P + 1 + RK_BELOW, {A, m, P0} = rkGeom(K), name = S.login ? S.name : 'You';
+  // Danh sách người khác O = [trên…, bị vượt…, dưới…]; lúc đầu You ở hàng P0 sau nhóm bị vượt. Vị trí động do rkApply() đặt theo từng khung hình (transform).
+  const O = [...K.ah.map(r => [r, 'a', 0]), ...K.ps.map((r, k) => [r, 'p', k]), ...K.bl.map(r => [r, 'b', 0])];
+  const rows = O.map(([r, t, k], q) => { const s0 = q < m ? P0 - (m - q) : P0 + 1 + (q - m); return `<div class="rk-r" data-t="${t}" data-k="${k}" style="top:${s0 * H}px">${lbAv(r)}<b>${esc(r.n)}</b><em>${fmt(r.s)}</em></div>`; }).join('');
+  const me = `<div class="rk-r me" data-t="m" style="top:${P0 * H}px"><span class="lbav me" style="${bimg(S.avatar)}"></span><b>${esc(name)}</b><em>${fmt(K.mine)}</em></div>`;
+  return `<div class="rs-rk" data-slot="v10 · Daily ranking popup: the list runs down past You; once #1 is visible the list stops and You climb (list = Leaderboard › Daily)">
+    <h4><span>Daily rank</span><b class="rk-no" id="rkNo">#${fmt(rsRkNo(K, el))}</b>${N ? `<i class="rk-up" style="animation-delay:${(K.t1 + K.dur - el).toFixed(2)}s">▲ ${N}</i>` : `<small>No change</small>`}</h4>
+    <div class="rk-list" style="height:${W * H}px">${rows}${me}</div>
+    <p class="rk-msg">${N ? `You passed <b>${N}</b> player${N > 1 ? 's' : ''} today!` : 'You didn\'t pass anyone this time – keep playing to climb the ranking.'}</p>${S.login ? '' : '<p class="rk-note">Log in to save and show your ranking</p>'}</div>`; // chỉ chữ nhắc, không có logic đăng nhập ở popup (đăng nhập ở Leaderboard / User Profile)
+}
+// đặt vị trí từng hàng theo tiến độ x: trên/dưới +s(x); You −u(x); người bị vượt: +s(x) và nhảy xuống 1 hàng đúng lúc You đi qua (x từ N−k−1 đến N−k)
+function rkApply(K, el) {
+  const N = K.N, {Ds} = rkGeom(K), x = N * rkEz((el - K.t1) / K.dur), sx = Math.min(x, Ds), ux = Math.max(0, x - Ds);
+  document.querySelectorAll('.layer .rs-rk .rk-r').forEach(r => {
+    const t = r.dataset.t, y = t === 'm' ? -ux : t === 'p' ? sx + Math.max(0, Math.min(1, x - (N - +r.dataset.k - 1))) : sx;
+    r.style.transform = `translateY(${(y * RK_H).toFixed(2)}px)`;
+  });
+}
+let rkRaf = 0;
+function rkLoop() {
+  if (rkRaf) return;
+  const tick = () => {
+    rkRaf = 0; const K = S.rs && S.rs.rk, n = K && $('#rkNo'); if (!n || !K.ms) return;
+    const el = (Date.now() - K.ms) / 1000; rkApply(K, el);
+    const v = '#' + fmt(rsRkNo(K, el));
+    if (n.textContent !== v) { n.textContent = v; n.classList.add('tick'); setTimeout(() => n.classList.remove('tick'), 160); }
+    rkRaf = requestAnimationFrame(tick);
+  };
+  rkRaf = requestAnimationFrame(tick);
+}
 function result1(R, s) {
-  rsTokInit(R, R.rew0 + .1 + (R.leList.length - 1) * RS_T.rewGap + .75);
+  rsTokInit(R, R.rew0 + .1 + (R.leList.length - 1) * RS_T.rewGap + .75); rsRkInit(R);
   const el = rsEl(R), d = x => `animation-delay:${(x - el).toFixed(2)}s`, full = el >= R.end;
   const best = Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score);
   const ttl = R.en ? `${ic('infin')}Endless` : R.win ? 'Completed' : 'Failed';
@@ -4500,7 +4594,8 @@ function rsLoop() {
       if (box) box.setAttribute('aria-label', el >= R.end ? 'Tap to continue' : 'Tap to skip the animation');
       const st = document.querySelector('.layer.result .rs-stars'); if (st && R.n) st.classList.toggle('lit', el >= RS_T.star);
       rsTokTick(R, el); // v3.0+: token bay vào thanh sự kiện
-      if (R.unl && R.unl.phase === 'wait' && el >= R.end) rsUnlShow(R); // xong hoạt ảnh bước 1 → đĩa mở khoá bay ra
+      if (R.rk && !R.rkShown && el >= R.end) { R.rkShown = 1; Telemetry('daily_rank_popup', {passed:R.rk.N, rank_before:R.rk.before, rank_after:R.rk.after, result_session_id:S.resultSession}); push('rkPop'); setTimeout(rkLoop, 0); } // v10: xong hoạt ảnh bước 1 → popup mini ranking Daily
+      else if (R.unl && R.unl.phase === 'wait' && el >= R.end) rsUnlShow(R); // xong hoạt ảnh bước 1 → đĩa mở khoá bay ra
       if (S.resVer !== '2step' && !R.unl && el >= R.end + RS_T.cd) { rsNext('auto'); return; } // bản 2 bước: bỏ đếm ngược, chỉ sang bước 2 khi chạm
     }
     rsRaf = requestAnimationFrame(tick);
@@ -5399,6 +5494,7 @@ const ACT = {
   },
   tab:id => { if (id === 'discover' && S.tab === 'discover' && !stack.length) { dscPost('retap'); Telemetry('discover_tab_retap'); return; } stopPreview('tab_change', true); S.tab = id; if (id === 'ball' && S.ver === '2.0') { const nb = Object.keys(S.newBalls)[0]; if (nb) S.preview = nb; } paint(false); Telemetry('screen_view', {screen:id, type:'tab'}); },
   open:id => push(id),
+  rkLb:() => { Telemetry('daily_rank_popup_action', {action:'view_leaderboard', result_session_id:S.resultSession}); S.lbtP = 'd'; pop('rk_view_lb'); push('lbFull'); }, // đóng popup → trang Leaderboard to dạng sub page (không BottomNav, có ‹ Back về Kết quả)
   close:m => pop(m || 'x_button'),
   later:id => { S.snooze[id] = S.clock + 24; pop('later_button'); toast('Snoozed for 24 hours – still available from the rail'); },
   toast:m => toast(m),
@@ -5602,7 +5698,7 @@ const META = {
   result:{orig:[7,9], f:['L4','X5'], fx:['[Next Song]: 1) first OPEN song (unlocked – free / unlocked with ads / VIP) not yet played in list order; 2) none → a locked VIDEO song needing < 2 ads; (fallback: next song in the list)','Inline-expanding · Tutorial version (pick in the panel): like current_result but Step 1 has no rewards/7-Day Missions and instead shows “Congrats, you finished the tutorial”; Step 2 has no Live Event cells; no tokens added, no interstitial ad','Inline-expanding version (pick in the panel, based on current_result.png): first time reaching 3★ → Step 2 shows “Endless unlocked!” + the song card in Endless mode at the top of the list (scrolls with the list; only TopBar + song name + stars + score + event icons stay fixed); Step 1 = song name + status + stars + score + 7-Day Missions card (7 day cells, “Play 3 songs” 💎15, progress bar animates; Step 1 only) + gold “YOUR REWARDS” band per reward_ui.png (1–3 tokens ×amount = number of stars; whole group centered, text shifts with the number of tokens; the panel picks 1–3 events); tap = show everything, tap again / after 3 s → Step 2 on the SAME screen: the info block shrinks and slides up, 20 suggestions slide in below, the [Home] [Next Song] [∞ Endless | Play Again | Retry] bar rises; fail: no rewards; non-VIP/no Remove Ads: a simulated video ad between the 2 steps; Step 2: rewards switch to Live Event cells like the 2-step version (progress runs on entering Step 2, AD +2)','2-step version (pick in the panel): Step 1 → simulated interstitial ad (non-VIP/no Remove Ads; ✕ after 5 s) → Step 2. Step 1 follows result_sample.png – info pushed to the top, 6 separate blocks: ① song name + status ② 3 stars (bigger middle) ③ score band + New best/Best ④ Rewards = 3 Live Event cells right under the score band (Missions cell removed) per LE-Reward.png (reward icon + token icon + progress ring; cell 2 has a watch-ad +2 token button; cell 3 only amount + token; the panel can toggle progress (off = every cell only token + amount); win: +1 token, progress ring animates; fail: 3 static cells, title “Events running”, no ad button) ⑤ “Tap anywhere” (no countdown – only moves on after a tap); tapping while animating = show everything at once, tap again = go to Step 2. Step 2 = no song info, suggestions only: win + song already 3★ → Endless unlock notice + that song\'s card in Endless (pinned, no scroll) + 20 suggestions (only this part scrolls); not 3★ or fail → suggestions only; bar [Home] [Next Song] [∞ Endless (win + 3★) | Play Again (win) | Retry (fail)]','One frame for win and fail: [Home] [Play Again] [Next Song] in fixed positions, only the emphasized button changes','x1/x2 buttons removed (unclear function, different style)','No VIP offer right after failing; buttons needing an ad are always pink + video icon']}
 };
 const FIND = {L1:'≥ 7 kinds of exit buttons',L2:'4 tabs, Home off-center',L3:'Inconsistent TopBar',L4:'Win/fail results use different layouts',L5:'Inconsistent rails',L6:'Shop inside Settings',L7:'Blurred overlay over the list',L8:'Confusing grey/green Apply button',L9:'Ball action button moves around',L10:'Tutorial lacks a confirm button',U1:'One color, many meanings',U2:'Small, low-contrast ✕',U3:'Secondary text too small',U4:'Mixed languages',U6:'Low contrast',U7:'Song rows: labels/badges',X1:'Paywall before the first song',X2:'“Free revive” = VIP trial',X3:'NoAds: closed by wording, strikethrough price',X4:'No popup queue',X5:'VIP pushed right after failing',X6:'Settings need “OK”',X7:'Profile carries too many purposes',X8:'Endless can only be turned off in Settings',X9:'Inconsistent price per gem'};
-const NAMES = {ballSrc:'Ball source (pack / event)', checkin:'Daily check-in', player:'Other player profile', ballInfo:'Ball info', events:'Event', lbt:'Leaderboard (tab)', evlist:'Events (sub page)', honor:'Trophy / badge', leaderboard:'Leaderboard', ballReward:'New ball received',calib:'Latency calibration',calibAsk:'Ask to calibrate before playing',home:'Home',shop:'Shop',ball:'Balls',collection:'Collection',discover:'Discover',missions:'7-Day Missions',profile:'Profile',settings:'Settings',gameSettings:'Game Settings',language:'Language',credits:'Credits',editProfile:'Edit profile',join:'Community',tutorial:'How to play',track:'New song popup',purchase:'Confirm purchase',pause:'Paused',revive:'Revive',rewardNotice:'Gift waiting',system:'System notice',vip:'Offer VIP',noads:'No Ads offer',event:'Event Beat Parade',genre:'FTUE · Genres',firstSong:'FTUE · First song',play:'Gameplay',result:'Result'};
+const NAMES = {lbFull:'Leaderboard (from Result popup)', ballSrc:'Ball source (pack / event)', checkin:'Daily check-in', player:'Other player profile', ballInfo:'Ball info', events:'Event', lbt:'Leaderboard (tab)', evlist:'Events (sub page)', honor:'Trophy / badge', leaderboard:'Leaderboard', ballReward:'New ball received',calib:'Latency calibration',calibAsk:'Ask to calibrate before playing',home:'Home',shop:'Shop',ball:'Balls',collection:'Collection',discover:'Discover',missions:'7-Day Missions',profile:'Profile',settings:'Settings',gameSettings:'Game Settings',language:'Language',credits:'Credits',editProfile:'Edit profile',join:'Community',tutorial:'How to play',track:'New song popup',purchase:'Confirm purchase',pause:'Paused',revive:'Revive',rewardNotice:'Gift waiting',system:'System notice',vip:'Offer VIP',noads:'No Ads offer',event:'Event Beat Parade',genre:'FTUE · Genres',firstSong:'FTUE · First song',play:'Gameplay',result:'Result'};
 const TYPEN = {tab:'Tab',sub:'Trang con',modal:'Popup',offer:'Popup offer',disc:'Disc menu',flow:'Flow',play:'Gameplay',result:'Result'};
 let panelTab = 'screens';
 $('#ptabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; panelTab = b.dataset.p; renderPanel(); };
@@ -5611,6 +5707,7 @@ function jumpTo(id) {
   if (/^settings[1-4]$/.test(id)) { S.discVer = 'v' + id.slice(-1); clearStack(); S.tab = 'home'; paint(false); push('settings'); return; }
   if (TABS[id]) { clearStack(); S.tab = id; paint(false); Telemetry('screen_view', {screen:id, type:'tab', via:'panel'}); return; }
   if (id === 'play') { startPlay(S.current); return; }
+  if (id === 'rk34' || id === 'rk0') { S.rkOvt = id === 'rk0' ? 0 : null; toast(id === 'rk0' ? 'Daily rank: passes nobody (from the next result)' : 'Daily rank: passes 3–4 players (from the next result)'); renderPanel(); return; }
   if (/^lec[1-3]$/.test(id)) {
     S.leCount = +id.slice(3); toast(`Events running: ${S.leCount}`);
     if (stack.some(x => x.id === 'result')) replaceAll('result', stack.find(x => x.id === 'result').arg); else renderPanel();
@@ -5659,6 +5756,7 @@ function renderPanel() {
     h += `<h4>Result screen version</h4><div class="jump"><button data-j="resv2" class="${S.resVer === '2step' ? 'cur' : ''}">2 steps: score → suggestions</button><button data-j="resv3" class="${S.resVer === 'inline' ? 'cur' : ''}">Inline-expanding (current_result)</button><button data-j="resv4" class="${S.resVer === 'inlineTut' ? 'cur' : ''}">Inline-expanding · Tutorial</button><button data-j="resv1" class="${S.resVer === '1step' ? 'cur' : ''}">1 screen (current)</button></div>
       <div class="opt">Events running <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px">${[1,2,3].map(n => `<button data-j="lec${n}" class="${(S.leCount || 3) === n ? 'cur' : ''}">${n}</button>`).join('')}</span></div>
       ${(p => `<div class="opt">[Next Song] on Result: <b>${esc(p.song.t)}</b> · ${{open_unplayed:'1 · OPEN not played', video_ads_lt2:'2 · VIDEO needing < 2 ads', fallback_next_in_list:'fallback · next song in the list', v6_random_free:'v6 · random Free (play now)', v6_random_ads:'v6 · random Ads (needs an ad)'}[p.rule]}</div>`)(nextPick())}
+      ${S.v10 ? `<div class="opt">Result · Daily rank: passes <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="rk34" class="${S.rkOvt === 0 ? '' : 'cur'}">3–4 players</button><button data-j="rk0" class="${S.rkOvt === 0 ? 'cur' : ''}">0 (no climb)</button></span></div>` : ''}
       <label class="opt"><input type="checkbox" data-o="leProg" ${S.leProg ? 'checked' : ''}>Live Event reward progress (off = token + amount only)</label>`;
     h += `<h4>Simulated state</h4>
       <label class="opt"><input type="checkbox" data-o="firstSongDone" ${S.firstSongDone ? 'checked' : ''}>First song finished</label>
