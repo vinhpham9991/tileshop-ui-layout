@@ -2395,6 +2395,22 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .r3-pin .rs2-unlock .ui{width:40px;height:40px}
 .r3-pin .rs2-unlock small{font-size:12px}
 .r3-pin .list.rs2-en{padding:14px 16px 4px}
+/* v10 (15/12/2026): Kết quả 1 màn – khối thông tin bài nâng lên cao hơn; bỏ ★/💎 dưới điểm → nút VIP như Trang chủ; "COMPLETED" = con dấu đóng lên hàng 3★ (chỉ khi đạt 3★) */
+#phone.v10 .rhead.r1s{margin-top:-10px;padding-top:0;gap:2px}
+#phone.v10 .rhead.r1s .hvip{margin:10px auto 2px}
+.r1-st{position:relative;display:grid;place-items:center}
+.r1-st .bigstars{margin:4px 0}
+.r1-stamp{position:absolute;left:50%;top:50%;margin:-19px 0 0 -84px;width:168px;box-sizing:border-box;padding:5px 0 4px;text-align:center;border:3px solid #ff5a82;border-radius:10px;outline:1.5px solid rgba(255,90,130,.6);outline-offset:-7px;background:rgba(30,4,48,.55);color:#ff6b8f;font:900 22px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;text-shadow:0 0 8px rgba(255,90,130,.55);box-shadow:0 0 14px rgba(255,90,130,.45),inset 0 0 10px rgba(255,90,130,.25);transform:rotate(-8deg);pointer-events:none;animation:r1Stamp .38s .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes r1Stamp{0%{opacity:0;transform:rotate(-8deg) scale(2.6)}60%{opacity:1;transform:rotate(-8deg) scale(.92)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.r1-stamp{animation:none}}
+/* v10 (15/12/2026): banner thông báo Endless gọn lại ở mọi bản Kết quả (2 bước, 1 màn, mở rộng tại chỗ); song card Endless giữ nguyên cỡ */
+#phone.v10 .rs2-unlock{margin:8px 16px 0;padding:6px 10px;gap:9px;border-radius:12px}
+#phone.v10 .rs2-unlock .ui{width:30px;height:30px}
+#phone.v10 .rs2-unlock .ui svg{width:20px;height:15px}
+#phone.v10 .rs2-unlock b{font-size:14px;line-height:1.2}
+#phone.v10 .rs2-unlock small{font-size:11px;line-height:1.25}
+#phone.v10 .r3-pin .rs2-unlock{margin:0 16px}
+#phone.v10 .list.rs2-en,#phone.v10 .r3-pin .list.rs2-en{padding-top:10px}
 /* phần neo (thông báo + thẻ Endless) và tiêu đề Gợi ý đứng yên; chỉ danh sách gợi ý cuộn bên dưới */
 .rs2-pin{position:relative;flex:none;z-index:2}
 .sec-h.rs2-rech{position:relative;flex:none;z-index:2;align-items:baseline;box-shadow:0 6px 10px -8px rgba(0,0,0,.6);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -4255,6 +4271,7 @@ const L = {
     const win = a === 'win', s = songById(S.current), nx = nextSong();
     const sc = runScore(win);
     const replayAd = !win && !S.vip;
+    if (S.v10) return result1Screen(win, s, sc); // v10 (15/12/2026): Kết quả 1 màn = bỏ thẻ nhiệm vụ → Event + Endless (nếu có); CTA như bản 2 bước
     return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
       <div class="content" data-slot="content">
       <div class="rhead"><span class="lbl ${win ? 'win' : S.ver === '2.0' ? 'prog' : 'fail'}">${win ? 'COMPLETED' : S.ver === '2.0' ? `REACHED ${S.progress}%` : 'FAILED'}</span><h2>${esc(s.t)}</h2>${starsRow(win ? S.runStars : 0, 'bigstars')}<div class="score">${fmt(sc)}</div><div class="best">Best ${fmt(Math.max(sc, s.best || 0))}${win ? '' : ` · reached ${S.progress}%`}</div>
@@ -4282,10 +4299,25 @@ function ballTile2(x) {
 }
 const FRAMES = ['#7d2aa8','#ff4fc8','#3ddc84','#ffcf3f','#3aa8ff','#ff7a4a','#ffffff','#9b6bff'];
 // S8 v2.2 (DSR §5.3): Performance → 1–2 tín hiệu tiến độ → Bài tiếp theo (bài mà nút "Bài tiếp" sẽ chơi) → 7 gợi ý khác, cuộn
-function resultV2(s, nx, win) {
+/* v10: Kết quả 1 màn. Thay thẻ nhiệm vụ bằng ① Event đang chạy (nếu có) ② Endless (nếu bài đã 3★ và thắng: thông báo + thẻ Endless, như bước 2 của bản 2 bước); CTA = rbar.rs2 [Home] [Next Song] [Play Again | Retry] */
+function result1Screen(win, s, sc) {
+  const R = S.r1 || (S.r1 = {win, en:!!S.endless, tut:false, r1:true}), nx0 = rsNav(R, s), {en, third, next, home, nx} = nx0;
+  const fresh = en && !R.en && S.unlockNow, lv = leActive(), RL = {leStatic:true}, dn = () => 'animation:none';
+  const ev = lv.length ? `<div class="rs-rew" data-slot="Live Events running (if any)"><h4>Events running</h4><div class="le-row">${lv.map(e => { const v = S.le[e.id] || 0; return leItem(e, {prev:v, now:v}, RL, dn, 0, 0); }).join('')}</div></div>` : '';
+  const end = en ? `<div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${S.v6 && fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
+    <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div>` : '';
+  return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
+    <div class="content" data-slot="content">
+    <div class="rhead r1s">${win ? '' : `<span class="lbl prog">REACHED ${S.progress}%</span>`}<h2>${esc(s.t)}</h2><div class="r1-st">${starsRow(win ? S.runStars : 0, 'bigstars')}${win && S.runStars >= 3 ? '<span class="r1-stamp" role="img" aria-label="Completed with 3 stars">COMPLETED</span>' : ''}</div><div class="score">${fmt(sc)}</div><div class="best">Best ${fmt(Math.max(sc, s.best || 0))}${win ? '' : ` · reached ${S.progress}%`}</div>
+      ${vipBtn6()}</div>
+    ${ev}${end}
+    ${resultV2(s, nx, win, true)}</div>
+    <div class="rbar rs2" data-slot="result-bar (fixed position) – same as the 2-step version">${home + next + third}</div>`;
+}
+function resultV2(s, nx, win, noMission) {
   const others = SONGS.filter(x => x.id !== s.id && x.id !== nx.id).slice(0, 7), n = Math.min(3, S.plays || 0); // DSR §5.3: 8 bài = 1 + 7, cuộn
-  const mission = !S.claimed.t1 && n <= 3 ? `<div class="card mprog"><div class="row"><span class="li">${ic('gift')}</span><div class="grow"><b>Day 1 mission · Play 3 songs</b><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div><b class="pn">${n}/3</b></div></div>` : '';
-  return `${mission}<div class="sec-h">Next song</div><div class="list">${songRow(nx)}</div>
+  const mission = !noMission && !S.claimed.t1 && n <= 3 ? `<div class="card mprog"><div class="row"><span class="li">${ic('gift')}</span><div class="grow"><b>Day 1 mission · Play 3 songs</b><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div><b class="pn">${n}/3</b></div></div>` : '';
+  return `${mission}${noMission ? '' : `<div class="sec-h">Next song</div><div class="list">${songRow(nx)}</div>`}
     <div class="sec-h">More suggestions <small>${others.length} songs · scroll to see</small></div><div class="list">${others.map(songRow).join('')}</div>`;
 }
 /* Logic nút [Bài tiếp] ở Kết quả (theo yêu cầu 27/11):
@@ -4297,13 +4329,13 @@ const played = s => (s.best || 0) > 0 || (s.stars || 0) > 0 || (s.pct || 0) > 0;
 const isOpen = s => s.lock === 'vip' ? !!S.vip : !isLocked(s);
 // v6.0: [Next Song] ở Kết quả = random Free (chơi ngay) hoặc Ads (cần xem QC) mỗi lần ra Kết quả; chọn 1 lần / lượt (S.rs.v6nx) để vẽ lại không đổi bài
 function v6NextPick() {
-  const R = S.rs; if (R && R.v6nx && songById(R.v6nx.song.id)) return R.v6nx;
+  const R = S.rs || S.r1; if (R && R.v6nx && songById(R.v6nx.song.id)) return R.v6nx; // S.r1 = trạng thái nhẹ của Kết quả 1 màn (giữ [Next Song] ổn định khi vẽ lại)
   const pool = [...SONGS, ...RSONGS].filter(x => x.id !== S.current), free = pool.filter(x => !isLocked(x)), ads = pool.filter(x => isLocked(x));
   let type = Math.random() < .5 ? 'free' : 'ads', list = type === 'free' ? free : ads; if (!list.length) { type = type === 'free' ? 'ads' : 'free'; list = type === 'free' ? free : ads; }
   const p = {song:list[Math.floor(Math.random() * list.length)], rule:'v6_random_' + type}; if (R) R.v6nx = p; return p;
 }
 function nextPick() {
-  if (S.v6 && S.rs) return v6NextPick();
+  if (S.v6 && (S.rs || S.r1)) return v6NextPick();
   const pool = [...SONGS, ...RSONGS].filter(x => x.id !== S.current);
   let x = pool.find(y => isOpen(y) && !played(y)); if (x) return {song:x, rule:'open_unplayed'};
   x = pool.find(y => y.lock === 'ad' && isLocked(y) && (y.ads || 1) < 2); if (x) return {song:x, rule:'video_ads_lt2'};
@@ -4467,10 +4499,11 @@ function rsNav(R, s) {
   const replayAd = !R.win && !S.vip, en = R.win && hasEndless(s);
   // 2 nút bên thu gọn (ô 66 pt: icon + chữ nhỏ); [Bài tiếp] chiếm phần còn lại và hiện thông tin bài sẽ chơi (bìa · tên · nghệ sĩ · ▶/QC)
   // bản 2 bước: thua → [Thử lại] thường (icon ↻, không QC) vì bài đã chơi = đã mở khoá; bản khác giữ quy tắc cũ (QC khi không VIP)
-  const third = !R.win ? (S.resVer === '2step' ? btn('sec', 'Retry', 'replay:free', {icon:'replay', cls:'rmini'}) : replayAd ? btn('ad', 'Retry', 'replay', {cls:'rmini'}) : btn('primary', 'Retry', 'replay', {icon:'replay', cls:'rmini'}))
+  const two = S.resVer === '2step' || !!R.r1; // R.r1 = Kết quả 1 màn của v10 (CTA như bản 2 bước)
+  const third = !R.win ? (two ? btn('sec', 'Retry', 'replay:free', {icon:'replay', cls:'rmini'}) : replayAd ? btn('ad', 'Retry', 'replay', {cls:'rmini'}) : btn('primary', 'Retry', 'replay', {icon:'replay', cls:'rmini'}))
     : en && !S.v6 ? btn('sec', 'Endless', 'endless', {icon:'infin', cls:'rmini'}) : btn('sec', 'Play Again', 'replay', {icon:'replay', cls:'rmini'}); // v6.0: thắng luôn là Chơi lại (Endless đã chơi được ngay trên song card ở trên)
   // bản 2 bước: [Thử lại] cùng kiểu nút phụ với [Trang chủ]/[Endless] → [Bài tiếp] luôn là CTA chính (vàng), kể cả khi thua (P2: 1 CTA chính mỗi màn)
-  const lk = isLocked(nx), kind = lk ? 'ad' : R.win || S.resVer === '2step' ? 'primary' : 'sec';
+  const lk = isLocked(nx), kind = lk ? 'ad' : R.win || two ? 'primary' : 'sec';
   const next = `<button class="btn b-${kind} rnext" data-act="play:${nx.id}" data-tok="${kind}" aria-label="Next song: ${esc(nx.t)} – ${esc(nx.a)}${lk ? ' (watch an ad to play)' : ''}"><span class="rn-cov" style="${artBg(nx, 42)}">${nx.img ? '' : esc(nx.t[0])}</span><span class="rn-tx"><small>Next Song</small><b>${S.v6 ? `<span class="mqt">${esc(nx.t)}</span>` : esc(nx.t)}</b><em>${S.v6 ? `<span class="mqt">${esc(nx.a)}</span>` : esc(nx.a)}</em></span><span class="rn-go">${ic(lk ? 'video' : 'play')}${lk ? '<i>AD</i>' : ''}</span></button>`;
   const home = btn('sec', 'Home', 'goHome', {icon:'home', cls:'rmini'});
   return {nx, recs, en, third, next, home, tutS};
@@ -5147,7 +5180,7 @@ function push(id, arg) {
   else if (S.v6 && id === 'profile') S.profTab = 'profile';
   if (S.v6 && id === 'profile') S.cfOpen = null;
   if (id === 'settings') S.dRot = G().min;
-  if (id === 'result') S.rs = null; // mỗi lần vào Kết quả là 1 phiên mới (2 bước bắt đầu lại từ bước 1)
+  if (id === 'result') { S.rs = null; S.r1 = null; } // mỗi lần vào Kết quả là 1 phiên mới (2 bước bắt đầu lại từ bước 1)
   stack.push({id, arg}); paint(true);
   Telemetry('screen_view', {screen:id, type:typeOf(id), arg});
   if (id === 'event') S.seenEvent = true;
@@ -5494,7 +5527,7 @@ const ACT = {
   },
   tab:id => { if (id === 'discover' && S.tab === 'discover' && !stack.length) { dscPost('retap'); Telemetry('discover_tab_retap'); return; } stopPreview('tab_change', true); S.tab = id; if (id === 'ball' && S.ver === '2.0') { const nb = Object.keys(S.newBalls)[0]; if (nb) S.preview = nb; } paint(false); Telemetry('screen_view', {screen:id, type:'tab'}); },
   open:id => push(id),
-  rkLb:() => { Telemetry('daily_rank_popup_action', {action:'view_leaderboard', result_session_id:S.resultSession}); S.lbtP = 'd'; pop('rk_view_lb'); push('lbFull'); }, // đóng popup → trang Leaderboard to dạng sub page (không BottomNav, có ‹ Back về Kết quả)
+  rkLb:() => { Telemetry('daily_rank_popup_action', {action:'view_leaderboard', result_session_id:S.resultSession}); S.lbtP = 'd'; push('lbFull'); }, // 15/12/2026: GIỮ popup mini ranking trong stack, đẩy trang Leaderboard to (sub page, không BottomNav) lên trên → ‹ Back pop lbFull và popup mini hiện lại như cũ (trước đây pop popup nên Back về Kết quả trơn)
   close:m => pop(m || 'x_button'),
   later:id => { S.snooze[id] = S.clock + 24; pop('later_button'); toast('Snoozed for 24 hours – still available from the rail'); },
   toast:m => toast(m),
