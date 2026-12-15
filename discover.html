@@ -1338,7 +1338,7 @@ scr.addEventListener('click', e => {
   if (d.more) return openMore(d.more);
   if (d.tab) return tab(d.tab);
 });
-function tab(name) {
+function tab(name, noSearch) {
   if (name !== 'discover') {
     if (VER === '1.1' && !$('mplayer').hidden) { stopPreview(); MP.queue = []; mpShow(false); }
     return toast('The prototype only has the Discover tab');
@@ -1346,7 +1346,7 @@ function tab(name) {
   if (isOpen(subpage)) return closeSub();
   if (isOpen(searchLayer)) return;
   if (scroller.scrollTop > 4) { VER === '1.1' ? jumpTo('foryou') : toTop(); log('discover_tab_retap', { action: 'scroll_top' }, true); }
-  else openSearch('tab_retap');
+  else if (!noSearch) openSearch('tab_retap'); // v10: chạm lại tab Discover ở màn chính thì đứng yên, không mở Search
 }
 
 /* suggested: refresh, play all, page dots */
@@ -2062,7 +2062,7 @@ log('discover_impression', { your_challenge_status: 'not_started' });
     const m = e.data || {};
     if (m.type === 'dsc:sound') { $('optSound').checked = !!m.on; if (!m.on) clearInterval(aTimer); }
     else if (m.type === 'dsc:leave') { stopPreview(); MP.queue = []; mpShow(false); if (isOpen(hcModal)) closeHc(); }
-    else if (m.type === 'dsc:retap') tab('discover');
+    else if (m.type === 'dsc:retap') tab('discover', !!m.noSearch);
     else if (m.type === 'dsc:theme') document.documentElement.classList.toggle('lv2', m.v === '2.0');
     else if (m.type === 'dsc:back') { if (!back()) post('back-unhandled'); }
     else if (m.type === 'dsc:played') {
