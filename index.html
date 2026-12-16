@@ -1482,6 +1482,9 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 /* 16/12/2026: v10 – giữ (hold) một song card: card nổi lên kiểu 3D (scale nhẹ + đổ bóng theo hình thẻ phía sau); nhả ra thì về lại (v11 giữ nguyên) */
 #phone.v10:not(.v11) .sc.v2c{transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s ease}
 #phone.v10:not(.v11) .sc.v2c:active{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
+/* 16/12/2026: v10 – sóng nhạc quanh đĩa Home nằm ở layer dưới cùng: .hero tạo stacking context riêng, .dwave z-index -1 → chữ thông tin bài, rail, kim ghi, đĩa đều đè lên sóng; thanh Live Event (sticky z 5) vốn nằm ngoài .hero nên cũng đè lên (v11 giữ nguyên) */
+#phone.v10:not(.v11) #base .hero{isolation:isolate}
+#phone.v10:not(.v11) #base .hero .dwave{z-index:-1}
 /* 16/12/2026: v10 TEST – sóng nhạc kiểu mới của song card: nằm lớp dưới card, kéo dài hết chiều ngang (tràn ra 2 bên tới viền màn hình, phần tràn bị .content cắt) nhưng không cao hơn card; chỉ hiện khi đang nghe thử (v11 giữ nguyên) */
 #phone.v10:not(.v11) .sc.v2c>.swave{left:-60px;right:-60px;top:0;bottom:0;gap:3px;transform:none;z-index:-1}
 #phone.v10:not(.v11) .sc.v2c>.swave{filter:drop-shadow(0 0 5px rgba(255,79,184,.85))}
