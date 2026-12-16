@@ -1412,6 +1412,22 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(n+7){--i:9}
 .layer.enter.modal:has(.gs10) .gs10-pl>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-chs>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-chips>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-rate>:nth-child(1){--i:3}
 @media (prefers-reduced-motion:reduce){.layer.enter.modal:has(.gs10) :is(.mcard,.backdrop::before,.backdrop::after,.gs10-vin,.gs10>*,.gs10 *){animation:none!important}}
+/* 16/12/2026: v10 – mở Setting: đĩa nhạc chạy ra xong (~.32s) thì các thẻ setting mới lần lượt chạy ra từ phải sang trái (dùng thuộc tính translate, không đụng transform/opacity JS đặt inline; v11 giữ nguyên) */
+#phone.v10:not(.v11) .layer.discmenu.enter .ditems{animation:none}
+#phone.v10:not(.v11) .layer.discmenu.enter .ditem{animation:dtIn .5s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.2s + var(--i,0) * .09s)}
+@keyframes dtIn{from{opacity:0;translate:190px 0}}
+#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(2){--i:1}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(3){--i:2}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(4){--i:3}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(5){--i:4}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(6){--i:5}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(n+7){--i:6}
+@media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .layer.discmenu.enter .ditem{animation:none}}
+/* 16/12/2026: v10 – đĩa Setting quay 1 vòng khi ra (vừa quay vừa trượt vào) và khi đóng (vừa quay vừa chui lại, các chip tắt lần lượt chạy về phải; v11 giữ nguyên) */
+#phone.v10:not(.v11) .layer.discmenu.enter:not(.leaving) .sdisc{animation:dsIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes dsIn{from{transform:translate(75%,0) rotate(400deg);opacity:.2}}
+#phone.v10:not(.v11) .layer.discmenu.leaving .sdisc{animation:dsSpin var(--ct,.5s) cubic-bezier(.4,0,.6,1) forwards,dsSlide .36s var(--ct,.5s) cubic-bezier(.8,.2,.8,.2) forwards}
+@keyframes dsSpin{from{rotate:0deg}to{rotate:240deg}}
+@keyframes dsSlide{from{rotate:240deg;translate:0 0;opacity:1}to{rotate:400deg;translate:75% 0;opacity:0}}
+#phone.v10:not(.v11) .layer.discmenu.leaving .ditems{opacity:1;transition:none}
+/* chip khi đóng: không dùng CSS animation – JS xoay S.dRot nên chip chạy dọc cung tròn theo đĩa (xem pop()) */
+#phone.v10:not(.v11) .layer.discmenu.leaving>.backdrop{animation:fadeOut .16s calc(var(--ct,.5s) + .22s) forwards}
+@media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .layer.discmenu.enter .sdisc,#phone.v10:not(.v11) .layer.discmenu.leaving .sdisc{animation:none}}
 
 /* ----- v10: animation riêng cho từng banner ở User Profile (scope .pf-ltr) ----- */
 /* 1) Banner người chơi: vệt sáng quét chéo + vòng sáng khung avatar nhịp thở */
@@ -1446,6 +1462,26 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 @keyframes pfshr{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 .pf-ltr .showc .shs>*:not(:empty) svg,.pf-ltr .showc .shs img{animation:pffloat 3s ease-in-out infinite}
 @keyframes pffloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#phone.v10:not(.v11) .pf-ltr .showc .shs>*:not(:empty) svg,#phone.v10:not(.v11) .pf-ltr .showc .shs img{animation:none} /* 16/12/2026: v10 – Showcase (trophy, badge, ball) không còn lơ lửng; v11 giữ nguyên */
+/* 16/12/2026: v10 – nút VIP ngoài Home: lớp tráng gương quét ngang, lặp mỗi 5 giây (v11 giữ nguyên) */
+#phone.v10:not(.v11) #base .hvip{position:relative}
+#phone.v10:not(.v11) #base .hvip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:hvipShine 5s ease-in-out infinite}
+@keyframes hvipShine{0%{background-position:150% 0}35%,100%{background-position:-70% 0}}
+/* 16/12/2026: v10 – icon gói bán + sự kiện 2 bên đĩa nhạc cũng tráng gương (mask theo đúng hình PNG, cùng nhịp 5 giây với nút VIP) */
+/* 16/12/2026 (sửa): không dùng mask-image theo URL (Chrome chặn ở file://) → thêm bản sao PNG .hsh = bóng trắng (brightness(0) invert(1)), cắt bằng mask gradient chạy ngang → dải sáng chỉ nằm trong hình icon */
+.ri .hic.hsh{display:none}
+#phone.v10:not(.v11) #base .hero .ri.art .hic.hsh{display:block;z-index:1;pointer-events:none;filter:brightness(0) invert(1);opacity:.8;-webkit-mask:linear-gradient(110deg,transparent 38%,#000 50%,transparent 62%) no-repeat;mask:linear-gradient(110deg,transparent 38%,#000 50%,transparent 62%) no-repeat;-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:150% 0;mask-position:150% 0;animation:hicShine 5s ease-in-out infinite}
+@keyframes hicShine{0%{-webkit-mask-position:150% 0;mask-position:150% 0}35%,100%{-webkit-mask-position:-70% 0;mask-position:-70% 0}}
+#phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(2) .hic.hsh{animation-delay:.15s}
+#phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(3) .hic.hsh{animation-delay:.3s}
+#phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(4) .hic.hsh{animation-delay:.45s}
+@media (prefers-reduced-motion:reduce){#phone.v10 #base .hvip::after,#phone.v10 #base .hero .ri.art .hic.hsh{animation:none}}
+/* 16/12/2026: v10 – song card nghiêng 3D (perspective + rotateX) theo hướng/tốc độ cuộn list, về phẳng khi dừng (v11 giữ nguyên) */
+#phone.v10:not(.v11) .sc.v2c{transform:perspective(520px) rotateX(var(--tilt,0deg));transform-origin:50% 50%;transition:transform .22s cubic-bezier(.2,.8,.3,1);will-change:transform}
+@media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c{transform:none}}
+/* 16/12/2026: v10 – giữ (hold) một song card: card nổi lên kiểu 3D (scale nhẹ + đổ bóng theo hình thẻ phía sau); nhả ra thì về lại (v11 giữ nguyên) */
+#phone.v10:not(.v11) .sc.v2c{transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s ease}
+#phone.v10:not(.v11) .sc.v2c:active{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
 @media (prefers-reduced-motion:reduce){.pf-ltr :is(.ph6-id.bnr,.ph6-id.bnr::after,.avw,.hvip.pv6,.hvip.pv6::after,.hvip svg,.psc,.stat,.stat .si,.showc .shr,.showc svg,.showc img){animation:none!important}}
 
 /* ----- v10: banner động trong Profile / Edit profile (mỗi banner một kiểu chuyển động) ----- */
@@ -4012,7 +4048,7 @@ const HOME_IAP = [
 ];
 const homeRailV3 = () => {
   const val = (x, k) => typeof x[k] === 'function' ? x[k]() : x[k];
-  const mk = side => x => ({side, rank:0, art:true, dot:!!(x.dot && x.dot()), act:x.act, icon:`<img class="hic" src="${x.img}" alt="">`, tm:val(x, 'tm') || '', lb:x.lb});
+  const mk = side => x => ({side, rank:0, art:true, img:x.img, dot:!!(x.dot && x.dot()), act:x.act, icon:`<img class="hic" src="${x.img}" alt=""><img class="hic hsh" src="${x.img}" alt="" aria-hidden="true">`, tm:val(x, 'tm') || '', lb:x.lb});
   const ev = HOME_EV.filter(x => S.homeEv[x.id]).slice(0, 4).map(mk('l'));
   const iap = HOME_IAP.filter(x => !x.show || x.show()).map(mk('r'));
   return [...ev, ...iap];
@@ -4034,7 +4070,7 @@ function homeV2(cs) {
     off && !(S.v3 && off[0] === 'vip') && {side:'r', rank:0, dot:false, act:'open:' + off[0], icon:`<img src="${off[1]}" alt="" style="${off[2]}">`, tm:'', lb:'Offers'}
   ].filter(Boolean);
   const hi = new Set([...items].filter(x => x.rank > 0).sort((a, b) => b.rank - a.rank).slice(0, META_HI));
-  const ri = x => `<button class="ri${x.art ? ' art' : hi.has(x) ? '' : ' idle'}" data-act="${x.act}" data-rank="${x.rank}" aria-label="${x.lb}${x.tm ? ' · ' + x.tm : ''}"><span class="ic">${x.icon}${x.dot ? '<i class="dot"></i>' : ''}${x.tm ? `<span class="tm">${x.tm}</span>` : ''}</span><span class="lb">${x.lb}</span></button>`;
+  const ri = x => `<button class="ri${x.art ? ' art' : hi.has(x) ? '' : ' idle'}" data-act="${x.act}" data-rank="${x.rank}" aria-label="${x.lb}${x.tm ? ' · ' + x.tm : ''}"><span class="ic"${x.art && x.img ? ` style="--hic:url('${x.img}')"` : ''}>${x.icon}${x.dot ? '<i class="dot"></i>' : ''}${x.tm ? `<span class="tm">${x.tm}</span>` : ''}</span><span class="lb">${x.lb}</span></button>`;
   const order = side => items.filter(x => x.side === side).sort((a, b) => b.rank - a.rank).map(ri).join('');
   const left = order('l'), right = order('r');
   return `<div class="hero">
@@ -4817,6 +4853,7 @@ function discPos(k) {
 function placeDisc(root) {
   root = root || document.querySelector('.layer.discmenu'); if (!root) return;
   root.querySelectorAll('.ditem').forEach(el => {
+    if (el.dataset.skip) return; // v10 đóng: chip không hiển thị bị bỏ qua, không xoay vào màn hình
     const p = discPos(+el.dataset.i);
     el.style.left = (p.x - DW) + 'px'; el.style.top = (p.y - DH / 2) + 'px'; el.style.opacity = p.op.toFixed(2);
     el.style.transform = `scale(${p.sc.toFixed(3)})`; el.style.zIndex = p.z; el.style.pointerEvents = p.op < .35 ? 'none' : '';
@@ -5190,8 +5227,15 @@ function pop(method) {
   if (cur && cur.id === 'settings' && !cur.leaving) {
     const el = $('#layers').lastElementChild;
     if (el && el.classList.contains('discmenu')) {
-      cur.leaving = true; el.classList.add('leaving'); el.inert = true; const c = el.querySelector('.dclose'); if (c) c.classList.remove('x');
-      setTimeout(() => { if (stack[stack.length - 1] === cur) pop(method); }, window.__fast ? 0 : 430);
+      cur.leaving = true; el.classList.add('leaving');
+      if (S.v10 && !S.v11) { // v10: chip nhập lần lượt (dưới → trên) vào chip trên cùng, rồi chip đó bay lên-phải; đĩa quay đến khi chip hết
+        const vis = [...el.querySelectorAll('.ditem')].filter(d => parseFloat(d.style.opacity) > .05).sort((a, b) => parseFloat(b.style.top) - parseFloat(a.style.top));
+        [...el.querySelectorAll('.ditem')].forEach(d => { if (!vis.includes(d)) { d.dataset.skip = 1; d.style.opacity = 0; d.style.pointerEvents = 'none'; } });
+        const kmax = vis.reduce((m, d) => Math.max(m, +d.dataset.i), 0), r0 = S.dRot, r1 = kmax + 1, dur = Math.min(.9, .28 + .07 * Math.max(0, r1 - r0));
+        el.style.setProperty('--ct', dur.toFixed(2) + 's'); cur.holdMs = Math.round((dur + .42) * 1000);
+        if (!window.__fast) { const t0 = performance.now(); (function f(now) { const u = Math.min(1, (now - t0) / (dur * 1000)); S.dRot = r0 + (r1 - r0) * u * u; placeDisc(el); if (u < 1) requestAnimationFrame(f); else setTimeout(() => { S.dRot = r0; }, 300); })(t0); }
+      } el.inert = true; const c = el.querySelector('.dclose'); if (c) c.classList.remove('x');
+      setTimeout(() => { if (stack[stack.length - 1] === cur) pop(method); }, window.__fast ? 0 : (cur.holdMs || 430));
       return;
     }
   }
@@ -6018,6 +6062,12 @@ function fit() {
   const w = document.documentElement.clientWidth - 32, s = Math.min(1, w / 413);
   document.querySelectorAll('.pwrap').forEach(st => { st.style.transform = s < 1 ? `scale(${s})` : ''; st.style.marginBottom = s < 1 ? `${-(1 - s) * 872}px` : ''; });
 }
+document.addEventListener('scroll', e => { // v10: song card nghiêng 3D theo tốc độ cuộn (--tilt trên .content, tối đa ±12°, về 0 sau 140 ms không cuộn)
+  const c = e.target; if (!(c instanceof Element) || !c.matches('#phone.v10:not(.v11) .content')) return;
+  const dy = c.scrollTop - (c._tiltY ?? c.scrollTop); c._tiltY = c.scrollTop;
+  c.style.setProperty('--tilt', Math.max(-12, Math.min(12, dy * .5)) + 'deg');
+  clearTimeout(c._tiltT); c._tiltT = setTimeout(() => c.style.setProperty('--tilt', '0deg'), 140);
+}, {capture:true, passive:true});
 document.addEventListener('scroll', e => { // v6.0+ Home: thanh Live Event đã neo → hiện dải nền tối (như thanh tab All/My Song)
   const c = e.target; if (!(c instanceof Element) || !c.matches('#phone.v6 #base .content')) return;
   const w = c.querySelector(':scope>.tkw'); if (w) { const h = w.previousElementSibling; w.classList.toggle('stuck', !!h && c.scrollTop > h.offsetTop + h.offsetHeight - 1); }
