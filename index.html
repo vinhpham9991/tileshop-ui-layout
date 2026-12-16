@@ -1464,8 +1464,8 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 @keyframes pffloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #phone.v10:not(.v11) .pf-ltr .showc .shs>*:not(:empty) svg,#phone.v10:not(.v11) .pf-ltr .showc .shs img{animation:none} /* 16/12/2026: v10 – Showcase (trophy, badge, ball) không còn lơ lửng; v11 giữ nguyên */
 /* 16/12/2026: v10 – nút VIP ngoài Home: lớp tráng gương quét ngang, lặp mỗi 5 giây (v11 giữ nguyên) */
-#phone.v10:not(.v11) #base .hvip{position:relative}
-#phone.v10:not(.v11) #base .hvip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:hvipShine 5s ease-in-out infinite}
+#phone.v10:not(.v11) :is(#base,.rs2-vip) .hvip{position:relative}
+#phone.v10:not(.v11) :is(#base,.rs2-vip) .hvip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:hvipShine 5s ease-in-out infinite}
 @keyframes hvipShine{0%{background-position:150% 0}35%,100%{background-position:-70% 0}}
 /* 16/12/2026: v10 – icon gói bán + sự kiện 2 bên đĩa nhạc cũng tráng gương (mask theo đúng hình PNG, cùng nhịp 5 giây với nút VIP) */
 /* 16/12/2026 (sửa): không dùng mask-image theo URL (Chrome chặn ở file://) → thêm bản sao PNG .hsh = bóng trắng (brightness(0) invert(1)), cắt bằng mask gradient chạy ngang → dải sáng chỉ nằm trong hình icon */
@@ -1475,13 +1475,24 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(2) .hic.hsh{animation-delay:.15s}
 #phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(3) .hic.hsh{animation-delay:.3s}
 #phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(4) .hic.hsh{animation-delay:.45s}
-@media (prefers-reduced-motion:reduce){#phone.v10 #base .hvip::after,#phone.v10 #base .hero .ri.art .hic.hsh{animation:none}}
+@media (prefers-reduced-motion:reduce){#phone.v10 :is(#base,.rs2-vip) .hvip::after,#phone.v10 #base .hero .ri.art .hic.hsh{animation:none}}
 /* 16/12/2026: v10 – song card nghiêng 3D (perspective + rotateX) theo hướng/tốc độ cuộn list, về phẳng khi dừng (v11 giữ nguyên) */
 #phone.v10:not(.v11) .sc.v2c{transform:perspective(520px) rotateX(var(--tilt,0deg));transform-origin:50% 50%;transition:transform .22s cubic-bezier(.2,.8,.3,1);will-change:transform}
 @media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c{transform:none}}
 /* 16/12/2026: v10 – giữ (hold) một song card: card nổi lên kiểu 3D (scale nhẹ + đổ bóng theo hình thẻ phía sau); nhả ra thì về lại (v11 giữ nguyên) */
 #phone.v10:not(.v11) .sc.v2c{transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s ease}
-#phone.v10:not(.v11) .sc.v2c:active{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
+/* 16/12/2026: v10 – chạm/click bất kỳ: gợn sóng nhỏ + vài nốt nhạc bắn ra tại điểm chạm (JS tạo .tapfx trong #phone, tự xoá sau 0,9 s; v11 giữ nguyên) */
+.tapfx{position:absolute;z-index:9999;width:0;height:0;pointer-events:none}
+.tapfx i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 8px rgba(255,111,207,.8),inset 0 0 6px rgba(255,111,207,.5);animation:tapRing .5s cubic-bezier(.2,.7,.3,1) forwards}
+.tapfx i.r2{border-color:rgba(255,210,63,.85);box-shadow:0 0 8px rgba(255,210,63,.7);animation-delay:.08s;opacity:0}
+@keyframes tapRing{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(1.9)}}
+.tapfx b{position:absolute;left:-8px;top:-10px;font:900 16px/1 system-ui,sans-serif;color:var(--c,#ff79cf);text-shadow:0 0 6px currentColor,0 1px 2px rgba(0,0,0,.6);animation:tapNote .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes tapNote{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot))}}
+/* 16/12/2026: v10 – tap card để bật/tắt nghe thử: card nảy ngắn (phóng 5% rồi lún nhẹ rồi về; dùng scale + filter nên không đụng transform nghiêng) */
+#phone.v10:not(.v11) .sc.v2c.pvb{animation:pvBounce .46s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pvBounce{0%{scale:1;filter:none}28%{scale:1.055;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}58%{scale:.985;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}100%{scale:1;filter:none}}
+@media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c.pvb{animation:none}}
+#phone.v10:not(.v11) .sc.v2c.held{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
 /* 16/12/2026: v10 – sóng nhạc quanh đĩa Home nằm ở layer dưới cùng: .hero tạo stacking context riêng, .dwave z-index -1 → chữ thông tin bài, rail, kim ghi, đĩa đều đè lên sóng; thanh Live Event (sticky z 5) vốn nằm ngoài .hero nên cũng đè lên (v11 giữ nguyên) */
 #phone.v10:not(.v11) #base .hero{isolation:isolate}
 #phone.v10:not(.v11) #base .hero .dwave{z-index:-1}
@@ -1499,67 +1510,67 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .hfx{display:none}
 #phone.v10:not(.v11) .hfx{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 #phone.v10:not(.v11) .hfx>*{position:absolute;opacity:0}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-fog{left:-20%;right:-20%;bottom:-10px;height:46px;background:radial-gradient(ellipse at 30% 60%,rgba(150,130,190,.45),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(130,110,170,.4),transparent 55%);filter:blur(5px);animation:hfFog 6s ease-in-out .5s infinite alternate}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-fog.f2{bottom:-18px;animation-duration:8s;animation-direction:alternate-reverse}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-fog{left:-20%;right:-20%;bottom:-10px;height:46px;background:radial-gradient(ellipse at 30% 60%,rgba(150,130,190,.45),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(130,110,170,.4),transparent 55%);filter:blur(5px);animation:hfFog 6s ease-in-out 0s infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-fog.f2{bottom:-18px;animation-duration:8s;animation-direction:alternate-reverse}
 @keyframes hfFog{from{opacity:0;transform:translateX(-9%)}15%{opacity:.85}to{opacity:.85;transform:translateX(9%)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-glow{left:56%;top:34%;width:30%;height:66%;background:radial-gradient(ellipse at 50% 55%,rgba(255,160,40,.85),rgba(255,110,10,.35) 45%,transparent 70%);mix-blend-mode:screen;animation:hfGlow 1.1s steps(1) .5s infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-glow{left:56%;top:34%;width:30%;height:66%;background:radial-gradient(ellipse at 50% 55%,rgba(255,160,40,.85),rgba(255,110,10,.35) 45%,transparent 70%);mix-blend-mode:screen;animation:hfGlow 1.1s steps(1) 0s infinite}
 @keyframes hfGlow{0%{opacity:.35}12%{opacity:.9}30%{opacity:.5}46%{opacity:1}58%{opacity:.4}74%{opacity:.85}88%{opacity:.55}100%{opacity:.35}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-eyes{left:63.5%;top:55%;width:15%;height:10%;background:radial-gradient(circle at 20% 50%,#fff3a0 0 9%,transparent 11%),radial-gradient(circle at 80% 50%,#fff3a0 0 9%,transparent 11%);filter:blur(.6px) drop-shadow(0 0 4px #ffb000);mix-blend-mode:screen;animation:hfEyes 2.2s ease-in-out .5s infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-eyes{left:63.5%;top:55%;width:15%;height:10%;background:radial-gradient(circle at 20% 50%,#fff3a0 0 9%,transparent 11%),radial-gradient(circle at 80% 50%,#fff3a0 0 9%,transparent 11%);filter:blur(.6px) drop-shadow(0 0 4px #ffb000);mix-blend-mode:screen;animation:hfEyes 2.2s ease-in-out 0s infinite}
 @keyframes hfEyes{0%,40%,100%{opacity:.15}50%,90%{opacity:1}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-spk{left:calc(70% + var(--x));top:62%;width:3px;height:3px;border-radius:50%;background:#ffc04a;box-shadow:0 0 5px 1px #ff8a1a;animation:hfSpk 1.8s ease-out calc(.5s + var(--d)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-spk{left:calc(70% + var(--x));top:62%;width:3px;height:3px;border-radius:50%;background:#ffc04a;box-shadow:0 0 5px 1px #ff8a1a;animation:hfSpk 1.8s ease-out calc(0s + var(--d)) infinite}
 @keyframes hfSpk{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * -1.5 + 6px),-48px) scale(.4)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-bat{left:100%;top:14%;width:22px;height:11px;animation:hfBat 3.6s linear .5s infinite}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-bat.b2{top:46%;width:15px;height:8px;animation-duration:4.4s;animation-delay:1.9s}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-bat svg{display:block;width:100%;height:100%;animation:hfFlap .18s ease-in-out infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bat{left:100%;top:14%;width:22px;height:11px;animation:hfBat 3.6s linear 0s infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bat.b2{top:46%;width:15px;height:8px;animation-duration:4.4s;animation-delay:1.9s}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bat svg{display:block;width:100%;height:100%;animation:hfFlap .18s ease-in-out infinite alternate}
 @keyframes hfBat{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}50%{transform:translate(-260px,-6px)}92%{opacity:1}100%{opacity:0;transform:translate(-520px,4px)}}
 @keyframes hfFlap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 /* ---- helper dùng chung: sao lấp lánh, bong bóng, tàn sáng, gợn nước, vòng xung ---- */
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-tw{left:var(--l);top:var(--t);width:var(--s,7px);height:var(--s,7px);margin:calc(var(--s,7px) / -2);background:radial-gradient(circle,#fff 0 18%,transparent 22%),linear-gradient(#fff,#fff) 50% 50%/10% 100% no-repeat,linear-gradient(#fff,#fff) 50% 50%/100% 10% no-repeat;filter:drop-shadow(0 0 3px #fff);animation:hfTw 1.6s ease-in-out calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-tw{left:var(--l);top:var(--t);width:var(--s,7px);height:var(--s,7px);margin:calc(var(--s,7px) / -2);background:radial-gradient(circle,#fff 0 18%,transparent 22%),linear-gradient(#fff,#fff) 50% 50%/10% 100% no-repeat,linear-gradient(#fff,#fff) 50% 50%/100% 10% no-repeat;filter:drop-shadow(0 0 3px #fff);animation:hfTw 1.6s ease-in-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-bub{left:var(--l);top:70%;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(220,245,255,.85);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),transparent 50%);animation:hfBub var(--du,2.4s) ease-in calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bub{left:var(--l);top:70%;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(220,245,255,.85);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),transparent 50%);animation:hfBub var(--du,2.4s) ease-in calc(0s + var(--d,0s)) infinite}
 @keyframes hfBub{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(8px,-72px)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-dust{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:#fff6c0;box-shadow:0 0 6px 2px rgba(255,235,150,.8);animation:hfDust 3s ease-in-out calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-dust{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:#fff6c0;box-shadow:0 0 6px 2px rgba(255,235,150,.8);animation:hfDust 3s ease-in-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfDust{0%{opacity:0;transform:translate(0,6px)}25%,75%{opacity:1}50%{transform:translate(8px,-10px)}100%{opacity:0;transform:translate(-4px,-24px)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-rip{left:var(--l);top:var(--t);width:10px;height:10px;margin:-5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:hfRip 2.2s ease-out calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-rip{left:var(--l);top:var(--t);width:10px;height:10px;margin:-5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:hfRip 2.2s ease-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfRip{0%{opacity:0;transform:scale(.3)}15%{opacity:.9}100%{opacity:0;transform:scale(5.5,2.2)}}
 /* s3 Chihiro: tia sáng dưới nước quét chậm */
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-ray{left:30%;top:-30%;width:26%;height:170%;background:linear-gradient(90deg,transparent,rgba(190,235,255,.5),transparent);transform:rotate(18deg);mix-blend-mode:screen;filter:blur(3px);animation:hfRay 4.5s ease-in-out .5s infinite alternate}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-ray.r2{left:52%;width:14%;animation-duration:6s;animation-direction:alternate-reverse}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ray{left:30%;top:-30%;width:26%;height:170%;background:linear-gradient(90deg,transparent,rgba(190,235,255,.5),transparent);transform:rotate(18deg);mix-blend-mode:screen;filter:blur(3px);animation:hfRay 4.5s ease-in-out 0s infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ray.r2{left:52%;width:14%;animation-duration:6s;animation-direction:alternate-reverse}
 @keyframes hfRay{from{opacity:0;transform:translateX(-40px) rotate(18deg)}20%{opacity:.8}to{opacity:.8;transform:translateX(50px) rotate(18deg)}}
 /* s4 APT: vòng xung hồng quanh cặp đôi + tia sét nhấp nháy ở logo */
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-ring{left:75%;top:52%;width:70px;height:70px;margin:-35px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:hfRing 1.6s ease-out .5s infinite}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-ring.r2{animation-delay:2.3s}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ring{left:75%;top:52%;width:70px;height:70px;margin:-35px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:hfRing 1.6s ease-out 0s infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ring.r2{animation-delay:2.3s}
 @keyframes hfRing{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.9)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-bolt{left:55%;top:22%;width:12px;height:20px;margin:-10px;background:#ffe14a;clip-path:polygon(60% 0,15% 55%,48% 55%,30% 100%,90% 40%,55% 40%);filter:drop-shadow(0 0 5px #ffe14a);animation:hfBolt 1.6s steps(1) .5s infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bolt{left:55%;top:22%;width:12px;height:20px;margin:-10px;background:#ffe14a;clip-path:polygon(60% 0,15% 55%,48% 55%,30% 100%,90% 40%,55% 40%);filter:drop-shadow(0 0 5px #ffe14a);animation:hfBolt 1.6s steps(1) 0s infinite}
 @keyframes hfBolt{0%,100%{opacity:.2}8%{opacity:1}16%{opacity:.3}24%{opacity:1}40%{opacity:.2}}
 /* s7 The Dead Dance: nón sáng sân khấu đập nhịp + khói tím trôi */
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-cone{left:48%;top:-10%;width:34%;height:130%;background:linear-gradient(180deg,rgba(255,210,255,.55),rgba(255,210,255,.08));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:hfCone 1.2s ease-in-out .5s infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-cone{left:48%;top:-10%;width:34%;height:130%;background:linear-gradient(180deg,rgba(255,210,255,.55),rgba(255,210,255,.08));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:hfCone 1.2s ease-in-out 0s infinite alternate}
 @keyframes hfCone{from{opacity:.15}to{opacity:.85}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-sm{left:-10%;right:-10%;bottom:-14px;height:40px;background:radial-gradient(ellipse at 25% 60%,rgba(190,120,230,.5),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(150,80,200,.45),transparent 55%);filter:blur(5px);animation:hfFog 5s ease-in-out .5s infinite alternate}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-sm.s2{bottom:-22px;animation-duration:7s;animation-direction:alternate-reverse}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-sm{left:-10%;right:-10%;bottom:-14px;height:40px;background:radial-gradient(ellipse at 25% 60%,rgba(190,120,230,.5),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(150,80,200,.45),transparent 55%);filter:blur(5px);animation:hfFog 5s ease-in-out 0s infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-sm.s2{bottom:-22px;animation-duration:7s;animation-direction:alternate-reverse}
 /* ---- helper bổ sung cho các thẻ còn lại ---- */
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-cone.c2{background:linear-gradient(180deg,rgba(255,235,170,.55),rgba(255,235,170,.05))}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-cloud{top:var(--t);left:-30%;width:var(--w,40%);height:34px;background:radial-gradient(ellipse,var(--c,rgba(255,255,255,.6)),transparent 68%);filter:blur(4px);animation:hfCloud var(--du,8s) linear calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-cone.c2{background:linear-gradient(180deg,rgba(255,235,170,.55),rgba(255,235,170,.05))}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-cloud{top:var(--t);left:-30%;width:var(--w,40%);height:34px;background:radial-gradient(ellipse,var(--c,rgba(255,255,255,.6)),transparent 68%);filter:blur(4px);animation:hfCloud var(--du,8s) linear calc(0s + var(--d,0s)) infinite}
 @keyframes hfCloud{0%{opacity:0;transform:translateX(0)}10%,90%{opacity:.95}100%{opacity:0;transform:translateX(380%)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-petal{left:var(--l);top:-12%;width:var(--s);height:calc(var(--s) * .6);background:var(--c);border-radius:60% 0 60% 0;animation:hfPetal var(--du,3s) linear calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-petal{left:var(--l);top:-12%;width:var(--s);height:calc(var(--s) * .6);background:var(--c);border-radius:60% 0 60% 0;animation:hfPetal var(--du,3s) linear calc(0s + var(--d,0s)) infinite}
 @keyframes hfPetal{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(-44px,130px) rotate(400deg)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-rise{left:var(--l);top:82%;font-size:var(--s);line-height:1;color:var(--c);animation:hfRise var(--du,2.4s) ease-out calc(.5s + var(--d,0s)) infinite}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-rise::before{content:"♥"}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-rise{left:var(--l);top:82%;font-size:var(--s);line-height:1;color:var(--c);animation:hfRise var(--du,2.4s) ease-out calc(0s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-rise::before{content:"♥"}
 @keyframes hfRise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--sx,10px),-80px) scale(1.1)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-streak{top:var(--t);left:105%;width:var(--w,60px);height:2px;background:linear-gradient(90deg,transparent,var(--c,#fff));animation:hfStreak var(--du,1.4s) ease-in calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-streak{top:var(--t);left:105%;width:var(--w,60px);height:2px;background:linear-gradient(90deg,transparent,var(--c,#fff));animation:hfStreak var(--du,1.4s) ease-in calc(0s + var(--d,0s)) infinite}
 @keyframes hfStreak{0%{opacity:0;transform:translateX(0)}15%{opacity:1}100%{opacity:0;transform:translateX(-700px)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-shoot{left:var(--l);top:var(--t);width:44px;height:2px;background:linear-gradient(90deg,#fff,transparent);filter:drop-shadow(0 0 3px #fff);transform:rotate(-28deg);animation:hfShoot 2.6s ease-in calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-shoot{left:var(--l);top:var(--t);width:44px;height:2px;background:linear-gradient(90deg,#fff,transparent);filter:drop-shadow(0 0 3px #fff);transform:rotate(-28deg);animation:hfShoot 2.6s ease-in calc(0s + var(--d,0s)) infinite}
 @keyframes hfShoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}8%{opacity:1}30%{opacity:0;transform:rotate(-28deg) translateX(-150px)}100%{opacity:0;transform:rotate(-28deg) translateX(-150px)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-pulse{left:var(--l);top:var(--t);width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);mix-blend-mode:screen;animation:hfPulse var(--du,1.6s) ease-in-out calc(.5s + var(--d,0s)) infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-pulse{left:var(--l);top:var(--t);width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);mix-blend-mode:screen;animation:hfPulse var(--du,1.6s) ease-in-out calc(0s + var(--d,0s)) infinite alternate}
 @keyframes hfPulse{from{opacity:.1;transform:scale(.8)}to{opacity:.95;transform:scale(1.15)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-flash{inset:0;background:var(--c,#fff);mix-blend-mode:screen;animation:hfFlash var(--du,3s) steps(1) calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-flash{inset:0;background:var(--c,#fff);mix-blend-mode:screen;animation:hfFlash var(--du,3s) steps(1) calc(0s + var(--d,0s)) infinite}
 @keyframes hfFlash{0%,100%{opacity:0}4%{opacity:.9}8%{opacity:.1}12%{opacity:.7}20%{opacity:0}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-ember{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:hfEmber 2.2s ease-out calc(.5s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ember{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:hfEmber 2.2s ease-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfEmber{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(6px,-44px) scale(.4)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-drop{left:var(--l);top:-14%;width:1.5px;height:14px;background:linear-gradient(transparent,rgba(205,220,255,.8));animation:hfDrop .55s linear calc(.5s + var(--d,0s)) infinite}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-drop.g{width:4px;height:10px;border-radius:50%;background:#bfff5a;box-shadow:0 0 5px #bfff5a;animation-duration:1.4s}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-drop{left:var(--l);top:-14%;width:1.5px;height:14px;background:linear-gradient(transparent,rgba(205,220,255,.8));animation:hfDrop .55s linear calc(0s + var(--d,0s)) infinite}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-drop.g{width:4px;height:10px;border-radius:50%;background:#bfff5a;box-shadow:0 0 5px #bfff5a;animation-duration:1.4s}
 @keyframes hfDrop{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:.9;transform:translate(-14px,135px)}}
-#phone.v10:not(.v11) .sc.v2c:active .hfx .hf-needle{left:63.7%;top:47%;width:30px;height:2.5px;margin-top:-1px;background:#222;border-radius:2px;transform-origin:0 50%;animation:hfNeedle 1.1s ease-in-out .5s infinite alternate}
+#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-needle{left:63.7%;top:47%;width:30px;height:2.5px;margin-top:-1px;background:#222;border-radius:2px;transform-origin:0 50%;animation:hfNeedle 1.1s ease-in-out 0s infinite alternate}
 @keyframes hfNeedle{from{opacity:1;transform:rotate(-168deg)}to{opacity:1;transform:rotate(-12deg)}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .hfx *{animation:none!important}}
 /* 16/12/2026: v10 – tap avatar / nút burger ở Home: nhún nhanh (ép xuống khi chạm, bật lại có overshoot khi nhả; dùng thuộc tính scale nên không đụng transform) */
@@ -1574,6 +1585,10 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 @keyframes dcOut{to{opacity:0;scale:.7}}
 @media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .layer.discmenu>.dclose{animation:none!important}#phone.v10:not(.v11) .layer.discmenu.leaving>.dclose{opacity:0}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .topbar .ib:is(.av,.sq){transition:none}}
+/* 16/12/2026: v10 – nút Close (X) / Back còn lại (popup, offer, màn con, FTUE): nhún khi ấn như avatar/burger; nút close của Setting (.dclose) có hiệu ứng riêng nên loại ra */
+#phone.v10:not(.v11) .ib[data-act^="close:"]:not(.dclose){transition:scale .38s cubic-bezier(.3,2.2,.5,1)}
+#phone.v10:not(.v11) .ib[data-act^="close:"]:not(.dclose):active{scale:.82;transition-duration:.07s}
+@media (prefers-reduced-motion:reduce){#phone.v10 .ib[data-act^="close:"]:not(.dclose){transition:none}}
 @media (prefers-reduced-motion:reduce){.pf-ltr :is(.ph6-id.bnr,.ph6-id.bnr::after,.avw,.hvip.pv6,.hvip.pv6::after,.hvip svg,.psc,.stat,.stat .si,.showc .shr,.showc svg,.showc img){animation:none!important}}
 
 /* ----- v10: banner động trong Profile / Edit profile (mỗi banner một kiểu chuyển động) ----- */
@@ -2543,6 +2558,9 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .rs2-pin{position:relative;flex:none;z-index:2}
 .sec-h.rs2-rech{position:relative;flex:none;z-index:2;align-items:baseline;box-shadow:0 6px 10px -8px rgba(0,0,0,.6);border-bottom:1px solid rgba(255,255,255,.08)}
 .layer.result .content.rs2-recs{padding-top:10px}
+/* 16/12/2026: v10 – step 2 của Result: nút VIP (như Home) thay tiêu đề "Suggested for you · N songs" */
+.layer.result .rs2-vip{position:relative;flex:none;z-index:2;display:flex;justify-content:center;padding:6px 0 8px;box-shadow:0 6px 10px -8px rgba(0,0,0,.6)}
+.layer.result .rs2-vip .hvip{margin:0}
 .layer.result .rs2-in{animation:fadeUp .3s ease-out}
 .rbar.rs2 .btn .t small{max-width:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* thanh CTA Kết quả (2 bước / mở rộng / hướng dẫn): 2 nút bên thu gọn, [Bài tiếp] rộng hiện thông tin bài kế */
@@ -3413,7 +3431,7 @@ const colHead = () => { const T = HONORS.filter(h => h.k === 'trophy'), B = HONO
     <div class="ctabs" role="tablist" aria-label="Collection type">${[['trophy', 'Trophies'], ['badge', 'Badges'], ['ball', 'Balls']].map(([k, n]) => `<button role="tab" aria-selected="${ct() === k}" class="${ct() === k ? 'on' : ''}" data-act="colTab:${k}">${n}${k !== 'ball' && Object.keys(S.honorNew || {}).some(id => (HONORS.find(h => h.id === id) || {}).k === k) ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>${cfBar()}`; };
 // thanh lọc (cố định, không cuộn theo danh sách): All · Owned · Not owned cho cả 3 tab; tab Balls thêm nút [Rarity ▾]
 const cfBar = () => { const f = cfS();
-  return `<div class="cfbar"><div class="cseg" role="radiogroup" aria-label="Ownership filter">${[['all', 'All'], ['own', 'Owned'], ['not', 'Not owned']].map(([v, n]) => `<button role="radio" aria-checked="${f.own === v}" class="${f.own === v ? 'on' : ''}" data-act="cfOwn:${v}">${n}</button>`).join('')}</div>${ct() === 'ball' ? cfBtn('rar') : ''}</div>`; };
+  return `<div class="cfbar">${ct() === 'ball' && S.v10 ? cfBtn('rar') : ''}<div class="cseg" role="radiogroup" aria-label="Ownership filter">${[['all', 'All'], ['own', 'Owned'], ['not', 'Not owned']].map(([v, n]) => `<button role="radio" aria-checked="${f.own === v}" class="${f.own === v ? 'on' : ''}" data-act="cfOwn:${v}">${n}</button>`).join('')}</div>${ct() === 'ball' && !S.v10 ? cfBtn('rar') : ''}</div>`; }; // v10: nút Rarity nằm bên trái (giống Ball Shop), ô All/Owned/Not owned bên phải
 function colBody6() {
   const k = ct(), f = cfS();
   if (k === 'ball') return `<div class="cbgrid">${ballGrid()}</div>`;
@@ -3434,11 +3452,13 @@ const ballGrid = () => { const L = cfList();
 const cfPop = k => { const f = cfB()[k], all = !Object.keys(f).length;
   const rows = k === 'rar' ? RARS.map(([id, n]) => [id, n, `<i class="bsw r-${id}"></i>`, BALLS.filter(b => b.rar === id).length])
     : CF_OWN.map(([id, n, sw]) => [id, n, sw.replace('CHECK', ic('check')).replace('LOCK', ic('lock')), BALLS.filter(b => !!S.owned[b.id] === (id === 'own')).length]);
-  return `<div class="bfpop" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Status'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => { const on = id === 'all' ? all : !!f[id];
-    return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="menuitemcheckbox" aria-checked="${on}" data-act="cf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`; };
+  return `<div class="bfpop${bf1() ? ' one' : ''}" role="menu" aria-label="${k === 'rar' ? 'Rarity' : 'Status'} filter">${[['all', 'All', '<i class="bsw all"></i>', BALLS.length], ...rows].map(([id, n, sw, c]) => { const on = id === 'all' ? all : !!f[id];
+    return `<button class="bfo${on ? ' on' : ''}${id === 'all' ? ' ball' : ''}" role="${bf1() ? 'menuitemradio' : 'menuitemcheckbox'}" aria-checked="${on}" data-act="cf:${k}:${id}">${sw}<span>${n}</span><small>${c}</small><i class="bfx">${on ? ic('check') : ''}</i></button>`; }).join('')}</div>`; };
 const cfBtnH = k => { const n = Object.keys(cfB()[k]).length, open = S.cfOpen === k;
-  return `<button class="bfb${n ? ' on' : ''}${open ? ' open' : ''}" data-act="cfOpen:${k}" aria-haspopup="true" aria-expanded="${open}" aria-label="Filter by ${k === 'rar' ? 'rarity' : 'status'}${n ? ` – ${n} selected` : ' – all'}">${k === 'rar' ? RICON : ic('check')}<span>${k === 'rar' ? 'Rarity' : 'Status'}</span>${n ? `<b class="bfn">${n}</b>` : ''}<svg class="bfc" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`; };
-const cfBtn = k => `<div class="bfw cfw r" data-k="${k}">${cfBtnH(k)}${S.cfOpen === k ? cfPop(k) : ''}</div>`;
+  const sel = S.v10 && n === 1 ? Object.keys(cfB()[k])[0] : null, badge = n && !(S.v10 && n === 1); // v10: giống Ball Shop – 1 mục = icon của mục đó, không số góc
+  const ico = sel && k === 'rar' ? `<i class="bsw r-${sel}"></i>` : k === 'rar' ? RICON : ic('check');
+  return `<button class="bfb${n ? ' on' : ''}${open ? ' open' : ''}" data-act="cfOpen:${k}" aria-haspopup="true" aria-expanded="${open}" aria-label="Filter by ${k === 'rar' ? 'rarity' : 'status'}${n ? ` – ${n} selected` : ' – all'}">${ico}<span>${k === 'rar' ? 'Rarity' : 'Status'}</span>${badge ? `<b class="bfn">${n}</b>` : ''}<svg class="bfc" viewBox="0 0 24 24" aria-hidden="true">${IC.chev}</svg></button>`; };
+const cfBtn = k => `<div class="bfw cfw ${S.v10 ? 'l' : 'r'}" data-k="${k}">${cfBtnH(k)}${S.cfOpen === k ? cfPop(k) : ''}</div>`;
 // cập nhật tại chỗ (giống bfSync của Ball Shop): danh sách lọc đang mở giữ nguyên phần tử → không nháy; grid = vẽ lại lưới bóng + số đếm
 function cfSync(grid) {
   const l = $('#layers').lastElementChild, ws = l ? l.querySelectorAll('.cfw') : [];
@@ -4647,7 +4667,7 @@ function result2(R, s) {
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
     ${en ? `<div class="rs2-pin${an}" data-slot="pinned: notice + Endless card (no scroll)"><div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${S.v6 && fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
       <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}
-    <div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>
+    ${S.v10 && !S.v11 ? `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
     <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div></div>
     <div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
       ${tutS ? next : home + next + third}
@@ -4835,7 +4855,7 @@ function r3Expand() {
 function rsNext(via) {
   const R = S.rs; if (!R || R.step !== 1) return;
   Telemetry('result_continue', {via, result_session_id:S.resultSession});
-  if (!S.vip && !S.noads && S.resVer !== 'inlineTut') { // bản 2 bước và bản mở rộng tại chỗ: chen quảng cáo video giả lập giữa bước 1 và 2 (bài hướng dẫn: không)
+  if (!S.vip && !S.noads && !S.adOff && S.resVer !== 'inlineTut') { // bản 2 bước và bản mở rộng tại chỗ: chen quảng cáo video giả lập giữa bước 1 và 2 (bài hướng dẫn: không)
     R.step = 'ad'; R.adT0 = Date.now(); R.adPaused = null;
     const b = interGrant('result_step1_to_2'); if (b) R.pendingBall = b; // bản 2 bước: lượt interstitial được tính khi quảng cáo thật sự hiện
     Telemetry('ad_interstitial_show', {placement:'result_step1_to_2', sim:true, result_session_id:S.resultSession});
@@ -5441,6 +5461,7 @@ function stopPreview(reason, noPaint) {
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
 function runAd(placement, done) {
+  if (S.adOff) { Telemetry('ad_sim', {placement, skipped:true}); done && done(); return; } // editor: tắt quảng cáo → bỏ qua màn QC giả lập, không chờ
   if (S.ver === '2.0' && !S.adReady) { toast('Ad not ready – try again later'); Telemetry('ad_no_fill', {placement}); return; }
   Telemetry('ad_sim', {placement});
   const el = document.createElement('div'); el.className = 'adsim';
@@ -5586,7 +5607,9 @@ function rankOf(total) {
 
 /* ================= actions ================= */
 const ACT = {
-  pv:id => { if (S.pv === id) stopPreview('tap'); else startPreview(id); },
+  pv:id => { if (S.pv === id) stopPreview('tap'); else startPreview(id);
+    if (S.v10 && !S.v11) document.querySelectorAll(`#phone .sc.v2c[data-sid="${id}"]`).forEach(c => { c.classList.remove('pvb'); void c.offsetWidth; c.classList.add('pvb'); setTimeout(() => c.classList.remove('pvb'), 520); }); // v10: bounce khi bật/tắt nghe thử (card vừa được vẽ lại sau paint)
+  },
   lb:id => { const s = songById(id); S.lb = {id, scope:'song', period:'d', en:enSel(s)}; stopPreview('leaderboard', true); push('leaderboard', id); Telemetry('leaderboard_open', {song_id:id, mode:S.lb.en ? 'endless' : 'casual', from:curId(), ui_variant:UIV()}); },
   lbtmode:k => { if (!['ca', 'en'].includes(k) || (S.lbtM || 'ca') === k) return; S.lbtM = k; Telemetry('leaderboard_tab', {scope:'all_total', period:S.lbtP || 'd', mode:k === 'en' ? 'endless' : 'casual', via:'nav_mode'}); paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; },
   lbtset:k => { if (!LB_PER.some(p => p[0] === k) || S.lbtP === k) return; S.lbtP = k; Telemetry('leaderboard_tab', {scope:'all_total', period:k, mode:lbtModeT(), via:'nav'}); paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; },
@@ -5746,7 +5769,7 @@ const ACT = {
   ciAd:k => runAd('checkin_recover', () => { const x = ciMonth().find(y => y.k === k); if (!x || ciS()[k] || x.rel >= 0) return; ciS()[k] = 'ad'; S.gems += x.r; toast(`Claimed ${ciLbl(x)} · +${x.r} gems`); Telemetry('checkin', {day:k, via:'ad', gems:x.r}); paint(false); }),
   colBalls:() => { clearStack(); S.tab = 'ball'; paint(false); },
   cfOpen:k => { S.cfOpen = S.cfOpen === k ? null : k; cfSync(false); Telemetry('collection_filter_open', {kind:k, open:S.cfOpen === k}); },
-  cf:arg => { const [k, id] = arg.split(':'), f = cfB(); if (id === 'all') f[k] = {}; else if (f[k][id]) delete f[k][id]; else f[k][id] = 1;
+  cf:arg => { const [k, id] = arg.split(':'), f = cfB(); if (bf1()) { f[k] = {}; if (id !== 'all') f[k][id] = 1; S.cfOpen = null; } /* v10: giống Ball Shop – chọn 1 mục là lọc luôn + đóng bảng */ else if (id === 'all') f[k] = {}; else if (f[k][id]) delete f[k][id]; else f[k][id] = 1;
     cfSync(true); Telemetry('collection_filter', {tab:'ball', kind:k, value:id, selected:Object.keys(f[k]).join(',') || 'all', shown:cfList().length}); },
   cfOwn:v => { cfS().own = v; S.cfOpen = null; paint(false); const c = $('#layers').lastElementChild.querySelector('.content'); if (c) c.scrollTop = 0; Telemetry('collection_filter', {tab:ct(), own:v}); },
   pickB:id => { if (!S.owned[id]) return; const L = showS().ball, i = L.indexOf(id);
@@ -5937,6 +5960,7 @@ function renderPanel() {
       <label class="opt"><input type="checkbox" data-o="sysMsg" ${S.sysMsg ? 'checked' : ''}>System notice pending</label>
       ${S.ver === '2.0' ? `<label class="opt"><input type="checkbox" data-o="adReady" ${S.adReady ? 'checked' : ''}>Ad ready (uncheck = no-fill)</label><div class="opt">Interstitials watched (milestone 3 = ball) <b>${(S.inter || 0) % 3}/3</b></div>` : ''}
       <label class="opt"><input type="checkbox" data-o="vip" ${S.vip ? 'checked' : ''}>Is VIP</label>
+      <label class="opt"><input type="checkbox" data-o="adOff" ${S.adOff ? 'checked' : ''}>Turn ads off (skip every simulated ad – no waiting; unchecked = ads still appear)</label>
       ${S.v3 ? `<label class="opt"><input type="checkbox" data-o="tokEv" ${S.tokEv ? 'checked' : ''}>Token collection event (progress bar on Home)</label>
       ${S.v10 ? `<div class="opt">v10 Leaderboard tab: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lbt10:mix" class="${S.lbt10 !== 'split' ? 'cur' : ''}">1 · Merged (Casual + Endless) – default</button><button data-j="lbt10:split" class="${S.lbt10 === 'split' ? 'cur' : ''}">2 · Split Casual / Endless (banner)</button></span></div>
       <div class="opt">v10 Ball Shop filter: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="bf10:single" class="${S.bf10 !== 'multi' ? 'cur' : ''}">1 · Pick one (closes + applies) – default</button><button data-j="bf10:multi" class="${S.bf10 === 'multi' ? 'cur' : ''}">2 · Pick several</button></span></div>` : ''}
@@ -6170,6 +6194,63 @@ function fit() {
   const w = document.documentElement.clientWidth - 32, s = Math.min(1, w / 413);
   document.querySelectorAll('.pwrap').forEach(st => { st.style.transform = s < 1 ? `scale(${s})` : ''; st.style.marginBottom = s < 1 ? `${-(1 - s) * 872}px` : ''; });
 }
+(() => { // v10: giữ song card > 0,5 s mới "held" (nổi 3D + chạy hiệu ứng); chỉ chạm/cuộn thì không – huỷ nếu ngón/chuột dịch > 10 px, cuộn, hoặc nhả
+  let c = null, t = 0, x0 = 0, y0 = 0;
+  const end = () => { clearTimeout(t); if (c) { c.classList.remove('held'); c = null; } };
+  document.addEventListener('pointerdown', e => { end(); const k = e.target.closest && e.target.closest('#phone.v10:not(.v11) .sc.v2c'); if (!k || e.target.closest('button,a')) return; c = k; x0 = e.clientX; y0 = e.clientY; t = setTimeout(() => { if (c) c.classList.add('held'); }, 500); }, true);
+  document.addEventListener('pointermove', e => { if (c && !c.classList.contains('held') && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) end(); }, true);
+  addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true); document.addEventListener('scroll', end, {capture:true, passive:true}); document.addEventListener('contextmenu', end, true);
+})();
+(() => { // v10: giữ + kéo chuột/ngón → vệt khuông nhạc ngắn (5 dòng kẻ) + vài nốt nhạc chạy theo, mờ dần ở đuôi (canvas phủ #phone, không chặn thao tác)
+  // mượt: đầu vệt đuổi theo con trỏ bằng nội suy (lerp), vệt chỉ bắt đầu sau khi kéo > 10 px và hiện dần (ramp theo quãng đã kéo), độ rộng khuông thu nhỏ ở đuôi; ngắn: sống 0,38 s và tối đa ~64 px
+  const NOTES = ['♪', '♫', '♬', '♩'], COLS = ['#ff79cf', '#ffd23f', '#7be0ff', '#b8ff7a', '#ffffff'], LIFE = 900, NLIFE = 480, MAXLEN = 170, START = 10, RAMP = 34, LERP = .32;
+  let cv = null, cx = null, down = false, pts = [], notes = [], raf = 0, acc = 0, dpr = 1, tx = 0, ty = 0, hx = 0, hy = 0, ox = 0, oy = 0, trav = 0, ph0 = null;
+  const on = () => S.v10 && !S.v11 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const loc = e => { const ph = $('#phone'); if (!ph) return null; const r = ph.getBoundingClientRect(), k = r.width / ph.offsetWidth || 1; return {ph, x:(e.clientX - r.left) / k, y:(e.clientY - r.top) / k}; };
+  const ensure = ph => {
+    if (!cv || !cv.isConnected) { cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:9998;pointer-events:none'; ph.appendChild(cv); cx = cv.getContext('2d'); }
+    dpr = Math.min(2, devicePixelRatio || 1); const w = ph.offsetWidth * dpr, h = ph.offsetHeight * dpr; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  };
+  const frame = now => {
+    raf = 0; if (!cv || !cv.isConnected) return;
+    if (down && trav > START) { // đầu vệt đuổi theo con trỏ
+      hx += (tx - hx) * LERP; hy += (ty - hy) * LERP; const last = pts[pts.length - 1], d = last ? Math.hypot(hx - last.x, hy - last.y) : 99;
+      if (d >= 2.5) { pts.push({x:hx, y:hy, t:now}); acc += d;
+        if (acc > 30) { acc = 0; notes.push({x:hx + (Math.random() * 8 - 4), y:hy + (Math.random() * 8 - 4), t:now, ch:NOTES[(Math.random() * NOTES.length) | 0], col:COLS[(Math.random() * COLS.length) | 0], sz:12 + Math.random() * 6, dx:Math.random() * 6 - 3, dy:-4 - Math.random() * 5, rot:Math.random() * .8 - .4}); } }
+    }
+    pts = pts.filter(p => now - p.t < LIFE); notes = notes.filter(n => now - n.t < NLIFE);
+    let len = 0; for (let i = pts.length - 1; i > 0; i--) { len += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); if (len > MAXLEN) { pts = pts.slice(i); break; } } // giữ vệt ngắn
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.lineCap = 'round';
+    const ramp = Math.min(1, Math.max(0, (trav - START) / RAMP)), ease = ramp * ramp * (3 - 2 * ramp), n = pts.length;
+    for (let i = 1; i < n; i++) {
+      const a = pts[i - 1], b = pts[i], age = Math.max(0, 1 - (now - b.t) / LIFE), pos = i / (n - 1 || 1), al = Math.pow(age, 1.25) * ease, spread = 3.2 * (.35 + .65 * pos) * ease;
+      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      for (let j = -2; j <= 2; j++) { cx.strokeStyle = `rgba(255,${j % 2 ? 225 : 255},${j % 2 ? 245 : 255},${(al * (j === 0 ? .95 : .7)).toFixed(3)})`; cx.shadowColor = `rgba(255,111,207,${(al * .8).toFixed(3)})`; cx.shadowBlur = 5; cx.lineWidth = 1.1;
+        cx.beginPath(); cx.moveTo(a.x + nx * j * spread, a.y + ny * j * spread); cx.lineTo(b.x + nx * j * spread, b.y + ny * j * spread); cx.stroke(); }
+    }
+    cx.shadowBlur = 0; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    for (const nn of notes) { const age = (now - nn.t) / NLIFE, al = Math.max(0, 1 - age * 1.15) * Math.min(1, age * 6 + .15); cx.save(); cx.globalAlpha = al; cx.translate(nn.x + nn.dx * age, nn.y + nn.dy * age); cx.rotate(nn.rot * age); cx.font = '900 ' + nn.sz + 'px system-ui,sans-serif'; cx.fillStyle = nn.col; cx.shadowColor = nn.col; cx.shadowBlur = 6; cx.fillText(nn.ch, 0, 0); cx.restore(); }
+    if (down || pts.length || notes.length) raf = requestAnimationFrame(frame); else cx.clearRect(0, 0, cv.width, cv.height);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  document.addEventListener('pointerdown', e => { if (!on() || e.button) return; const p = loc(e); if (!p) return; down = true; acc = 0; trav = 0; ox = tx = hx = p.x; oy = ty = hy = p.y; pts = []; ensure(p.ph); }, true);
+  document.addEventListener('pointermove', e => { if (!down) return; const p = loc(e); if (!p) return; tx = p.x; ty = p.y; trav = Math.max(trav, Math.hypot(p.x - ox, p.y - oy)); if (trav > START) { if (!pts.length) { hx = tx; hy = ty; } kick(); } }, true);
+  const up = () => { down = false; kick(); };
+  addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+})();
+(() => { // v10: gợn sóng + nốt nhạc tại điểm chạm/click (pointerdown, nút chính); toạ độ quy về hệ #phone (đã trừ tỉ lệ thu nhỏ)
+  const NOTES = ['♪', '♫', '♬', '♩'], COLS = ['#ff79cf', '#ffd23f', '#7be0ff', '#b8ff7a', '#ffffff'];
+  document.addEventListener('pointerdown', e => {
+    if (!S.v10 || S.v11 || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ph = $('#phone'); if (!ph) return; const r = ph.getBoundingClientRect(), k = r.width / ph.offsetWidth || 1;
+    const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k; if (x < 0 || y < 0 || x > ph.offsetWidth || y > ph.offsetHeight) return;
+    const fx = document.createElement('span'); fx.className = 'tapfx'; fx.style.left = x + 'px'; fx.style.top = y + 'px';
+    let h = '<i></i><i class="r2"></i>';
+    for (let n = 0; n < 5; n++) { const a = (n * 72 + Math.random() * 40 - 20 + 18) * Math.PI / 180, d = 20 + Math.random() * 12; // toả đều 360° (5 nốt cách nhau 72°, lệch ngẫu nhiên ±20°)
+      h += `<b style="--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--rot:${Math.round(Math.random() * 60 - 30)}deg;--c:${COLS[(Math.random() * COLS.length) | 0]};animation-delay:${(n * .03).toFixed(2)}s">${NOTES[(Math.random() * NOTES.length) | 0]}</b>`; }
+    fx.innerHTML = h; ph.appendChild(fx); setTimeout(() => fx.remove(), 900);
+  }, true);
+})();
 document.addEventListener('scroll', e => { // v10: song card nghiêng 3D theo tốc độ cuộn (--tilt trên .content, tối đa ±12°, về 0 sau 140 ms không cuộn)
   const c = e.target; if (!(c instanceof Element) || !c.matches('#phone.v10:not(.v11) .content')) return;
   const dy = c.scrollTop - (c._tiltY ?? c.scrollTop); c._tiltY = c.scrollTop;
