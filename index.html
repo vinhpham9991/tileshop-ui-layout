@@ -1482,6 +1482,12 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 /* 16/12/2026: v10 – giữ (hold) một song card: card nổi lên kiểu 3D (scale nhẹ + đổ bóng theo hình thẻ phía sau); nhả ra thì về lại (v11 giữ nguyên) */
 #phone.v10:not(.v11) .sc.v2c{transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s ease}
 #phone.v10:not(.v11) .sc.v2c:active{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
+/* 16/12/2026: v10 TEST – sóng nhạc kiểu mới của song card: nằm lớp dưới card, kéo dài hết chiều ngang (tràn ra 2 bên tới viền màn hình, phần tràn bị .content cắt) nhưng không cao hơn card; chỉ hiện khi đang nghe thử (v11 giữ nguyên) */
+#phone.v10:not(.v11) .sc.v2c>.swave{left:-60px;right:-60px;top:0;bottom:0;gap:3px;transform:none;z-index:-1}
+#phone.v10:not(.v11) .sc.v2c>.swave{filter:drop-shadow(0 0 5px rgba(255,79,184,.85))}
+#phone.v10:not(.v11) .sc.v2c>.swave i{height:calc(var(--h) * .88);max-height:100%;border-radius:3px;animation:wvStrong .34s ease-in-out infinite alternate}
+@keyframes wvStrong{from{transform:scaleY(.18);opacity:.65}to{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c>.swave i{animation:none}}
 /* 16/12/2026: v10 – chạm đĩa nhạc ở Home (= vào chơi bài): đĩa nổi lên kiểu 3D (phóng 10%, nhích lên, bóng đổ sâu), nhả ra thì nảy về (dùng scale/translate nên không đụng animation quay; v11 giữ nguyên) */
 #phone.v10:not(.v11) .hero .disc{transition:scale .42s cubic-bezier(.3,2.1,.5,1),translate .42s cubic-bezier(.3,2.1,.5,1),box-shadow .3s ease}
 #phone.v10:not(.v11) .hero .disc:active{scale:1.1;translate:0 -5px;transition-duration:.12s,.12s,.12s;box-shadow:0 0 0 3px rgba(255,255,255,.4),0 24px 26px rgba(0,0,0,.6),0 8px 10px rgba(0,0,0,.45),0 0 26px rgba(255,121,207,.35)}
@@ -5418,7 +5424,7 @@ function startPreview(id) {
   if (S.v3) S.feat = id; // v3.0: đĩa lớn + nút Play đổi sang bài vừa nghe thử
   if (sw) pvAmp.hero = 0; // đổi bài: đĩa lớn hiện bài mới → sóng quanh đĩa tăng lại từ 0
   kickAmp();
-  pvTimer = setTimeout(() => stopPreview('auto_15s'), 15000);
+  pvTimer = S.v10 && !S.v11 ? null : setTimeout(() => stopPreview('auto_15s'), 15000); // v10: nghe thử lặp mãi tới khi người dùng tắt (không tự dừng sau 15 s)
   Telemetry('preview_start', {song:id, screen:curId()}); paint(false);
   if (arm) { const n = ++pvArmN, an = armAnim(true), go = () => { if (n === pvArmN && S.pv === id) pvArmT = setTimeout(() => { if (n === pvArmN && S.pv === id) pvSound(id); }, ARM_LAND); }; an && an.ready ? an.ready.then(go, go) : go(); } // 11/12/2026: đếm ARM_LAND từ khung hình đầu của kim → tiếng luôn khớp lúc kim chạm đĩa dù máy chậm
 }
