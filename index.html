@@ -6195,8 +6195,9 @@ function fit() {
   document.querySelectorAll('.pwrap').forEach(st => { st.style.transform = s < 1 ? `scale(${s})` : ''; st.style.marginBottom = s < 1 ? `${-(1 - s) * 872}px` : ''; });
 }
 (() => { // v10: giữ song card > 0,5 s mới "held" (nổi 3D + chạy hiệu ứng); chỉ chạm/cuộn thì không – huỷ nếu ngón/chuột dịch > 10 px, cuộn, hoặc nhả
-  let c = null, t = 0, x0 = 0, y0 = 0;
-  const end = () => { clearTimeout(t); if (c) { c.classList.remove('held'); c = null; } };
+  let c = null, t = 0, x0 = 0, y0 = 0, eat = 0;
+  const end = () => { clearTimeout(t); if (c) { if (c.classList.contains('held')) eat = performance.now() + 450; c.classList.remove('held'); c = null; } }; // đã hold → nhả tay: nuốt cú click kèm theo (không bật/tắt nghe thử)
+  document.addEventListener('click', e => { if (eat && performance.now() < eat && e.target.closest && e.target.closest('#phone.v10:not(.v11) .sc.v2c')) { e.stopPropagation(); e.preventDefault(); } eat = 0; }, true);
   document.addEventListener('pointerdown', e => { end(); const k = e.target.closest && e.target.closest('#phone.v10:not(.v11) .sc.v2c'); if (!k || e.target.closest('button,a')) return; c = k; x0 = e.clientX; y0 = e.clientY; t = setTimeout(() => { if (c) c.classList.add('held'); }, 500); }, true);
   document.addEventListener('pointermove', e => { if (c && !c.classList.contains('held') && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) end(); }, true);
   addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true); document.addEventListener('scroll', end, {capture:true, passive:true}); document.addEventListener('contextmenu', end, true);
