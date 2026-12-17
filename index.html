@@ -61,6 +61,8 @@ body.notes-off #editNotes{display:none}
 .phone{position:relative;width:393px;height:852px;border-radius:46px;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#7a1a93 0%,transparent 60%),linear-gradient(180deg,var(--g2),var(--g1) 60%,#24052f);box-shadow:0 0 0 10px #0b0510,0 0 0 12px #3b2b4e,0 30px 70px rgba(0,0,0,.65);user-select:none}
 .status{position:absolute;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:13px;font-weight:700;z-index:70;pointer-events:none}
 .status .notch{position:absolute;left:50%;top:8px;width:112px;height:28px;border-radius:16px;background:#000;transform:translateX(-50%)}
+#phone.v10 .scr,#phone.v10 .layer.full{padding-top:8px} /* 17/12/2026: v10 không còn thanh trạng thái → toàn bộ nội dung nâng sát viền trên (34 → 8 px); BottomNav ở đáy không đổi */
+#phone.v10 .status{display:none} /* 17/12/2026: v10 bỏ thanh giờ 9:41 + 5G + notch giả lập */
 .homeind{position:absolute;bottom:7px;left:50%;width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.75);transform:translateX(-50%);z-index:70;pointer-events:none}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:34px}
 .content{position:relative;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
