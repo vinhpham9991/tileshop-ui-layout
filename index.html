@@ -2822,6 +2822,7 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v6 .lbrow.bnr .lbtx b,#phone.v6 .lbrow.bnr .lbtx small,#phone.v6 .lbrow.bnr .lbn{text-shadow:0 1px 3px rgba(0,0,0,.75)}
 #phone.v6 .lbrow.bnr .lbtx small{color:#e2d4f2} /* banner cao bằng ô avatar → cũng 3,5 hàng */
 /* Live Event bar ngoài Home: neo cùng tab All/My Song khi cuộn danh sách */
+#phone.v10 .list.home-list.v3l{padding-top:8px} /* 17/12/2026: v10 – khe hở mặc định giữa tab All/My/Endless và song card đầu 14 → 8 px (khe hở khi neo đo theo giá trị này) */
 #phone.v6 #base .tkw{position:sticky;top:0;z-index:5;margin-top:4px;padding:10px 0 4px;background:rgba(30,7,46,.82)}
 #phone.v6 #base .tkw.stuck{background:#1e072e;box-shadow:0 -8px 0 #1e072e}
 #phone.v6 #base .tkw.stuck~.htabs{background:rgba(30,7,46,.97)}
@@ -3427,6 +3428,33 @@ function sdBody() {
 const misSub = () => { const d = misDots(), m = mt(), tabs = [...(sdVisible() ? [['7day', '7-Day']] : []), ['daily', 'Daily'], ['challenge', 'Challenges']];
   return `<div class="msub" role="tablist" aria-label="Mission type">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${m === k}" class="${m === k ? 'on' : ''}" data-act="mtab:${k}">${n}${d[k] ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`; };
 // v10 (17/12/2026): icon lịch nhiều màu (cùng tông icon ngoài Home) + 3 tờ lật lần lượt lên trên bản lề
+// v10: vị trí chuẩn (S.hStd) = cuộn tới đó thì thanh Event + tab neo và song card đầu cách đáy tab đúng khe hở mặc định (g0), thấy trọn hình.
+// Danh sách ít card: chỉ cuộn được TỐI ĐA tới vị trí chuẩn (đệm cuối .hfill bù vừa đủ), không cuộn tiếp để thanh neo đè lên card. Danh sách dài: cuộn tự do như thường.
+// Đo vị trí chuẩn một lần (cuộn thử rồi trả lại chỗ cũ), nhớ vào S.hStd; S.hDel = chiều cao nội dung giảm khi đang neo.
+function homeProbe(c) {
+  const h = c.querySelector('.htabs'), l = c.querySelector('.v3l'), c1 = l && l.firstElementChild; if (!h || !c1) return false;
+  const keep = c.scrollTop; let f = c.querySelector('.hfill'); const cur = f ? parseFloat(f.style.height) || 0 : 0;
+  if (!f) { f = document.createElement('div'); f.className = 'hfill'; f.setAttribute('aria-hidden', 'true'); c.appendChild(f); }
+  f.style.height = '2000px'; // đệm tạm để cuộn thử tới đâu cũng được
+  const sk = () => { c.dispatchEvent(new Event('scroll')); };
+  c.scrollTop = 0; sk(); const nat = h.offsetTop, g0 = c1.getBoundingClientRect().top - h.getBoundingClientRect().bottom, sh0 = c.scrollHeight;
+  let tg = nat;
+  for (let k = 0; k < 6; k++) { c.scrollTop = tg; sk(); const d = c1.getBoundingClientRect().top - h.getBoundingClientRect().bottom - g0; if (Math.abs(d) < .5) break; tg = Math.max(0, tg + d); }
+  const w = c.querySelector(':scope>.tkw'), hero = w && w.previousElementSibling; if (hero) tg = Math.max(tg, Math.ceil(hero.offsetTop + hero.offsetHeight) + 1); // tối thiểu phải qua ngưỡng đã neo hẳn (lớp .stuck) – nếu không đĩa còn ló phía trên
+  S.hGap = g0; S.hStd = tg; S.hNat = nat; S.hDel = Math.max(0, sh0 - c.scrollHeight);
+  f.style.height = cur + 'px'; c.scrollTop = keep; c._tiltY = keep; sk();
+  return true;
+}
+function homeScrollFill(c) {
+  const h = c && S.v10 && c.querySelector('.htabs'); if (!h) return;
+  if (S.hStd == null && !homeProbe(c)) return;
+  const w = c.querySelector(':scope>.tkw'), stuck = !!(w && w.classList.contains('stuck'));
+  let f = c.querySelector('.hfill'); const cur = f ? parseFloat(f.style.height) || 0 : 0;
+  const need = Math.max(0, Math.ceil(S.hStd + c.clientHeight - (c.scrollHeight - cur - (stuck ? 0 : S.hDel || 0)))); // tối đa cuộn tới S.hStd (đã tính lúc neo)
+  if (need === cur) return;
+  if (!f && need) { f = document.createElement('div'); f.className = 'hfill'; f.setAttribute('aria-hidden', 'true'); c.appendChild(f); }
+  if (f) f.style.height = need + 'px'; S.hFill = need;
+}
 const ciFlipIcon = () => { const t = new Date(simNow()), dn = k => new Date(t.getFullYear(), t.getMonth(), t.getDate() - k).getDate(); return `<svg class="cical" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ccB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9cdfa"/></linearGradient><linearGradient id="ccH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a9a"/><stop offset="1" stop-color="#ff3b5c"/></linearGradient><linearGradient id="ccR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffb41f"/></linearGradient></defs>
 <rect x="3" y="9" width="42" height="37" rx="8" fill="#4a1a8f" opacity=".35" transform="translate(0 1.5)"/>
 <rect x="3" y="8" width="42" height="37" rx="8" fill="url(#ccB)"/>
@@ -4273,6 +4301,7 @@ function renderBase() {
   if (S.v6) { mKids(b, mFrag(bh)); if (!same) { const c2 = b.querySelector('.content'); if (c2) c2.scrollTop = 0; } } else b.innerHTML = bh;
   b.dataset.tab = S.tab;
   { const np = b.querySelector('.navplay'); if (np) { if (np.dataset.sid !== navSid) np.classList.add('pop'); navSid = np.dataset.sid; npMarquee(np); } else navSid = null; }
+  homeScrollFill(b.querySelector('.content'));
   if (same) b.querySelector('.content').scrollTop = sc;
   const d = b.querySelector('.disc'); if (d) d.classList.toggle('spin', !stack.length);
   applyAmp(); dscPlace(); cardMarquee(b);
@@ -5659,30 +5688,24 @@ const ACT = {
     if (k === 'endless' && S.v10 && !SONGS.some(hasEndless)) return; // v10.0: tab Endless chỉ có khi đã có bài ★★★
     if (S.homeTab === k || (k === 'endless' && !S.v10)) return;
     if (k === 'my') S.myNew = 0; // v10.0: vào My Song → tắt chấm đỏ (bài QC vừa chơi)
-    const c0 = $('#base .content'), saved = c0 ? c0.scrollTop : 0; S.hFill = 0; const prevTab = S.homeTab; S.homeTab = k; Telemetry('home_tab', {tab:k, my_count:mySongs().length, ui_variant:UIV()});
+    const c0 = $('#base .content'), saved = c0 ? c0.scrollTop : 0; S.hFill = 0;
+    // (S.hMem[tab] = bài + chỗ trên màn của tab sắp rời → quay lại tab đó thì về đúng chỗ cũ, không về bài đầu)
+    let keepCard = null, wasStuck = false; // v10: nhớ song card đang hiện nhiều nhất (và vị trí của nó trên màn) để giữ lại đúng bài đó ở tab mới
+    { const h0 = c0 && S.v10 && c0.querySelector('.htabs'); if (h0) { const cr = c0.getBoundingClientRect(), top = Math.max(h0.getBoundingClientRect().bottom, cr.top), bot = cr.bottom; let best = 0;
+      c0.querySelectorAll('.v3l>.sc[data-sid]').forEach(e => { const r = e.getBoundingClientRect(), v = Math.min(r.bottom, bot) - Math.max(r.top, top); if (v > best) { best = v; keepCard = {sid:e.dataset.sid, off:r.top - cr.top}; } });
+      const w0 = c0.querySelector(':scope>.tkw'); wasStuck = !!(w0 && w0.classList.contains('stuck')); (S.hMem = S.hMem || {})[S.homeTab] = keepCard && {sid:keepCard.sid, off:keepCard.off}; } } const prevTab = S.homeTab; S.homeTab = k; Telemetry('home_tab', {tab:k, my_count:mySongs().length, ui_variant:UIV()});
     const HT = ['all', 'my', 'endless'], prev = prevTab, dir = HT.indexOf(k) < HT.indexOf(prev) ? 'l' : 'r'; S.htabIn = dir; renderBase(); S.htabIn = null; // hướng theo vị trí tab: sang tab bên phải → thẻ vào từ phải (đi phải → trái); sang tab bên trái → vào từ trái // hiệu ứng chỉ chạy lúc đổi tab, vẽ lại sau đó (nghe thử…) không chạy lại
     const c = $('#base .content'), h = c && c.querySelector('.htabs');
-    if (h && S.v10) { // v10: giữ nguyên vị trí cuộn/neo của phần trên khi đổi tab, kể cả danh sách mới ngắn (không bị kẹp về đĩa nhạc): đệm cuối bù phần thiếu
-      c.scrollTop = 0; let tg = h.offsetTop; // vị trí chuẩn (tg): song card ĐẦU TIÊN cách đáy tab đã neo đúng khe hở mặc định g0, thấy trọn hình, không bị thanh neo đè lên → đo thật rồi hiệu chỉnh
-      const lst = c.querySelector('.v3l'), c1 = lst && lst.firstElementChild, g0 = c1 ? c1.getBoundingClientRect().top - h.getBoundingClientRect().bottom : 0; // g0 = khe hở mặc định giữa đáy tab và song card đầu (đo lúc chưa neo)
-      let f = c.querySelector('.hfill'), cur = 0;
-      for (let k = 0; k < 6; k++) { // chiều cao nội dung và vị trí thẻ đổi theo trạng thái neo → mỗi vòng: cuộn tới tg, đồng bộ lớp .stuck, đo lệch thẻ/tab và phần đệm cần bù
-        c.scrollTop = tg; c.dispatchEvent(new Event('scroll'));
-        const d = c1 ? c1.getBoundingClientRect().top - h.getBoundingClientRect().bottom - g0 : 0;
-        const need = Math.max(0, Math.ceil(Math.max(0, tg + d) + c.clientHeight - (c.scrollHeight - cur)));
-        if (Math.abs(d) < .5 && need === cur) break;
-        if (!f) { f = document.createElement('div'); f.className = 'hfill'; f.setAttribute('aria-hidden', 'true'); c.appendChild(f); }
-        f.style.height = need + 'px'; cur = need; S.hFill = need; tg = Math.max(0, tg + d);
+    if (h && S.v10) { // v10: KHÔNG tự cuộn – giữ đúng vị trí hiện tại của mọi thành phần, chỉ đổi danh sách; chặn trên ở vị trí chuẩn (S.hStd) để card đầu không bị thanh neo đè
+      homeScrollFill(c); let st0 = Math.min(saved, S.hStd ?? saved); c.scrollTop = st0;
+      const mem = S.hMem && S.hMem[k], pick = mem && c.querySelector(`.v3l>.sc[data-sid="${CSS.escape(mem.sid)}"]`) ? mem : keepCard, // ưu tiên vị trí đã nhớ của chính tab đang vào; không có (hoặc bài đã mất) → bài đang nhìn rõ nhất ở tab vừa rời
+        kc = pick && c.querySelector(`.v3l>.sc[data-sid="${CSS.escape(pick.sid)}"]`);
+      if (kc) { // bài đã nhớ / đang nhìn rõ nhất có trong tab mới → tự dịch để song card đó cách đáy tab neo đúng khe hở mặc định (S.hGap); luôn neo hẳn (≥ S.hStd), không cuộn quá cuối danh sách
+        const lo = S.hStd || 0;
+        for (let k = 0; k < 6; k++) { const d = kc.getBoundingClientRect().top - h.getBoundingClientRect().bottom - (S.hGap ?? 18); if (Math.abs(d) < .5) break; c.scrollTop = Math.max(lo, Math.min(c.scrollTop + d, c.scrollHeight - c.clientHeight)); c.dispatchEvent(new Event('scroll')); }
+        st0 = c.scrollTop;
       }
-      const st0 = Math.min(saved, tg); // KHÔNG tự cuộn: giữ đúng vị trí hiện tại của mọi thành phần, chỉ đổi danh sách (tg chỉ chặn trên khi đang cuộn sâu quá, để thẻ đầu không trôi khỏi màn)
-      for (let k = 0; k < 4; k++) { // đệm cuối vừa đủ để danh sách ngắn vẫn cuộn tới đúng vị trí đang đứng (kể cả khi chiều cao đổi theo trạng thái neo)
-        c.scrollTop = st0; c.dispatchEvent(new Event('scroll'));
-        const need = Math.max(0, Math.ceil(st0 + c.clientHeight - (c.scrollHeight - cur)));
-        if (need === cur) break;
-        if (!f) { f = document.createElement('div'); f.className = 'hfill'; f.setAttribute('aria-hidden', 'true'); c.appendChild(f); }
-        f.style.height = need + 'px'; cur = need; S.hFill = need;
-      }
-      c.scrollTop = st0;
+      c._tiltY = st0;
     } else if (h && c.scrollTop > h.offsetTop) c.scrollTop = h.offsetTop; // đang cuộn quá tab → danh sách mới bắt đầu ngay dưới tab
     const lst = c && c.querySelector('.v3l'); if (lst) [...lst.children].forEach((e, i) => { e.style.animationDelay = Math.min(i, 9) * 80 + 'ms'; }); // lần lượt từ trên xuống
     // 11/12/2026 (v10, 3 tab): danh sách được vá DOM (mKids) nên class in-l/in-r giống lần vẽ trước không được ghi lại sau khi đã gỡ → 2 lần đổi tab cùng hướng liên tiếp (All→My→Endless, Endless→My→All) mất hiệu ứng.
