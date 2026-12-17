@@ -4807,7 +4807,8 @@ function rsUnlHomeSync(R) {
   const box = document.querySelector('.layer.result .unl'), hm = box && box.querySelector('.unl-home');
   const real = document.querySelector('.layer.result .rbar .btn.rmini'); if (!hm || !real) return;
   const bb = box.getBoundingClientRect(), rb = real.getBoundingClientRect();
-  Object.assign(hm.style, {left:(rb.left - bb.left) + 'px', top:(rb.top - bb.top) + 'px', bottom:'auto', width:rb.width + 'px', height:rb.height + 'px', padding:'0', background:'none', display:'block'});
+  const k = (bb.width / box.offsetWidth) || 1; // #phone bị scale (chế độ full màn hình trên thiết bị thật): đổi rect màn hình → toạ độ bố cục
+  Object.assign(hm.style, {left:((rb.left - bb.left) / k) + 'px', top:((rb.top - bb.top) / k) + 'px', bottom:'auto', width:(rb.width / k) + 'px', height:(rb.height / k) + 'px', padding:'0', background:'none', display:'block'});
   hm.innerHTML = real.outerHTML.replace(/\sdata-act="[^"]*"/g, '');
 }
 function rsUnlShow(R) {
@@ -4818,6 +4819,7 @@ function rsUnlShow(R) {
 function rsUnlFly(R) {
   if (!R.unl || R.unl.phase !== 'show' || S.rs !== R) return;
   clearTimeout(R.unl.timer); R.unl.phase = 'fly';
+  rsUnlHomeSync(R); // bar có thể vừa trượt xong: đo lại đúng vị trí nút Home thật
   const box = document.querySelector('.layer.result .unl'); if (!box) { rsUnlEnd(R); return; }
   box.classList.remove('show'); box.classList.add('fly');
   const dw = box.querySelector('.unl-dw'), hm = box.querySelector('.unl-home');
