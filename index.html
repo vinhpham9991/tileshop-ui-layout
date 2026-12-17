@@ -1941,11 +1941,10 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .unl-tx span{max-width:300px;font-size:14px;font-weight:700;color:#efe4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .unl-hint{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:13px;font-weight:700;color:#cdb8ee;animation:unlHint 1.4s 1.2s ease-in-out infinite both}
 @keyframes unlHint{0%,100%{opacity:.25}50%{opacity:.9}}
-.unl-home{position:absolute;left:22px;bottom:22px;width:62px;height:62px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);opacity:0;transition:opacity .3s}
-.unl-home svg{width:28px;height:28px}
-.unl-home em{font-style:normal;font-size:10px;font-weight:800}
+.unl-home{position:absolute;left:22px;bottom:22px;width:62px;height:62px;border-radius:18px;opacity:0;transition:opacity .3s,box-shadow .3s;pointer-events:none}
+.unl-home .btn{width:100%;height:100%;margin:0;pointer-events:none}
 .unl.show .unl-home,.unl.fly .unl-home{opacity:1;transition-delay:.9s}
-.unl.fly .unl-home{transition-delay:0s;box-shadow:inset 0 0 0 2px #ffd23f,0 0 16px rgba(255,210,63,.65)}
+.unl.fly .unl-home{transition-delay:0s;box-shadow:0 0 0 2px #ffd23f,0 0 18px rgba(255,210,63,.75)}
 .unl-home.hit{animation:unlHit .45s ease-out both}
 @keyframes unlHit{0%{transform:scale(1)}35%{transform:scale(1.28);background:rgba(255,210,63,.55);box-shadow:0 0 30px 6px rgba(255,210,63,.8)}100%{transform:scale(1)}}
 .unl.fly .unl-tx,.unl.fly .unl-rays,.unl.fly .unl-hint{opacity:0;transition:opacity .25s;animation:none}
@@ -4729,7 +4728,7 @@ function result2(R, s) {
     <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div></div>
     <div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
       ${tutS ? next : home + next + third}
-    </div>`;
+    </div>${rsUnlHtml(R, s)}`;
 }
 /* v3.0+: Kết quả bước 1 (bản 2 bước + mở rộng tại chỗ) có thanh sự kiện thu token “Micro Vàng” (như Trang chủ, bật/tắt chung S.tokEv).
    Thắng: token nhận được (= số sao, tối đa 6 hình bay) bay từ giữa màn hình theo đường cong vào đầu thanh, mỗi token tới nơi thanh nhích lên; xong hiện “+n”.
@@ -4787,15 +4786,32 @@ const UNL_AUTO = 2.8; // giây tự bay vào Home nếu không chạm
 function rsUnlHtml(R, s) {
   if (!R.unl || R.unl.phase === 'wait' || R.unl.phase === 'done') return '';
   const P = Array.from({length:18}, (_, i) => { const a = i / 18 * 360 + (i % 2 ? 9 : 0), r = 96 + (i * 37 % 60); return `<i class="unl-p${i % 3 ? '' : ' st'}" style="--a:${a.toFixed(0)}deg;--r:${r}px;--dl:${(i % 6) * .04}s;--c:${['#ffd23f','#ff79cf','#7fd8ff','#fff6c0'][i % 4]}"></i>`; }).join('');
-  return `<div class="unl ${R.unl.phase}" data-act="rs1tap" data-slot="v10 · song unlocked: disc flies out → into Home" role="status" aria-label="You've unlocked the song ${esc(s.t)}">
+  return `<div class="unl ${R.unl.phase}" data-act="unltap" data-slot="v10 · song unlocked: disc flies out → into Home" role="status" aria-label="You've unlocked the song ${esc(s.t)}">
     <div class="unl-rays"></div><div class="unl-ring"></div>${P}
     <div class="unl-dw"><div class="unl-d" style="${artBg(s, 196)}"></div></div>
     <div class="unl-tx"><b>You've unlocked a song!</b><span>${esc(s.t)} · ${esc(s.a)}</span></div>
-    <div class="unl-home" aria-hidden="true">${ic('home')}<em>Home</em></div>
+    <div class="unl-home rbar rs2" aria-hidden="true"></div>
     <div class="unl-hint">Tap to continue</div></div>`;
 }
+// đĩa mở khoá: hiện sau quảng cáo, ở bước 2 của Result (chờ popup/lớp khác đóng xong mới bay ra)
+function rsUnlArm(R, wait) {
+  if (!R.unl || R.unl.phase !== 'wait') return;
+  setTimeout(() => {
+    if (S.rs !== R || R.step !== 2 || !R.unl || R.unl.phase !== 'wait') return;
+    if (curId() !== 'result') { rsUnlArm(R, 400); return; }
+    rsUnlShow(R);
+  }, wait);
+}
+// nút Home trong lớp phủ = bản sao đúng nút Home CTA của thanh kết quả (cùng loại, cùng vị trí, cùng kích thước)
+function rsUnlHomeSync(R) {
+  const box = document.querySelector('.layer.result .unl'), hm = box && box.querySelector('.unl-home');
+  const real = document.querySelector('.layer.result .rbar .btn.rmini'); if (!hm || !real) return;
+  const bb = box.getBoundingClientRect(), rb = real.getBoundingClientRect();
+  Object.assign(hm.style, {left:(rb.left - bb.left) + 'px', top:(rb.top - bb.top) + 'px', bottom:'auto', width:rb.width + 'px', height:rb.height + 'px', padding:'0', background:'none', display:'block'});
+  hm.innerHTML = real.outerHTML.replace(/\sdata-act="[^"]*"/g, '');
+}
 function rsUnlShow(R) {
-  R.unl.phase = 'show'; R.unl.at = Date.now(); paint(false);
+  R.unl.phase = 'show'; R.unl.at = Date.now(); paint(false); rsUnlHomeSync(R);
   Telemetry('song_unlock_anim', {song_id:S.current, step:'show', result_session_id:S.resultSession});
   R.unl.timer = setTimeout(() => rsUnlFly(R), UNL_AUTO * 1000);
 }
@@ -4820,7 +4836,6 @@ function rsUnlFly(R) {
 function rsUnlEnd(R) {
   if (!R.unl || R.unl.phase === 'done') return; clearTimeout(R.unl.timer); R.unl.phase = 'done';
   const box = document.querySelector('.layer.result .unl'); if (box) box.remove();
-  if (S.rs === R && R.step === 1 && curId() === 'result') rsNext('unlock'); // kết thúc bước 1
 }
 let rsRaf = 0;
 function rsLoop() {
@@ -4838,8 +4853,7 @@ function rsLoop() {
       const st = document.querySelector('.layer.result .rs-stars'); if (st && R.n) st.classList.toggle('lit', el >= RS_T.star);
       rsTokTick(R, el); // v3.0+: token bay vào thanh sự kiện
       if (R.rk && !R.rkShown && el >= R.end) { R.rkShown = 1; Telemetry('daily_rank_popup', {passed:R.rk.N, rank_before:R.rk.before, rank_after:R.rk.after, result_session_id:S.resultSession}); push('rkPop'); setTimeout(rkLoop, 0); } // v10: xong hoạt ảnh bước 1 → popup mini ranking Daily
-      else if (R.unl && R.unl.phase === 'wait' && el >= R.end) rsUnlShow(R); // xong hoạt ảnh bước 1 → đĩa mở khoá bay ra
-      if (S.resVer !== '2step' && !R.unl && el >= R.end + RS_T.cd) { rsNext('auto'); return; } // bản 2 bước: bỏ đếm ngược, chỉ sang bước 2 khi chạm
+      if (S.resVer !== '2step' && el >= R.end + RS_T.cd) { rsNext('auto'); return; } // bản 2 bước: bỏ đếm ngược, chỉ sang bước 2 khi chạm
     }
     rsRaf = requestAnimationFrame(tick);
   };
@@ -4885,7 +4899,7 @@ function resultInline(a) {
       ${R.tut ? `<p class="r3-tut${R.win ? '' : ' fail'}" style="${d(R.msgT)}" data-slot="tutorial complete message (step 1 only)">${R.win ? `<i>${ic('gift')}</i>Congrats, you finished the tutorial` : 'Almost there! Retry to finish the tutorial'}</p>` : r3Mission(R, d)}
     </div>
     <div class="rs-tap" style="${d(R.end)}">Tap anywhere to continue<b id="rsCd">${rsLeft(R, el)}</b></div>
-    ${s2 ? '' : rsUnlHtml(R, s)}
+    ${s2 ? rsUnlHtml(R, s) : ''}
     <div class="r3-body${an2}" data-slot="Suggestions (appear in step 2, no title)">
       <div class="content" data-slot="content: Endless unlock (if any) + Suggestions – scroll together">${r3Fresh(R, s) ? `
       <div class="r3-pin" data-slot="first Endless unlock – scrolls with the list"><div class="rs2-unlock fresh" role="status"><span class="ui">${ic('infin')}</span><div class="grow">${S.v6 ? '<b>Unlocked Endless Mode</b>' : `<b>Endless unlocked!</b><small>Got 3${ST4} “${esc(s.t)}”. Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
@@ -4907,6 +4921,7 @@ function r3Expand() {
     // dải phần thưởng (bước 1) → ô Live Event như bản 2 bước (bước 2), chỉ thay đúng khối này để chuyển động thu gọn vẫn chạy
     const band = box.querySelector('.r3-band'); if (band) band.outerHTML = r3LeRow(R);
   } else paint(false);
+  rsUnlArm(R, 900);
   if (R.pendingBall) { const b = R.pendingBall; R.pendingBall = null; setTimeout(() => { if (curId() === 'result') { push('ballReward', b); Telemetry('ball_reward_presented', {ball_id:b, acquisition_source:'interstitial_milestone', result_step:2}); } }, window.__fast ? 0 : 650); }
 }
 // bước 1 → (quảng cáo xen kẽ giả lập nếu không VIP / chưa Gỡ QC) → bước 2
@@ -4926,7 +4941,7 @@ function rsStep2() {
   const R = S.rs; if (!R) return;
   R.step = 2; R.enter2 = true; R.s2At = rsEl(R); // mốc thời gian bước 2 (bản mở rộng: tiến trình phần thưởng chạy từ đây)
   Telemetry('result_step_view', {step:2, result_session_id:S.resultSession}); if (R.inl) r3FreshLog(R);
-  paint(false); R.enter2 = false;
+  paint(false); R.enter2 = false; rsUnlArm(R, 600);
   if (R.pendingBall) { const b = R.pendingBall; R.pendingBall = null; setTimeout(() => { if (curId() === 'result') { push('ballReward', b); Telemetry('ball_reward_presented', {ball_id:b, acquisition_source:'interstitial_milestone', result_step:2}); } }, window.__fast ? 0 : 450); }
 }
 const AD_SKIP = 5; // giây trước khi được đóng quảng cáo
@@ -5738,11 +5753,10 @@ const ACT = {
   },
   login:k => { const l = LOGINS.find(x => x[0] === k); S.login = k; Telemetry('login', {provider:k, screen:curId()}); paint(false); toast(`Logged in with ${l[1]} (simulated) – progress saved`); },
   logout:() => { Telemetry('logout', {provider:S.login}); S.login = null; paint(false); toast('Logged out'); },
+  unltap:() => { const R = S.rs; if (R && R.unl && R.unl.phase === 'show') rsUnlFly(R); },
   rs1tap:() => {
     const R = S.rs; if (!R || R.step !== 1) return;
-    if (R.unl && (R.unl.phase === 'show' || R.unl.phase === 'fly')) { if (R.unl.phase === 'show') rsUnlFly(R); return; }
     const el = rsEl(R);
-    if (R.unl && R.unl.phase === 'wait' && el >= R.end) { rsUnlShow(R); return; }
     if (el < R.end) { R.t0 = Date.now() - R.end * 1000; R.pausedAt = null; Telemetry('result_skip_anim', {at_s:+el.toFixed(2), result_session_id:S.resultSession}); paint(false); rsLoop(); }
     else rsNext('tap');
   },
