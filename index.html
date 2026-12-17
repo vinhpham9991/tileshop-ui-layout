@@ -5700,9 +5700,9 @@ const ACT = {
       homeScrollFill(c); let st0 = Math.min(saved, S.hStd ?? saved); c.scrollTop = st0;
       const mem = S.hMem && S.hMem[k], pick = mem && c.querySelector(`.v3l>.sc[data-sid="${CSS.escape(mem.sid)}"]`) ? mem : keepCard, // ưu tiên vị trí đã nhớ của chính tab đang vào; không có (hoặc bài đã mất) → bài đang nhìn rõ nhất ở tab vừa rời
         kc = pick && c.querySelector(`.v3l>.sc[data-sid="${CSS.escape(pick.sid)}"]`);
-      if (kc) { // bài đã nhớ / đang nhìn rõ nhất có trong tab mới → tự dịch để song card đó cách đáy tab neo đúng khe hở mặc định (S.hGap); luôn neo hẳn (≥ S.hStd), không cuộn quá cuối danh sách
+      if (kc && wasStuck) { // chỉ khi đang neo (home chưa cuộn / chưa neo thì bấm tab KHÔNG được tự cuộn): bài đã nhớ / đang nhìn rõ nhất có trong tab mới → tự dịch để song card đó cách đáy tab neo đúng khe hở mặc định (S.hGap); luôn neo hẳn (≥ S.hStd), không cuộn quá cuối danh sách
         const lo = S.hStd || 0;
-        for (let k = 0; k < 6; k++) { const d = kc.getBoundingClientRect().top - h.getBoundingClientRect().bottom - (S.hGap ?? 18); if (Math.abs(d) < .5) break; c.scrollTop = Math.max(lo, Math.min(c.scrollTop + d, c.scrollHeight - c.clientHeight)); c.dispatchEvent(new Event('scroll')); }
+        for (let k = 0; k < 6; k++) { const d = kc.getBoundingClientRect().top - h.getBoundingClientRect().bottom - (S.hGap ?? 18); if (Math.abs(d) < 1.5) break; c.scrollTop = Math.max(lo, Math.min(c.scrollTop + d, c.scrollHeight - c.clientHeight)); c.dispatchEvent(new Event('scroll')); }
         st0 = c.scrollTop;
       }
       c._tiltY = st0;
