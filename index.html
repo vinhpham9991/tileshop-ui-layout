@@ -5691,8 +5691,8 @@ const ACT = {
     const c0 = $('#base .content'), saved = c0 ? c0.scrollTop : 0; S.hFill = 0;
     // (S.hMem[tab] = bài + chỗ trên màn của tab sắp rời → quay lại tab đó thì về đúng chỗ cũ, không về bài đầu)
     let keepCard = null, wasStuck = false; // v10: nhớ song card đang hiện nhiều nhất (và vị trí của nó trên màn) để giữ lại đúng bài đó ở tab mới
-    { const h0 = c0 && S.v10 && c0.querySelector('.htabs'); if (h0) { const cr = c0.getBoundingClientRect(), top = Math.max(h0.getBoundingClientRect().bottom, cr.top), bot = cr.bottom; let best = 0;
-      c0.querySelectorAll('.v3l>.sc[data-sid]').forEach(e => { const r = e.getBoundingClientRect(), v = Math.min(r.bottom, bot) - Math.max(r.top, top); if (v > best) { best = v; keepCard = {sid:e.dataset.sid, off:r.top - cr.top}; } });
+    { const h0 = c0 && S.v10 && c0.querySelector('.htabs'); if (h0) { const cr = c0.getBoundingClientRect(), top = Math.max(h0.getBoundingClientRect().bottom, cr.top), bot = cr.bottom; // bài "đang nằm dưới điểm neo": song card đầu tiên (từ trên xuống) có ≥ 50% chiều cao nằm dưới đáy khung tab All / My / Endless (chỉ lấy đáy khung tab làm mốc)
+      for (const e of c0.querySelectorAll('.v3l>.sc[data-sid]')) { const r = e.getBoundingClientRect(); if (Math.min(r.bottom, bot) - Math.max(r.top, top) >= r.height * .5) { keepCard = {sid:e.dataset.sid, off:r.top - cr.top}; break; } }
       const w0 = c0.querySelector(':scope>.tkw'); wasStuck = !!(w0 && w0.classList.contains('stuck')); (S.hMem = S.hMem || {})[S.homeTab] = keepCard && {sid:keepCard.sid, off:keepCard.off}; } } const prevTab = S.homeTab; S.homeTab = k; Telemetry('home_tab', {tab:k, my_count:mySongs().length, ui_variant:UIV()});
     const HT = ['all', 'my', 'endless'], prev = prevTab, dir = HT.indexOf(k) < HT.indexOf(prev) ? 'l' : 'r'; S.htabIn = dir; renderBase(); S.htabIn = null; // hướng theo vị trí tab: sang tab bên phải → thẻ vào từ phải (đi phải → trái); sang tab bên trái → vào từ trái // hiệu ứng chỉ chạy lúc đổi tab, vẽ lại sau đó (nghe thử…) không chạy lại
     const c = $('#base .content'), h = c && c.querySelector('.htabs');
