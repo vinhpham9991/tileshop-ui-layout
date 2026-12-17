@@ -425,8 +425,9 @@ body.notes-off #editNotes{display:none}
 #phone.v6 .psc.apple{background:#000;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 2px 0 rgba(0,0,0,.3)}
 #phone.v6 .psc.google{background:#fff}
 #phone.v6 .p6gap{height:12px}
-#phone.v6 .cirow{display:flex;align-items:center;gap:12px;margin:0 16px 4px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);cursor:pointer}
+#phone.v6 .cirow{position:relative;display:flex;align-items:center;gap:12px;margin:0 16px 4px;padding:10px 12px 10px 10px;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px var(--stroke);cursor:pointer}
 #phone.v6 .cirow.due{background:linear-gradient(100deg,rgba(138,62,224,.45),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1.5px rgba(255,216,74,.55)}
+#phone.v6 .cirow>.dot{position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
 #phone.v6 .cirow b{display:flex;align-items:center;gap:4px;font-size:14.5px}
 #phone.v6 .cirow b svg{width:15px;height:15px}
 #phone.v6 .cirow:not(.due) b svg{color:#7dffb0}
@@ -465,6 +466,15 @@ body.notes-off #editNotes{display:none}
 #phone.v6 .cibtn .dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #2a0640}
 #phone.v6 .cibtn.due{animation:ciNudge 2.6s ease-in-out infinite}
 #phone.v6 .cibtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* v10 (17/12/2026): nút check-in = icon lịch màu, không khung tím; 3 tờ lật lần lượt (bản lề cạnh trên vùng giấy) */
+#phone.v10 .cibtn{width:64px;height:64px;border-radius:0;background:none;box-shadow:none}
+#phone.v10 .cibtn svg.cical{width:62px;height:62px;filter:drop-shadow(0 2px 3px rgba(6,0,14,.55))}
+#phone.v10 .cical .pg{transform-box:view-box;transform-origin:24px 19px;animation:ciFlip 5s ease-in infinite}
+#phone.v10 .cical .p1{animation-name:ciFlip1}#phone.v10 .cical .p2{animation-name:ciFlip2}#phone.v10 .cical .p3{animation-name:ciFlip3}
+@keyframes ciFlip1{0%,10%{transform:scaleY(1)}20%,90%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes ciFlip2{0%,36%{transform:scaleY(1)}46%,90%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes ciFlip3{0%,62%{transform:scaleY(1)}72%,90%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#phone.v10 .cical .pg{animation:none}}
 @keyframes ciNudge{0%,78%,100%{transform:none}84%{transform:rotate(-9deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
 /* lịch tháng */
 @property --cia{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -1895,6 +1905,11 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .rs-rk .rk-r{position:absolute;left:0;right:0;height:42px;display:flex;align-items:center;gap:11px;padding:0 14px 0 6px;border-radius:13px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 #phone .rs-rk .rk-r .lbav{width:32px;height:32px;border-radius:10px;font-size:15px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
 #phone .rs-rk .rk-r .lbav.def svg{width:20px;height:20px}
+.rs-rk .rk-h{display:flex;align-items:center;gap:11px;padding:0 14px 4px 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a58cc8}
+.rs-rk .rk-h span:nth-child(1){width:30px;text-align:center}
+.rs-rk .rk-h span:nth-child(2){flex:1}
+.rs-rk .rk-n{flex:none;width:30px;text-align:center;font:900 14px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#e8d8ff;font-variant-numeric:tabular-nums}
+.rs-rk .rk-r.me .rk-n{color:#fff;font-size:15px}
 .rs-rk .rk-r b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800}
 .rs-rk .rk-r em{font:800 14px/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;color:#c8a8f0;font-variant-numeric:tabular-nums}
 .rs-rk .rk-r.me{z-index:2;background:linear-gradient(90deg,rgba(255,111,207,.4),rgba(255,111,207,.16)),#4a1566;box-shadow:inset 0 0 0 2px #ff79cf,0 0 16px rgba(255,111,207,.55)}
@@ -3409,8 +3424,18 @@ function sdBody() {
 // tab con Mission nằm ở đầu trang cố định → cuộn danh sách Challenges/Daily/7-Day không làm mất tab con
 const misSub = () => { const d = misDots(), m = mt(), tabs = [...(sdVisible() ? [['7day', '7-Day']] : []), ['daily', 'Daily'], ['challenge', 'Challenges']];
   return `<div class="msub" role="tablist" aria-label="Mission type">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${m === k}" class="${m === k ? 'on' : ''}" data-act="mtab:${k}">${n}${d[k] ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>`; };
+// v10 (17/12/2026): icon lịch nhiều màu (cùng tông icon ngoài Home) + 3 tờ lật lần lượt lên trên bản lề
+const ciFlipIcon = () => { const t = new Date(simNow()), dn = k => new Date(t.getFullYear(), t.getMonth(), t.getDate() - k).getDate(); return `<svg class="cical" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ccB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9cdfa"/></linearGradient><linearGradient id="ccH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a9a"/><stop offset="1" stop-color="#ff3b5c"/></linearGradient><linearGradient id="ccR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#ffb41f"/></linearGradient></defs>
+<rect x="3" y="9" width="42" height="37" rx="8" fill="#4a1a8f" opacity=".35" transform="translate(0 1.5)"/>
+<rect x="3" y="8" width="42" height="37" rx="8" fill="url(#ccB)"/>
+<g font-family="Nunito,Arial,sans-serif" font-weight="900" font-size="17" text-anchor="middle" fill="#6a2bc4"><text x="24" y="39">${dn(0)}</text>
+<g class="pg p3"><rect x="3" y="19" width="42" height="26" rx="0" fill="url(#ccB)"/><text x="24" y="39">${dn(1)}</text></g>
+<g class="pg p2"><rect x="3" y="19" width="42" height="26" fill="url(#ccB)"/><text x="24" y="39">${dn(2)}</text></g>
+<g class="pg p1"><rect x="3" y="19" width="42" height="26" fill="url(#ccB)"/><text x="24" y="39">${dn(3)}</text></g></g>
+<path d="M3 16a8 8 0 0 1 8-8h26a8 8 0 0 1 8 8v4H3z" fill="url(#ccH)"/><path d="M6 13a6 6 0 0 1 6-4h24a6 6 0 0 1 6 4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="11" y="3" width="6" height="11" rx="3" fill="url(#ccR)" stroke="#c97a00" stroke-width="1"/><rect x="31" y="3" width="6" height="11" rx="3" fill="url(#ccR)" stroke="#c97a00" stroke-width="1"/></svg>`; };
 const ciRow = () => { const d = ciDone(), t = ciToday(), M = ciMonth(), got = M.filter(x => ciS()[x.k]).length, nx = M.find(x => x.ms && x.rel >= 0 && !ciS()[x.k]);
-  return `<div class="mhd"><div class="grow"><b>Daily check-in</b></div></div><div class="cirow${d ? '' : ' due'}" data-act="open:checkin"><button class="cibtn${d ? '' : ' due'}" data-act="open:checkin" aria-label="Open the check-in calendar${d ? '' : ' – not checked in today'}">${ic('calendar')}${d ? '' : '<i class="dot"></i>'}</button><div class="grow"><b>${d ? `${ic('check')}Checked in today` : `Check in today · ${ic('gem')}${t.r}`}</b><small>${got}/${M.length} days this month${nx ? ` · big gift on ${ciLbl(nx)}` : ''}</small></div>${ic('chev')}</div>`; };
+  return `<div class="mhd"><div class="grow"><b>Daily check-in</b></div></div><div class="cirow${d ? '' : ' due'}" data-act="open:checkin"><button class="cibtn${d ? '' : ' due'}" data-act="open:checkin" aria-label="Open the check-in calendar${d ? '' : ' – not checked in today'}">${S.v10 ? ciFlipIcon() : ic('calendar')}</button><div class="grow"><b>${d ? `${ic('check')}Checked in today` : `Check in today · ${ic('gem')}${t.r}`}</b><small>${got}/${M.length} days this month${nx ? ` · big gift on ${ciLbl(nx)}` : ''}</small></div>${ic('chev')}${d ? '' : '<i class="dot"></i>'}</div>`; };
 function misBody6() {
   const m = mt();
   if (m === '7day') return sdBody();
@@ -4591,22 +4616,24 @@ const rkGeom = K => { const A = K.ah.length, m = A + K.N, P0 = Math.min(RK_AHEAD
 const rsRkNo = (K, el) => { const x = K.N * rkEz((el - K.t1) / K.dur); let c = 0; for (let k = 0; k < K.N; k++) if (x >= K.N - k - .5 - 1e-9) c++; return K.before - c; }; // người bị vượt k bị You đi qua ở x = N−k−½
 function rkBody(K) {
   if (!K.ms) K.ms = Date.now(); // mốc mở popup (vẽ lại giữa chừng vẫn giữ đúng tiến độ)
-  const el = (Date.now() - K.ms) / 1000, N = K.N, H = RK_H, P = RK_AHEAD, W = P + 1 + RK_BELOW, {A, m, P0} = rkGeom(K), name = S.login ? S.name : 'You';
+  const el = (Date.now() - K.ms) / 1000, N = K.N, H = RK_H, P = RK_AHEAD, W = P + 1 + RK_BELOW, {A, m, P0} = rkGeom(K), name = S.login ? S.name : 'You', rn = !S.v11; // v10: cột hạng bên trái avatar + dòng tiêu đề Rank | User | Score
   // Danh sách người khác O = [trên…, bị vượt…, dưới…]; lúc đầu You ở hàng P0 sau nhóm bị vượt. Vị trí động do rkApply() đặt theo từng khung hình (transform).
   const O = [...K.ah.map(r => [r, 'a', 0]), ...K.ps.map((r, k) => [r, 'p', k]), ...K.bl.map(r => [r, 'b', 0])];
-  const rows = O.map(([r, t, k], q) => { const s0 = q < m ? P0 - (m - q) : P0 + 1 + (q - m); return `<div class="rk-r" data-t="${t}" data-k="${k}" style="top:${s0 * H}px">${lbAv(r)}<b>${esc(r.n)}</b><em>${fmt(r.s)}</em></div>`; }).join('');
-  const me = `<div class="rk-r me" data-t="m" style="top:${P0 * H}px"><span class="lbav me" style="${bimg(S.avatar)}"></span><b>${esc(name)}</b><em>${fmt(K.mine)}</em></div>`;
+  const rows = O.map(([r, t, k], q) => { const s0 = q < m ? P0 - (m - q) : P0 + 1 + (q - m); return `<div class="rk-r" data-t="${t}" data-k="${k}" data-s0="${s0}" style="top:${s0 * H}px">${rn ? `<i class="rk-n">${fmt(K.before + s0 - P0)}</i>` : ''}${lbAv(r)}<b>${esc(r.n)}</b><em>${fmt(r.s)}</em></div>`; }).join('');
+  const me = `<div class="rk-r me" data-t="m" data-s0="${P0}" style="top:${P0 * H}px">${rn ? `<i class="rk-n">${fmt(K.before)}</i>` : ''}<span class="lbav me" style="${bimg(S.avatar)}"></span><b>${esc(name)}</b><em>${fmt(K.mine)}</em></div>`;
   return `<div class="rs-rk" data-slot="v10 · Daily ranking popup: the list runs down past You; once #1 is visible the list stops and You climb (list = Leaderboard › Daily)">
-    <h4><span>Daily rank</span><b class="rk-no" id="rkNo">#${fmt(rsRkNo(K, el))}</b>${N ? `<i class="rk-up" style="animation-delay:${(K.t1 + K.dur - el).toFixed(2)}s">▲ ${N}</i>` : `<small>No change</small>`}</h4>
+    <h4><span>Your rank</span><b class="rk-no" id="rkNo">#${fmt(rsRkNo(K, el))}</b>${N ? `<i class="rk-up" style="animation-delay:${(K.t1 + K.dur - el).toFixed(2)}s">▲ ${N}</i>` : `<small>No change</small>`}</h4>
+    ${rn ? '<div class="rk-h" aria-hidden="true"><span>Rank</span><span></span><span>Score</span></div>' : ''}
     <div class="rk-list" style="height:${W * H}px">${rows}${me}</div>
     <p class="rk-msg">${N ? `You passed <b>${N}</b> player${N > 1 ? 's' : ''} today!` : 'You didn\'t pass anyone this time – keep playing to climb the ranking.'}</p>${S.login ? '' : '<p class="rk-note">Log in to save and show your ranking</p>'}</div>`; // chỉ chữ nhắc, không có logic đăng nhập ở popup (đăng nhập ở Leaderboard / User Profile)
 }
 // đặt vị trí từng hàng theo tiến độ x: trên/dưới +s(x); You −u(x); người bị vượt: +s(x) và nhảy xuống 1 hàng đúng lúc You đi qua (x từ N−k−1 đến N−k)
 function rkApply(K, el) {
-  const N = K.N, {Ds} = rkGeom(K), x = N * rkEz((el - K.t1) / K.dur), sx = Math.min(x, Ds), ux = Math.max(0, x - Ds);
+  const N = K.N, {Ds, P0} = rkGeom(K), me = rsRkNo(K, el), x = N * rkEz((el - K.t1) / K.dur), sx = Math.min(x, Ds), ux = Math.max(0, x - Ds);
   document.querySelectorAll('.layer .rs-rk .rk-r').forEach(r => {
     const t = r.dataset.t, y = t === 'm' ? -ux : t === 'p' ? sx + Math.max(0, Math.min(1, x - (N - +r.dataset.k - 1))) : sx;
     r.style.transform = `translateY(${(y * RK_H).toFixed(2)}px)`;
+    const n = r.firstElementChild; if (n && n.classList.contains('rk-n')) { const v = fmt(t === 'm' ? me : me + Math.round(+r.dataset.s0 + y - (P0 - ux))); if (n.textContent !== v) n.textContent = v; } // hạng của hàng = hạng You + chênh lệch vị trí
   });
 }
 let rkRaf = 0;
