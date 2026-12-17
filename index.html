@@ -6209,9 +6209,9 @@ function renderSides(id, m) {
    rộng 393 pt theo thiết kế, cao theo màn (tối thiểu 700 pt). Nút ⚙ ở tai thỏ → về trang có editor; “Full screen” ở thanh dưới điện thoại → quay lại. */
 function fit() {
   const ph = $('#phone'), narrow = document.documentElement.clientWidth <= 600;
-  let off = false; try { off = localStorage.getItem('tileshop-ui-mob') === 'off'; } catch (_) {}
-  const mob = !!(S.v6 && narrow && !off);
-  document.body.classList.toggle('mob', mob); document.body.classList.toggle('mobable', !!(S.v6 && narrow && off));
+  let mv = ''; try { mv = localStorage.getItem('tileshop-ui-mob') || ''; } catch (_) {}
+  const mob = !!(S.v6 && (mv === 'force' || (narrow && mv !== 'off'))); // 'force' (v10: nút “Hide bezel”): bỏ viền máy + phủ trọn màn ở mọi bề rộng; mặc định chỉ tự bật khi màn ≤ 600 px
+  document.body.classList.toggle('mob', mob); document.body.classList.toggle('mobable', !!(S.v6 && !mob && (narrow || S.v10)));
   if (mob) {
     const vw = innerWidth, vh = window.visualViewport ? visualViewport.height : innerHeight;
     let s = vw / 393, H = vh / s; if (H < 700) { H = 700; s = vh / 700; }
@@ -6294,8 +6294,8 @@ document.addEventListener('scroll', e => { // v6.0+ Home: thanh Live Event đã 
 addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); fit();
 (() => { // nút chuyển chế độ màn hẹp (v6.0+)
   const set = v => { try { localStorage.setItem('tileshop-ui-mob', v); } catch (_) {} fit(); };
-  const mb = document.createElement('button'); mb.id = 'mobBtn'; mb.type = 'button'; mb.textContent = '⚙'; mb.setAttribute('aria-label', 'Show editor (exit full screen)'); mb.onclick = () => set('off'); document.body.appendChild(mb);
-  const fb = document.createElement('button'); fb.id = 'fullBtn'; fb.className = 'chip'; fb.type = 'button'; fb.textContent = '⛶ Full screen'; fb.onclick = () => { set('on'); scrollTo(0, 0); }; const sb = document.querySelector('.stage-bar'); if (sb) sb.prepend(fb);
+  const mb = document.createElement('button'); mb.id = 'mobBtn'; mb.type = 'button'; mb.textContent = '⚙'; mb.setAttribute('aria-label', 'Show bezel + editor (exit full screen)'); mb.onclick = () => { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (_) {} set('off'); }; document.body.appendChild(mb);
+  const fb = document.createElement('button'); fb.id = 'fullBtn'; fb.className = 'chip'; fb.type = 'button'; fb.textContent = '⛶ Hide bezel'; fb.title = 'Remove the phone bezel – fill the real device screen (⚙ at the top returns)'; fb.onclick = () => { set('force'); scrollTo(0, 0); try { const e = document.documentElement; if (e.requestFullscreen && !document.fullscreenElement) e.requestFullscreen({navigationUI:'hide'}).catch(() => {}); } catch (_) {} }; const sb = document.querySelector('.stage-bar'); if (sb) sb.prepend(fb);
 })();
 
 /* Thu gọn / mở: ghi chú dưới điện thoại và panel editor (nhớ trong trình duyệt; mặc định: ghi chú thu gọn, editor mở – màn hẹp ≤ 820 px thì thu gọn cả 2) */
