@@ -2967,7 +2967,26 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .hero .rar.dn{bottom:0}
 #phone.v10 #base .hero .rar svg{width:20px;height:20px}
 #phone.v10 #base .hero .rar:disabled{opacity:0;pointer-events:none}
+#phone.v10 #base .hero .rar.rdot::after{content:"";position:absolute;right:-4px;top:1px;width:9px;height:9px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 0 1.5px #fff,0 0 6px rgba(255,59,78,.8)}
 #phone.v10 #base .hero .rar:not(:disabled):active{transform:scale(.9)}
+/* v11: bỏ sân khấu footer (khói nền, sàn lưới, loa, bục + LED) – giữ đèn quét và sóng nhạc */
+#phone.v11 .hb8 :is(.hz,.fl,.spk,.stg){display:none}
+/* v11: navigator là khung lớn nhô lên 24 px → nâng các phần tử bám đáy lên cùng lượng (nút Use/Buy ở Balls, hàng "You" của Leaderboard, cuối danh sách cuộn) */
+#phone.v11 .actionbar{bottom:66px;padding-bottom:38px}
+#phone.v11 .tabhead+.content .bgrid{padding-bottom:100px}
+#phone.v11 #base .lbme{bottom:0;padding-bottom:40px}
+#phone.v11 #base[data-tab="lbt"] .lbme:has(+.lbmode){bottom:62px;padding-bottom:30px}
+#phone.v11 #base .content::after{content:"";display:block;height:24px;flex:none}
+/* v11: sóng song card giống hệt v9 (huỷ các ghi đè của v10, dùng lại luật nền .swave / wvc) */
+#phone.v11 .sc.v2c>.swave{left:30px;right:30px;top:-12px;bottom:-12px;gap:2px;transform:scaleY(calc(.75 + .25 * var(--amp,0)));filter:none;z-index:-1}
+#phone.v11 .sc.v2c>.swave i{height:var(--h);max-height:none;border-radius:2px;animation:wvc .66s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){#phone.v11 .sc.v2c>.swave i{animation:none}}
+/* v11 = clone v10 mới nhất + giữ EDM: nút VIP Home trở lại; sóng tròn quanh đĩa, dấu + HUD, nút VIP theo palette EDM */
+#phone.v11 #base .hero .dwave b:nth-child(-n+3){border-color:#00f0ff;box-shadow:0 0 16px rgba(0,240,255,.8),inset 0 0 16px rgba(122,60,255,.4)}
+#phone.v11 #base .hero .dwave b:nth-child(2){border-color:#ff2bd6}
+#phone.v11 #base .hero .dwave b:nth-child(3){border-color:#7a3cff}
+#phone.v11 .pill .pb{background:linear-gradient(#00f0ff,#2d6bff);color:#001;box-shadow:0 0 0 1.5px #05031a,0 0 8px rgba(0,240,255,.8)}
+#phone.v11 .hvip{box-shadow:inset 0 0 0 1.5px var(--viprim),0 0 14px rgba(255,200,60,.35),0 2px 0 #7a4a00}
 /* v11: lớp đèn + sóng nhạc khi nghe thử mà đang ở tab khác Home */
 #phone.v11 #pvfx{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen}
 #phone.v11 #pvfx.on{opacity:1}
@@ -3623,7 +3642,7 @@ const UIV = () => S.ver === '2.0' ? (S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 
 const isLocked = s => (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const SBG = {s1:'#a8861f', s2:'#0e5a55', s3:'#2a98a8', s4:'#c8487a'};
-const WAVE = Array.from({length:46}, (_, i) => `<i style="--h:${88 + Math.round(((i * 37) % 72) * 20 / 71)}px;animation-delay:${(-i * .055).toFixed(3)}s"></i>`).join('');
+const WAVE = Array.from({length:46}, (_, i) => `<i style="--h:${88 + Math.round(((i * 37) % 72) * 20 / 71)}px;animation-delay:${(-i * .055).toFixed(3)}s;--k:${(Math.abs(i - 22.5) / 22.5).toFixed(3)}"></i>`).join('');
 const DWAVE = Array.from({length:60}, (_, i) => `<b style="transform:rotate(${i * 6}deg)"><i style="--h:${14 + (i * 37) % 19}px;animation-delay:${(-i * .061).toFixed(3)}s"></i></b>`).join('');
 // đĩa ở hero: nếu đang nghe thử thì hiện ảnh + thông tin bài đang nghe thử
 const heroDisc = s => {
@@ -4327,7 +4346,7 @@ function homeV2(cs) {
   return `<div class="hero">
       <div class="rail l${S.v10 && S.railEdge === 'cut' ? ' cut' : ''}" data-slot="rail-left (progress)">${left}</div>
       <div class="rail r${S.v10 && S.railEdge === 'cut' ? ' cut' : ''}" data-slot="rail-right (events/offers)">${right}</div>
-      ${S.v11 ? '' : S.v6 ? vipBtn6() : S.v3 && !S.vip ? `<button class="hvip" data-act="open:vip" data-tok="vip" data-slot="VIP button (replaces Offers on the rail)" aria-label="VIP plan – 3-day free trial"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>3-day free trial</small></span>${ic('chev')}</button>` : ''}
+      ${S.v6 ? vipBtn6() : S.v3 && !S.vip ? `<button class="hvip" data-act="open:vip" data-tok="vip" data-slot="VIP button (replaces Offers on the rail)" aria-label="VIP plan – 3-day free trial"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>3-day free trial</small></span>${ic('chev')}</button>` : ''}
       <h2><span class="mqt">${esc(cs.t)}</span></h2><div class="har"><span class="mqt">${esc(cs.a)}</span></div>${starsRow(cs.stars || 0)}
       ${heroDisc(cs)}
       ${S.v3 && S.tokEv && !S.v6 ? tokEvBar() : ''}
@@ -5605,7 +5624,7 @@ function flipPlay(sn) {
   });
   document.querySelectorAll('#base [data-gh]').forEach(e => e.animate([{opacity:0, transform:'scale(.7)'}, {opacity:1, transform:'none'}], {duration:300, delay:140, easing:'ease-out', fill:'backwards'}));
 }
-function railSync() { document.querySelectorAll('#base .rview').forEach(v => { const r = v.parentElement, u = r.querySelector('.rar.up'), d = r.querySelector('.rar.dn'), cu = v.scrollTop >= 4, cd = v.scrollTop <= v.scrollHeight - v.clientHeight - 4; if (u) u.disabled = !cu; if (d) d.disabled = !cd; r.classList.toggle('up', cu); r.classList.toggle('dn', cd); }); }
+function railSync() { document.querySelectorAll('#base .rview').forEach(v => { const r = v.parentElement, u = r.querySelector('.rar.up'), d = r.querySelector('.rar.dn'), cu = v.scrollTop >= 4, cd = v.scrollTop <= v.scrollHeight - v.clientHeight - 4; if (u) u.disabled = !cu; if (d) d.disabled = !cd; const vt = v.getBoundingClientRect(); let hu = false, hd = false; v.querySelectorAll('.ri').forEach(i => { if (!i.querySelector('.dot')) return; const q = i.getBoundingClientRect(), h = q.height || 1; if (q.top < vt.top - 2 || q.bottom - vt.top < h * .5) hu = true; if (q.bottom > vt.bottom + 2 || vt.bottom - q.top < h * .5) hd = true; }); if (u) u.classList.toggle('rdot', hu && cu); if (d) d.classList.toggle('rdot', hd && cd); r.classList.toggle('up', cu); r.classList.toggle('dn', cd); }); }
 /* v10: giữ mũi tên ▲▼ > 0,35 s → cuộn liên tục (~260 px/s) tới khi thả hoặc tới đầu/cuối; thả ra không tính là chạm (không cuộn thêm 2 ô) */
 let railHold = {t:0, raf:0, on:false};
 function railHoldStop() { clearTimeout(railHold.t); cancelAnimationFrame(railHold.raf); railHold.raf = 0; }
