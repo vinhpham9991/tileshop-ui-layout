@@ -1424,22 +1424,22 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .layer.enter.modal:has(.gs10) :is(.gs10-pl,.gs10-chs,.gs10-chips,.gs10-rate)>:nth-child(n+7){--i:9}
 .layer.enter.modal:has(.gs10) .gs10-pl>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-chs>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-chips>:nth-child(1),.layer.enter.modal:has(.gs10) .gs10-rate>:nth-child(1){--i:3}
 @media (prefers-reduced-motion:reduce){.layer.enter.modal:has(.gs10) :is(.mcard,.backdrop::before,.backdrop::after,.gs10-vin,.gs10>*,.gs10 *){animation:none!important}}
-/* 16/12/2026: v10 – mở Setting: đĩa nhạc chạy ra xong (~.32s) thì các thẻ setting mới lần lượt chạy ra từ phải sang trái (dùng thuộc tính translate, không đụng transform/opacity JS đặt inline; v11 giữ nguyên) */
-#phone.v10:not(.v11) .layer.discmenu.enter .ditems{animation:none}
-#phone.v10:not(.v11) .layer.discmenu.enter .ditem{animation:dtIn .5s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.2s + var(--i,0) * .09s)}
+/* 16/12/2026: v10 – mở Setting: đĩa nhạc chạy ra xong (~.32s) thì các thẻ setting mới lần lượt chạy ra từ phải sang trái (dùng thuộc tính translate, không đụng transform/opacity JS đặt inline) */
+#phone.v10 .layer.discmenu.enter .ditems{animation:none}
+#phone.v10 .layer.discmenu.enter .ditem{animation:dtIn .5s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.2s + var(--i,0) * .09s)}
 @keyframes dtIn{from{opacity:0;translate:190px 0}}
-#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(2){--i:1}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(3){--i:2}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(4){--i:3}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(5){--i:4}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(6){--i:5}#phone.v10:not(.v11) .layer.discmenu.enter .ditem:nth-child(n+7){--i:6}
-@media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .layer.discmenu.enter .ditem{animation:none}}
-/* 16/12/2026: v10 – đĩa Setting quay 1 vòng khi ra (vừa quay vừa trượt vào) và khi đóng (vừa quay vừa chui lại, các chip tắt lần lượt chạy về phải; v11 giữ nguyên) */
-#phone.v10:not(.v11) .layer.discmenu.enter:not(.leaving) .sdisc{animation:dsIn .6s cubic-bezier(.2,.8,.2,1)}
+#phone.v10 .layer.discmenu.enter .ditem:nth-child(2){--i:1}#phone.v10 .layer.discmenu.enter .ditem:nth-child(3){--i:2}#phone.v10 .layer.discmenu.enter .ditem:nth-child(4){--i:3}#phone.v10 .layer.discmenu.enter .ditem:nth-child(5){--i:4}#phone.v10 .layer.discmenu.enter .ditem:nth-child(6){--i:5}#phone.v10 .layer.discmenu.enter .ditem:nth-child(n+7){--i:6}
+@media (prefers-reduced-motion:reduce){#phone.v10 .layer.discmenu.enter .ditem{animation:none}}
+/* 16/12/2026: v10 – đĩa Setting quay 1 vòng khi ra (vừa quay vừa trượt vào) và khi đóng (vừa quay vừa chui lại, các chip tắt lần lượt chạy về phải) */
+#phone.v10 .layer.discmenu.enter:not(.leaving) .sdisc{animation:dsIn .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes dsIn{from{transform:translate(75%,0) rotate(400deg);opacity:.2}}
-#phone.v10:not(.v11) .layer.discmenu.leaving .sdisc{animation:dsSpin var(--ct,.5s) cubic-bezier(.4,0,.6,1) forwards,dsSlide .36s var(--ct,.5s) cubic-bezier(.8,.2,.8,.2) forwards}
+#phone.v10 .layer.discmenu.leaving .sdisc{animation:dsSpin var(--ct,.5s) cubic-bezier(.4,0,.6,1) forwards,dsSlide .36s var(--ct,.5s) cubic-bezier(.8,.2,.8,.2) forwards}
 @keyframes dsSpin{from{rotate:0deg}to{rotate:240deg}}
 @keyframes dsSlide{from{rotate:240deg;translate:0 0;opacity:1}to{rotate:400deg;translate:75% 0;opacity:0}}
-#phone.v10:not(.v11) .layer.discmenu.leaving .ditems{opacity:1;transition:none}
+#phone.v10 .layer.discmenu.leaving .ditems{opacity:1;transition:none}
 /* chip khi đóng: không dùng CSS animation – JS xoay S.dRot nên chip chạy dọc cung tròn theo đĩa (xem pop()) */
-#phone.v10:not(.v11) .layer.discmenu.leaving>.backdrop{animation:fadeOut .16s calc(var(--ct,.5s) + .22s) forwards}
-@media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .layer.discmenu.enter .sdisc,#phone.v10:not(.v11) .layer.discmenu.leaving .sdisc{animation:none}}
+#phone.v10 .layer.discmenu.leaving>.backdrop{animation:fadeOut .16s calc(var(--ct,.5s) + .22s) forwards}
+@media (prefers-reduced-motion:reduce){#phone.v10 .layer.discmenu.enter .sdisc,#phone.v10 .layer.discmenu.leaving .sdisc{animation:none}}
 
 /* ----- v10: animation riêng cho từng banner ở User Profile (scope .pf-ltr) ----- */
 /* 1) Banner người chơi: vệt sáng quét chéo + vòng sáng khung avatar nhịp thở */
@@ -1474,26 +1474,26 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 @keyframes pfshr{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 .pf-ltr .showc .shs>*:not(:empty) svg,.pf-ltr .showc .shs img{animation:pffloat 3s ease-in-out infinite}
 @keyframes pffloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-#phone.v10:not(.v11) .pf-ltr .showc .shs>*:not(:empty) svg,#phone.v10:not(.v11) .pf-ltr .showc .shs img{animation:none} /* 16/12/2026: v10 – Showcase (trophy, badge, ball) không còn lơ lửng; v11 giữ nguyên */
-/* 16/12/2026: v10 – nút VIP ngoài Home: lớp tráng gương quét ngang, lặp mỗi 5 giây (v11 giữ nguyên) */
-#phone.v10:not(.v11) :is(#base,.rs2-vip) .hvip{position:relative}
-#phone.v10:not(.v11) :is(#base,.rs2-vip) .hvip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:hvipShine 5s ease-in-out infinite}
+#phone.v10 .pf-ltr .showc .shs>*:not(:empty) svg,#phone.v10 .pf-ltr .showc .shs img{animation:none} /* 16/12/2026: v10 – Showcase (trophy, badge, ball) không còn lơ lửng */
+/* 16/12/2026: v10 – nút VIP ngoài Home: lớp tráng gương quét ngang, lặp mỗi 5 giây */
+#phone.v10 :is(#base,.rs2-vip) .hvip{position:relative}
+#phone.v10 :is(#base,.rs2-vip) .hvip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:hvipShine 5s ease-in-out infinite}
 @keyframes hvipShine{0%{background-position:150% 0}35%,100%{background-position:-70% 0}}
 /* 16/12/2026: v10 – icon gói bán + sự kiện 2 bên đĩa nhạc cũng tráng gương (mask theo đúng hình PNG, cùng nhịp 5 giây với nút VIP) */
 /* 16/12/2026 (sửa): không dùng mask-image theo URL (Chrome chặn ở file://) → thêm bản sao PNG .hsh = bóng trắng (brightness(0) invert(1)), cắt bằng mask gradient chạy ngang → dải sáng chỉ nằm trong hình icon */
 .ri .hic.hsh{display:none}
-#phone.v10:not(.v11) #base .hero .ri.art .hic.hsh{display:block;z-index:1;pointer-events:none;filter:brightness(0) invert(1);opacity:.8;-webkit-mask:linear-gradient(110deg,transparent 38%,#000 50%,transparent 62%) no-repeat;mask:linear-gradient(110deg,transparent 38%,#000 50%,transparent 62%) no-repeat;-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:150% 0;mask-position:150% 0;animation:hicShine 5s ease-in-out infinite}
+#phone.v10 #base .hero .ri.art .hic.hsh{display:block;z-index:1;pointer-events:none;filter:brightness(0) invert(1);opacity:.8;-webkit-mask:linear-gradient(110deg,transparent 38%,#000 50%,transparent 62%) no-repeat;mask:linear-gradient(110deg,transparent 38%,#000 50%,transparent 62%) no-repeat;-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:150% 0;mask-position:150% 0;animation:hicShine 5s ease-in-out infinite}
 @keyframes hicShine{0%{-webkit-mask-position:150% 0;mask-position:150% 0}35%,100%{-webkit-mask-position:-70% 0;mask-position:-70% 0}}
-#phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(2) .hic.hsh{animation-delay:.15s}
-#phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(3) .hic.hsh{animation-delay:.3s}
-#phone.v10:not(.v11) #base .hero .rail .ri.art:nth-child(4) .hic.hsh{animation-delay:.45s}
+#phone.v10 #base .hero .rail .ri.art:nth-child(2) .hic.hsh{animation-delay:.15s}
+#phone.v10 #base .hero .rail .ri.art:nth-child(3) .hic.hsh{animation-delay:.3s}
+#phone.v10 #base .hero .rail .ri.art:nth-child(4) .hic.hsh{animation-delay:.45s}
 @media (prefers-reduced-motion:reduce){#phone.v10 :is(#base,.rs2-vip) .hvip::after,#phone.v10 #base .hero .ri.art .hic.hsh{animation:none}}
-/* 16/12/2026: v10 – song card nghiêng 3D (perspective + rotateX) theo hướng/tốc độ cuộn list, về phẳng khi dừng (v11 giữ nguyên) */
-#phone.v10:not(.v11) .sc.v2c{transform:perspective(520px) rotateX(var(--tilt,0deg));transform-origin:50% 50%;transition:transform .22s cubic-bezier(.2,.8,.3,1);will-change:transform}
+/* 16/12/2026: v10 – song card nghiêng 3D (perspective + rotateX) theo hướng/tốc độ cuộn list, về phẳng khi dừng */
+#phone.v10 .sc.v2c{transform:perspective(520px) rotateX(var(--tilt,0deg));transform-origin:50% 50%;transition:transform .22s cubic-bezier(.2,.8,.3,1);will-change:transform}
 @media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c{transform:none}}
-/* 16/12/2026: v10 – giữ (hold) một song card: card nổi lên kiểu 3D (scale nhẹ + đổ bóng theo hình thẻ phía sau); nhả ra thì về lại (v11 giữ nguyên) */
-#phone.v10:not(.v11) .sc.v2c{transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s ease}
-/* 16/12/2026: v10 – chạm/click bất kỳ: gợn sóng nhỏ + vài nốt nhạc bắn ra tại điểm chạm (JS tạo .tapfx trong #phone, tự xoá sau 0,9 s; v11 giữ nguyên) */
+/* 16/12/2026: v10 – giữ (hold) một song card: card nổi lên kiểu 3D (scale nhẹ + đổ bóng theo hình thẻ phía sau); nhả ra thì về lại */
+#phone.v10 .sc.v2c{transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .22s ease}
+/* 16/12/2026: v10 – chạm/click bất kỳ: gợn sóng nhỏ + vài nốt nhạc bắn ra tại điểm chạm (JS tạo .tapfx trong #phone, tự xoá sau 0,9 s) */
 .tapfx{position:absolute;z-index:9999;width:0;height:0;pointer-events:none}
 .tapfx i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 8px rgba(255,111,207,.8),inset 0 0 6px rgba(255,111,207,.5);animation:tapRing .5s cubic-bezier(.2,.7,.3,1) forwards}
 .tapfx i.r2{border-color:rgba(255,210,63,.85);box-shadow:0 0 8px rgba(255,210,63,.7);animation-delay:.08s;opacity:0}
@@ -1501,105 +1501,105 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .tapfx b{position:absolute;left:-8px;top:-10px;font:900 16px/1 system-ui,sans-serif;color:var(--c,#ff79cf);text-shadow:0 0 6px currentColor,0 1px 2px rgba(0,0,0,.6);animation:tapNote .8s cubic-bezier(.2,.8,.3,1) forwards}
 @keyframes tapNote{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--rot))}}
 /* 16/12/2026: v10 – tap card để bật/tắt nghe thử: card nảy ngắn (phóng 5% rồi lún nhẹ rồi về; dùng scale + filter nên không đụng transform nghiêng) */
-#phone.v10:not(.v11) .sc.v2c.pvb{animation:pvBounce .46s cubic-bezier(.3,1.6,.5,1)}
+#phone.v10 .sc.v2c.pvb{animation:pvBounce .46s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pvBounce{0%{scale:1;filter:none}28%{scale:1.055;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}58%{scale:.985;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}100%{scale:1;filter:none}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c.pvb{animation:none}}
-#phone.v10:not(.v11) .sc.v2c.held{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
-/* 16/12/2026: v10 – sóng nhạc quanh đĩa Home nằm ở layer dưới cùng: .hero tạo stacking context riêng, .dwave z-index -1 → chữ thông tin bài, rail, kim ghi, đĩa đều đè lên sóng; thanh Live Event (sticky z 5) vốn nằm ngoài .hero nên cũng đè lên (v11 giữ nguyên) */
-#phone.v10:not(.v11) #base .hero{isolation:isolate}
-#phone.v10:not(.v11) #base .hero .dwave{z-index:-1}
-/* 16/12/2026: v10 TEST – sóng nhạc kiểu mới của song card: nằm lớp dưới card, kéo dài hết chiều ngang (tràn ra 2 bên tới viền màn hình, phần tràn bị .content cắt) nhưng không cao hơn card; chỉ hiện khi đang nghe thử (v11 giữ nguyên) */
-#phone.v10:not(.v11) .sc.v2c>.swave{left:-60px;right:-60px;top:0;bottom:0;gap:3px;transform:none;z-index:-1}
-#phone.v10:not(.v11) .sc.v2c>.swave{filter:drop-shadow(0 0 5px rgba(255,79,184,.85))}
-#phone.v10:not(.v11) .sc.v2c>.swave i{height:calc(var(--h) * .88);max-height:100%;border-radius:3px;animation:wvStrong .34s ease-in-out infinite alternate}
+#phone.v10 .sc.v2c.held{transform:perspective(520px) rotateX(var(--tilt,0deg)) translateZ(26px) scale(1.045);filter:drop-shadow(0 12px 10px rgba(0,0,0,.55)) drop-shadow(0 3px 3px rgba(0,0,0,.4));z-index:5}
+/* 16/12/2026: v10 – sóng nhạc quanh đĩa Home nằm ở layer dưới cùng: .hero tạo stacking context riêng, .dwave z-index -1 → chữ thông tin bài, rail, kim ghi, đĩa đều đè lên sóng; thanh Live Event (sticky z 5) vốn nằm ngoài .hero nên cũng đè lên */
+#phone.v10 #base .hero{isolation:isolate}
+#phone.v10 #base .hero .dwave{z-index:-1}
+/* 16/12/2026: v10 TEST – sóng nhạc kiểu mới của song card: nằm lớp dưới card, kéo dài hết chiều ngang (tràn ra 2 bên tới viền màn hình, phần tràn bị .content cắt) nhưng không cao hơn card; chỉ hiện khi đang nghe thử */
+#phone.v10 .sc.v2c>.swave{left:-60px;right:-60px;top:0;bottom:0;gap:3px;transform:none;z-index:-1}
+#phone.v10 .sc.v2c>.swave{filter:drop-shadow(0 0 5px rgba(255,79,184,.85))}
+#phone.v10 .sc.v2c>.swave i{height:calc(var(--h) * .88);max-height:100%;border-radius:3px;animation:wvStrong .34s ease-in-out infinite alternate}
 @keyframes wvStrong{from{transform:scaleY(.18);opacity:.65}to{transform:scaleY(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c>.swave i{animation:none}}
-/* 16/12/2026: v10 – chạm đĩa nhạc ở Home (= vào chơi bài): đĩa nổi lên kiểu 3D (phóng 10%, nhích lên, bóng đổ sâu), nhả ra thì nảy về (dùng scale/translate nên không đụng animation quay; v11 giữ nguyên) */
-#phone.v10:not(.v11) .hero .disc{transition:scale .42s cubic-bezier(.3,2.1,.5,1),translate .42s cubic-bezier(.3,2.1,.5,1),box-shadow .3s ease}
-#phone.v10:not(.v11) .hero .disc:active{scale:1.1;translate:0 -5px;transition-duration:.12s,.12s,.12s;box-shadow:0 0 0 3px rgba(255,255,255,.4),0 24px 26px rgba(0,0,0,.6),0 8px 10px rgba(0,0,0,.45),0 0 26px rgba(255,121,207,.35)}
+/* 16/12/2026: v10 – chạm đĩa nhạc ở Home (= vào chơi bài): đĩa nổi lên kiểu 3D (phóng 10%, nhích lên, bóng đổ sâu), nhả ra thì nảy về (dùng scale/translate nên không đụng animation quay) */
+#phone.v10 .hero .disc{transition:scale .42s cubic-bezier(.3,2.1,.5,1),translate .42s cubic-bezier(.3,2.1,.5,1),box-shadow .3s ease}
+#phone.v10 .hero .disc:active{scale:1.1;translate:0 -5px;transition-duration:.12s,.12s,.12s;box-shadow:0 0 0 3px rgba(255,255,255,.4),0 24px 26px rgba(0,0,0,.6),0 8px 10px rgba(0,0,0,.45),0 0 26px rgba(255,121,207,.35)}
 @media (prefers-reduced-motion:reduce){#phone.v10 .hero .disc{transition:none}#phone.v10 .hero .disc:active{scale:none;translate:none}}
 /* 16/12/2026: v10 – thẻ Spooky Scary Skeletons: giữ > 0,5 s thì lớp .hfx chạy "clip" loop (bí ngô nhấp nháy, sương, dơi, tàn lửa); nhả ra là tắt */
 .hfx{display:none}
-#phone.v10:not(.v11) .hfx{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-#phone.v10:not(.v11) .hfx>*{position:absolute;opacity:0}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-fog{left:-20%;right:-20%;bottom:-10px;height:46px;background:radial-gradient(ellipse at 30% 60%,rgba(150,130,190,.45),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(130,110,170,.4),transparent 55%);filter:blur(5px);animation:hfFog 6s ease-in-out 0s infinite alternate}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-fog.f2{bottom:-18px;animation-duration:8s;animation-direction:alternate-reverse}
+#phone.v10 .hfx{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#phone.v10 .hfx>*{position:absolute;opacity:0}
+#phone.v10 .sc.v2c.held .hfx .hf-fog{left:-20%;right:-20%;bottom:-10px;height:46px;background:radial-gradient(ellipse at 30% 60%,rgba(150,130,190,.45),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(130,110,170,.4),transparent 55%);filter:blur(5px);animation:hfFog 6s ease-in-out 0s infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-fog.f2{bottom:-18px;animation-duration:8s;animation-direction:alternate-reverse}
 @keyframes hfFog{from{opacity:0;transform:translateX(-9%)}15%{opacity:.85}to{opacity:.85;transform:translateX(9%)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-glow{left:56%;top:34%;width:30%;height:66%;background:radial-gradient(ellipse at 50% 55%,rgba(255,160,40,.85),rgba(255,110,10,.35) 45%,transparent 70%);mix-blend-mode:screen;animation:hfGlow 1.1s steps(1) 0s infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-glow{left:56%;top:34%;width:30%;height:66%;background:radial-gradient(ellipse at 50% 55%,rgba(255,160,40,.85),rgba(255,110,10,.35) 45%,transparent 70%);mix-blend-mode:screen;animation:hfGlow 1.1s steps(1) 0s infinite}
 @keyframes hfGlow{0%{opacity:.35}12%{opacity:.9}30%{opacity:.5}46%{opacity:1}58%{opacity:.4}74%{opacity:.85}88%{opacity:.55}100%{opacity:.35}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-eyes{left:63.5%;top:55%;width:15%;height:10%;background:radial-gradient(circle at 20% 50%,#fff3a0 0 9%,transparent 11%),radial-gradient(circle at 80% 50%,#fff3a0 0 9%,transparent 11%);filter:blur(.6px) drop-shadow(0 0 4px #ffb000);mix-blend-mode:screen;animation:hfEyes 2.2s ease-in-out 0s infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-eyes{left:63.5%;top:55%;width:15%;height:10%;background:radial-gradient(circle at 20% 50%,#fff3a0 0 9%,transparent 11%),radial-gradient(circle at 80% 50%,#fff3a0 0 9%,transparent 11%);filter:blur(.6px) drop-shadow(0 0 4px #ffb000);mix-blend-mode:screen;animation:hfEyes 2.2s ease-in-out 0s infinite}
 @keyframes hfEyes{0%,40%,100%{opacity:.15}50%,90%{opacity:1}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-spk{left:calc(70% + var(--x));top:62%;width:3px;height:3px;border-radius:50%;background:#ffc04a;box-shadow:0 0 5px 1px #ff8a1a;animation:hfSpk 1.8s ease-out calc(0s + var(--d)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-spk{left:calc(70% + var(--x));top:62%;width:3px;height:3px;border-radius:50%;background:#ffc04a;box-shadow:0 0 5px 1px #ff8a1a;animation:hfSpk 1.8s ease-out calc(0s + var(--d)) infinite}
 @keyframes hfSpk{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(var(--x) * -1.5 + 6px),-48px) scale(.4)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bat{left:100%;top:14%;width:22px;height:11px;animation:hfBat 3.6s linear 0s infinite}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bat.b2{top:46%;width:15px;height:8px;animation-duration:4.4s;animation-delay:1.9s}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bat svg{display:block;width:100%;height:100%;animation:hfFlap .18s ease-in-out infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-bat{left:100%;top:14%;width:22px;height:11px;animation:hfBat 3.6s linear 0s infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-bat.b2{top:46%;width:15px;height:8px;animation-duration:4.4s;animation-delay:1.9s}
+#phone.v10 .sc.v2c.held .hfx .hf-bat svg{display:block;width:100%;height:100%;animation:hfFlap .18s ease-in-out infinite alternate}
 @keyframes hfBat{0%{opacity:0;transform:translate(0,0)}8%{opacity:1}50%{transform:translate(-260px,-6px)}92%{opacity:1}100%{opacity:0;transform:translate(-520px,4px)}}
 @keyframes hfFlap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
 /* ---- helper dùng chung: sao lấp lánh, bong bóng, tàn sáng, gợn nước, vòng xung ---- */
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-tw{left:var(--l);top:var(--t);width:var(--s,7px);height:var(--s,7px);margin:calc(var(--s,7px) / -2);background:radial-gradient(circle,#fff 0 18%,transparent 22%),linear-gradient(#fff,#fff) 50% 50%/10% 100% no-repeat,linear-gradient(#fff,#fff) 50% 50%/100% 10% no-repeat;filter:drop-shadow(0 0 3px #fff);animation:hfTw 1.6s ease-in-out calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-tw{left:var(--l);top:var(--t);width:var(--s,7px);height:var(--s,7px);margin:calc(var(--s,7px) / -2);background:radial-gradient(circle,#fff 0 18%,transparent 22%),linear-gradient(#fff,#fff) 50% 50%/10% 100% no-repeat,linear-gradient(#fff,#fff) 50% 50%/100% 10% no-repeat;filter:drop-shadow(0 0 3px #fff);animation:hfTw 1.6s ease-in-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bub{left:var(--l);top:70%;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(220,245,255,.85);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),transparent 50%);animation:hfBub var(--du,2.4s) ease-in calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-bub{left:var(--l);top:70%;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(220,245,255,.85);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),transparent 50%);animation:hfBub var(--du,2.4s) ease-in calc(0s + var(--d,0s)) infinite}
 @keyframes hfBub{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(8px,-72px)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-dust{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:#fff6c0;box-shadow:0 0 6px 2px rgba(255,235,150,.8);animation:hfDust 3s ease-in-out calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-dust{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:#fff6c0;box-shadow:0 0 6px 2px rgba(255,235,150,.8);animation:hfDust 3s ease-in-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfDust{0%{opacity:0;transform:translate(0,6px)}25%,75%{opacity:1}50%{transform:translate(8px,-10px)}100%{opacity:0;transform:translate(-4px,-24px)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-rip{left:var(--l);top:var(--t);width:10px;height:10px;margin:-5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:hfRip 2.2s ease-out calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-rip{left:var(--l);top:var(--t);width:10px;height:10px;margin:-5px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:hfRip 2.2s ease-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfRip{0%{opacity:0;transform:scale(.3)}15%{opacity:.9}100%{opacity:0;transform:scale(5.5,2.2)}}
 /* s3 Chihiro: tia sáng dưới nước quét chậm */
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ray{left:30%;top:-30%;width:26%;height:170%;background:linear-gradient(90deg,transparent,rgba(190,235,255,.5),transparent);transform:rotate(18deg);mix-blend-mode:screen;filter:blur(3px);animation:hfRay 4.5s ease-in-out 0s infinite alternate}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ray.r2{left:52%;width:14%;animation-duration:6s;animation-direction:alternate-reverse}
+#phone.v10 .sc.v2c.held .hfx .hf-ray{left:30%;top:-30%;width:26%;height:170%;background:linear-gradient(90deg,transparent,rgba(190,235,255,.5),transparent);transform:rotate(18deg);mix-blend-mode:screen;filter:blur(3px);animation:hfRay 4.5s ease-in-out 0s infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-ray.r2{left:52%;width:14%;animation-duration:6s;animation-direction:alternate-reverse}
 @keyframes hfRay{from{opacity:0;transform:translateX(-40px) rotate(18deg)}20%{opacity:.8}to{opacity:.8;transform:translateX(50px) rotate(18deg)}}
 /* s4 APT: vòng xung hồng quanh cặp đôi + tia sét nhấp nháy ở logo */
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ring{left:75%;top:52%;width:70px;height:70px;margin:-35px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:hfRing 1.6s ease-out 0s infinite}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ring.r2{animation-delay:2.3s}
+#phone.v10 .sc.v2c.held .hfx .hf-ring{left:75%;top:52%;width:70px;height:70px;margin:-35px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:hfRing 1.6s ease-out 0s infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-ring.r2{animation-delay:2.3s}
 @keyframes hfRing{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.9)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-bolt{left:55%;top:22%;width:12px;height:20px;margin:-10px;background:#ffe14a;clip-path:polygon(60% 0,15% 55%,48% 55%,30% 100%,90% 40%,55% 40%);filter:drop-shadow(0 0 5px #ffe14a);animation:hfBolt 1.6s steps(1) 0s infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-bolt{left:55%;top:22%;width:12px;height:20px;margin:-10px;background:#ffe14a;clip-path:polygon(60% 0,15% 55%,48% 55%,30% 100%,90% 40%,55% 40%);filter:drop-shadow(0 0 5px #ffe14a);animation:hfBolt 1.6s steps(1) 0s infinite}
 @keyframes hfBolt{0%,100%{opacity:.2}8%{opacity:1}16%{opacity:.3}24%{opacity:1}40%{opacity:.2}}
 /* s7 The Dead Dance: nón sáng sân khấu đập nhịp + khói tím trôi */
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-cone{left:48%;top:-10%;width:34%;height:130%;background:linear-gradient(180deg,rgba(255,210,255,.55),rgba(255,210,255,.08));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:hfCone 1.2s ease-in-out 0s infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-cone{left:48%;top:-10%;width:34%;height:130%;background:linear-gradient(180deg,rgba(255,210,255,.55),rgba(255,210,255,.08));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);mix-blend-mode:screen;animation:hfCone 1.2s ease-in-out 0s infinite alternate}
 @keyframes hfCone{from{opacity:.15}to{opacity:.85}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-sm{left:-10%;right:-10%;bottom:-14px;height:40px;background:radial-gradient(ellipse at 25% 60%,rgba(190,120,230,.5),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(150,80,200,.45),transparent 55%);filter:blur(5px);animation:hfFog 5s ease-in-out 0s infinite alternate}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-sm.s2{bottom:-22px;animation-duration:7s;animation-direction:alternate-reverse}
+#phone.v10 .sc.v2c.held .hfx .hf-sm{left:-10%;right:-10%;bottom:-14px;height:40px;background:radial-gradient(ellipse at 25% 60%,rgba(190,120,230,.5),transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(150,80,200,.45),transparent 55%);filter:blur(5px);animation:hfFog 5s ease-in-out 0s infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-sm.s2{bottom:-22px;animation-duration:7s;animation-direction:alternate-reverse}
 /* ---- helper bổ sung cho các thẻ còn lại ---- */
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-cone.c2{background:linear-gradient(180deg,rgba(255,235,170,.55),rgba(255,235,170,.05))}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-cloud{top:var(--t);left:-30%;width:var(--w,40%);height:34px;background:radial-gradient(ellipse,var(--c,rgba(255,255,255,.6)),transparent 68%);filter:blur(4px);animation:hfCloud var(--du,8s) linear calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-cone.c2{background:linear-gradient(180deg,rgba(255,235,170,.55),rgba(255,235,170,.05))}
+#phone.v10 .sc.v2c.held .hfx .hf-cloud{top:var(--t);left:-30%;width:var(--w,40%);height:34px;background:radial-gradient(ellipse,var(--c,rgba(255,255,255,.6)),transparent 68%);filter:blur(4px);animation:hfCloud var(--du,8s) linear calc(0s + var(--d,0s)) infinite}
 @keyframes hfCloud{0%{opacity:0;transform:translateX(0)}10%,90%{opacity:.95}100%{opacity:0;transform:translateX(380%)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-petal{left:var(--l);top:-12%;width:var(--s);height:calc(var(--s) * .6);background:var(--c);border-radius:60% 0 60% 0;animation:hfPetal var(--du,3s) linear calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-petal{left:var(--l);top:-12%;width:var(--s);height:calc(var(--s) * .6);background:var(--c);border-radius:60% 0 60% 0;animation:hfPetal var(--du,3s) linear calc(0s + var(--d,0s)) infinite}
 @keyframes hfPetal{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(-44px,130px) rotate(400deg)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-rise{left:var(--l);top:82%;font-size:var(--s);line-height:1;color:var(--c);animation:hfRise var(--du,2.4s) ease-out calc(0s + var(--d,0s)) infinite}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-rise::before{content:"♥"}
+#phone.v10 .sc.v2c.held .hfx .hf-rise{left:var(--l);top:82%;font-size:var(--s);line-height:1;color:var(--c);animation:hfRise var(--du,2.4s) ease-out calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-rise::before{content:"♥"}
 @keyframes hfRise{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--sx,10px),-80px) scale(1.1)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-streak{top:var(--t);left:105%;width:var(--w,60px);height:2px;background:linear-gradient(90deg,transparent,var(--c,#fff));animation:hfStreak var(--du,1.4s) ease-in calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-streak{top:var(--t);left:105%;width:var(--w,60px);height:2px;background:linear-gradient(90deg,transparent,var(--c,#fff));animation:hfStreak var(--du,1.4s) ease-in calc(0s + var(--d,0s)) infinite}
 @keyframes hfStreak{0%{opacity:0;transform:translateX(0)}15%{opacity:1}100%{opacity:0;transform:translateX(-700px)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-shoot{left:var(--l);top:var(--t);width:44px;height:2px;background:linear-gradient(90deg,#fff,transparent);filter:drop-shadow(0 0 3px #fff);transform:rotate(-28deg);animation:hfShoot 2.6s ease-in calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-shoot{left:var(--l);top:var(--t);width:44px;height:2px;background:linear-gradient(90deg,#fff,transparent);filter:drop-shadow(0 0 3px #fff);transform:rotate(-28deg);animation:hfShoot 2.6s ease-in calc(0s + var(--d,0s)) infinite}
 @keyframes hfShoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}8%{opacity:1}30%{opacity:0;transform:rotate(-28deg) translateX(-150px)}100%{opacity:0;transform:rotate(-28deg) translateX(-150px)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-pulse{left:var(--l);top:var(--t);width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);mix-blend-mode:screen;animation:hfPulse var(--du,1.6s) ease-in-out calc(0s + var(--d,0s)) infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-pulse{left:var(--l);top:var(--t);width:var(--s);height:var(--s);margin:calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,var(--c),transparent 68%);mix-blend-mode:screen;animation:hfPulse var(--du,1.6s) ease-in-out calc(0s + var(--d,0s)) infinite alternate}
 @keyframes hfPulse{from{opacity:.1;transform:scale(.8)}to{opacity:.95;transform:scale(1.15)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-flash{inset:0;background:var(--c,#fff);mix-blend-mode:screen;animation:hfFlash var(--du,3s) steps(1) calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-flash{inset:0;background:var(--c,#fff);mix-blend-mode:screen;animation:hfFlash var(--du,3s) steps(1) calc(0s + var(--d,0s)) infinite}
 @keyframes hfFlash{0%,100%{opacity:0}4%{opacity:.9}8%{opacity:.1}12%{opacity:.7}20%{opacity:0}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-ember{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:hfEmber 2.2s ease-out calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-ember{left:var(--l);top:var(--t);width:3px;height:3px;border-radius:50%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:hfEmber 2.2s ease-out calc(0s + var(--d,0s)) infinite}
 @keyframes hfEmber{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(6px,-44px) scale(.4)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-drop{left:var(--l);top:-14%;width:1.5px;height:14px;background:linear-gradient(transparent,rgba(205,220,255,.8));animation:hfDrop .55s linear calc(0s + var(--d,0s)) infinite}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-drop.g{width:4px;height:10px;border-radius:50%;background:#bfff5a;box-shadow:0 0 5px #bfff5a;animation-duration:1.4s}
+#phone.v10 .sc.v2c.held .hfx .hf-drop{left:var(--l);top:-14%;width:1.5px;height:14px;background:linear-gradient(transparent,rgba(205,220,255,.8));animation:hfDrop .55s linear calc(0s + var(--d,0s)) infinite}
+#phone.v10 .sc.v2c.held .hfx .hf-drop.g{width:4px;height:10px;border-radius:50%;background:#bfff5a;box-shadow:0 0 5px #bfff5a;animation-duration:1.4s}
 @keyframes hfDrop{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:.9;transform:translate(-14px,135px)}}
-#phone.v10:not(.v11) .sc.v2c.held .hfx .hf-needle{left:63.7%;top:47%;width:30px;height:2.5px;margin-top:-1px;background:#222;border-radius:2px;transform-origin:0 50%;animation:hfNeedle 1.1s ease-in-out 0s infinite alternate}
+#phone.v10 .sc.v2c.held .hfx .hf-needle{left:63.7%;top:47%;width:30px;height:2.5px;margin-top:-1px;background:#222;border-radius:2px;transform-origin:0 50%;animation:hfNeedle 1.1s ease-in-out 0s infinite alternate}
 @keyframes hfNeedle{from{opacity:1;transform:rotate(-168deg)}to{opacity:1;transform:rotate(-12deg)}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .hfx *{animation:none!important}}
 /* 16/12/2026: v10 – tap avatar / nút burger ở Home: nhún nhanh (ép xuống khi chạm, bật lại có overshoot khi nhả; dùng thuộc tính scale nên không đụng transform) */
-#phone.v10:not(.v11) .topbar .ib:is(.av,.sq){transition:scale .38s cubic-bezier(.3,2.2,.5,1)}
-#phone.v10:not(.v11) .topbar .ib:is(.av,.sq):active{scale:.84;transition-duration:.07s}
+#phone.v10 .topbar .ib:is(.av,.sq){transition:scale .38s cubic-bezier(.3,2.2,.5,1)}
+#phone.v10 .topbar .ib:is(.av,.sq):active{scale:.84;transition-duration:.07s}
 /* 16/12/2026: v10 – nút close của Setting: chỉ hiện (thẳng dạng X, không biến hình từ burger) khi đĩa đã phủ lên burger; khi đóng thì tắt ngay, không về burger */
-#phone.v10:not(.v11) .layer.discmenu>.dclose .bm i{transition:none}
-#phone.v10:not(.v11) .layer.discmenu.enter:not(.leaving)>.dclose{animation:dcIn .16s .3s cubic-bezier(.2,1.6,.4,1) backwards}
+#phone.v10 .layer.discmenu>.dclose .bm i{transition:none}
+#phone.v10 .layer.discmenu.enter:not(.leaving)>.dclose{animation:dcIn .16s .3s cubic-bezier(.2,1.6,.4,1) backwards}
 @keyframes dcIn{from{opacity:0;scale:.5}}
-#phone.v10:not(.v11) .layer.discmenu.leaving>.dclose{animation:dcBounce .32s cubic-bezier(.3,1.6,.5,1) forwards;pointer-events:none}
+#phone.v10 .layer.discmenu.leaving>.dclose{animation:dcBounce .32s cubic-bezier(.3,1.6,.5,1) forwards;pointer-events:none}
 @keyframes dcBounce{0%{opacity:1;scale:1}28%{opacity:1;scale:.78}62%{opacity:1;scale:1.16}100%{opacity:0;scale:.5}}
 @keyframes dcOut{to{opacity:0;scale:.7}}
-@media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .layer.discmenu>.dclose{animation:none!important}#phone.v10:not(.v11) .layer.discmenu.leaving>.dclose{opacity:0}}
+@media (prefers-reduced-motion:reduce){#phone.v10 .layer.discmenu>.dclose{animation:none!important}#phone.v10 .layer.discmenu.leaving>.dclose{opacity:0}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .topbar .ib:is(.av,.sq){transition:none}}
 /* 16/12/2026: v10 – nút Close (X) / Back còn lại (popup, offer, màn con, FTUE): nhún khi ấn như avatar/burger; nút close của Setting (.dclose) có hiệu ứng riêng nên loại ra */
-#phone.v10:not(.v11) .ib[data-act^="close:"]:not(.dclose){transition:scale .38s cubic-bezier(.3,2.2,.5,1)}
-#phone.v10:not(.v11) .ib[data-act^="close:"]:not(.dclose):active{scale:.82;transition-duration:.07s}
+#phone.v10 .ib[data-act^="close:"]:not(.dclose){transition:scale .38s cubic-bezier(.3,2.2,.5,1)}
+#phone.v10 .ib[data-act^="close:"]:not(.dclose):active{scale:.82;transition-duration:.07s}
 @media (prefers-reduced-motion:reduce){#phone.v10 .ib[data-act^="close:"]:not(.dclose){transition:none}}
 @media (prefers-reduced-motion:reduce){.pf-ltr :is(.ph6-id.bnr,.ph6-id.bnr::after,.avw,.hvip.pv6,.hvip.pv6::after,.hvip svg,.psc,.stat,.stat .si,.showc .shr,.showc svg,.showc img){animation:none!important}}
 
@@ -1657,197 +1657,29 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v10 .lbrow.bnr{isolation:isolate}
 @media (prefers-reduced-motion:reduce){.bnfx *,#phone.v10 .lbrow.bnr[data-bn^=g],.bnt[data-bn^=g],.ph6-id.bnr[data-bn^=g],.row.epv[data-bn^=g],#phone.v10 .lbrow.bnr[data-bn^=g]{animation:none!important}}
 
-/* ===== v11.0 (14/12/2026): clone v10.0 – User Profile thiết kế lại theo ngôn ngữ "bàn mixer / đĩa than" như Game Settings ===== */
-/* Tab: nút transport hồng, đèn nhịp */
-#phone.v11 .ptabs{background:linear-gradient(#12041f,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.4),inset 0 3px 8px rgba(0,0,0,.55)}
-#phone.v11 .ptabs button.on{color:#fff;background:linear-gradient(#ff79cf,#c81f92);box-shadow:0 0 0 1.5px #0b0212,0 0 16px rgba(255,111,207,.7),inset 0 1.5px 0 rgba(255,255,255,.45);text-shadow:0 1px 2px rgba(80,0,60,.6)}
-#phone.v11 .ptabs button.on svg{animation:v11pulse 1.2s ease-in-out infinite}
-@keyframes v11pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-/* Banner = bìa đĩa; đĩa than quay lòi ra sau avatar */
-#phone.v11 .ph6-id.bnr{box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 8px 22px rgba(0,0,0,.5),0 0 18px rgba(255,111,207,.18)}
-#phone.v11 .ph6-id .avw .v11disc{position:absolute;left:13px;top:-13px;width:110px;height:110px;border-radius:50%;z-index:0;background:radial-gradient(circle,#ff79cf 0 9%,#16061f 10% 12%,transparent 13%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 2px rgba(255,255,255,.4),0 0 16px rgba(255,111,207,.65),0 4px 14px rgba(0,0,0,.6);animation:gs10spin 4.2s linear infinite}
-#phone.v11 .ph6-id .avw .v11disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.18) 11%,transparent 15% 58%,rgba(255,255,255,.14) 62%,transparent 66%)}
-#phone.v11 .ph6-id .avb{z-index:1}
-#phone.v11 .ph6-id .aved{z-index:2}
-#phone.v11 .showc *{animation:none!important}
-#phone.v11 .v11np{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px 0 6px;margin-bottom:3px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40}
-#phone.v11 .v11np b{font:900 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.8)}
-#phone.v11 .v11np .gs10-eq{height:12px;margin:0}
-#phone.v11 .v11np .gs10-eq i{background:#3be07a;width:2.5px}
-#phone.v11 .ph6-id .nm{font-size:23px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-/* VIP + Login */
-#phone.v11 .ph6-vip .psoc{background:linear-gradient(#12041f,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.5),inset 0 2px 6px rgba(0,0,0,.6)}
-#phone.v11 .ph6-vip .psoc>span{font:900 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
-/* 6 ô chỉ số = kênh mixer: nhãn nhỏ, số LCD xanh, đèn VU */
-#phone.v11 .stats{gap:8px}
-#phone.v11 .stat{position:relative;padding:9px 6px 8px;border-radius:16px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.35)}
-#phone.v11 .stat small{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#b49ad2}
-#phone.v11 .stat .si{width:30px;height:30px;margin-bottom:3px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 0 10px color-mix(in srgb,var(--c) 40%,transparent)}
-#phone.v11 .stat b{display:block;margin:4px auto 5px;max-width:92%;padding:4px 4px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 15px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8);white-space:nowrap}
-#phone.v11 .stat.rk{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.8),0 0 16px rgba(255,210,63,.3),0 4px 10px rgba(0,0,0,.35)}
-#phone.v11 .stat.rk b{color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.85)}
-#phone.v11 .stat em{margin:-1px 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
-#phone.v11 .vu6{display:flex;justify-content:center;gap:2.5px;height:8px}
-#phone.v11 .vu6 i{width:8px;border-radius:2px;background:rgba(255,255,255,.12)}
-#phone.v11 .vu6 i.on{background:#3be07a;animation:v11vu 1.1s ease-in-out infinite;animation-delay:calc(var(--k) * -.17s)}
-#phone.v11 .vu6 i.on:nth-child(n+4){background:#ffd23f}
-#phone.v11 .vu6 i.on:nth-child(n+6){background:#ff4d7d}
-@keyframes v11vu{0%,100%{opacity:1}50%{opacity:.35}}
-#phone.v11 .rknote{font-size:11px;color:#9b86b8}
-/* Showcase = kệ đĩa */
-#phone.v11 .pf-ltr .sec-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#d9b6ff}
-#phone.v11 .pf-ltr .sec-h::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,#16061f 15% 17%,#0b0212 18%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 0 10px rgba(255,111,207,.6);animation:gs10spin 3.2s linear infinite}
-#phone.v11 .pf-ltr .sec-h::after{content:"";flex:1;height:2px;margin-left:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,111,207,.7),transparent)}
-#phone.v11 .showc{background:linear-gradient(#26103d,#170626);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -12px 22px rgba(0,0,0,.35)}
-#phone.v11 .shr>small{font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#ff9de0}
-#phone.v11 .shi{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
-#phone.v11 .shi:not(.emp){box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),0 0 12px rgba(255,111,207,.22)}
-#phone.v11 .shi.emp{background:radial-gradient(circle at 50% 46%,transparent 0 9%,#120620 10% 11%,transparent 12%),repeating-radial-gradient(circle at 50% 46%,#1a0a28 0 2px,#0d0316 2px 4px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);opacity:.85}
-/* vào màn: kênh mixer rơi vào theo nhịp, kệ đĩa trượt lên */
-#phone.v11 .pf-ltr.enter .stat{animation:gs10drop .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.35s + var(--n,0) * .08s)}
-#phone.v11 .pf-ltr.enter .ph6-id .avw .v11disc{animation:gs10spinin 1.1s .25s cubic-bezier(.1,.7,.2,1) both,gs10spin 4.2s 1.35s linear infinite}
-@media (prefers-reduced-motion:reduce){#phone.v11 :is(.v11disc,.sec-h::before,.vu6 i,.ptabs button.on svg,.v11np .gs10-eq i){animation:none!important}}
 
-/* ===== v11: Mission + Collection đồng bộ với Profile (mixer / LCD / đĩa than) ===== */
-/* tab con: dải LCD – tab đang chọn là màn LCD xanh */
-#phone.v11.v6 .ph6 :is(.msub,.ctabs){gap:8px;height:38px;padding:0 16px}
-#phone.v11.v6 :is(.msub,.ctabs) button{flex:1;height:32px;border-radius:10px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);font:900 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#a58bc6}
-#phone.v11.v6 :is(.msub,.ctabs) .dot{top:-3px;right:6px}
-#phone.v11.v6 :is(.msub,.ctabs) button.on{background:#06120a;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 14px rgba(59,224,122,.35)}
-/* tiêu đề mục */
-#phone.v11 .mhd b{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#d9b6ff}
-#phone.v11 .mhd small{font:700 11.5px/1.3 ui-monospace,Menlo,Consolas,monospace;color:#8fe9b0;letter-spacing:.03em}
-#phone.v11 .mcnt,#phone.v11 .mnew{padding:5px 9px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
-/* thẻ nhiệm vụ / thử thách / rương / check-in = kênh mixer */
-#phone.v11 .task,#phone.v11 .chl,#phone.v11 .dchest,#phone.v11 .sdg,#phone.v11 .cirow{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.3)}
-#phone.v11 .task b,#phone.v11 .chl b{font-size:14.5px}
-#phone.v11 .chl.ready,#phone.v11 .cirow.due,#phone.v11 .dchest.full,#phone.v11 .sdg.rdy{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.8),0 0 16px rgba(255,111,207,.3),0 4px 10px rgba(0,0,0,.3)}
-#phone.v11 .dchest,#phone.v11 .sdg{box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.55),inset 0 -10px 18px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.3)}
-#phone.v11 .chl.earned{opacity:1;box-shadow:inset 0 0 0 1.5px rgba(59,224,122,.5),inset 0 -10px 18px rgba(0,0,0,.28)}
-/* thanh tiến độ = fader */
-#phone.v11 .bar{height:10px;border-radius:5px;background:#0b0212;box-shadow:inset 0 1px 4px #000,0 0 0 1px rgba(255,255,255,.1)}
-#phone.v11 .bar i{border-radius:5px;background:linear-gradient(90deg,#d4249c,#ff79cf 55%,#ffd23f);box-shadow:0 0 8px rgba(255,111,207,.6)}
-/* số đếm / điểm thưởng = LCD */
-#phone.v11 .task small,#phone.v11 .chl em,#phone.v11 .sdg small:last-child{font:800 11.5px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#8fe9b0;letter-spacing:.04em}
-#phone.v11 .task .rw{padding:4px 8px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 13px/1 ui-monospace,Menlo,Consolas,monospace;color:#ffd23f;text-shadow:0 0 8px rgba(255,210,63,.7)}
-#phone.v11 .chl .chl-ok{color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.6)}
-/* 7 ngày: ô ngày = kênh nhỏ */
-#phone.v11 .sdc{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}
-#phone.v11 .sdc span{background:radial-gradient(circle,#ff79cf 0 12%,#16061f 13% 15%,transparent 16%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.3);color:#fff;font-weight:900}
-#phone.v11 .sdc.on{background:linear-gradient(#4a1670,#2a0b45);box-shadow:inset 0 0 0 2px #ff79cf,0 0 14px rgba(255,111,207,.5)}
-#phone.v11 .sdc.on span{animation:gs10spin 3.2s linear infinite}
-#phone.v11 .sdc.done span{background:#1b8a4c;box-shadow:0 0 10px rgba(59,224,122,.6)}
-#phone.v11 .sdc b{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-#phone.v11 .sdc.d7 span{background:linear-gradient(#ffe066,#ffb21e);color:#3a1a00}
-/* Collection: bảng đếm LCD */
-#phone.v11 .colsum1{background:linear-gradient(#26103d,#170626);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.3)}
-#phone.v11 .colsum1 span{border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,transparent 15%),linear-gradient(#ffe066,#ffb21e);box-shadow:0 0 0 2px #0b0212,0 0 10px rgba(255,210,63,.5)}
-#phone.v11 .colsum1 b{display:block;padding:2px 7px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 15px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
-#phone.v11 .colsum1 small{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#b49ad2}
-/* thanh lọc */
-#phone.v11 .cseg{background:linear-gradient(#12041f,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.35),inset 0 2px 6px rgba(0,0,0,.6)}
-#phone.v11 .cseg button{font:900 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
-#phone.v11 .cseg button.on{background:#06120a;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 12px rgba(59,224,122,.3)}
-/* kệ cúp / huy hiệu = kệ đĩa */
-#phone.v11 .shelf{background:linear-gradient(#26103d,#170626);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -12px 22px rgba(0,0,0,.35)}
-#phone.v11 .shelf .hc i.plank{height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#ff79cf 0 6px,#a8157a 6px 8px);box-shadow:0 3px 8px rgba(255,111,207,.45)}
-#phone.v11 .hc span{letter-spacing:.02em}
-#phone.v11 .hc.locked .hart{opacity:.8}
-#phone.v11 .bdg .hc{border-radius:14px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
-#phone.v11 .cbgrid .cb{box-shadow:0 3px 8px rgba(0,0,0,.4)}
-@media (prefers-reduced-motion:reduce){#phone.v11 .sdc.on span{animation:none}}
-
-/* ===== v11: BottomNav + thẻ menu Setting (đĩa menu) đồng bộ phong cách mixer ===== */
-/* BottomNav = bảng phím: nền tối có vạch chia fader, mỗi tab là 1 phím, tab đang chọn sáng hồng + đèn LED */
-#phone.v11 .nav{background:linear-gradient(#26083d,#12031d);box-shadow:0 -2px 0 rgba(255,111,207,.6),0 -10px 24px rgba(255,111,207,.2)}
-#phone.v11 .nav::before{content:"";position:absolute;left:10px;right:10px;top:3px;height:3px;border-radius:2px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,111,207,.45) 0 2px,transparent 2px 9px);opacity:.7}
-#phone.v11 .nav>button:not(.navplay){margin:7px 4px 0;border-radius:15px;background:linear-gradient(#3a1560,#1f0836);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.3),0 3px 0 #0a0212;color:#b9a2d6;transition:transform .08s,box-shadow .08s}
-#phone.v11 .nav>button:not(.navplay):active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.3),0 1px 0 #0a0212}
-#phone.v11 .nav>button:not(.navplay).on{color:#fff;background:linear-gradient(#ff79cf,#c81f92);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 0 0 1.5px #0b0212,0 0 16px rgba(255,111,207,.75),0 3px 0 #0a0212}
-#phone.v11 .nav>button:not(.navplay).on svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.7));animation:v11pulse 1.2s ease-in-out infinite}
-#phone.v11 .nav>button:not(.navplay)::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:rgba(255,255,255,.14)}
-#phone.v11 .nav>button:not(.navplay).on::after{background:#fff;box-shadow:0 0 8px #fff,0 0 14px rgba(255,255,255,.7)}
-#phone.v11 .nav>button:not(.navplay) svg{margin-top:-4px}
-/* Thẻ menu Setting trên đĩa than = kênh mixer: nút nguồn hồng + LCD */
+/* ===== v11.0 (18/12/2026): clone v10.0 – BottomNav: nút Play CTA bỏ, thay bằng 1 KHUNG (icon tab đang chọn, mặc định Home) trượt tới tab mới; 5 tab chia đều ===== */
+#phone.v11 .nav.n11{--fw:116px;padding:0} /* ô tab đang chọn rộng bằng khung (--fw, cỡ nút CTA v10); 4 ô còn lại chia đều phần còn lại. Mỗi nút đặt tuyệt đối bằng --k (số ô thường đứng trước) và --a (1 nếu đứng sau ô đang chọn) → left/width trượt mượt cùng nhịp với khung */
+#phone.v11 .nav.n11>button{position:absolute;top:4px;bottom:16px;left:calc(10px + var(--k,0) * (100% - 20px - var(--fw)) / 4 + var(--a,0) * var(--fw));width:calc(var(--fw) * var(--wd,0) + (100% - 20px - var(--fw)) / 4 * (1 - var(--wd,0)));margin:0;border-radius:16px;background:none;box-shadow:none;color:#cdbbe9;transition:left .42s cubic-bezier(.3,1.45,.5,1),width .42s cubic-bezier(.3,1.45,.5,1),transform .12s}
+#phone.v11 .nav.n11>button:active{transform:scale(.9)}
+#phone.v11 .nav.n11>button{overflow:visible}
+#phone.v11 .nav.n11>button::before{content:"";position:absolute;left:0;right:0;top:-28px;bottom:0;border-radius:26px;pointer-events:none;background:linear-gradient(#f05cc0,#a21b80);box-shadow:inset 0 0 0 2.5px #ffc0ea,0 0 0 4px #1c062b,0 10px 18px rgba(10,0,20,.55),0 0 22px rgba(255,80,180,.5);opacity:0;transform:scale(.3);transform-origin:50% 70%;transition:transform .42s cubic-bezier(.3,1.45,.5,1),opacity .2s} /* khung của tab đang chọn: mọc ra tại chỗ trong ô của nó (ô rộng ra --fw), ô khác thu lại và trượt dạt ra */
+#phone.v11 .nav.n11>button.on::before{opacity:1;transform:none}
+#phone.v11 .nav.n11>button svg{position:relative;z-index:1;transition:transform .42s cubic-bezier(.3,1.45,.5,1),width .3s,height .3s}
+#phone.v11 .nav.n11>button.on svg{width:40px;height:40px;color:#fff;transform:translateY(-14px);filter:drop-shadow(0 1px 2px rgba(80,0,50,.6))}
+#phone .nvedge{position:absolute;top:0;bottom:0;width:8px;z-index:70;pointer-events:none;background:linear-gradient(90deg,rgba(255,111,207,.95),rgba(255,111,207,0));box-shadow:0 0 18px rgba(255,111,207,.7)}
+#phone .nvedge.l{left:0}
+#phone .nvedge.r{right:0;transform:scaleX(-1)}
+#phone .nvedge.pulse{animation:nvPulse .3s ease-out}
+@keyframes nvPulse{from{width:22px}to{width:8px}}
+@media (prefers-reduced-motion:reduce){#phone.v11 .nav.n11>button,#phone.v11 .nav.n11>button::before,#phone.v11 .nav.n11>button svg{transition:none}}
+/* (giữ nguyên từ bản trước, áp cho v10+) Thẻ menu Setting trên đĩa than = kênh mixer: nút nguồn hồng + LCD */
 #phone.v10 .layer.discmenu .ditem{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),inset 0 -8px 14px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.55),0 0 14px rgba(255,111,207,.22);overflow:hidden}
 #phone.v10 .layer.discmenu .ditem::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(circle at 12% 50%,rgba(255,255,255,.05) 0 1px,transparent 1px 5px)}
 #phone.v10 .layer.discmenu .ditem .li{position:relative;width:42px;height:42px;background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:0 0 0 2.5px #0b0212,0 0 12px rgba(255,111,207,.85),inset 0 1.5px 0 rgba(255,255,255,.5);color:#fff}
 #phone.v10 .layer.discmenu .ditem b{font-size:14.5px;font-weight:900;letter-spacing:.01em}
 #phone.v10 .layer.discmenu .ditem small{align-self:flex-start;max-width:100%;margin-top:3px;padding:2px 6px;border-radius:5px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
 #phone.v10 .layer.discmenu .ditem:active{filter:brightness(1.2);box-shadow:inset 0 0 0 1.5px #ff79cf,0 0 18px rgba(255,111,207,.55)}
-#phone.v11 .layer.discmenu .sdisc{filter:drop-shadow(0 0 18px rgba(255,111,207,.28))}
-@media (prefers-reduced-motion:reduce){#phone.v11 .nav>button.on svg{animation:none}}
-
-/* ===== v11: Leaderboard – bảng xếp hạng kiểu "chart" nhạc: LCD + phím + huy chương đĩa ===== */
-#phone.v11 .lblogin{background:linear-gradient(#12041f,#1d0833);color:#3be07a;font:900 12px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 8px rgba(59,224,122,.7);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),inset 0 2px 6px rgba(0,0,0,.6),0 0 14px rgba(255,111,207,.2)}
-#phone.v11 .lblg{box-shadow:0 0 0 2px #0b0212,0 0 10px rgba(255,111,207,.4)}
-/* kỳ: Daily / Weekly / All time = dải phím LCD */
-#phone.v11 .lbper{justify-content:stretch;gap:8px;margin:8px 16px 0;border-bottom:0}
-#phone.v11 .lbper button{flex:1;justify-content:center;height:36px;padding:0;border-radius:10px;background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);color:#a58bc6;font:900 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
-#phone.v11 .lbper button.on{background:#06120a;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.85);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 14px rgba(59,224,122,.35)}
-#phone.v11 .lbper button.on::after{display:none}
-#phone.v11 .lbnote{margin:10px 16px 2px;padding:6px 10px;border-radius:8px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:800 11px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#8fe9b0}
-/* hàng: số hạng = màn LCD, điểm = chip LCD */
-#phone.v11 .lbrow{box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.35),0 4px 10px rgba(0,0,0,.35)}
-#phone.v11 .lbn{width:42px;padding:5px 0;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 15px/1 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
-#phone.v11 .lbn.sm{font-size:12px}
-#phone.v11 .lbtx small{display:inline-block;max-width:100%;margin-top:3px;padding:2px 8px;border-radius:5px;background:rgba(6,18,10,.92);box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 12px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
-/* Top 3: huy chương đĩa sáng + viền vàng/bạc/đồng */
-#phone.v11 .lbmed{box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(0,0,0,.2),0 0 0 2.5px #0b0212,0 0 14px var(--mg,#ffcc32)}
-#phone.v11 .lbmed.m1{--mg:rgba(255,204,50,.95)}#phone.v11 .lbmed.m2{--mg:rgba(200,215,240,.85)}#phone.v11 .lbmed.m3{--mg:rgba(232,148,90,.85)}
-#phone.v11 .lbrow.lbr1{box-shadow:inset 0 0 0 2px #ffd23f,0 0 18px rgba(255,210,63,.45),0 4px 10px rgba(0,0,0,.35);animation:v11lb1 2.2s ease-in-out infinite}
-#phone.v11 .lbrow.lbr2{box-shadow:inset 0 0 0 2px #d8e0f0,0 0 14px rgba(200,215,240,.3),0 4px 10px rgba(0,0,0,.35)}
-#phone.v11 .lbrow.lbr3{box-shadow:inset 0 0 0 2px #e8945a,0 0 14px rgba(232,148,90,.3),0 4px 10px rgba(0,0,0,.35)}
-@keyframes v11lb1{0%,100%{box-shadow:inset 0 0 0 2px #ffd23f,0 0 10px rgba(255,210,63,.3),0 4px 10px rgba(0,0,0,.35)}50%{box-shadow:inset 0 0 0 2px #ffe680,0 0 22px rgba(255,210,63,.65),0 4px 10px rgba(0,0,0,.35)}}
-/* hàng của mình: viền hồng, thẻ "YOU" = LCD */
-#phone.v11 .lbrow.me{box-shadow:inset 0 0 0 2px #ff79cf,0 0 18px rgba(255,111,207,.55),0 4px 10px rgba(0,0,0,.4)}
-#phone.v11 .lbyou{background:#06120a;color:#3be07a;box-shadow:inset 0 1px 3px #000,0 0 0 1.5px #2a0f40;font:900 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 0 8px rgba(59,224,122,.8)}
-/* 2 phím chế độ Casual | Endless ở đáy: thêm viền sáng */
-#phone.v11 .lbmode button.on{filter:drop-shadow(0 0 8px rgba(255,111,207,.7))}
-@media (prefers-reduced-motion:reduce){#phone.v11 .lbrow.lbr1{animation:none}}
-
-/* ===== v11: HUD (thanh trên cùng) kiểu bàn mixer: tiền tệ = màn LCD, nút = phím hồng ===== */
-#phone.v11 .topbar .pill{height:36px;border-radius:11px;background:linear-gradient(#0a1a10,#06120a);box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40,0 0 10px rgba(59,224,122,.18);font:900 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
-#phone.v11 .topbar .pill svg{filter:drop-shadow(0 0 5px rgba(255,255,255,.25))}
-#phone.v11 .topbar .pill .plus{border-radius:8px;background:linear-gradient(#ff79cf,#c81f92);color:#fff;text-shadow:0 1px 2px rgba(80,0,60,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 0 10px rgba(255,111,207,.7)}
-#phone.v11 button.pill:active{transform:scale(.96)}
-/* avatar = phím có viền hồng phát sáng */
-#phone.v11 .topbar .ib.av{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px #0b0212,0 0 14px rgba(255,111,207,.7),0 4px 10px rgba(0,0,0,.4)}
-/* menu burger = nút nguồn hồng; nút Back = phím tối viền hồng */
-#phone.v11 .topbar .ib.sq{background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 0 2.5px #0b0212,0 0 16px rgba(255,111,207,.75),0 4px 10px rgba(0,0,0,.4);color:#fff}
-#phone.v11 .topbar .ib:not(.av):not(.sq){background:linear-gradient(#3a1560,#1f0836);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 3px 0 #0a0212,0 0 10px rgba(255,111,207,.2)}
-#phone.v11 .topbar .ib:not(.av):not(.sq):active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 1px 0 #0a0212}
-/* tiêu đề màn con */
-#phone.v11 .topbar .tb-title{font-weight:900;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,111,207,.8),0 2px 4px rgba(0,0,0,.5)}
-
-/* ===== v11: IAP Shop + Ball Shop đồng bộ mixer ===== */
-#phone.v11 #base[data-tab="shop"] .sec-h{align-items:center;justify-content:flex-start;gap:8px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#d9b6ff}
-#phone.v11 #base[data-tab="shop"] .sec-h::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#ff79cf 0 14%,#16061f 15% 17%,#0b0212 18%),repeating-radial-gradient(circle,#1c0a2a 0 2px,#0b0212 2px 4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 0 10px rgba(255,111,207,.6);animation:gs10spin 3.2s linear infinite}
-#phone.v11 #base[data-tab="shop"] .sec-h:not(:has(small))::after{content:"";flex:1;height:2px;margin-left:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,111,207,.7),transparent)}
-#phone.v11 #base[data-tab="shop"] .sec-h small{margin-left:auto;padding:3px 8px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1.5px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:none;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
-/* thẻ gói = kênh mixer */
-#phone.v11 #base[data-tab="shop"] :is(.offer,.pack,.card){background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 -10px 18px rgba(0,0,0,.28),0 4px 10px rgba(0,0,0,.3)}
-#phone.v11 #base[data-tab="shop"] .offer:first-of-type{box-shadow:inset 0 0 0 1.5px rgba(255,210,63,.7),0 0 16px rgba(255,210,63,.25),0 4px 10px rgba(0,0,0,.3)}
-#phone.v11 #base[data-tab="shop"] .offer h3{font-size:15px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#fff}
-#phone.v11 #base[data-tab="shop"] .offer .ent{padding:3px 8px;border-radius:6px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
-#phone.v11 #base[data-tab="shop"] .offer .ben li::marker{color:#ff79cf}
-#phone.v11 #base[data-tab="shop"] .pack b{display:block;margin:2px auto 0;padding:3px 10px;border-radius:7px;background:#06120a;box-shadow:inset 0 1px 4px #000,0 0 0 1.5px #2a0f40;font:900 14.5px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#3be07a;text-shadow:0 0 8px rgba(59,224,122,.8)}
-#phone.v11 #base[data-tab="shop"] .pack .bon{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ff9de0}
-#phone.v11 #base[data-tab="shop"] .pack .gemart{filter:drop-shadow(0 0 8px rgba(80,190,255,.6))}
-/* nút mua = phím nổi có đáy */
-#phone.v11 #base[data-tab="shop"] .btn.b-iap{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 3px 0 #0a3d22,0 0 12px rgba(59,224,122,.35)}
-#phone.v11 #base[data-tab="shop"] .btn.b-iap:active{transform:translateY(2px);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 1px 0 #0a3d22}
-/* Ball Shop: nút lọc = phím LCD, tên bóng, chip độ hiếm, nút hành động */
-#phone.v11 #base[data-tab="ball"] .bfb{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 3px 0 #0a0212;font-weight:900;letter-spacing:.04em}
-#phone.v11 #base[data-tab="ball"] .bfb:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.55),0 1px 0 #0a0212}
-#phone.v11 #base[data-tab="ball"] .bnrow .nm{font-size:20px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,111,207,.8),0 2px 4px rgba(0,0,0,.5)}
-#phone.v11 #base[data-tab="ball"] .bprev .st{font:800 11.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#8fe9b0}
-#phone.v11 #base[data-tab="ball"] .rchip{font:900 10.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;box-shadow:0 0 10px currentColor}
-#phone.v11 #base[data-tab="ball"] .bgrid .bt{box-shadow:0 3px 8px rgba(0,0,0,.4)}
-#phone.v11 #base[data-tab="ball"] .bgrid .bt.sel{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff79cf,0 0 18px rgba(255,111,207,.8)}
-#phone.v11 #base[data-tab="ball"] .actionbar .btn{border-radius:16px;background:linear-gradient(#3a1560,#1f0836);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),0 3px 0 #0a0212,0 0 14px rgba(255,111,207,.25);font-weight:900;letter-spacing:.06em;text-transform:uppercase}
-#phone.v11 #base[data-tab="ball"] .actionbar .btn.b-primary,#phone.v11 #base[data-tab="ball"] .actionbar .btn.b-iap{background:linear-gradient(#ff79cf,#c81f92);color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 3px 0 #6a0b48,0 0 16px rgba(255,111,207,.6)}
-@media (prefers-reduced-motion:reduce){#phone.v11 #base[data-tab="shop"] .sec-h::before{animation:none}}
 
 /* ----- v10 DEMO: Language / Community / Rate cùng phong cách mixer ----- */
 .mcard.setpop:has(.gs10) .mbin{margin:0;padding-top:6px}
@@ -2938,6 +2770,148 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 .sc.v2c .tags .rt2 em{font-size:10.5px;font-weight:600;letter-spacing:.1px} /* điểm: 800/11 → 600/10.5 */
 #phone.v10 .sc.v2c .stx small{line-height:17px}
 #phone.v10 .sc.v2c .stx .tags{margin-top:3px;min-height:16px} /* thẻ khoá QC (không sao/điểm) vẫn giữ dòng → 4 dòng cùng vị trí trên mọi thẻ */
+/* ===================== v11 EDM THEME (18/12/2026) =====================
+   EDM = phong cách chính của game: nền đêm gần đen-xanh, neon cyan / magenta / tím điện / xanh chuối; tia laser quét, thanh equalizer, viền phát sáng, chữ in nghiêng đậm viết hoa, popup kiểu "kính tối + viền neon".
+   Chỉ áp cho #phone.v11 (v7–v10 không đổi). Màu đổi chủ yếu qua biến :root cục bộ; phần còn lại là lớp ghi đè. */
+#phone.v11{
+  --bg:#060418;--panel:#0d0a2e;--panel2:#150f45;--line:#2f2c9a;--txt:#f1f4ff;--mut:#9aa6ff;--acc:#00f0ff;
+  --g1:#070420;--g2:#160a4a;--card:#1a1060;--stroke:rgba(0,240,255,.4);
+  --y1:#eaff5c;--y2:#9bff00;--ytxt:#0a1c00;
+  --p1:#ff2bd6;--p2:#8a00d4;
+  --gr1:#3dffc8;--gr2:#00a884;--grtxt:#00241b;
+  --bl1:#58a0ff;--bl2:#3a1fe0;
+  --edm-c:#00f0ff;--edm-m:#ff2bd6;--edm-v:#7a3cff;--edm-l:#b6ff2e;
+  --bg0:#04030f;--bg1:#0e0838;--surf:#140e48;--surf2:#1f1670;--ln:rgba(0,240,255,.26);--ln2:rgba(0,240,255,.55);--sel:#ff2bd6;--info:#00f0ff;--stroke:var(--ln);
+  background:radial-gradient(90% 38% at 50% 0%,rgba(122,60,255,.55),transparent 70%),radial-gradient(70% 34% at 95% 100%,rgba(255,43,214,.3),transparent 70%),radial-gradient(70% 34% at 0% 70%,rgba(0,240,255,.18),transparent 70%),linear-gradient(180deg,#120745,#070420 55%,#03020f)
+}
+/* --- laser quét phía sau mọi tab --- */
+#phone.v11 #base::before{content:"";position:absolute;left:-50%;top:-40%;width:200%;height:95%;pointer-events:none;z-index:0;opacity:.55;transform-origin:50% 0;background:repeating-conic-gradient(from 180deg at 50% 0%,rgba(0,240,255,.26) 0 1.6deg,transparent 1.6deg 11deg,rgba(255,43,214,.24) 11deg 12.6deg,transparent 12.6deg 24deg);-webkit-mask-image:linear-gradient(#000,transparent 78%);mask-image:linear-gradient(#000,transparent 78%);animation:edmSweep 8s ease-in-out infinite alternate}
+@keyframes edmSweep{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+/* --- nền Trang chủ: tint lại sang neon + thanh equalizer dưới đáy --- */
+#phone.v11 .hbg .hb0{background:radial-gradient(50% 28% at 50% 34%,rgba(0,240,255,.3),transparent 72%),radial-gradient(130% 80% at 50% 40%,transparent 52%,rgba(3,2,15,.72) 100%)}
+#phone.v11 .hbg .hb2 b:nth-child(1){background:#00f0ff}
+#phone.v11 .hbg .hb2 b:nth-child(2){background:#ff2bd6}
+#phone.v11 .hbg .hb2 b:nth-child(3){background:#7a3cff}
+#phone.v11 .hbg .hb2 b:nth-child(4){background:#00f0ff}
+#phone.v11 .hbg .hb2 b:nth-child(5){background:#ff2bd6}
+#phone.v11 .hbg .hb3 s{box-shadow:0 0 0 1.5px rgba(0,240,255,.55),0 0 16px rgba(0,240,255,.35)}
+#phone.v11 .hbg .hb4{background:radial-gradient(55% 50% at 50% 50%,rgba(255,43,214,.3),transparent 70%)}
+#phone.v11 .hbg .hb5{background:repeating-conic-gradient(from 0deg,rgba(0,240,255,.16) 0deg 3deg,transparent 3deg 22deg)}
+.hbg .hb6{display:none}
+#phone.v11 .hbg .hb6{display:flex;align-items:flex-end;gap:3px;position:absolute;left:0;right:0;bottom:0;height:150px;padding:0 4px;opacity:.26;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+#phone.v11 .hbg .hb6 b{flex:1;height:100%;border-radius:3px 3px 0 0;background:linear-gradient(0deg,#ff2bd6,#7a3cff 45%,#00f0ff);transform-origin:50% 100%;transform:scaleY(.2);animation:edmEq var(--d,.7s) ease-in-out var(--l,0s) infinite alternate}
+@keyframes edmEq{to{transform:scaleY(1)}}
+/* --- BottomNav: kính tối + viền cyan, khung tab = gradient cyan→tím→magenta nhịp theo beat --- */
+#phone.v11 .nav{background:linear-gradient(#0b0730,#05031a);box-shadow:0 -1.5px 0 rgba(0,240,255,.75),0 -10px 30px rgba(0,240,255,.22)}
+#phone.v11 .nav.n11>button{color:#8f9cff}
+#phone.v11 .nav.n11>button::before{background:linear-gradient(135deg,#00f0ff,#7a3cff 55%,#ff2bd6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 0 0 4px #05031a,0 10px 22px rgba(0,0,0,.6),0 0 26px rgba(0,240,255,.7),0 0 46px rgba(255,43,214,.4);animation:edmBeat .52s ease-in-out infinite alternate}
+@keyframes edmBeat{to{filter:brightness(1.28) saturate(1.25)}}
+#phone.v11 .nav.n11>button .dot{background:#ff2bd6;box-shadow:0 0 8px #ff2bd6}
+/* --- TopBar --- */
+#phone.v11 .pill{background:rgba(0,240,255,.08);box-shadow:inset 0 0 0 1.5px rgba(0,240,255,.6),0 0 14px rgba(0,240,255,.25);font-style:italic}
+#phone.v11 .pill .plus{background:linear-gradient(#00f0ff,#2d6bff);color:#001;box-shadow:0 0 10px rgba(0,240,255,.7)}
+#phone.v11 .ib:not(.av):not(.sq){background-color:rgba(122,60,255,.22);box-shadow:inset 0 0 0 1.5px rgba(255,43,214,.7),0 0 12px rgba(255,43,214,.3)}
+#phone.v11 .ib.sq{background:linear-gradient(135deg,#7a3cff,#ff2bd6);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 0 18px rgba(255,43,214,.65)}
+#phone.v11 .ib.av{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px #060418,0 0 16px rgba(0,240,255,.75)}
+#phone.v11 .tb-title{font-style:italic;letter-spacing:.14em;text-shadow:0 0 14px rgba(0,240,255,.85),0 0 28px rgba(255,43,214,.5)}
+/* --- Nút: glow neon, chữ nghiêng đậm viết hoa --- */
+#phone.v11 .btn{font-style:italic;text-transform:uppercase;letter-spacing:.07em}
+#phone.v11 .b-primary{box-shadow:0 4px 0 #3f8a00,0 0 24px rgba(155,255,0,.55);text-shadow:none}
+#phone.v11 .b-ad{box-shadow:0 4px 0 #4b0070,0 0 24px rgba(255,43,214,.65)}
+#phone.v11 .b-iap{box-shadow:0 4px 0 #006b55,0 0 24px rgba(61,255,200,.55)}
+#phone.v11 .b-gem{box-shadow:0 4px 0 #1b0f8f,0 0 24px rgba(88,160,255,.6)}
+#phone.v11 .b-sec,#phone.v11 .actionbar .b-sec{background:rgba(0,240,255,.1);color:#fff;box-shadow:inset 0 0 0 2px rgba(0,240,255,.85),0 0 16px rgba(0,240,255,.35)}
+#phone.v11 .btn:disabled{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(0,240,255,.25)}
+#phone.v11 .hex.play{box-shadow:none;filter:drop-shadow(0 0 8px rgba(155,255,0,.7))}
+#phone.v11 .hex.ad{filter:drop-shadow(0 0 8px rgba(255,43,214,.7))}
+/* --- Song card: viền neon --- */
+#phone.v11 .sc::before{background:linear-gradient(90deg,rgba(0,240,255,.65),rgba(122,60,255,.55),rgba(255,43,214,.65))}
+#phone.v11 .sc.pv::before{background:linear-gradient(90deg,#ff2bd6,#7a3cff,#00f0ff)}
+#phone.v11 .sc{filter:drop-shadow(0 0 8px rgba(0,240,255,.22))}
+/* --- Tiêu đề mục --- */
+#phone.v11 .sec-h,#phone.v11 .mhead{font-style:italic;letter-spacing:.1em;text-shadow:0 0 12px rgba(0,240,255,.7)}
+/* --- Popup: kính tối + viền neon + vạch laser chạy phía trên --- */
+#phone.v11 .layer.modal .backdrop,#phone.v11 .layer.discmenu .backdrop{background:radial-gradient(80% 45% at 50% 100%,rgba(122,60,255,.4),transparent 70%),rgba(3,2,18,.86);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#phone.v11 .mcard{background:linear-gradient(#130b48,#080423);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(0,240,255,.6),0 0 0 1px #000,0 0 34px rgba(0,240,255,.35),0 0 74px rgba(255,43,214,.28),0 24px 50px rgba(0,0,0,.7)}
+#phone.v11 .mcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:2;background:linear-gradient(90deg,#00f0ff,#ff2bd6,#b6ff2e,#00f0ff);background-size:300% 100%;box-shadow:0 0 14px #00f0ff;animation:edmLine 3s linear infinite}
+@keyframes edmLine{to{background-position:-300% 0}}
+#phone.v11 .mhead{text-transform:uppercase;text-shadow:0 0 14px rgba(0,240,255,.8),0 0 30px rgba(255,43,214,.45)}
+#phone.v11 .layer.offer{background:radial-gradient(90% 45% at 50% 22%,rgba(255,43,214,.4),transparent 70%),radial-gradient(70% 40% at 20% 90%,rgba(0,240,255,.25),transparent 70%),linear-gradient(180deg,#1b0a5c,#05031a 72%)}
+#phone.v11 .tokev{background:linear-gradient(90deg,rgba(182,255,46,.16),rgba(20,14,72,.92) 42%);box-shadow:inset 0 0 0 1px rgba(0,240,255,.55),0 0 14px rgba(0,240,255,.22)}
+#phone.v11 .htabs{background:rgba(5,3,26,.82);box-shadow:0 1px 0 rgba(0,240,255,.35)}
+#phone.v11 .layer.discmenu .ditem{background:linear-gradient(#150f4a,#0a0630);box-shadow:inset 0 0 0 1.5px rgba(0,240,255,.7),inset 0 -8px 14px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.55),0 0 16px rgba(0,240,255,.3)}
+#phone.v11 .layer.discmenu .ditem .li{background:radial-gradient(circle at 35% 28%,#8ff8ff,#0090ff);box-shadow:0 0 0 2.5px #05031a,0 0 14px rgba(0,240,255,.85),inset 0 1.5px 0 rgba(255,255,255,.6)}
+#phone.v11 .layer.discmenu .ditem small{color:#b6ff2e;text-shadow:0 0 6px rgba(182,255,46,.7)}
+#phone.v11 .layer.discmenu .ditem:active{box-shadow:inset 0 0 0 1.5px #00f0ff,0 0 20px rgba(0,240,255,.65)}
+/* --- Nền Trang chủ = sân khấu EDM (nhẹ, không lấn item): tường LED dưới trần, giàn đèn + 4 đèn pha quét mờ --- */
+.hbg .hb7{display:none}
+#phone.v11 #base[data-tab="home"]::before{display:none} /* thay laser chung bằng đèn pha sân khấu */
+#phone.v11 .hbg .hb7{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#phone.v11 .hb7 .led{position:absolute;left:0;right:0;top:0;height:330px;opacity:.2;-webkit-mask-image:linear-gradient(#000 12%,transparent 96%);mask-image:linear-gradient(#000 12%,transparent 96%)}
+#phone.v11 .hb7 .led::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#00f0ff,#7a3cff 28%,#ff2bd6 52%,#7a3cff 74%,#00f0ff);background-size:300% 100%;animation:edmLed 12s linear infinite;-webkit-mask:radial-gradient(circle,#000 0 1.3px,transparent 1.9px) 0 0/9px 9px;mask:radial-gradient(circle,#000 0 1.3px,transparent 1.9px) 0 0/9px 9px}
+#phone.v11 .hb7 .led::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 64px,rgba(255,255,255,.07) 64px 65px),repeating-linear-gradient(0deg,transparent 0 64px,rgba(255,255,255,.07) 64px 65px)}
+@keyframes edmLed{to{background-position:-300% 0}}
+#phone.v11 .hb7 .trs{position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(#1a1650,#0a0830);box-shadow:0 2px 8px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,240,255,.35)}
+#phone.v11 .hb7 .lp{position:absolute;top:1px;left:var(--x);width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,rgb(var(--c)) 48%,transparent 72%);box-shadow:0 0 12px rgba(var(--c),.9)}
+#phone.v11 .hb7 .bm{position:absolute;top:4px;left:var(--x);width:120px;height:430px;margin-left:-60px;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);background:linear-gradient(rgba(var(--c),.5),rgba(var(--c),.16) 55%,transparent);opacity:.42;filter:blur(1.5px);mix-blend-mode:screen;transform:rotate(var(--a));animation:edmBeam var(--d) ease-in-out var(--l) infinite alternate}
+@keyframes edmBeam{to{transform:rotate(var(--b))}}
+@media (prefers-reduced-motion:reduce){#phone.v11 .hb7 .led::before,#phone.v11 .hb7 .bm{animation:none}}
+/* Trời đêm sân khấu: nền Home tối sâu (gần đen), chỉ còn quầng sáng nhẹ quanh đĩa và dưới đáy */
+#phone.v11 .hbg{background:radial-gradient(60% 26% at 50% 36%,rgba(30,24,90,.22),transparent 75%),linear-gradient(180deg,#000004 0%,#010107 40%,#02010b 72%,#03020f 100%)}
+#phone.v11 .hbg .hb0{background:radial-gradient(40% 22% at 50% 34%,rgba(0,200,255,.09),transparent 72%),radial-gradient(130% 80% at 50% 40%,transparent 45%,rgba(0,0,6,.8) 100%)}
+#phone.v11 .hbg .hb2 b{filter:blur(22px);opacity:.06!important}
+#phone.v11 .hbg .hb4{opacity:.14}
+#phone.v11 .hbg .hb5{opacity:.14}
+#phone.v11 .hbg .hb1{opacity:1}
+/* Giản lược (18/12): bỏ giàn đèn + đèn lamp, tường LED, equalizer, sóng tròn + tia xoay, 2 trong 4 đèn pha; song card chỉ còn viền cyan 1 màu, không bóng đổ phát sáng */
+#phone.v11 .hb7 :is(.trs,.led,.lp),#phone.v11 .hbg .hb3,#phone.v11 .hbg .hb5{display:none}
+#phone.v11 .hb7 .bm:is(:nth-of-type(2),:nth-of-type(3)){display:none}
+#phone.v11 .hb7 .bm{opacity:.32}
+#phone.v11 .sc{filter:none}
+#phone.v11 .sc::before{background:rgba(0,240,255,.55)}
+#phone.v11 .sc.cur::before{background:rgba(0,240,255,.55)} /* bài đang chọn viền giống mọi bài; chỉ .pv (đang nghe thử) đổi viền */
+#phone.v11 .sc.pv::before{background:#ff2bd6}
+/* --- Footer Trang chủ: sân khấu EDM ở LỚP NỀN (sau song card và navigator; nav đặc nên không lộ): khói sáng, sàn lưới phối cảnh, bục + dải LED, 2 cụm loa, 3 dải sóng nhạc chạy ngang + equalizer cao --- */
+.hbg .hb8{display:none}
+#phone.v11 .hbg .hb8{display:block;position:absolute;left:0;right:0;bottom:0;height:300px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+#phone.v11 .hb8 i{position:absolute;display:block}
+#phone.v11 .hb8 .hz{inset:0;background:radial-gradient(62% 60% at 50% 100%,rgba(0,240,255,.34),rgba(122,60,255,.14) 55%,transparent 78%)}
+#phone.v11 .hb8 .fl{left:-30%;right:-30%;bottom:0;height:130px;transform-origin:50% 100%;transform:perspective(210px) rotateX(58deg);opacity:.7;background:repeating-linear-gradient(90deg,rgba(0,240,255,.45) 0 1px,transparent 1px 36px),repeating-linear-gradient(0deg,rgba(0,240,255,.4) 0 1px,transparent 1px 22px);-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+#phone.v11 .hb8 .stg{left:50%;bottom:30px;width:240px;height:76px;margin-left:-120px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:linear-gradient(#18125c,#05031a)}
+#phone.v11 .hb8 .stg::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#00f0ff;box-shadow:0 0 10px #00f0ff}
+#phone.v11 .hb8 .stg .led{left:10%;right:10%;bottom:12px;height:10px;border-radius:2px;background:linear-gradient(90deg,#00f0ff,#7a3cff,#ff2bd6,#7a3cff,#00f0ff);background-size:300% 100%;animation:edmLed 5s linear infinite;-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 9px);mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 9px)}
+#phone.v11 .hb8 .spk{bottom:34px;width:46px;height:112px;border-radius:5px;border:1px solid rgba(0,240,255,.45);box-shadow:0 0 14px rgba(0,240,255,.3);background:radial-gradient(circle at 50% 28%,#1d1870 0 8px,#0a0830 9px 13px,transparent 14px),radial-gradient(circle at 50% 70%,#1d1870 0 13px,#0a0830 14px 19px,transparent 20px),linear-gradient(#0c0a38,#04021a)}
+#phone.v11 .hb8 .spk.l{left:8px}
+#phone.v11 .hb8 .spk.r{right:8px}
+#phone.v11 .hb8 .wv{left:0;right:0;height:44px;background-repeat:repeat-x;background-size:160px 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);filter:drop-shadow(0 0 5px currentColor)}
+#phone.v11 .hb8 .wv.a{bottom:26px;color:#00f0ff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'%3E%3Cpath d='M0 30C20 -10 60 -10 80 30S140 70 160 30' fill='none' stroke='%2300f0ff' stroke-width='2.2'/%3E%3C/svg%3E");opacity:.85;animation:wvRun 4.5s linear infinite,wvPulse 1.2s ease-in-out infinite alternate}
+#phone.v11 .hb8 .wv.b{bottom:46px;color:#ff2bd6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'%3E%3Cpath d='M0 30C20 -10 60 -10 80 30S140 70 160 30' fill='none' stroke='%23ff2bd6' stroke-width='2.2'/%3E%3C/svg%3E");opacity:.7;background-size:220px 44px;animation:wvRunR 6.5s linear infinite,wvPulse 1.7s ease-in-out -.4s infinite alternate}
+#phone.v11 .hb8 .wv.c{bottom:6px;color:#7a3cff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60' viewBox='0 0 160 60'%3E%3Cpath d='M0 30C20 -10 60 -10 80 30S140 70 160 30' fill='none' stroke='%239b6bff' stroke-width='2.2'/%3E%3C/svg%3E");opacity:.8;background-size:120px 44px;animation:wvRun 3.2s linear infinite,wvPulse .9s ease-in-out -.2s infinite alternate}
+@keyframes wvRun{to{background-position-x:-160px}}
+@keyframes wvRunR{from{background-position-x:-220px}to{background-position-x:0}}
+@keyframes wvPulse{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+#phone.v11 .hbg .hb6{height:240px;opacity:.5}
+@media (prefers-reduced-motion:reduce){#phone.v11 .hb8 .wv,#phone.v11 .hb8 .stg .led{animation:none}}
+#phone.v11 .nav{background:linear-gradient(#0b0730,#05031a)}
+@media (prefers-reduced-motion:reduce){#phone.v11 .hb8 .stg .led{animation:none}}
+/* --- Home v11: mặc định nhẹ nhàng; khi PREVIEW nhạc (có .sc.pv) thì sóng nhạc + equalizer + LED chạy, đèn pha đánh xập xình --- */
+/* preview OFF: sóng/eq hạ phẳng (scale riêng, có transition) thay vì đứng yên; đèn giữ nhịp idle và chỉ pha thêm biên độ "đánh đèn" qua --amp */
+@property --amp{syntax:'<number>';inherits:true;initial-value:0}
+@property --sw{syntax:'<number>';inherits:false;initial-value:0}
+@property --st{syntax:'<number>';inherits:false;initial-value:0}
+@keyframes edmSw{from{--sw:-1}to{--sw:1}}
+@keyframes edmSt{from{--st:0}to{--st:1}}
+#phone.v11 .hb8 .wv{scale:1 .03;transform-origin:50% 100%;opacity:.18!important;transition:scale .7s cubic-bezier(.4,0,.2,1),opacity .7s}
+#phone.v11 .hbg .hb6{scale:1 .04;transform-origin:50% 100%;opacity:.22;transition:scale .7s cubic-bezier(.4,0,.2,1),opacity .7s}
+#phone.v11 #base:has(.sc.pv) .hb8 .wv{scale:1 1;opacity:.9!important}
+#phone.v11 #base:has(.sc.pv) .hbg .hb6{scale:1 1;opacity:.6}
+#phone.v11 .hb7{--amp:0;transition:--amp .8s ease-in-out}
+#phone.v11 #base:has(.sc.pv) .hb7{--amp:1}
+#phone.v11 .hb7 .bm:is(:nth-of-type(2),:nth-of-type(3)){display:block}
+#phone.v11 .hb7 .bm{opacity:calc(.32 + var(--st) * var(--amp) * .5);rotate:calc(var(--sw) * var(--amp) * 26deg);animation:edmBeam var(--d) ease-in-out var(--l) infinite alternate,edmSw .9s ease-in-out infinite alternate,edmSt .46s ease-in-out infinite alternate}
+#phone.v11 .hb7 .bm:nth-of-type(even){animation-duration:var(--d),.7s,.46s;animation-delay:var(--l),-.3s,-.23s}
+#phone.v11 .hb7 .bm:is(:nth-of-type(2),:nth-of-type(3)){opacity:calc(var(--amp) * (.2 + var(--st) * .5))}
+@media (prefers-reduced-motion:reduce){#phone.v11 .hb7 .bm,#phone.v11 #base::before,#phone.v11 .hbg .hb6 b,#phone.v11 .nav.n11>button::before,#phone.v11 .mcard::before{animation:none}}
 </style>
 </head>
 <body>
@@ -2962,7 +2936,7 @@ body.mobable #fullBtn{display:inline-flex}
 
   <aside class="panel" id="panel">
     <div class="phd"><h1>Layout UI sync</h1><button class="clp" id="panelTgl" aria-expanded="true" aria-controls="panel"><i>▾</i><span>Hide editor</span></button></div>
-    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · Mixer-style User Profile</button></div>
+    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button></div>
     <div class="vtabs" id="ptabs" role="tablist">
       <button data-p="screens" class="on">Screens</button>
       <button data-p="rules">UI rules</button>
@@ -3036,6 +3010,7 @@ const $ = (s, r = document) => r.querySelector(s);
 
 /* ================= data [GIẢ ĐỊNH-PROTO] ================= */
 const SONGS = [
+  {id:'s27',g:'Hiphop',t:'2 phút hơn',a:'Pháo x KAIZ',d:'m',img:'song1',x:560,c:['#f2d64b','#8a7a2a'],stars:0},
   {id:'s1',g:'Pop',t:'2 Phút Hơn',a:'Pháo · KAIZ Remix',d:'m',img:'song1',x:560,tag:'HOT',best:2790,stars:3},
   {id:'s2',g:'Pop',t:'Perfect',a:'Ed Sheeran',d:'h',img:'song2',x:585,lock:'ad',ads:2,stars:2,pct:86},
   {id:'s3',g:'Pop',t:'Dance Monkey',a:'Tones and I',d:'e',img:'song3',x:595},
@@ -3583,7 +3558,7 @@ const heroDisc = s => {
   const look = !art ? `background-image:url(${A.disc})`
     : s.img ? `background-image:url(${A[s.img]});background-size:auto 100%;background-position:-${Math.round(s.x * D / 198)}px 0`
     : `background:linear-gradient(135deg,${s.c[0]},${s.c[1]})`;
-  const v2 = S.ver === '2.0', dPlay = S.v10 && !S.v11; // v10: chạm đĩa = vào chơi bài (không còn bật/tắt nghe thử)
+  const v2 = S.ver === '2.0', dPlay = S.v10; // v10: chạm đĩa = vào chơi bài (không còn bật/tắt nghe thử)
   const inner = art ? `${s.img ? '' : `<i class="dl">${esc(s.t[0])}</i>`}<i class="dg"></i>${v2 ? '' : '<i class="dh"></i>'}` : '';
   // v3.0: bỏ nút Play ở tâm đĩa (Play chỉ ở BottomNav); chạm đĩa = nghe thử / dừng nghe thử bài đó
   const hub = v2 && !S.v3 ? `<span class="dhubw${lk ? ' ad' : ''}" aria-hidden="true"><span class="dhub">${ic(lk ? 'video' : 'play')}${lk ? '<small>AD</small>' : ''}</span></span>` : '';
@@ -3713,7 +3688,7 @@ const songRow2 = (s, mode) => {
   const ft = !!s.ftut, lk = isLocked(s), pv = S.pv === s.id, m = typeof mode === 'string' ? mode : '', en = m === 'endless' || m === 'endlessFixed';
   const lab = s.img ? `background-image:url(${A[s.img]});background-size:auto 100%;background-position:-${Math.round(s.x * 30 / 198)}px 0` : `background:linear-gradient(135deg,${s.c[0]},${s.c[1]})`;
   return `<div class="sc v2c${S.v3 && s.card ? ' art' : ''}${S.v7 ? (isLocked(s) || ft ? ' s7full' : ' s7own') : ''}${ft ? ' ftut' : ''}${en ? ' me' : m === 'casual' ? ' mc' : ''}${pv ? ' pv' : ''}${S.current === s.id ? ' cur' : ''}" ${lbCard(s) ? `data-sid="${s.id}" data-act="lb:${s.id}" data-tok="leaderboard" role="button" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">` : `data-sid="${s.id}" data-act="pv:${s.id}" data-tok="preview" role="button" aria-pressed="${pv}" aria-label="${pv ? 'Stop preview' : 'Preview'} ${esc(s.t)}${en ? ' (Endless)' : ''}">`}
-    ${en && S.v6 ? ERING : ''}<div class="sface"${S.v3 && s.card ? ` style="--art:url(${A[s.card]})"` : ''}>${S.v10 && !S.v11 && HFX[s.id] || ''}</div>${en ? EFX : ''}${ft ? '' : S.v3 && (s.tag || SPTAG[s.id]) ? `<span class="stags">${SPTAG[s.id] ? `<span class="stag sp ${SPTAG[s.id].toLowerCase()}">${SPTAG[s.id]}</span>` : ''}${s.tag ? `<span class="stag">${s.tag}</span>` : ''}</span>` : s.tag ? `<span class="stag">${s.tag}</span>` : ''}${ft ? (S.v10 ? '' : `<span class="s7lk glyph" aria-hidden="true">${ic('clef')}</span>`) : v7Side(s, lk, en)}${S.v10 && d10(s) ? `<span class="sdrib ${d10(s)}" aria-label="Difficulty: ${D10L[d10(s)]}"><b>${D10L[d10(s)]}</b></span>` : ''}${S.v3 && !S.v7 && (!lk || hasEndless(s)) && !lbCard(s) ? `<button class="slb" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${lbIco(en)}</button>` : ''}${favCorner() && favOK(s) ? `<button class="sfav sfc${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
+    ${en && S.v6 ? ERING : ''}<div class="sface"${S.v3 && s.card ? ` style="--art:url(${A[s.card]})"` : ''}>${S.v10 && HFX[s.id] || ''}</div>${en ? EFX : ''}${ft ? '' : S.v3 && (s.tag || SPTAG[s.id]) ? `<span class="stags">${SPTAG[s.id] ? `<span class="stag sp ${SPTAG[s.id].toLowerCase()}">${SPTAG[s.id]}</span>` : ''}${s.tag ? `<span class="stag">${s.tag}</span>` : ''}</span>` : s.tag ? `<span class="stag">${s.tag}</span>` : ''}${ft ? (S.v10 ? '' : `<span class="s7lk glyph" aria-hidden="true">${ic('clef')}</span>`) : v7Side(s, lk, en)}${S.v10 && d10(s) ? `<span class="sdrib ${d10(s)}" aria-label="Difficulty: ${D10L[d10(s)]}"><b>${D10L[d10(s)]}</b></span>` : ''}${S.v3 && !S.v7 && (!lk || hasEndless(s)) && !lbCard(s) ? `<button class="slb" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${lbIco(en)}</button>` : ''}${favCorner() && favOK(s) ? `<button class="sfav sfc${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
     <button class="sdisc" data-act="pv:${s.id}" data-tok="preview" aria-label="${pv ? 'Stop preview' : 'Preview'}"><span class="vin"></span><span class="lab" style="${lab}">${s.img ? '' : esc(s.t[0])}</span>${pv ? '<span class="eqb"><b></b><b></b><b></b></span>' : ic('music')}</button>${isDone(s) && !en && !S.v3 ? doneBadge : ''}
     ${S.v10 && favOK(s) ? `<button class="s10f${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
     <div class="stx"><b${S.v3 && favOK(s) && !favCorner() && !S.v7 ? ' class="hasfav"' : ''}><span class="mqt">${esc(s.t)}</span></b>${S.v3 && favOK(s) && !favCorner() && !S.v7 ? `<button class="sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}<small>${S.v10 ? '' : genreChip(s)}<span class="sa"><span class="mqt">${esc(s.a)}</span></span></small><span class="tags">${S.v10 ? '' : `<i class="dt ${DIFF[s.d][0]}">${DIFF[s.d][1]}</i>`}${lk && !S.v3 ? '<i class="lk">AD</i>' : ''}${S.v3 ? (lk || ft ? '' : en ? `${rateTag(s, true, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : rateTag(s, false, true)) + (S.v10 ? genreChip(s) : '') /* v10.0 (11/12/2026): thể loại về dòng điểm, ngay bên phải sao/vương miện + điểm */ /* v3.0/v4.0: khoá QC → không sao/tiến độ; đã mở → luôn có sao + điểm (chưa chơi: sao tối, 0); bỏ % */ : en ? `${rateTag(s, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : `${s.stars || s.best ? rateTag(s, false) : ''}${s.pct && !isDone(s) ? `<i class="pc">${s.pct}%</i>` : ''}`}</span></div>
@@ -3814,8 +3789,24 @@ function featOnScreen() {
   if (top === 'home' && lastTop !== 'home' && !(lastTop && ['modal', 'offer', 'disc'].includes(typeOf(lastTop)))) pickFeat(lastTop ? 'screen_change:' + lastTop : 'enter_v3');
   lastTop = top;
 }
+let navShown = null, navCur = -1, navIds = []; // v11: vị trí tab nav đang hiển thị / tab hiện tại
+const navGeo = (n, p) => `--k:${n < p ? n : n > p ? n - 1 : p};--a:${n > p ? 1 : 0};--wd:${n === p ? 1 : 0}`;
+function navSettle(b) {
+  const n = b.querySelector('.nav.n11'); if (!n) return;
+  if (navShown !== null && navShown !== navCur) {
+    void n.offsetWidth; const p = Math.max(navCur, 0);
+    n.querySelectorAll(':scope>button').forEach((el, i) => { el.setAttribute('style', navGeo(i, p)); el.className = i === navCur ? 'on' : ''; });
+    mMark(n);
+  }
+  navShown = navCur;
+}
 function nav() {
   const v2 = S.ver === '2.0', items = S.v6 ? NAV.map(n => n[0] === 'collection' ? (S.v10 ? ['lbt', 'trophy', 'Leaderboard'] : ['events', 'calendar', 'Event']) : n) : NAV; // v10.0: tab Event → Leaderboard (bảng tổng Casual) // v6.0+: tab Collection → Event (Collection vào Profile) // D-05 (đã chốt 19/11): giữ 5 tab, Trang chủ ở giữa
+  if (S.v11) { // v11.0: không còn nút Play ở giữa – khung (icon tab đang chọn) mọc ra tại ô của tab được chọn; các icon còn lại trượt dạt ra để dàn lại khoảng cách. Vẽ ở vị trí CŨ (navShown) rồi navSettle() đổi sang vị trí mới → CSS transition chạy kể cả khi DOM nav bị thay mới
+    const cur = items.findIndex(x => x[0] === S.tab), g = Math.max(navShown ?? cur, 0);
+    navCur = cur; navIds = items.map(x => x[0]);
+    return `<nav class="nav n11" data-slot="bottom-nav">${items.map(([id, i, l], n) => `<button class="${n === (navShown ?? cur) ? 'on' : ''}" style="${navGeo(n, g)}" data-act="tab:${id}" aria-current="${S.tab === id ? 'page' : 'false'}" aria-label="${l}">${ic(i)}${id === 'shop' && !S.claimed.daily ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
+  }
   return `<nav class="nav" data-slot="bottom-nav">${items.map(([id, i, l]) => S.v3 && id === 'home' && S.tab === 'home' ? navPlay() : `<button class="${S.tab === id ? 'on' : ''}" data-act="tab:${id}" aria-current="${S.tab === id ? 'page' : 'false'}"${S.v10 ? ` aria-label="${l}"` : ''}>${ic(i)}${S.v10 ? '' : `<span>${l}</span>`}${(id === 'shop' && !S.claimed.daily) || (v2 && id === 'ball' && Object.keys(S.newBalls).length) ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
 }
 
@@ -4275,7 +4266,7 @@ function cardMarquee(root) {
    sb0 quầng sáng + viền tối; sb1 xa (tường tiêu âm, cửa kính phòng điều khiển) mờ nhiều; sb2 giữa (2 loa kiểm âm, bàn mixer, đèn VU, sàn phối cảnh);
    sb3 chùm đèn spot đung đưa; sb4 gần (mic treo cần, đốm bokeh) mờ mạnh như ngoài vùng nét; sb5 nốt nhạc trôi lên. Reduced motion: đứng yên. */
 const STUDIO_BG = `<div class="sbg" aria-hidden="true"><i class="sb0"></i><svg class="sb1" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sbW0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c2ff" stop-opacity=".34"/><stop offset=".5" stop-color="#e2c2ff" stop-opacity=".08"/><stop offset=".5" stop-color="#0a0016" stop-opacity=".4"/><stop offset="1" stop-color="#0a0016" stop-opacity=".1"/></linearGradient><linearGradient id="sbW1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c2ff" stop-opacity=".3"/><stop offset=".5" stop-color="#e2c2ff" stop-opacity=".06"/><stop offset=".5" stop-color="#0a0016" stop-opacity=".4"/><stop offset="1" stop-color="#0a0016" stop-opacity=".1"/></linearGradient><linearGradient id="sbGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0530"/><stop offset="1" stop-color="#3a1260"/></linearGradient><clipPath id="sbWin"><rect x="117" y="100" width="159" height="150" rx="12"/></clipPath></defs><rect x="4" y="91" width="101" height="160" rx="6" fill="rgba(20,4,34,.55)" stroke="rgba(226,190,255,.28)" stroke-width="1.5"/><rect x="9" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="9" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="32" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="55" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="78" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="9" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="9" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="32" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="55" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="78" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="9" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="9" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="32" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="55" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="78" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="9" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="32" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="55" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="78" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="290" y="91" width="99" height="160" rx="6" fill="rgba(20,4,34,.55)" stroke="rgba(226,190,255,.28)" stroke-width="1.5"/><rect x="295" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="96" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="96" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="295" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="318" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="341" y="119" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="364" y="119" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="295" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="142" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="142" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="295" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="318" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="341" y="165" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="364" y="165" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="295" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="188" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="188" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="295" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="318" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="341" y="211" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="364" y="211" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="295" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="318" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="341" y="234" width="20" height="20" rx="2" fill="url(#sbW1)"/><rect x="364" y="234" width="20" height="20" rx="2" fill="url(#sbW0)"/><rect x="117" y="100" width="159" height="150" rx="12" fill="url(#sbGl)" stroke="rgba(236,205,255,.42)" stroke-width="2.5"/><g clip-path="url(#sbWin)"><circle cx="140" cy="128" r="7" fill="#ff7ad9" opacity=".5"/><circle cx="252" cy="138" r="9" fill="#7fdcff" opacity=".4"/><circle cx="160" cy="222" r="6" fill="#ffd36a" opacity=".45"/><circle cx="240" cy="214" r="5" fill="#ff7ad9" opacity=".4"/><circle cx="262" cy="182" r="4" fill="#b98bff" opacity=".6"/><polygon points="128,100 158,100 118,170 117,150" fill="#fff" opacity=".1"/><polygon points="236,250 276,180 276,205 252,250" fill="#fff" opacity=".07"/></g><line x1="0" y1="296" x2="393" y2="296" stroke="rgba(226,190,255,.25)" stroke-width="1.5"/></svg><svg class="sb2" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sbCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43196a"/><stop offset="1" stop-color="#1b0631"/></linearGradient><radialGradient id="sbWf"><stop offset=".3" stop-color="#3b1462"/><stop offset=".75" stop-color="#1a0630"/><stop offset="1" stop-color="#5a2290"/></radialGradient><linearGradient id="sbDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1c78"/><stop offset="1" stop-color="#1c0632"/></linearGradient><linearGradient id="sbMt" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#6dffa0"/><stop offset=".6" stop-color="#ffe066"/><stop offset="1" stop-color="#ff5fb8"/></linearGradient></defs><g stroke="rgba(206,150,255,.3)" stroke-width="1" fill="none"><line x1="181.4" y1="296" x2="-560" y2="852"/><line x1="183.8" y1="296" x2="-440" y2="852"/><line x1="186.2" y1="296" x2="-320" y2="852"/><line x1="188.6" y1="296" x2="-200" y2="852"/><line x1="191.0" y1="296" x2="-80" y2="852"/><line x1="193.4" y1="296" x2="40" y2="852"/><line x1="195.8" y1="296" x2="160" y2="852"/><line x1="198.2" y1="296" x2="280" y2="852"/><line x1="200.6" y1="296" x2="400" y2="852"/><line x1="203.0" y1="296" x2="520" y2="852"/><line x1="205.4" y1="296" x2="640" y2="852"/><line x1="207.8" y1="296" x2="760" y2="852"/><line x1="210.2" y1="296" x2="880" y2="852"/><line x1="0" y1="306" x2="393" y2="306"/><line x1="0" y1="320" x2="393" y2="320"/><line x1="0" y1="340" x2="393" y2="340"/><line x1="0" y1="368" x2="393" y2="368"/><line x1="0" y1="406" x2="393" y2="406"/><line x1="0" y1="456" x2="393" y2="456"/><line x1="0" y1="520" x2="393" y2="520"/></g><ellipse cx="196.5" cy="300" rx="170" ry="22" fill="rgba(255,90,210,.12)"/><g transform="translate(10,158)"><rect x="24" y="100" width="6" height="74" fill="rgba(30,8,48,.9)"/><ellipse cx="27" cy="174" rx="20" ry="4" fill="rgba(10,0,20,.6)"/><rect x="0" y="0" width="54" height="102" rx="8" fill="url(#sbCab)" stroke="rgba(226,190,255,.42)" stroke-width="1.5"/><circle cx="27" cy="24" r="9" fill="#12031d" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><circle cx="27" cy="24" r="3" fill="rgba(255,255,255,.35)"/><g class="sbwf"><circle cx="27" cy="66" r="20" fill="url(#sbWf)" stroke="rgba(255,140,230,.55)" stroke-width="2"/><circle cx="27" cy="66" r="7" fill="#2a0b44" stroke="rgba(255,255,255,.22)"/></g><rect x="8" y="92" width="6" height="3" rx="1.5" fill="#7dffb0" opacity=".8"/></g><g transform="translate(329,158)"><rect x="24" y="100" width="6" height="74" fill="rgba(30,8,48,.9)"/><ellipse cx="27" cy="174" rx="20" ry="4" fill="rgba(10,0,20,.6)"/><rect x="0" y="0" width="54" height="102" rx="8" fill="url(#sbCab)" stroke="rgba(226,190,255,.42)" stroke-width="1.5"/><circle cx="27" cy="24" r="9" fill="#12031d" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><circle cx="27" cy="24" r="3" fill="rgba(255,255,255,.35)"/><g class="sbwf"><circle cx="27" cy="66" r="20" fill="url(#sbWf)" stroke="rgba(255,140,230,.55)" stroke-width="2"/><circle cx="27" cy="66" r="7" fill="#2a0b44" stroke="rgba(255,255,255,.22)"/></g><rect x="40" y="92" width="6" height="3" rx="1.5" fill="#7dffb0" opacity=".8"/></g><rect x="124" y="248" width="145" height="18" rx="4" fill="rgba(16,2,30,.75)" stroke="rgba(226,190,255,.3)"/><rect class="sbm" x="128" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.00s"/><rect class="sbm" x="135" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.37s"/><rect class="sbm" x="142" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.74s"/><rect class="sbm" x="149" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-1.11s"/><rect class="sbm" x="239" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.08s"/><rect class="sbm" x="246" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.45s"/><rect class="sbm" x="253" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-0.82s"/><rect class="sbm" x="260" y="252" width="5" height="12" rx="1" fill="url(#sbMt)" style="animation-delay:-1.19s"/><polygon points="60,266 333,266 364,302 29,302" fill="url(#sbDk)" stroke="rgba(226,190,255,.35)" stroke-width="1.2"/><polygon points="60,266 333,266 338,272 55,272" fill="rgba(236,205,255,.3)"/><rect x="44" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="41" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="56" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="53" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="68" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="65" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="80" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="77" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="92" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="89" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="104" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="101" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="291" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="288" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="303" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="300" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="315" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="312" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="327" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="324" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="339" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="336" y="279" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><rect x="351" y="277" width="2" height="15" rx="1" fill="rgba(0,0,0,.45)"/><rect x="348" y="284" width="8" height="4" rx="1" fill="rgba(240,220,255,.7)"/><g fill="#ff7ad9"><circle cx="118" cy="296" r="1.6"/><circle cx="276" cy="296" r="1.6" fill="#7fdcff"/></g></svg><svg class="sb3" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="sbBm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6ff" stop-opacity=".5"/><stop offset=".6" stop-color="#e59cff" stop-opacity=".12"/><stop offset="1" stop-color="#e59cff" stop-opacity="0"/></linearGradient></defs><g class="sbb" style="transform-origin:58px 40px;animation-delay:-2s"><polygon points="53,44 63,44 196,300 104,300" fill="url(#sbBm)" opacity="0.55"/><rect x="50" y="34" width="16" height="11" rx="3" fill="#1d0632" stroke="rgba(226,190,255,.45)"/><ellipse cx="58" cy="45" rx="5" ry="1.8" fill="#fff3ff"/></g><g class="sbb" style="transform-origin:335px 40px;animation-delay:-7s"><polygon points="330,44 340,44 289,300 197,300" fill="url(#sbBm)" opacity="0.55"/><rect x="327" y="34" width="16" height="11" rx="3" fill="#1d0632" stroke="rgba(226,190,255,.45)"/><ellipse cx="335" cy="45" rx="5" ry="1.8" fill="#fff3ff"/></g><g class="sbb" style="transform-origin:196.5px 40px;animation-delay:-4s"><polygon points="191.5,44 201.5,44 260.5,300 132.5,300" fill="url(#sbBm)" opacity="0.35"/><rect x="188.5" y="34" width="16" height="11" rx="3" fill="#1d0632" stroke="rgba(226,190,255,.45)"/><ellipse cx="196.5" cy="45" rx="5" ry="1.8" fill="#fff3ff"/></g></svg><svg class="sb4" viewBox="0 0 393 852" preserveAspectRatio="xMidYMin slice"><line x1="393" y1="56" x2="356" y2="84" stroke="#3a1560" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-28 352 128)"><rect x="334" y="80" width="36" height="78" rx="18" fill="#3d1666" stroke="rgba(236,205,255,.6)" stroke-width="2"/><g stroke="rgba(236,205,255,.35)" stroke-width="1.4"><line x1="337" y1="94" x2="367" y2="94"/><line x1="337" y1="100" x2="367" y2="100"/><line x1="337" y1="106" x2="367" y2="106"/><line x1="337" y1="112" x2="367" y2="112"/><line x1="337" y1="118" x2="367" y2="118"/><line x1="337" y1="124" x2="367" y2="124"/></g><rect x="331" y="128" width="42" height="7" rx="3" fill="#5b2394"/><rect x="345" y="158" width="14" height="22" rx="3" fill="#2b0b48"/></g><circle cx="18" cy="128" r="24" fill="#ff6fd6" opacity=".22"/><circle cx="384" cy="292" r="16" fill="#7fdcff" opacity=".18"/><circle cx="30" cy="372" r="13" fill="#b98bff" opacity=".2"/><circle cx="300" cy="66" r="9" fill="#ffd36a" opacity=".16"/></svg><i class="sb5"><b style="left:9%;top:300px;font-size:15px;animation-duration:16s;animation-delay:-3s">♪</b><b style="left:27%;top:280px;font-size:12px;animation-duration:19s;animation-delay:-11s">♫</b><b style="left:73%;top:290px;font-size:16px;animation-duration:17s;animation-delay:-6s">♪</b><b style="left:88%;top:270px;font-size:12px;animation-duration:21s;animation-delay:-14s">♬</b><b style="left:50%;top:120px;font-size:11px;animation-duration:18s;animation-delay:-9s">♪</b></i></div>`;
-const HBG = `<div class="hbg" aria-hidden="true"><i class="hb0"></i><i class="hb1"></i><i class="hb1 b"></i><i class="hb5"></i><i class="hb2"><b></b><b></b><b></b><b></b><b></b></i><i class="hb3"><s></s><s></s><s></s></i><i class="hb4"></i></div>`;
+const HBG = `<div class="hbg" aria-hidden="true"><i class="hb0"></i><i class="hb1"></i><i class="hb1 b"></i><i class="hb5"></i><i class="hb2"><b></b><b></b><b></b><b></b><b></b></i><i class="hb3"><s></s><s></s><s></s></i><i class="hb4"></i><i class="hb7"><i class="led"></i><i class="trs"></i><b class="bm" style="--x:12%;--c:0,240,255;--a:-22deg;--b:8deg;--d:9s;--l:0s"></b><b class="bm" style="--x:38%;--c:255,43,214;--a:14deg;--b:-16deg;--d:11s;--l:-3s"></b><b class="bm" style="--x:62%;--c:122,60,255;--a:-12deg;--b:20deg;--d:8s;--l:-5s"></b><b class="bm" style="--x:88%;--c:0,240,255;--a:18deg;--b:-10deg;--d:10s;--l:-1s"></b><s class="lp" style="--x:12%;--c:0,240,255"></s><s class="lp" style="--x:38%;--c:255,43,214"></s><s class="lp" style="--x:62%;--c:122,60,255"></s><s class="lp" style="--x:88%;--c:0,240,255"></s></i><i class="hb8"><i class="hz"></i><i class="fl"></i><i class="spk l"></i><i class="spk r"></i><i class="stg"><i class="led"></i></i><i class="wv b"></i><i class="wv a"></i><i class="wv c"></i></i><i class="hb6">${Array.from({length:28}, (_, i) => `<b style="--d:${(.45 + ((i * 37) % 50) / 100).toFixed(2)}s;--l:-${(((i * 53) % 90) / 100).toFixed(2)}s"></b>`).join('')}</i></div>`;
 /* v6.0+ nền Profile (09/12/2026): kế thừa các lớp nền Trang chủ (.hbg: quầng sáng, bụi sao trôi, đốm màu trôi; không dùng sóng tròn + tia sáng) và thêm lớp chi tiết riêng:
    pbf xa (cúp, huy hiệu, nốt nhạc, khoá sol màu xám, mờ 1px) – pbn gần (to, mờ 3.5px như ngoài vùng nét), cả hai nảy nhẹ – pbs lấp lánh 4 cánh nháy nhẹ. Reduced motion: đứng yên. */
 const PB_HEX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.7 5v10L12 22l-8.7-5V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5l1.4 3 3.1.4-2.3 2.1.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="currentColor"/></svg>';
@@ -4299,6 +4290,7 @@ function renderBase() {
   const bh = (S.v3 && S.tab === 'home' ? HBG : '') + (S.v6 && S.tab === 'ball' ? STUDIO_BG : '') + topTab() + (t.head ? `<div class="subhead tabhead" data-slot="fixed area">${t.head()}</div>` : '') + `<div class="content" data-slot="content">${t.body()}</div>` + (t.action ? `<div class="actionbar" data-slot="action-bar">${t.action()}</div>` : '') + nav();
   if (S.v6) { mKids(b, mFrag(bh)); if (!same) { const c2 = b.querySelector('.content'); if (c2) c2.scrollTop = 0; } } else b.innerHTML = bh;
   b.dataset.tab = S.tab;
+  if (S.v11) navSettle(b);
   { const np = b.querySelector('.navplay'); if (np) { if (np.dataset.sid !== navSid) np.classList.add('pop'); navSid = np.dataset.sid; npMarquee(np); } else navSid = null; }
   homeScrollFill(b.querySelector('.content'));
   if (same) b.querySelector('.content').scrollTop = sc;
@@ -4646,7 +4638,7 @@ const rkGeom = K => { const A = K.ah.length, m = A + K.N, P0 = Math.min(RK_AHEAD
 const rsRkNo = (K, el) => { const x = K.N * rkEz((el - K.t1) / K.dur); let c = 0; for (let k = 0; k < K.N; k++) if (x >= K.N - k - .5 - 1e-9) c++; return K.before - c; }; // người bị vượt k bị You đi qua ở x = N−k−½
 function rkBody(K) {
   if (!K.ms) K.ms = Date.now(); // mốc mở popup (vẽ lại giữa chừng vẫn giữ đúng tiến độ)
-  const el = (Date.now() - K.ms) / 1000, N = K.N, H = RK_H, P = RK_AHEAD, W = P + 1 + RK_BELOW, {A, m, P0} = rkGeom(K), name = S.login ? S.name : 'You', rn = !S.v11; // v10: cột hạng bên trái avatar + dòng tiêu đề Rank | User | Score
+  const el = (Date.now() - K.ms) / 1000, N = K.N, H = RK_H, P = RK_AHEAD, W = P + 1 + RK_BELOW, {A, m, P0} = rkGeom(K), name = S.login ? S.name : 'You', rn = true; // v10: cột hạng bên trái avatar + dòng tiêu đề Rank | User | Score
   // Danh sách người khác O = [trên…, bị vượt…, dưới…]; lúc đầu You ở hàng P0 sau nhóm bị vượt. Vị trí động do rkApply() đặt theo từng khung hình (transform).
   const O = [...K.ah.map(r => [r, 'a', 0]), ...K.ps.map((r, k) => [r, 'p', k]), ...K.bl.map(r => [r, 'b', 0])];
   const rows = O.map(([r, t, k], q) => { const s0 = q < m ? P0 - (m - q) : P0 + 1 + (q - m); return `<div class="rk-r" data-t="${t}" data-k="${k}" data-s0="${s0}" style="top:${s0 * H}px">${rn ? `<i class="rk-n">${fmt(K.before + s0 - P0)}</i>` : ''}${lbAv(r)}<b>${esc(r.n)}</b><em>${fmt(r.s)}</em></div>`; }).join('');
@@ -4724,7 +4716,7 @@ function result2(R, s) {
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
     ${en ? `<div class="rs2-pin${an}" data-slot="pinned: notice + Endless card (no scroll)"><div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${S.v6 && fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
       <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}
-    ${S.v10 && !S.v11 ? `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
+    ${S.v10 ? `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
     <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div></div>
     <div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
       ${tutS ? next : home + next + third}
@@ -5293,7 +5285,7 @@ function dscPlace() {
   if (dscWasOn && !on) dscPost('leave');
   dscWasOn = on;
   dscFrame.classList.toggle('on', on);
-  if (on) { const c = $('#base .content'); dscFrame.style.top = c.offsetTop + 'px'; dscFrame.style.height = c.offsetHeight + 'px'; }
+  if (on) { const c = $('#base .content'); dscFrame.style.top = c.offsetTop + 'px'; dscFrame.style.height = (c.offsetHeight - (S.v11 ? 26 : 0)) + 'px'; }
   dscFrame.inert = stack.length > 0;
   if (!on || stack.length) $('#phone').classList.remove('dsc-modal');
   if (dscReady && dscSound !== S.set.music) { dscSound = S.set.music; dscPost('sound', {on:S.set.music}); }
@@ -5306,7 +5298,8 @@ function dscSong(x) {
 addEventListener('message', e => {
   if (!dscFrame || e.source !== dscFrame.contentWindow) return;
   const m = e.data || {};
-  if (m.type === 'dsc:ready') { dscReady = true; dscSound = null; dscPlace(); dscPost('theme', {v:S.ver}); }
+  if (m.type === 'dsc:edge') { if (m.ph === 'down') navEdge.down(m.x, m.y, 393); else if (m.ph === 'move') navEdge.move(m.x, m.y); else navEdge.up(); return; } // v11: pointer từ iframe Discover
+  if (m.type === 'dsc:ready') { dscReady = true; dscSound = null; dscPlace(); dscPost('theme', {v:S.ver, poke:S.v11 ? 26 : 0, edm:!!S.v11}); }
   else if (m.type === 'dsc:log') Telemetry(m.name, {...m.params, from:'discover'});
   else if (m.type === 'dsc:play') { const s = dscSong(m.song); ACT.play(s.id); }
   else if (m.type === 'dsc:modal') $('#phone').classList.toggle('dsc-modal', !!m.open && S.tab === 'discover');
@@ -5419,13 +5412,13 @@ function pop(method) {
     const el = $('#layers').lastElementChild;
     if (el && el.classList.contains('discmenu')) {
       cur.leaving = true; el.classList.add('leaving');
-      if (S.v10 && !S.v11) { // v10: chip nhập lần lượt (dưới → trên) vào chip trên cùng, rồi chip đó bay lên-phải; đĩa quay đến khi chip hết
+      if (S.v10) { // v10: chip nhập lần lượt (dưới → trên) vào chip trên cùng, rồi chip đó bay lên-phải; đĩa quay đến khi chip hết
         const vis = [...el.querySelectorAll('.ditem')].filter(d => parseFloat(d.style.opacity) > .05).sort((a, b) => parseFloat(b.style.top) - parseFloat(a.style.top));
         [...el.querySelectorAll('.ditem')].forEach(d => { if (!vis.includes(d)) { d.dataset.skip = 1; d.style.opacity = 0; d.style.pointerEvents = 'none'; } });
         const kmax = vis.reduce((m, d) => Math.max(m, +d.dataset.i), 0), r0 = S.dRot, r1 = kmax + 1, dur = Math.min(.9, .28 + .07 * Math.max(0, r1 - r0));
         el.style.setProperty('--ct', dur.toFixed(2) + 's'); cur.holdMs = Math.round((dur + .42) * 1000);
         if (!window.__fast) { const t0 = performance.now(); (function f(now) { const u = Math.min(1, (now - t0) / (dur * 1000)); S.dRot = r0 + (r1 - r0) * u * u; placeDisc(el); if (u < 1) requestAnimationFrame(f); else setTimeout(() => { S.dRot = r0; }, 300); })(t0); }
-      } el.inert = true; const c = el.querySelector('.dclose'); if (c && !(S.v10 && !S.v11)) c.classList.remove('x'); // v10: giữ dạng X và ẩn ngay (không về burger)
+      } el.inert = true; const c = el.querySelector('.dclose'); if (c && !S.v10) c.classList.remove('x'); // v10: giữ dạng X và ẩn ngay (không về burger)
       setTimeout(() => { if (stack[stack.length - 1] === cur) pop(method); }, window.__fast ? 0 : (cur.holdMs || 430));
       return;
     }
@@ -5522,7 +5515,7 @@ function startPreview(id) {
   if (S.v3) S.feat = id; // v3.0: đĩa lớn + nút Play đổi sang bài vừa nghe thử
   if (sw) pvAmp.hero = 0; // đổi bài: đĩa lớn hiện bài mới → sóng quanh đĩa tăng lại từ 0
   kickAmp();
-  pvTimer = S.v10 && !S.v11 ? null : setTimeout(() => stopPreview('auto_15s'), 15000); // v10: nghe thử lặp mãi tới khi người dùng tắt (không tự dừng sau 15 s)
+  pvTimer = S.v10 ? null : setTimeout(() => stopPreview('auto_15s'), 15000); // v10: nghe thử lặp mãi tới khi người dùng tắt (không tự dừng sau 15 s)
   Telemetry('preview_start', {song:id, screen:curId()}); paint(false);
   if (arm) { const n = ++pvArmN, an = armAnim(true), go = () => { if (n === pvArmN && S.pv === id) pvArmT = setTimeout(() => { if (n === pvArmN && S.pv === id) pvSound(id); }, ARM_LAND); }; an && an.ready ? an.ready.then(go, go) : go(); } // 11/12/2026: đếm ARM_LAND từ khung hình đầu của kim → tiếng luôn khớp lúc kim chạm đĩa dù máy chậm
 }
@@ -5683,7 +5676,7 @@ function rankOf(total) {
 /* ================= actions ================= */
 const ACT = {
   pv:id => { if (S.pv === id) stopPreview('tap'); else startPreview(id);
-    if (S.v10 && !S.v11) document.querySelectorAll(`#phone .sc.v2c[data-sid="${id}"]`).forEach(c => { c.classList.remove('pvb'); void c.offsetWidth; c.classList.add('pvb'); setTimeout(() => c.classList.remove('pvb'), 520); }); // v10: bounce khi bật/tắt nghe thử (card vừa được vẽ lại sau paint)
+    if (S.v10) document.querySelectorAll(`#phone .sc.v2c[data-sid="${id}"]`).forEach(c => { c.classList.remove('pvb'); void c.offsetWidth; c.classList.add('pvb'); setTimeout(() => c.classList.remove('pvb'), 520); }); // v10: bounce khi bật/tắt nghe thử (card vừa được vẽ lại sau paint)
   },
   lb:id => { const s = songById(id); S.lb = {id, scope:'song', period:'d', en:enSel(s)}; stopPreview('leaderboard', true); push('leaderboard', id); Telemetry('leaderboard_open', {song_id:id, mode:S.lb.en ? 'endless' : 'casual', from:curId(), ui_variant:UIV()}); },
   lbtmode:k => { if (!['ca', 'en'].includes(k) || (S.lbtM || 'ca') === k) return; S.lbtM = k; Telemetry('leaderboard_tab', {scope:'all_total', period:S.lbtP || 'd', mode:k === 'en' ? 'endless' : 'casual', via:'nav_mode'}); paint(false); const c = $('#base .content'); if (c) c.scrollTop = 0; },
@@ -6149,7 +6142,7 @@ function exportLog(kind) {
 
 /* ================= phiên bản layout: v1.0 Đồng bộ · v2.0 Content First ================= */
 const VNOTE = {
-  '11.0': 'v11.0 — <b>clone of v10.0</b>; only the <b>User Profile</b> is redesigned in the music-deck language of Game Settings: banner = record sleeve with a <b>spinning vinyl</b> sliding out behind the avatar + green LCD “NOW PLAYING” tag; the 6 stats are <b>mixer channels</b> (LCD numbers + VU lights); Showcase is a <b>record crate</b>; tabs are pink transport buttons.',
+  '11.0': 'v11.0 — <b>clone of v10.0</b> in an <b>EDM theme</b> (night-black base, neon cyan / magenta / electric violet / acid lime, sweeping lasers, equalizer bars on Home, glowing borders, italic caps titles, dark-glass popups with a laser line; Discover follows the same palette) and a new <b>BottomNav</b>: the Play CTA button is gone; instead the active tab gets a <b>CTA-sized frame</b> (116 pt wide, showing its icon, Home by default). When you switch tab the frame grows at the new tab while the <b>other icons slide</b> apart / together to re-space themselves around it. Everything else is identical to v10.0.',
   '10.0': 'v10.0 — <b>clone of v9.0</b>; only the song card changes: <b>no Leaderboard / Favorite buttons</b>, title / artist / stars + score start <b>at the card’s left edge</b>, difficulty chip removed – only <b>Hard</b> songs get a red <b>HARD ribbon</b> tucked into the top-left corner and the <b>genre chip</b> moves down to the old difficulty slot, next to the stars / crown + score. BottomNav: <b>Event → Leaderboard</b> (Casual, total of all songs). Home gets a 3rd tab <b>Endless</b> holding every Endless-ready song; the Casual ⇄ Endless switch on the card is gone.',
   '9.0': 'v9.0 — <b>clone of v8.0</b>; only the Casual / Endless pair changes: the other-mode card is <b>fully hidden</b> (normal-size card, one slot) and <b>3 large slide arrows</b> run out from <b>under the card’s right edge</b> with a fade (orange-yellow or purple, per <span class="kbd">fade arrow.png</span>). Swipe left / right on the card or tap the right edge to swap Casual ⇄ Endless.',
   '8.0': 'v8.0 — <b>clone of v7.0</b>; only songs with <b>Endless unlocked</b> (3★) change: instead of one card with a mode switch, they show <b>two separate cards – Casual and Endless – stacked</b>, slightly offset diagonally and wider than the other cards (front shifted left, back shifted right + down). <b>Swipe left or right</b> on the stack – or <b>tap the back card</b> – to bring the other card to the front (the front card slides out the way you swipe and goes behind). No mode switch button. The first time a song reaches 3★, the stack splits apart when you get back to Home.',
@@ -6190,6 +6183,7 @@ const V2FX = {
    v1.0/v2.3 giữ dữ liệu cũ (đổi phiên bản là đổi qua lại). cx = tâm phần hình minh hoạ theo bề ngang ảnh → dùng để cắt bìa vuông (đĩa, nút Play, Bài tiếp).
    [GIẢ ĐỊNH-PROTO] tên/nghệ sĩ lấy theo tên file + chữ trong ảnh; Mahiiya chưa rõ nghệ sĩ; “Ai Đưa Em Về” lấy “Low Cortisol” trong tên file làm nghệ sĩ. */
 const V3SONGS = {
+  s27:{src:'songcard/2PhutHon.png', t:'2 phút hơn', a:'Pháo x KAIZ', g:'Hiphop', cx:.68},
   s1:{src:'songcard/the-cure.png', t:'The Cure', a:'Olivia Rodrigo', g:'Pop', cx:.63},
   s2:{src:'songcard/die-with-a-smile.png', t:'Die With A Smile', a:'Lady Gaga & Bruno Mars', g:'Pop', cx:.65},
   s3:{src:'songcard/chihiro.png', t:'Chihiro', a:'Billie Eilish', g:'Pop', cx:.63},
@@ -6249,7 +6243,7 @@ function setVer(v, via) {
   $('#verTag').textContent = UIV();
   try { localStorage.setItem('tileshop-layout-ver', vk); } catch (_) {}
   try { history.replaceState(null, '', S.v11 ? '#v11' : S.v10 ? '#v10' : S.v9 ? '#v9' : S.v8 ? '#v8' : S.v7 ? '#v7' : S.v6 ? '#v6' : S.v5 ? '#v5' : S.v4 ? '#v4' : S.v3 ? '#v3' : S.ver === '2.0' ? '#v2' : '#v1'); } catch (_) {}
-  dscPost('theme', {v:S.ver}); if (typeof covT !== 'undefined') { fit(); coverSync(); }
+  dscPost('theme', {v:S.ver, poke:S.v11 ? 26 : 0, edm:!!S.v11}); if (typeof covT !== 'undefined') { fit(); coverSync(); }
   if (via) { stopPreview('version_change', true); Telemetry('layout_version', {v:vk, via}); paint(false); }
 }
 $('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && b.dataset.v !== (S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver)) setVer(b.dataset.v, 'panel'); };
@@ -6284,11 +6278,36 @@ function fit() {
   const w = document.documentElement.clientWidth - 32, s = Math.min(1, w / 413);
   document.querySelectorAll('.pwrap').forEach(st => { st.style.transform = s < 1 ? `scale(${s})` : ''; st.style.marginBottom = s < 1 ? `${-(1 - s) * 872}px` : ''; });
 }
+/* v11: giữ (hold) ở mép trái/phải màn hình ≥ 0,35 s rồi vuốt ngang → đổi tab navigator (vuốt trái = tab kế, vuốt phải = tab trước). Như lật trang sách: mỗi lần vuốt (từ lúc chạm tới lúc nhả tay) chỉ đổi đúng 1 tab, không đổi liên tục; muốn đổi tiếp phải nhả tay rồi vuốt lại.
+   Chạm/cuộn bình thường không bị ảnh hưởng (chỉ "armed" sau khi giữ yên tại mép). Toạ độ tính theo pt của điện thoại (393 rộng); tab Discover là iframe nên discover.html chuyển tiếp pointer qua postMessage 'dsc:edge'. */
+const navEdge = (() => {
+  const EDGE = 32, HOLD = 250, FIRST = 40; let st = null, glow = null;
+  const ok = () => S.v11 && !stack.length && !$('#phone').classList.contains('dsc-modal');
+  const end = () => { if (!st) return; clearTimeout(st.t); if (st.armed) { navEdge.eat = performance.now() + 350; dscPost('edgearm', {on:false}); } if (glow) { glow.remove(); glow = null; } st = null; };
+  const go = d => { const i = navIds.indexOf(S.tab), j = i + d; if (i < 0 || j < 0 || j >= navIds.length) return false; ACT.tab(navIds[j]); return true; }; // gọi thẳng ACT.tab (không qua click: các handler vuốt khác của prototype nuốt click sau một cú kéo ngang)
+  const arm = () => { if (!st || st.armed) return; clearTimeout(st.t); st.armed = true; dscPost('edgearm', {on:true}); glow = document.createElement('i'); glow.className = 'nvedge ' + st.side; $('#phone').appendChild(glow); };
+  return {
+    eat: 0, armed: () => !!(st && st.armed), pending: () => !!st,
+    down(x, y, w) { end(); if (!ok() || (x > EDGE && x < w - EDGE)) return; st = {x0:x, ax:x, y0:y, side:x <= EDGE ? 'l' : 'r', armed:false, t:setTimeout(arm, HOLD)}; },
+    move(x, y) { if (!st) return; if (!st.armed) { const ax = Math.abs(x - st.x0), ay = Math.abs(y - st.y0); if (ax > 12 && ax > ay * 1.5) arm(); else if (ay > 12) end(); if (!st || !st.armed) return; } if (st.done) return; const dx = x - st.ax; if (Math.abs(dx) >= FIRST) { if (go(dx < 0 ? 1 : -1)) { st.done = true; if (glow) { glow.classList.remove('pulse'); void glow.offsetWidth; glow.classList.add('pulse'); } } } },
+    up: end
+  };
+})();
+(() => {
+  const pt = e => { const r = $('#phone').getBoundingClientRect(), k = r.width / $('#phone').offsetWidth || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k, r.width / k]; };
+  // đăng ký ở window (capture) để chạy trước mọi handler kéo/vuốt khác; đang chờ/đã armed thì chặn pointermove để chúng không nhận cú kéo của mép
+  window.addEventListener('pointerdown', e => { if (!S.v11 || e.button || !e.target.closest || !e.target.closest('#phone')) return; const [x, y, w] = pt(e); navEdge.down(x, y, w); }, true);
+  window.addEventListener('pointermove', e => { if (!S.v11 || !navEdge.pending()) return; const [x, y] = pt(e); navEdge.move(x, y); if (navEdge.armed()) e.stopImmediatePropagation(); }, true);
+  ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, () => navEdge.up(), true));
+  document.addEventListener('dragstart', e => { if (navEdge.armed() || navEdge.pending()) e.preventDefault(); }, true);
+  document.addEventListener('touchmove', e => { if (navEdge.armed() && e.cancelable) e.preventDefault(); }, {capture:true, passive:false});
+  document.addEventListener('click', e => { if (navEdge.eat && performance.now() < navEdge.eat) { e.stopPropagation(); e.preventDefault(); } navEdge.eat = 0; }, true);
+})();
 (() => { // v10: giữ song card > 0,5 s mới "held" (nổi 3D + chạy hiệu ứng); chỉ chạm/cuộn thì không – huỷ nếu ngón/chuột dịch > 10 px, cuộn, hoặc nhả
   let c = null, t = 0, x0 = 0, y0 = 0, eat = 0;
   const end = () => { clearTimeout(t); if (c) { if (c.classList.contains('held')) eat = performance.now() + 450; c.classList.remove('held'); c = null; } }; // đã hold → nhả tay: nuốt cú click kèm theo (không bật/tắt nghe thử)
-  document.addEventListener('click', e => { if (eat && performance.now() < eat && e.target.closest && e.target.closest('#phone.v10:not(.v11) .sc.v2c')) { e.stopPropagation(); e.preventDefault(); } eat = 0; }, true);
-  document.addEventListener('pointerdown', e => { end(); const k = e.target.closest && e.target.closest('#phone.v10:not(.v11) .sc.v2c'); if (!k || e.target.closest('button,a')) return; c = k; x0 = e.clientX; y0 = e.clientY; t = setTimeout(() => { if (c) c.classList.add('held'); }, 500); }, true);
+  document.addEventListener('click', e => { if (eat && performance.now() < eat && e.target.closest && e.target.closest('#phone.v10 .sc.v2c')) { e.stopPropagation(); e.preventDefault(); } eat = 0; }, true);
+  document.addEventListener('pointerdown', e => { end(); const k = e.target.closest && e.target.closest('#phone.v10 .sc.v2c'); if (!k || e.target.closest('button,a')) return; c = k; x0 = e.clientX; y0 = e.clientY; t = setTimeout(() => { if (c) c.classList.add('held'); }, 500); }, true);
   document.addEventListener('pointermove', e => { if (c && !c.classList.contains('held') && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) end(); }, true);
   addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true); document.addEventListener('scroll', end, {capture:true, passive:true}); document.addEventListener('contextmenu', end, true);
 })();
@@ -6296,7 +6315,7 @@ function fit() {
   // mượt: đầu vệt đuổi theo con trỏ bằng nội suy (lerp), vệt chỉ bắt đầu sau khi kéo > 10 px và hiện dần (ramp theo quãng đã kéo), độ rộng khuông thu nhỏ ở đuôi; ngắn: sống 0,38 s và tối đa ~64 px
   const NOTES = ['♪', '♫', '♬', '♩'], COLS = ['#ff79cf', '#ffd23f', '#7be0ff', '#b8ff7a', '#ffffff'], LIFE = 900, NLIFE = 480, MAXLEN = 170, START = 10, RAMP = 34, LERP = .32;
   let cv = null, cx = null, down = false, pts = [], notes = [], raf = 0, acc = 0, dpr = 1, tx = 0, ty = 0, hx = 0, hy = 0, ox = 0, oy = 0, trav = 0, ph0 = null;
-  const on = () => S.v10 && !S.v11 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const on = () => S.v10 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loc = e => { const ph = $('#phone'); if (!ph) return null; const r = ph.getBoundingClientRect(), k = r.width / ph.offsetWidth || 1; return {ph, x:(e.clientX - r.left) / k, y:(e.clientY - r.top) / k}; };
   const ensure = ph => {
     if (!cv || !cv.isConnected) { cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:9998;pointer-events:none'; ph.appendChild(cv); cx = cv.getContext('2d'); }
@@ -6330,20 +6349,20 @@ function fit() {
   addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
 })();
 (() => { // v10: gợn sóng + nốt nhạc tại điểm chạm/click (pointerdown, nút chính); toạ độ quy về hệ #phone (đã trừ tỉ lệ thu nhỏ)
-  const NOTES = ['♪', '♫', '♬', '♩'], COLS = ['#ff79cf', '#ffd23f', '#7be0ff', '#b8ff7a', '#ffffff'];
+  const NOTES = ['♪', '♫', '♬', '♩'], COLS = ['#ff79cf', '#ffd23f', '#7be0ff', '#b8ff7a', '#ffffff'], COLS11 = ['#00f0ff', '#ff2bd6', '#b6ff2e', '#7a3cff', '#ffffff'];
   document.addEventListener('pointerdown', e => {
-    if (!S.v10 || S.v11 || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!S.v10 || e.button || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ph = $('#phone'); if (!ph) return; const r = ph.getBoundingClientRect(), k = r.width / ph.offsetWidth || 1;
     const x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k; if (x < 0 || y < 0 || x > ph.offsetWidth || y > ph.offsetHeight) return;
     const fx = document.createElement('span'); fx.className = 'tapfx'; fx.style.left = x + 'px'; fx.style.top = y + 'px';
     let h = '<i></i><i class="r2"></i>';
     for (let n = 0; n < 5; n++) { const a = (n * 72 + Math.random() * 40 - 20 + 18) * Math.PI / 180, d = 20 + Math.random() * 12; // toả đều 360° (5 nốt cách nhau 72°, lệch ngẫu nhiên ±20°)
-      h += `<b style="--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--rot:${Math.round(Math.random() * 60 - 30)}deg;--c:${COLS[(Math.random() * COLS.length) | 0]};animation-delay:${(n * .03).toFixed(2)}s">${NOTES[(Math.random() * NOTES.length) | 0]}</b>`; }
+      h += `<b style="--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--rot:${Math.round(Math.random() * 60 - 30)}deg;--c:${(S.v11 ? COLS11 : COLS)[(Math.random() * 5) | 0]};animation-delay:${(n * .03).toFixed(2)}s">${NOTES[(Math.random() * NOTES.length) | 0]}</b>`; }
     fx.innerHTML = h; ph.appendChild(fx); setTimeout(() => fx.remove(), 900);
   }, true);
 })();
 document.addEventListener('scroll', e => { // v10: song card nghiêng 3D theo tốc độ cuộn (--tilt trên .content, tối đa ±12°, về 0 sau 140 ms không cuộn)
-  const c = e.target; if (!(c instanceof Element) || !c.matches('#phone.v10:not(.v11) .content')) return;
+  const c = e.target; if (!(c instanceof Element) || !c.matches('#phone.v10 .content')) return;
   const dy = c.scrollTop - (c._tiltY ?? c.scrollTop); c._tiltY = c.scrollTop;
   c.style.setProperty('--tilt', Math.max(-12, Math.min(12, dy * .5)) + 'deg');
   clearTimeout(c._tiltT); c._tiltT = setTimeout(() => c.style.setProperty('--tilt', '0deg'), 140);

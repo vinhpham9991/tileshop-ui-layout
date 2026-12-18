@@ -578,6 +578,29 @@ html.lv2 .crow.top1{background:rgba(255,255,255,.06)}
 /* tối đa 1 thanh neo trên nav: trình nghe thử hiện thì ẩn Hardcore Challenge (UX Audit §6) */
 html.lv2 body.mp-on .hcbar{display:none}
 html.lv2 body.mp-on .screen{--hc-h:0px}
+/* Layout UI v11: khung BottomNav nhô lên trên mép nav (--poke) → Layout UI cắt ngắn iframe Discover đúng phần đó để không đè lên khung; từ trên xuống: Hardcore Challenge → Preview → Navigator (Hardcore và Preview cùng hiện) */
+html.embed.poke body.mp-on:not(.no-hc) .hcbar:not([hidden]){display:flex}
+html.embed.poke body.mp-on:not(.no-hc) .screen{--hc-h:54px}
+/* Layout UI v11 EDM: bảng màu neon (cyan / magenta / tím điện / xanh chuối) trên nền đêm */
+html.edm{--bg:#060418;--line:#00f0ff;--sh:rgba(0,0,0,.6);--face:#140e48;--muted:#9aa6ff;--purple:#7a3cff;--pink:#ff2bd6;--tip:#8ff8ff;
+  --th-bg:radial-gradient(90% 38% at 50% 0%,rgba(122,60,255,.5),transparent 70%),radial-gradient(70% 34% at 100% 90%,rgba(255,43,214,.26),transparent 70%),radial-gradient(70% 34% at 0% 60%,rgba(0,240,255,.16),transparent 70%),linear-gradient(180deg,#120745,#070420 55%,#03020f);
+  --th-hdr:linear-gradient(90deg,#0b0730,#140e48);--th-active:linear-gradient(135deg,#00f0ff,#7a3cff 60%,#ff2bd6);--th-active-b:#8ff8ff;--th-field:#0b0730;--th-link:#8ff8ff;--th-cta:#b6ff2e}
+html.lv2.edm .screen,html.lv2.edm .layer{background:var(--th-bg)}
+html.lv2.edm .header,html.lv2.edm .sub-h{background:#0b0730;border-color:rgba(0,240,255,.25)}
+html.lv2.edm .search{background:#0b0730;border-color:rgba(0,240,255,.7)}
+html.lv2.edm .card:not(.dark)::after,html.lv2.edm .card.previewing:not(.dark)::after{background:var(--disc-bg),linear-gradient(90deg,#1a1060 30%,#0d0838)}
+html.lv2.edm .card:not(.dark)::before{background:linear-gradient(90deg,rgba(0,240,255,.7),rgba(122,60,255,.6),rgba(255,43,214,.7))}
+html.lv2.edm .card.previewing:not(.dark)::before{background:#ff2bd6}
+html.lv2.edm .card.previewing{filter:drop-shadow(0 0 8px rgba(255,43,214,.6))}
+html.lv2.edm .chip{background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.5);color:#d8fbff}
+html.lv2.edm .chip[data-jump]{background:none;border:0;color:#9aa6ff}
+html.lv2.edm .chip[data-jump].active{color:#fff;box-shadow:inset 0 -3px 0 #00f0ff,0 6px 10px -8px #00f0ff}
+html.lv2.edm .sec-h{text-shadow:0 0 12px rgba(0,240,255,.65);font-style:italic;letter-spacing:.06em}
+html.edm .search{border-color:rgba(0,240,255,.7);box-shadow:0 0 14px rgba(0,240,255,.25)}
+html.edm .chip.active{box-shadow:0 0 12px rgba(0,240,255,.5)}
+html.edm .hcbar{border-color:#b6ff2e;background:radial-gradient(120% 140% at 100% 0,rgba(182,255,46,.35),transparent 55%),linear-gradient(100deg,#04030f 0%,#0d0a2e 45%,#1f1670 100%);box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 16px rgba(182,255,46,.35)}
+html.edm .hcbar .hb-t{color:#b6ff2e}
+html.edm .mplayer,html.lv2.edm .mplayer{background:linear-gradient(90deg,#0b0730,#1f1670);border-top-color:rgba(0,240,255,.6);box-shadow:0 -6px 16px rgba(0,240,255,.2)}
 /* DSR v0.2 C-08: chip của v1.1 là nhảy-tới-section (không phải bộ lọc) → dạng tab chữ gạch chân, khác chip lọc dạng pill */
 html.lv2 .chip[data-jump]{background:none;border:0;filter:none;box-shadow:none;min-width:0;height:28px;padding:0 10px;border-radius:0;color:#d4bce6;font-weight:700;text-shadow:none}
 html.lv2 .chip[data-jump] .gi{display:none}
@@ -2035,6 +2058,13 @@ log('discover_impression', { your_challenge_status: 'not_started' });
 (() => {
   if (window.parent === window) return;
   const post = (type, data = {}) => parent.postMessage({ type: 'dsc:' + type, ...data }, '*');
+  if (document.documentElement.classList.contains('embed')) { // Layout UI v11: chuyển tiếp pointer để cha nhận hold-ở-mép + vuốt đổi tab navigator
+    let armed = false;
+    ['down', 'move', 'up'].forEach(ph => addEventListener('pointer' + ph, e => post('edge', {ph, x:e.clientX, y:e.clientY}), true));
+    addEventListener('pointercancel', () => post('edge', {ph:'up'}), true);
+    addEventListener('touchmove', e => { if (armed && e.cancelable) e.preventDefault(); }, {capture:true, passive:false});
+    addEventListener('message', e => { if (e.data && e.data.type === 'dsc:edgearm') armed = !!e.data.on; });
+  }
   // event log → Telemetry của Layout UI
   const origLog = log;
   log = function (name, params = {}, isNew = false) { origLog(name, params, isNew); post('log', { name, params, isNew }); };
@@ -2063,7 +2093,7 @@ log('discover_impression', { your_challenge_status: 'not_started' });
     if (m.type === 'dsc:sound') { $('optSound').checked = !!m.on; if (!m.on) clearInterval(aTimer); }
     else if (m.type === 'dsc:leave') { stopPreview(); MP.queue = []; mpShow(false); if (isOpen(hcModal)) closeHc(); }
     else if (m.type === 'dsc:retap') tab('discover', !!m.noSearch);
-    else if (m.type === 'dsc:theme') document.documentElement.classList.toggle('lv2', m.v === '2.0');
+    else if (m.type === 'dsc:theme') { document.documentElement.classList.toggle('lv2', m.v === '2.0'); document.documentElement.style.setProperty('--poke', (m.poke || 0) + 'px'); document.documentElement.classList.toggle('poke', !!m.poke); document.documentElement.classList.toggle('edm', !!m.edm); }
     else if (m.type === 'dsc:back') { if (!back()) post('back-unhandled'); }
     else if (m.type === 'dsc:played') {
       if (st.lastPlay && st.lastPlay.id === m.id) { if (m.win && st.lastPlay.ctx === 'hc') hcAfterPlay(m.id); st.lastPlay = null; }
