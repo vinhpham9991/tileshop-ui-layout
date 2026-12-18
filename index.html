@@ -2915,17 +2915,59 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v11 .sc>.dtheart.off{color:#9d93ad;filter:none}
 #phone.v11 .sc>.dtheart svg{width:100%;height:100%;fill:currentColor}
 @keyframes dtHeart{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:scale(1) translateY(-14px);opacity:0}}
-#phone.v11 .pill .plus{display:none}
-#phone.v11 .topbar button.pill:active{transform:scale(.93)}
-#phone.v11 .topbar.shopvip{gap:6px}
-#phone.v11 .topbar.shopvip .cur{flex:1;justify-content:flex-end}
-#phone.v11 .topbar.shopvip .hvip{margin:0;flex:none;max-width:none}
-#phone.v11 .pcomm{margin:14px 16px 18px;padding:12px 14px 14px;border-radius:18px;background:rgba(10,6,44,.7);box-shadow:inset 0 0 0 1px rgba(0,240,255,.35)}
-#phone.v11 .pcomm h4{margin:0 0 10px;font-size:14px;font-style:italic;letter-spacing:.04em;text-transform:uppercase;color:#eaffff}
-#phone.v11 .pcr{display:flex;justify-content:space-between;gap:8px}
-#phone.v11 .pcb{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 3px 10px rgba(0,0,0,.5);transition:transform .12s}
-#phone.v11 .pcb:active{transform:scale(.9)}
-#phone.v11 .pcb svg{width:100%;height:100%;display:block}
+#phone.v10 .pill .plus{display:none}
+#phone.v10 .pill .pic{position:relative;display:inline-grid;place-items:center;margin-right:5px}
+#phone.v10 .pill .pb{position:absolute;right:-7px;bottom:-5px;width:15px;height:15px;border-radius:50%;background:linear-gradient(#5ee9ff,#2d6bff);color:#fff;font:900 12px/15px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 1.5px rgba(10,4,40,.9),0 1px 3px rgba(0,0,0,.5)}
+#phone.v10 .topbar button.pill:active{transform:scale(.93)}
+#phone.v10 .topbar.shopvip{gap:6px;align-items:center}
+#phone.v10 .topbar.shopvip .cur{flex:0 1 auto;justify-content:flex-start;gap:4px}
+#phone.v10 .topbar.shopvip .cur .pill{padding-left:8px;padding-right:8px}
+#phone.v10 #base .topbar.shopvip .hvip.shopv{margin:0 0 0 auto;flex:none;max-width:none;height:34px;gap:5px;padding:0 6px 0 5px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--viprim),0 2px 0 #7a4a00}
+#phone.v10 .topbar.shopvip .hvip.shopv .hvt{flex-direction:row;align-items:center;gap:6px;line-height:1.05}
+#phone.v10 .topbar.shopvip .hvip.shopv .hvx{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.1;padding-left:6px;border-left:1.5px solid rgba(122,74,0,.35)}
+#phone.v10 .topbar.shopvip .hvip.shopv .hvt b{font-size:14px}
+#phone.v10 .topbar.shopvip .hvip.shopv .hvt small{font-size:10px;font-weight:800;white-space:nowrap;opacity:.95}
+#phone.v10 .topbar.shopvip .hvip.shopv>svg{width:13px;height:13px}
+#phone.v10 .pcomm{margin:14px 16px 18px;padding:12px 14px 14px;border-radius:18px;background:rgba(10,6,44,.7);box-shadow:inset 0 0 0 1px rgba(0,240,255,.35)}
+#phone.v10 .pcomm h4{margin:0 0 10px;font-size:14px;font-style:italic;letter-spacing:.04em;text-transform:uppercase;color:#eaffff}
+#phone.v10 .pcr{display:flex;justify-content:space-between;gap:8px}
+#phone.v10 .pcb{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;box-shadow:0 0 0 2px rgba(255,255,255,.18),0 3px 10px rgba(0,0,0,.5);transition:transform .12s}
+#phone.v10 .pcb:active{transform:scale(.9)}
+#phone.v10 .pcb svg{width:100%;height:100%;display:block}
+/* v10 (18/12/2026): sóng nhạc quanh đĩa = sóng tròn lan tỏa (3 vòng đồng tâm), thay cho 60 thanh xòe; cường độ theo --amp như cũ */
+#phone.v10 #base .hero .dwave b{display:none}
+#phone.v10 #base .hero .dwave b:nth-child(-n+3){display:block;border-radius:50%;border:3px solid #ff4fb8;box-shadow:0 0 16px rgba(255,79,184,.75),inset 0 0 16px rgba(255,224,102,.35);opacity:0;animation:dwRing 2.1s ease-out infinite}
+#phone.v10 #base .hero .dwave b:nth-child(2){border-color:#ffb86b;animation-delay:-.7s}
+#phone.v10 #base .hero .dwave b:nth-child(3){border-color:#ffe066;animation-delay:-1.4s}
+#phone.v10 #base .hero .dwave i{display:none}
+@keyframes dwRing{0%{scale:.74;opacity:.95}100%{scale:1.3;opacity:0}}
+@media (prefers-reduced-motion:reduce){#phone.v10 #base .hero .dwave b:nth-child(-n+3){animation:none;opacity:.5}}
+/* v10 (18/12/2026): rail trái/phải cuộn được: nâng sát nút Profile / Settings; mũi tên ▲ ▼ chồng lên mép trên/dưới, chỉ hiện ở phía còn nội dung và phía đó mờ dần; chạm = cuộn 2 ô, giữ = cuộn liên tục */
+@property --mt{syntax:'<length>';inherits:false;initial-value:0px}
+@property --mb{syntax:'<length>';inherits:false;initial-value:0px}
+#phone.v10 #base .hero{margin-bottom:16px} /* hạ Event / Tab / Song list 12 px; rail hạ cùng lượng để mũi tên ▲ không đè nút Profile / Settings */
+#phone.v10 #base .hero .rail{top:10px;width:82px;height:262px;gap:0;display:block}
+#phone.v10 #base .hero .rview{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y;--mt:0px;--mb:0px;transition:--mt .25s,--mb .25s;-webkit-mask-image:linear-gradient(transparent,#000 var(--mt),#000 calc(100% - var(--mb)),transparent);mask-image:linear-gradient(transparent,#000 var(--mt),#000 calc(100% - var(--mb)),transparent)}
+#phone.v10 #base .hero .rview::-webkit-scrollbar{display:none}
+#phone.v10 #base .hero .rview{cursor:grab}
+#phone.v10 #base .hero .rview.drag{cursor:grabbing;user-select:none}
+#phone.v10 #base .hero .rview.drag *{pointer-events:none}
+#phone.v10 #base .hero .rin{display:flex;flex-direction:column;align-items:center;padding:2px 0 4px}
+#phone.v10 #base .hero .rail.up .rview{--mt:48px}
+#phone.v10 #base .hero .rail.dn .rview{--mb:48px}
+/* v10 option 2: cắt thẳng mép trên/dưới (không fade); mũi tên nằm ngoài vùng cắt (dưới phần cắt / trên phần cắt) thay vì đè lên icon */
+#phone.v10 #base .hero .rail.cut{top:4px;height:272px}
+#phone.v10 #base .hero .rail.cut .rview{top:19px;bottom:19px;height:auto;-webkit-mask-image:none;mask-image:none;transition:none}
+#phone.v10 #base .hero .rail.cut.up .rview,#phone.v10 #base .hero .rail.cut.dn .rview{--mt:0px;--mb:0px}
+#phone.v10 #base .hero .rail.cut .rar{height:19px}
+#phone.v10 #base .hero .rail.cut .rin{margin-top:-9px;padding-top:0}
+#phone.v10 #base .hero .rail.cut .rar svg{width:16px;height:16px}
+#phone.v10 #base .hero .rar{position:absolute;left:50%;margin-left:-20px;width:40px;height:24px;padding:0;border:0;border-radius:0;background:none;color:#fff;display:grid;place-items:center;box-shadow:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7));transition:opacity .25s,transform .12s;z-index:6;-webkit-user-select:none;user-select:none;touch-action:none}
+#phone.v10 #base .hero .rar.up{top:0}
+#phone.v10 #base .hero .rar.dn{bottom:0}
+#phone.v10 #base .hero .rar svg{width:20px;height:20px}
+#phone.v10 #base .hero .rar:disabled{opacity:0;pointer-events:none}
+#phone.v10 #base .hero .rar:not(:disabled):active{transform:scale(.9)}
 /* v11: lớp đèn + sóng nhạc khi nghe thử mà đang ở tab khác Home */
 #phone.v11 #pvfx{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen}
 #phone.v11 #pvfx.on{opacity:1}
@@ -3151,7 +3193,7 @@ const S = {
   ball:'b1', preview:'b1', owned:{b1:1}, adProg:{}, unlocked:{s6:1,s7:1,s8:1}, eventAds:0,
   firstSongDone:true, lastFail:false, rewardReady:true, claimed:{}, sysMsg:false,
   snooze:{}, seenEvent:false, clock:0, current:'s1', revived:false, runStars:0, endless:false, resVer:'2step', rs:null, login:null, le:{e1:2, e2:2, e3:14}, leProg:true, leCount:3, casualSel:{}, crowns:{s1:1, s7:2, s8:3, s9:1, s10:2}, ebest:{s1:1847, s7:3260, s8:5120, s9:980, s10:2415},
-  ver:'1.0', tokEv:true, favPos:'inline', lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
+  ver:'1.0', tokEv:true, favPos:'inline', railEdge:'fade', lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
 };
 
 /* ================= telemetry ================= */
@@ -3536,7 +3578,7 @@ const SOCIALS = [
   ['TikTok', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0b0b12"/><path d="M13 5.5v8.2a2.4 2.4 0 1 1-2.4-2.4M13 5.5c.2 1.8 1.4 3 3.4 3.2" fill="none" stroke="#25f4ee" stroke-width="2.2" stroke-linecap="round" transform="translate(-.8 .6)"/><path d="M13 5.5v8.2a2.4 2.4 0 1 1-2.4-2.4M13 5.5c.2 1.8 1.4 3 3.4 3.2" fill="none" stroke="#fe2c55" stroke-width="2.2" stroke-linecap="round" transform="translate(.8 -.4)"/><path d="M13 5.5v8.2a2.4 2.4 0 1 1-2.4-2.4M13 5.5c.2 1.8 1.4 3 3.4 3.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'],
   ['Instagram', '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".62" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#igg)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="15.6" cy="8.4" r="1" fill="#fff"/></svg>']
 ];
-const commSec = () => S.v11 ? `<div class="pcomm" data-slot="Join our community"><h4>Join our community</h4><div class="pcr">${SOCIALS.map(([n, svg]) => `<button class="pcb" data-act="toast:Open ${n} (simulated)" data-tok="community" aria-label="${n}">${svg}</button>`).join('')}</div></div>` : '';
+const commSec = () => S.v10 ? `<div class="pcomm" data-slot="Join our community"><h4>Join our community</h4><div class="pcr">${SOCIALS.map(([n, svg]) => `<button class="pcb" data-act="toast:Open ${n} (simulated)" data-tok="community" aria-label="${n}">${svg}</button>`).join('')}</div></div>` : '';
 function profInfo6() { return `${S.login ? `<div class="p6acts">${profActs('login')}</div>` : '<div class="p6gap"></div>'}${vipBanner()}${profStats(1)}${showcase6()}${commSec()}`; }
 const profBody6 = () => pt() === 'mission' ? misBody6() : pt() === 'collection' ? colBody6() : profInfo6();
 // hồ sơ người chơi khác (mở từ hàng trong Leaderboard): chỉ xem – không có tab, không nút sửa, không nút bỏ Showcase. [GIẢ ĐỊNH-PROTO] số liệu sinh theo tên
@@ -3756,17 +3798,18 @@ function topTab() {
    Khám phá không có TopBar (search là đầu trang); Cửa hàng chỉ 💎; Bộ sưu tập ⭐ + 💎 */
 function topTabV2() {
   const t = S.tab, home = t === 'home', av = home || t === 'ball';
-  const cur = t === 'discover' || (S.v10 && t === 'lbt') ? [] : t === 'shop' ? (S.v11 ? ['ticket', 'gem'] : ['gem']) : S.v3 ? ['star', 'ticket', 'gem'] : ['star', 'gem']; // v3.0: thêm ô vé
+  const cur = t === 'discover' || (S.v10 && t === 'lbt') ? [] : t === 'shop' ? (S.v10 ? ['ticket', 'gem'] : ['gem']) : S.v3 ? ['star', 'ticket', 'gem'] : ['star', 'gem']; // v3.0: thêm ô vé
   if (!av && !cur.length) return '';
-  const pill = k => k === 'star' ? `<span class="pill">${ic('star')}${S.stars}</span>`
-    : k === 'ticket' ? (S.v11 ? `<button class="pill tk" data-act="gotoShop:tickets" aria-label="Tickets: ${S.tickets} – buy more">${ic('ticket')}${S.tickets}</button>` : `<button class="pill tk" data-act="toast:Event tickets: ${S.tickets} tickets – used to enter events / challenges (simulated)" aria-label="Tickets: ${S.tickets}">${ic('ticket')}${S.tickets}</button>`)
-    : t === 'shop' && !S.v11 ? `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>`
+  const pill = k => k === 'star' ? `<span class="pill" data-fk="star">${ic('star')}${S.stars}</span>`
+    : k === 'ticket' ? (S.v10 ? `<button class="pill tk" data-fk="ticket" data-act="gotoShop:tickets" aria-label="Tickets: ${S.tickets} – buy more"><span class="pic">${ic('ticket')}<i class="pb">+</i></span>${S.tickets}</button>` : `<button class="pill tk" data-fk="ticket" data-act="toast:Event tickets: ${S.tickets} tickets – used to enter events / challenges (simulated)" aria-label="Tickets: ${S.tickets}">${ic('ticket')}${S.tickets}</button>`)
+    : t === 'shop' && !S.v10 ? `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>`
+    : S.v10 ? `<button class="pill" data-fk="gem" data-act="gotoShop" aria-label="Gems – open Shop"><span class="pic">${ic('gem')}<i class="pb">+</i></span>${fmt(S.gems)}</button>`
     : `<button class="pill" data-act="gotoShop" aria-label="Gems – open Shop">${ic('gem')}${fmt(S.gems)}<span class="plus">+</span></button>`;
-  const shopVip = S.v11 && t === 'shop';
+  const shopVip = S.v10 && t === 'ball'; // Ball Shop: nút VIP “Unlock Premium Balls” ở góc phải, cạnh HUD
   return `<div class="topbar${av ? ' tabbar' : ''}${shopVip ? ' shopvip' : ''}" data-slot="topbar">
-    ${shopVip ? vipBtn6(' shopv') : ''}${av ? `<button class="ib av" style="${bimg(S.avatar)}" data-act="open:profile" aria-label="Profile${S.vip && S.v6 ? ' – VIP' : ''}${profNew() ? ' – new' : ''}">${S.vip ? (S.v6 ? VRIB : `<span class="crown">${ic('crown')}</span>`) : ''}${profDot()}</button>` : ''}
+    ${av && !shopVip ? `<button class="ib av" data-gh="1" style="${bimg(S.avatar)}" data-act="open:profile" aria-label="Profile${S.vip && S.v6 ? ' – VIP' : ''}${profNew() ? ' – new' : ''}">${S.vip ? (S.v6 ? VRIB : `<span class="crown">${ic('crown')}</span>`) : ''}${profDot()}</button>` : ''}
     <div class="cur">${cur.map(pill).join('')}</div>
-    ${home ? `<button class="ib sq" data-act="open:settings" aria-label="Settings">${ic('menu')}</button>` : av ? '<span class="tb-sp" style="width:56px"></span>' : ''}</div>`;
+    ${home ? `<button class="ib sq" data-gh="1" data-act="open:settings" aria-label="Settings">${ic('menu')}</button>` : av ? (shopVip ? vipBtn6(' shopv') : '<span class="tb-sp" style="width:56px"></span>') : ''}</div>`;
 }
 function topSub(title, cur) {
   return `<div class="topbar" data-slot="topbar">${backB()}<div class="tb-title">${title}</div>${cur ? `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>` : '<span class="tb-sp"></span>'}</div>`;
@@ -3998,7 +4041,7 @@ const TABS = {
     <div class="sec-h">Gems <small>price per gem goes down</small></div>
     <div class="grid3">${PACKS.map(k => `<div class="pack"><b>${fmt(k.g)}</b><svg class="gemart" viewBox="0 0 24 24">${IC.gem}</svg><span class="bon">${k.b ? `+${k.b}% value` : 'Base pack'}</span>${btn('iap', fmt(k.p) + ' VND', 'buy:' + k.id, {cls:'sm'})}</div>`).join('')}</div>
     <div class="note">[PROTO ASSUMPTION] Example price tiers: 96 VND/gem in the 250 pack; “+% value” is compared to the base pack, bigger packs are always cheaper per gem. All prices shown in VND.</div>
-    ${S.v11 ? `<div class="sec-h" id="shopTk">Tickets <small>enter events &amp; challenges</small></div>
+    ${S.v10 ? `<div class="sec-h" id="shopTk">Tickets <small>enter events &amp; challenges</small></div>
     <div class="grid3">${TPACKS.map(k => `<div class="pack"><b>${k.t}</b><svg class="gemart" viewBox="0 0 24 24">${IC.ticket}</svg><span class="bon">${k.b ? `+${k.b}% value` : 'Base pack'}</span>${btn('iap', fmt(k.p) + ' VND', 'buy:' + k.id, {cls:'sm'})}</div>`).join('')}</div>` : ''}
     <div class="sec-h">Free gifts</div>
     <div class="card"><div class="row"><span class="ri" style="width:auto"><span class="ic">${ic('gift')}</span></span><div class="grow"><h3>20 gems every day</h3><p>Watch up to 3 ads/day.</p></div>${S.claimed.daily ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : btn('ad', 'Ad 0/3', 'daily', {cls:'sm'})}</div></div>`},
@@ -4072,7 +4115,7 @@ function shopV2() {
   return `<div class="sec-h">No Ads</div>${vip}${na}
     <div class="sec-h">Gems <small>price per gem goes down</small></div>
     <div class="grid3">${PACKS.map(k => `<div class="pack"><b>${fmt(k.g)}</b><svg class="gemart" viewBox="0 0 24 24">${IC.gem}</svg><span class="bon">${k.b ? `+${k.b}% value` : 'Base pack'}</span>${btn('iap', fmt(k.p) + ' VND', 'buy:' + k.id, {cls:'sm'})}</div>`).join('')}</div>
-    ${S.v11 ? `<div class="sec-h" id="shopTk">Tickets <small>enter events &amp; challenges</small></div>
+    ${S.v10 ? `<div class="sec-h" id="shopTk">Tickets <small>enter events &amp; challenges</small></div>
     <div class="grid3">${TPACKS.map(k => `<div class="pack"><b>${k.t}</b><svg class="gemart" viewBox="0 0 24 24">${IC.ticket}</svg><span class="bon">${k.b ? `+${k.b}% value` : 'Base pack'}</span>${btn('iap', fmt(k.p) + ' VND', 'buy:' + k.id, {cls:'sm'})}</div>`).join('')}</div>` : ''}
     <div class="sec-h">Free gifts</div>
     <div class="card"><div class="row"><span class="ri" style="width:auto"><span class="ic">${ic('gift')}</span></span><div class="grow"><h3>20 gems every day</h3><p>Watch up to 3 ads/day.</p></div>${S.claimed.daily ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : btn('ad', 'Watch Ad 0/3', 'daily', {cls:'sm'})}</div></div>`;
@@ -4198,11 +4241,10 @@ function homeTabsV3() {
    Token nhận khi thắng bài (như ô Live Event ở màn Kết quả) → thanh chạy theo S.le.e1. [GIẢ ĐỊNH-PROTO] mốc 5 → 💎10, 10 → 🎟1, 15 → 💎50; còn 2 ngày 5 giờ. */
 /* v6.0+ (09/12/2026): đã là VIP → nút VIP vẫn giữ chỗ, nội dung đổi thành “VIP 👑” (mở trang VIP để xem/quản lý gói); avatar có dải ruy băng chéo “VIP” ở góc trên trái */
 const VRIB = `<span class="vrib" aria-hidden="true"><b>VIP</b></span>`;
-const vipBtn6 = (cls = '') => S.vip && cls.includes('shopv') ? `<button class="hvip on${cls}" data-act="open:vip" data-tok="vip" aria-label="VIP active – view your plan"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>Premium Balls unlocked</small></span></button>`
-  : !S.vip && cls.includes('shopv') ? `<button class="hvip${cls}" data-act="open:vip" data-tok="vip" aria-label="VIP plan – unlock premium balls"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>Unlock Premium Balls</small></span>${ic('chev')}</button>`
+const vipBtn6 = (cls = '') => cls.includes('shopv') ? `<button class="hvip${S.vip ? ' on' : ''}${cls}" data-fk="vip" data-act="open:vip" data-tok="vip" aria-label="${S.vip ? 'VIP active – Premium Balls unlocked' : 'VIP plan – unlock premium balls'}"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><span class="hvx">${S.vip ? '<small>Premium Balls</small><small>unlocked</small>' : '<small>Unlock</small><small>Premium Balls</small>'}</span></span></button>`
   : S.vip
-  ? `<button class="hvip on${cls}" data-act="open:vip" data-tok="vip" aria-label="VIP active – view your plan"><span class="hvt"><b>VIP</b></span><span class="hvi">${ic('crown')}</span></button>`
-  : `<button class="hvip${cls}" data-act="open:vip" data-tok="vip" aria-label="VIP plan – 3-day free trial"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>3-day free trial</small></span>${ic('chev')}</button>`;
+  ? `<button class="hvip on${cls}" data-fk="vip" data-act="open:vip" data-tok="vip" aria-label="VIP active – view your plan"><span class="hvt"><b>VIP</b></span><span class="hvi">${ic('crown')}</span></button>`
+  : `<button class="hvip${cls}" data-fk="vip" data-act="open:vip" data-tok="vip" aria-label="VIP plan – 3-day free trial"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>3-day free trial</small></span>${ic('chev')}</button>`;
 /* v10.0 (10/12/2026): thanh Live Event căn giữa; 2 bên mỗi bên 1 icon (trái: sự kiện, phải: gói bán) – cùng cỡ 82×72 và cùng cột với rail bên trên (mỗi bên tối đa 5 icon). Ban đầu 2 + 2, rút còn 1 + 1.
    Sự kiện = 2 mục HOME_EV đầu tiên CHƯA có trên rail trái (mặc định Endless Challenge, Summer Event).
    Gói bán: chưa có ảnh gói mới trong Layout UI/Home Icon → 2 icon PLACEHOLDER ghép từ ảnh sẵn có (hộp quà + bóng trên dải ruy băng CSS). [GIẢ ĐỊNH-PROTO] tên/thời gian/hành động giả lập. */
@@ -4245,11 +4287,20 @@ const HOME_IAP = [
   {id:'halloween', img:'homeicon/iap-halloween.png', lb:'Halloween Pack', tm:() => evLeft(), act:'open:event', dot:() => !S.seenEvent},
   {id:'noads', img:'homeicon/iap-noads.png', lb:'No Ads', tm:'', act:'open:noads', show:() => !S.noads}
 ];
+const HOME_EXTRA_IAP = [ // v10 (18/12/2026): thêm ô cho rail phải – [PLACEHOLDER] dùng tạm ảnh gói có sẵn
+  {id:'starter', img:'homeicon/iap-gem.png', lb:'Starter Pack', tm:'-70%', act:'gotoShop'},
+  {id:'piggy', img:'homeicon/iap-golden.png', lb:'Piggy Bank', tm:'Full', act:'gotoShop', dot:() => true}
+];
 const homeRailV3 = () => {
   const val = (x, k) => typeof x[k] === 'function' ? x[k]() : x[k];
   const mk = side => x => ({side, rank:0, art:true, img:x.img, dot:!!(x.dot && x.dot()), act:x.act, icon:`<img class="hic" src="${x.img}" alt=""><img class="hic hsh" src="${x.img}" alt="" aria-hidden="true">`, tm:val(x, 'tm') || '', lb:x.lb});
   const ev = HOME_EV.filter(x => S.homeEv[x.id]).slice(0, 4).map(mk('l'));
   const iap = HOME_IAP.filter(x => !x.show || x.show()).map(mk('r'));
+  if (S.v10) { // v10: rail dài hơn, cuộn bằng mũi tên ▲▼ – thêm các sự kiện còn lại (trừ 2 ô đứng cạnh thanh Live Event) và gói mẫu
+    const used = new Set(HOME_EV.filter(x => S.homeEv[x.id]).slice(0, 4)), tk = HOME_EV.find(x => !used.has(x) && x.id !== 'summer');
+    HOME_EV.filter(x => !used.has(x) && x !== tk && x.id !== 'summer').forEach(x => ev.push(mk('l')(x)));
+    HOME_EXTRA_IAP.forEach(x => iap.push(mk('r')(x)));
+  }
   return [...ev, ...iap];
 };
 function homeV2(cs) {
@@ -4271,10 +4322,11 @@ function homeV2(cs) {
   const hi = new Set([...items].filter(x => x.rank > 0).sort((a, b) => b.rank - a.rank).slice(0, META_HI));
   const ri = x => `<button class="ri${x.art ? ' art' : hi.has(x) ? '' : ' idle'}" data-act="${x.act}" data-rank="${x.rank}" aria-label="${x.lb}${x.tm ? ' · ' + x.tm : ''}"><span class="ic"${x.art && x.img ? ` style="--hic:url('${x.img}')"` : ''}>${x.icon}${x.dot ? '<i class="dot"></i>' : ''}${x.tm ? `<span class="tm">${x.tm}</span>` : ''}</span><span class="lb">${x.lb}</span></button>`;
   const order = side => items.filter(x => x.side === side).sort((a, b) => b.rank - a.rank).map(ri).join('');
-  const left = order('l'), right = order('r');
+  const rscr = (side, h) => S.v10 ? `<button class="rar up" data-act="rail:${side}:-1" aria-label="Scroll up" disabled><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="rview" data-side="${side}"><div class="rin">${h}</div></div><button class="rar dn" data-act="rail:${side}:1" aria-label="Scroll down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : h;
+  const left = rscr('l', order('l')), right = rscr('r', order('r'));
   return `<div class="hero">
-      <div class="rail l" data-slot="rail-left (progress)">${left}</div>
-      <div class="rail r" data-slot="rail-right (events/offers)">${right}</div>
+      <div class="rail l${S.v10 && S.railEdge === 'cut' ? ' cut' : ''}" data-slot="rail-left (progress)">${left}</div>
+      <div class="rail r${S.v10 && S.railEdge === 'cut' ? ' cut' : ''}" data-slot="rail-right (events/offers)">${right}</div>
       ${S.v11 ? '' : S.v6 ? vipBtn6() : S.v3 && !S.vip ? `<button class="hvip" data-act="open:vip" data-tok="vip" data-slot="VIP button (replaces Offers on the rail)" aria-label="VIP plan – 3-day free trial"><span class="hvi">${ic('crown')}</span><span class="hvt"><b>VIP</b><small>3-day free trial</small></span>${ic('chev')}</button>` : ''}
       <h2><span class="mqt">${esc(cs.t)}</span></h2><div class="har"><span class="mqt">${esc(cs.a)}</span></div>${starsRow(cs.stars || 0)}
       ${heroDisc(cs)}
@@ -4329,6 +4381,7 @@ function renderBase() {
   if (S.v6) { mKids(b, mFrag(bh)); if (!same) { const c2 = b.querySelector('.content'); if (c2) c2.scrollTop = 0; } } else b.innerHTML = bh;
   b.dataset.tab = S.tab;
   if (S.v11) navSettle(b);
+  railSync();
   pvfxSync();
   { const np = b.querySelector('.navplay'); if (np) { if (np.dataset.sid !== navSid) np.classList.add('pop'); navSid = np.dataset.sid; npMarquee(np); } else navSid = null; }
   homeScrollFill(b.querySelector('.content'));
@@ -5529,6 +5582,60 @@ function ampTick(now) {
   ampRaf = busy ? requestAnimationFrame(ampTick) : 0; if (!busy) ampT = 0;
 }
 /* v11: nghe thử vẫn chạy khi sang tab khác (nền Home biến mất) → lớp đèn + sóng nhạc riêng (#pvfx) phủ lên mọi tab trừ Home, chỉ sáng khi S.pv */
+/* v10: chuyển Home ↔ Ball Shop – HUD (⭐🎟💎) chạy sang trái/phải, nút VIP chạy lên góc phải và đổi chữ, avatar/☰ mờ dần (FLIP: vẽ xong mới trượt từ vị trí cũ về vị trí mới) */
+function flipSnap() {
+  const m = {}; document.querySelectorAll('#base [data-fk]').forEach(e => { m[e.dataset.fk] = e.getBoundingClientRect(); });
+  const gh = [...document.querySelectorAll('#base [data-gh]')].map(e => ({r:e.getBoundingClientRect(), html:e.outerHTML}));
+  return {m, gh};
+}
+function flipPlay(sn) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ph = document.getElementById('phone'), pr = ph.getBoundingClientRect(), sc = pr.width / (ph.offsetWidth || pr.width || 1), opt = {duration:440, easing:'cubic-bezier(.3,1.12,.5,1)', fill:'backwards'};
+  document.querySelectorAll('#base [data-fk]').forEach(e => {
+    const a = sn.m[e.dataset.fk], b = e.getBoundingClientRect();
+    if (!a) { e.animate([{opacity:0, transform:'translateX(26px)'}, {opacity:1, transform:'none'}], opt); return; }
+    const dx = (a.left - b.left) / sc, dy = (a.top - b.top) / sc;
+    if (Math.abs(dx) > .5 || Math.abs(dy) > .5) e.animate([{transform:`translate(${dx}px,${dy}px)`}, {transform:'none'}], opt);
+    if (e.dataset.fk === 'vip') { const t = e.querySelector('.hvt'); if (t) t.animate([{opacity:0}, {opacity:0, offset:.4}, {opacity:1}], {duration:440, fill:'backwards'}); }
+  });
+  sn.gh.forEach(g => {
+    const h = document.createElement('div'); h.innerHTML = g.html; const n = h.firstElementChild; n.removeAttribute('data-act'); n.removeAttribute('data-gh');
+    Object.assign(n.style, {position:'absolute', left:((g.r.left - pr.left) / sc) + 'px', top:((g.r.top - pr.top) / sc) + 'px', width:(g.r.width / sc) + 'px', height:(g.r.height / sc) + 'px', margin:'0', pointerEvents:'none', zIndex:'8'});
+    ph.appendChild(n); n.animate([{opacity:1, transform:'scale(1)'}, {opacity:0, transform:'scale(.7)'}], {duration:260, easing:'ease-out'}).onfinish = () => n.remove();
+  });
+  document.querySelectorAll('#base [data-gh]').forEach(e => e.animate([{opacity:0, transform:'scale(.7)'}, {opacity:1, transform:'none'}], {duration:300, delay:140, easing:'ease-out', fill:'backwards'}));
+}
+function railSync() { document.querySelectorAll('#base .rview').forEach(v => { const r = v.parentElement, u = r.querySelector('.rar.up'), d = r.querySelector('.rar.dn'), cu = v.scrollTop >= 4, cd = v.scrollTop <= v.scrollHeight - v.clientHeight - 4; if (u) u.disabled = !cu; if (d) d.disabled = !cd; r.classList.toggle('up', cu); r.classList.toggle('dn', cd); }); }
+/* v10: giữ mũi tên ▲▼ > 0,35 s → cuộn liên tục (~260 px/s) tới khi thả hoặc tới đầu/cuối; thả ra không tính là chạm (không cuộn thêm 2 ô) */
+let railHold = {t:0, raf:0, on:false};
+function railHoldStop() { clearTimeout(railHold.t); cancelAnimationFrame(railHold.raf); railHold.raf = 0; }
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest && e.target.closest('#base .rar'); if (!b || b.disabled) return;
+  const v = b.parentElement.querySelector('.rview'), dir = b.classList.contains('up') ? -1 : 1; railHoldStop(); railHold.on = false;
+  railHold.t = setTimeout(() => {
+    railHold.on = true; let last = performance.now();
+    const step = now => { const dt = now - last; last = now; v.scrollTop += dir * dt * .26; railSync(); if (b.disabled) { railHoldStop(); return; } railHold.raf = requestAnimationFrame(step); };
+    railHold.raf = requestAnimationFrame(step);
+  }, 350);
+}, true);
+['pointerup', 'pointercancel', 'contextmenu'].forEach(ev => document.addEventListener(ev, () => { railHoldStop(); if (railHold.on) { railHold.on = false; railHold.until = Date.now() + 400; } }, true));
+/* v10: giữ + kéo dọc trên danh sách icon để cuộn bằng chuột/bút (cảm ứng cuộn tự nhiên); kéo xong không bấm nhầm icon. Phía còn nội dung mờ dần + mũi tên (railSync) */
+let railDrag = null;
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch' || e.button !== 0) return;
+  const v = e.target.closest && e.target.closest('#base .rview'); if (!v || e.target.closest('.rar')) return;
+  railDrag = {v, y:e.clientY, st:v.scrollTop, moved:false, id:e.pointerId};
+  e.stopPropagation(); // không để bindDragScroll cuộn luôn cả trang Home
+}, true);
+document.addEventListener('pointermove', e => {
+  const d = railDrag; if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y;
+  if (!d.moved && Math.abs(dy) < 6) return;
+  if (!d.moved) { d.moved = true; try { d.v.setPointerCapture(e.pointerId); } catch (_) {} d.v.classList.add('drag'); }
+  d.v.scrollTop = d.st - dy; railSync(); e.preventDefault();
+}, true);
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { const d = railDrag; railDrag = null; if (d && d.moved) { d.v.classList.remove('drag'); railHold.until = Date.now() + 350; } }, true));
+document.addEventListener('click', e => { if (Date.now() < (railHold.until || 0)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); // thả tay sau khi giữ: mũi tên có thể đã ẩn → không để cú thả bấm trúng icon bên dưới
+document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('rview')) railSync(); }, true);
 function pvfxSync() {
   const base = document.getElementById('base'); if (!base) return;
   const want = !!(S.v11 && S.pv && S.tab !== 'home');
@@ -5824,12 +5931,13 @@ const ACT = {
     const np = S.v3 && document.querySelector('#base .navplay');
     if (np && np.dataset.sid === id) { const t2 = document.createElement('div'); t2.innerHTML = navPlay(); const nn = t2.firstElementChild; nn.classList.add('pop'); np.replaceWith(nn); navSid = nn.dataset.sid; npMarquee(nn); }
   },
-  tab:id => { if (id === 'discover' && S.tab === 'discover' && !stack.length) { dscPost('retap', {noSearch: !!S.v10}); Telemetry('discover_tab_retap'); return; } if (!(S.v11 && id !== 'discover')) stopPreview('tab_change', true); /* v11: nghe thử chạy tiếp khi đổi tab (trừ Discover có trình phát riêng) */ S.tab = id; if (id === 'ball' && S.ver === '2.0') { const nb = Object.keys(S.newBalls)[0]; if (nb) S.preview = nb; } paint(false); Telemetry('screen_view', {screen:id, type:'tab'}); },
+  tab:id => { const fl = S.v10 && ((S.tab === 'home' && id === 'ball') || (S.tab === 'ball' && id === 'home')) && !stack.length ? flipSnap() : null; if (id === 'discover' && S.tab === 'discover' && !stack.length) { dscPost('retap', {noSearch: !!S.v10}); Telemetry('discover_tab_retap'); return; } if (!(S.v11 && id !== 'discover')) stopPreview('tab_change', true); /* v11: nghe thử chạy tiếp khi đổi tab (trừ Discover có trình phát riêng) */ S.tab = id; if (id === 'ball' && S.ver === '2.0') { const nb = Object.keys(S.newBalls)[0]; if (nb) S.preview = nb; } paint(false); if (fl) flipPlay(fl); Telemetry('screen_view', {screen:id, type:'tab'}); },
   open:id => push(id),
   rkLb:() => { Telemetry('daily_rank_popup_action', {action:'view_leaderboard', result_session_id:S.resultSession}); S.lbtP = 'd'; push('lbFull'); }, // 15/12/2026: GIỮ popup mini ranking trong stack, đẩy trang Leaderboard to (sub page, không BottomNav) lên trên → ‹ Back pop lbFull và popup mini hiện lại như cũ (trước đây pop popup nên Back về Kết quả trơn)
   close:m => pop(m || 'x_button'),
   later:id => { S.snooze[id] = S.clock + 24; pop('later_button'); toast('Snoozed for 24 hours – still available from the rail'); },
   toast:m => toast(m),
+  rail:a => { const [side, d] = a.split(':'), v = document.querySelector(`#base .rview[data-side="${side}"]`); if (!v) return; v.scrollBy({top:+d * 125, behavior:'smooth'}); }, // v10: mũi tên ▲▼ của rail Home – cuộn 2 ô
   gotoShop:a => { clearStack(); S.tab = 'shop'; paint(false); if (a === 'tickets') setTimeout(() => { const t = document.getElementById('shopTk'); if (t) t.scrollIntoView({block:'center', behavior:'smooth'}); }, 60); Telemetry('screen_view', {screen:'shop', type:'tab', via:'gem_plus'}); },
   play:(id, el, endless) => {
     endless = endless ?? !!(el && el.dataset && el.dataset.mode === 'endless');
@@ -6119,6 +6227,7 @@ function renderPanel() {
       <label class="opt"><input type="checkbox" data-o="vip" ${S.vip ? 'checked' : ''}>Is VIP</label>
       <label class="opt"><input type="checkbox" data-o="adOff" ${S.adOff ? 'checked' : ''}>Turn ads off (skip every simulated ad – no waiting; unchecked = ads still appear)</label>
       ${S.v3 ? `<label class="opt"><input type="checkbox" data-o="tokEv" ${S.tokEv ? 'checked' : ''}>Token collection event (progress bar on Home)</label>
+      ${S.v10 ? `<div class="opt">Home icon lists (scroll edges): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="redge:fade" class="${S.railEdge !== 'cut' ? 'cur' : ''}">1 · Fade + arrows over icons</button><button data-j="redge:cut" class="${S.railEdge === 'cut' ? 'cur' : ''}">2 · Hard cut + arrows below the cut</button></span></div>` : ''}
       ${S.v10 ? `<div class="opt">v10 Leaderboard tab: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lbt10:mix" class="${S.lbt10 !== 'split' ? 'cur' : ''}">1 · Merged (Casual + Endless) – default</button><button data-j="lbt10:split" class="${S.lbt10 === 'split' ? 'cur' : ''}">2 · Split Casual / Endless (banner)</button></span></div>
       <div class="opt">v10 Ball Shop filter: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="bf10:single" class="${S.bf10 !== 'multi' ? 'cur' : ''}">1 · Pick one (closes + applies) – default</button><button data-j="bf10:multi" class="${S.bf10 === 'multi' ? 'cur' : ''}">2 · Pick several</button></span></div>` : ''}
       ${S.v9 ? `<div class="opt">v9 slide arrows color: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="arw9:orange" class="${S.arw9 === 'orange' ? 'cur' : ''}">1 · Orange-yellow</button><button data-j="arw9:purple" class="${S.arw9 === 'purple' ? 'cur' : ''}">2 · Purple</button></span></div>` : ''}
@@ -6199,6 +6308,7 @@ $('#pbody').addEventListener('click', e => {
   if (j === 'arw9:orange' || j === 'arw9:purple') { S.arw9 = j.slice(5); Telemetry('option_change', {key:'v9_arrow_color', val:S.arw9}); paint(false); return; }
   if (j === 'lk7:badge' || j === 'lk7:glyph' || j === 'lk7:off') { S.lk7 = j.slice(4); Telemetry('option_change', {key:'v7_locked_icon', val:S.lk7}); paint(false); return; }
   if (j === 'lbm:corner' || j === 'lbm:card') { S.lbMode = j.slice(4); stopPreview('option', true); Telemetry('option_change', {key:'leaderboard_mode', val:S.lbMode}); paint(false); return; }
+  if (j === 'redge:fade' || j === 'redge:cut') { S.railEdge = j.slice(6); Telemetry('option_change', {key:'rail_edge', val:S.railEdge}); paint(false); return; }
   if (j === 'fav:inline' || j === 'fav:corner') { S.favPos = j.slice(4); Telemetry('option_change', {key:'fav_pos', val:S.favPos}); paint(false); return; }
   jumpTo(j);
 });
