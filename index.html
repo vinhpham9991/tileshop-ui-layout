@@ -1533,6 +1533,8 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v10 .sc.v2c>.swave{left:-60px;right:-60px;top:0;bottom:0;gap:3px;transform:none;z-index:-1}
 #phone.v10 .sc.v2c>.swave{filter:drop-shadow(0 0 5px rgba(255,79,184,.85))}
 #phone.v10 .sc.v2c>.swave i{height:calc(var(--h) * .88);max-height:100%;border-radius:3px;animation:wvStrong .34s ease-in-out infinite alternate}
+/* v10: sóng chạy từ GIỮA ra 2 bên – trễ pha theo khoảng cách tới tâm (--k = 0 ở giữa, 1 ở mép) */
+#phone.v10:not(.v11) .sc.v2c>.swave i{animation-delay:calc((1 - var(--k,0)) * -.68s)!important}
 @keyframes wvStrong{from{transform:scaleY(.18);opacity:.65}to{transform:scaleY(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .sc.v2c>.swave i{animation:none}}
 /* 16/12/2026: v10 – chạm đĩa nhạc ở Home (= vào chơi bài): đĩa nổi lên kiểu 3D (phóng 10%, nhích lên, bóng đổ sâu), nhả ra thì nảy về (dùng scale/translate nên không đụng animation quay) */
@@ -2712,14 +2714,14 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .tki::before{bottom:0;width:50px;margin-left:-25px}
 /* v10.0: 11/12/2026 – mỗi bên còn 4 icon → bỏ ghi đè bước rail 66,25 pt, khoảng cách icon về như v9 (62,7 pt) */
 /* v10.0: nút Favorite tròn bên trái tên ca sĩ trên song card (chỉ bài Favorite được – không khoá QC) */
-#phone.v10 .sc.v2c>.s10f{position:absolute;z-index:3;left:13px;top:calc(50% - 9px);width:18px;height:18px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(22,4,40,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:#d8cce8;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,color .15s,box-shadow .15s} /* 10/12/2026: nút Favorite ra sát mép trái thẻ (x 10–28, ngang dòng ca sĩ), tên ca sĩ thẳng cột tên bài (x 32); nằm ngoài .stx vì .stx cắt tràn */
+#phone.v10 .sc.v2c>.s10f{position:absolute;z-index:3;left:9px;top:calc(50% - 13px);width:26px;height:26px;margin:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(22,4,40,.55);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);color:#d8cce8;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .12s,color .15s,box-shadow .15s} /* 10/12/2026: nút Favorite ra sát mép trái thẻ (x 10–28, ngang dòng ca sĩ), tên ca sĩ thẳng cột tên bài (x 32); nằm ngoài .stx vì .stx cắt tràn */
 /* v10: nút Leaderboard của bài = chip giống chip thể loại, nằm ngay sau chip thể loại ở dòng sao + điểm; mở leaderboard riêng của bài */
 #phone.v10 .sc.v2c .stx .tags button.sgen.slbc{padding:0 5px;border:0;font:inherit;font-size:11px;font-weight:700;cursor:pointer;color:#ffe08a;background:rgba(255,207,63,.2);box-shadow:inset 0 0 0 1px rgba(255,207,63,.55);position:relative;-webkit-tap-highlight-color:transparent}
 #phone.v10 .sc.v2c .stx .tags button.sgen.slbc::before{content:"";position:absolute;inset:-8px -4px}
 #phone.v10 .sc.v2c .stx .tags button.sgen.slbc:active{transform:scale(.94)}
 #phone.v10 .s8stk>.s8b .slbc{display:none}
 #phone.v10 .sc.v2c>.s10f::before{content:"";position:absolute;inset:-9px -6px}
-#phone.v10 .sc.v2c>.s10f svg{width:11px;height:11px}
+#phone.v10 .sc.v2c>.s10f svg{width:16px;height:16px}
 #phone.v10 .sc.v2c>.s10f.on{color:#ff4d7d;box-shadow:inset 0 0 0 1.5px #ff4d7d}
 #phone.v10 .sc.v2c>.s10f:active{transform:scale(.88)}
 #phone.v10 .sc.v2c>.s10f:focus-visible{box-shadow:0 0 0 2px #fff}
@@ -3020,6 +3022,46 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v11 #pvfx.on .hb7{--amp:1}
 #phone.v11 #pvfx.on .hb8 .wv{scale:1 1;opacity:.6!important}
 @media (prefers-reduced-motion:reduce){#phone.v11 .hb7 .bm,#phone.v11 #base::before,#phone.v11 .hbg .hb6 b,#phone.v11 .nav.n11>button::before,#phone.v11 .mcard::before{animation:none}}
+/* ===== v12.0 (19/12/2026): clone v11 + đèn / sóng nhạc nền đổi MÀU, NHỊP, độ giật theo THỂ LOẠI khi preview =====
+   JS đặt #phone[data-gfx] = hồ sơ thể loại của bài đang nghe thử (pvfxSync); CSS đọc các biến:
+   --gh màu chủ đạo (hue; nền chuyển đơn sắc theo màu này, chỉ khi đang preview) · --gsw/--gdeg chu kỳ/góc quét đèn
+   --gst chu kỳ nháy (alternate: nửa chu kỳ; --gdir normal: 1 ô nhạc) · --gb độ sáng khi "tắt" (0 = tắt hẳn) · --gop độ sáng đỉnh khi "chớp" · --gtf kiểu nháy · --gstk kiểu keyframes nháy (edmSt = đều; st68 = nhịp 6/8; st24 = nhịp 2/4)
+   --gwr tốc độ chạy sóng · --gwpd chu kỳ đập sóng · --gwa biên độ sóng · --geq tốc độ equalizer */
+#phone.v12{--gb:.12;--gh:205;--gsw:1.6s;--gst:1s;--gdir:alternate;--gstk:edmSt;--gdeg:18deg;--gop:.3;--gtf:ease-in-out;--gwr:.8;--gwpd:1s;--gwa:.22;--geq:.8}
+/* Pop / K-Pop / J-Pop: nhẹ nhàng – quét chậm, nháy mờ, sóng đập êm */
+#phone.v12[data-gfx="pop"]{--gb:0.12;--gop:0.4;--gh:205}
+#phone.v12[data-gfx="kpop"]{--gb:0.12;--gop:0.4;--gh:330}
+#phone.v12[data-gfx="jpop"]{--gb:0.12;--gop:0.4;--gh:285}
+/* Hiphop: giật hơn pop – cú đấm ngắt quãng, quét ngắn */
+#phone.v12[data-gfx="hiphop"]{--gb:0;--gop:0.8;--gh:50;--gsw:1.2s;--gst:.55s;--gdeg:16deg;--gtf:cubic-bezier(.85,0,.95,.15);--gwr:1;--gwpd:.55s;--gwa:.38;--geq:1.1}
+/* R&B: nhịp 6/8 – 1 ô = 6 móc đơn, nhấn móc 1 (mạnh) và móc 4 (vừa), lắc theo cặp 3 */
+#phone.v12[data-gfx="rnb"]{--gb:0;--gop:0.75;--gh:250;--gsw:1.2s;--gst:1.2s;--gdir:normal;--gstk:st68;--gdeg:20deg;--gtf:ease-out;--gwr:.7;--gwpd:.3s;--gwa:.26;--geq:.8}
+/* EDM: giật mạnh nhất – nháy cứng 4-on-the-floor, quét rộng, sóng + eq dồn */
+#phone.v12[data-gfx="edm"]{--gb:0;--gop:1;--gh:180;--gsw:.55s;--gst:.44s;--gdir:normal;--gstk:stBlink;--gdeg:40deg;--gtf:linear;--gwr:2;--gwpd:.22s;--gwa:.42;--geq:2.2}
+/* Phonk: giật như EDM (kẹp thêm chút nặng, quét hẹp hơn) */
+#phone.v12[data-gfx="phonk"]{--gb:0;--gop:1;--gh:355;--gsw:.7s;--gst:.52s;--gdir:normal;--gstk:stBlink;--gdeg:34deg;--gtf:linear;--gwr:1.7;--gwpd:.26s;--gwa:.4;--geq:2}
+/* Latin: giật nhẹ, nhịp 2/4 – 1 ô = 2 phách (mạnh – vừa) */
+#phone.v12[data-gfx="latin"]{--gb:0;--gop:0.65;--gh:25;--gsw:1s;--gst:1s;--gdir:normal;--gstk:st24;--gdeg:24deg;--gtf:ease-out;--gwr:1.1;--gwpd:.25s;--gwa:.3;--geq:1.2}
+/* các thể loại còn lại (ngoài yêu cầu): Rock / Hyperpop mạnh, World / Classical dịu */
+#phone.v12[data-gfx="rock"]{--gb:0;--gop:0.9;--gh:80;--gsw:1.1s;--gst:.6s;--gdir:normal;--gstk:stBlink;--gdeg:22deg;--gtf:linear;--gwr:1.2;--gwpd:.4s;--gwa:.32;--geq:1.4}
+#phone.v12[data-gfx="hyper"]{--gb:0;--gop:1;--gh:310;--gsw:.5s;--gst:.4s;--gdir:normal;--gstk:stBlink;--gdeg:38deg;--gtf:linear;--gwr:1.9;--gwpd:.2s;--gwa:.38;--geq:2}
+#phone.v12[data-gfx="world"]{--gb:0.1;--gop:0.4;--gh:160;--gsw:2s;--gst:1.2s;--gdeg:22deg;--gwr:.6;--gwpd:1.2s;--gwa:.22;--geq:.6}
+#phone.v12[data-gfx="classical"]{--gb:0.15;--gop:0.3;--gh:225;--gsw:3.6s;--gst:2.6s;--gdeg:14deg;--gwr:.4;--gwpd:2s;--gwa:.16;--geq:.45}
+/* màu: đơn sắc theo --gh (sepia gốc ≈ 38°); đứng yên thì giữ palette EDM của v11 */
+#phone.v12 .hbg{filter:grayscale(0) sepia(0) saturate(1) hue-rotate(0deg) brightness(1);transition:filter .7s}
+#phone.v12.pvon .hbg{filter:grayscale(1) sepia(1) saturate(3.4) hue-rotate(calc((var(--gh) - 38) * 1deg)) brightness(1.2)}
+@keyframes stBlink{0%{--st:1}38%{--st:1}39%{--st:0}100%{--st:0}} /* chớp cứng: sáng 38% chu kỳ, tắt hẳn phần còn lại */
+@keyframes st68{0%{--st:1}9%{--st:.1}16.67%{--st:.3}25%{--st:.05}33.33%{--st:.3}41.67%{--st:.05}50%{--st:.8}59%{--st:.1}66.67%{--st:.3}75%{--st:.05}83.33%{--st:.3}91.67%{--st:.05}100%{--st:1}}
+@keyframes st24{0%{--st:1}14%{--st:.08}50%{--st:.55}64%{--st:.08}100%{--st:1}}
+#phone.v12 .hb7 .bm{opacity:calc(.32 * (1 - var(--amp)) + var(--amp) * (var(--gb) + var(--st) * var(--gop)));rotate:calc(var(--sw) * var(--amp) * var(--gdeg));animation:edmBeam var(--d) ease-in-out var(--l) infinite alternate,edmSw var(--gsw) ease-in-out infinite alternate,var(--gstk) var(--gst) var(--gtf) infinite var(--gdir)}
+#phone.v12 .hb7 .bm:nth-of-type(even){animation-duration:var(--d),calc(var(--gsw) * .78),var(--gst);animation-delay:var(--l),-.3s,calc(var(--gst) * -.5)}
+#phone.v12 .hb7 .bm:is(:nth-of-type(2),:nth-of-type(3)){opacity:calc(var(--amp) * (var(--gb) + var(--st) * var(--gop)))}
+@keyframes wvPulseG{from{transform:scaleY(calc(.85 - var(--gwa)))}to{transform:scaleY(calc(.85 + var(--gwa)))}}
+#phone.v12 .hb8 .wv.a{animation:wvRun calc(4.5s / var(--gwr)) linear infinite,wvPulseG var(--gwpd) var(--gtf) infinite alternate}
+#phone.v12 .hb8 .wv.b{animation:wvRunR calc(6.5s / var(--gwr)) linear infinite,wvPulseG calc(var(--gwpd) * 1.3) var(--gtf) calc(var(--gwpd) * -.3) infinite alternate}
+#phone.v12 .hb8 .wv.c{animation:wvRun calc(3.2s / var(--gwr)) linear infinite,wvPulseG calc(var(--gwpd) * .75) var(--gtf) calc(var(--gwpd) * -.2) infinite alternate}
+#phone.v12 .hbg .hb6 b{animation-duration:calc(var(--d,.7s) / var(--geq))}
+@media (prefers-reduced-motion:reduce){#phone.v12 .hb7 .bm,#phone.v12 .hb8 .wv,#phone.v12 .hbg .hb6 b{animation:none}}
 </style>
 </head>
 <body>
@@ -3044,7 +3086,7 @@ body.mobable #fullBtn{display:inline-flex}
 
   <aside class="panel" id="panel">
     <div class="phd"><h1>Layout UI sync</h1><button class="clp" id="panelTgl" aria-expanded="true" aria-controls="panel"><i>▾</i><span>Hide editor</span></button></div>
-    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button></div>
+    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button><button data-v="12.0">v12.0 · EDM + per-genre lights &amp; waves</button></div>
     <div class="vtabs" id="ptabs" role="tablist">
       <button data-p="screens" class="on">Screens</button>
       <button data-p="rules">UI rules</button>
@@ -3238,7 +3280,7 @@ const S = {
   ball:'b1', preview:'b1', owned:{b1:1}, adProg:{}, unlocked:{s6:1,s7:1,s8:1}, eventAds:0,
   firstSongDone:true, lastFail:false, rewardReady:true, claimed:{}, sysMsg:false,
   snooze:{}, seenEvent:false, clock:0, current:'s1', revived:false, runStars:0, endless:false, resVer:'2step', rs:null, login:null, le:{e1:2, e2:2, e3:14}, leProg:true, leCount:3, casualSel:{}, crowns:{s1:1, s7:2, s8:3, s9:1, s10:2}, ebest:{s1:1847, s7:3260, s8:5120, s9:980, s10:2415},
-  ver:'1.0', tokEv:true, favPos:'inline', railEdge:'fade', lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
+  ver:'1.0', v12:false, tokEv:true, favPos:'inline', railEdge:'fade', lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
 };
 
 /* ================= telemetry ================= */
@@ -3664,7 +3706,7 @@ setInterval(() => {
 // v4.0 = v3.0 + nút đổi chế độ Cơ bản/Vô Hạn nằm dưới nút Play của song card (S.v3 vẫn bật để kế thừa toàn bộ v3.0)
 // v5.0 = v4.0 nhưng nút đổi chế độ là công tắc gạt trái-phải (S.v3 bật, S.v4 tắt, S.v5 bật)
 // v6.0 = v5.0 nhưng công tắc theo Layout UI/demo switch button.png: nút Play lục giác của thẻ là núm, trượt qua lại trên rãnh
-const UIV = () => S.ver === '2.0' ? (S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : S.v6 ? 'v6.0' : S.v5 ? 'v5.0' : S.v4 ? 'v4.0' : S.v3 ? 'v3.0' : 'v2.3') : 'v1.0';
+const UIV = () => S.ver === '2.0' ? (S.v12 ? 'v12.0' : S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : S.v6 ? 'v6.0' : S.v5 ? 'v5.0' : S.v4 ? 'v4.0' : S.v3 ? 'v3.0' : 'v2.3') : 'v1.0';
 const isLocked = s => (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const SBG = {s1:'#a8861f', s2:'#0e5a55', s3:'#2a98a8', s4:'#c8487a'};
@@ -5694,7 +5736,11 @@ let dsk = {a:0, v:360 / 14, t:0};
   }
   requestAnimationFrame(dskLoop);
 })(0);
+/* v12: thể loại bài đang nghe thử → hồ sơ đèn/sóng (CSS #phone.v12[data-gfx]); giữ hồ sơ cũ khi dừng để pha tắt dần không đổi nhịp */
+const GFX_MAP = {'edm':'edm', 'hyperpop':'hyper', 'phonk':'phonk', 'hiphop':'hiphop', 'rap':'hiphop', 'j-pop':'jpop', 'rock':'rock', 'k-pop':'kpop', 'latin':'latin', 'r&b':'rnb', 'classical':'classical', 'world':'world'};
+const gfxKey = g => GFX_MAP[String(g || '').toLowerCase()] || 'pop';
 function pvfxSync() {
+  if (S.v12 && S.pv) { const so = SONGS.find(x => x.id === S.pv); const ph = document.getElementById('phone'); if (ph) ph.dataset.gfx = gfxKey(so && so.g); }
   { const d = document.querySelector('#base .dwrap .disc'); if (d && !d.style.rotate) d.style.rotate = dsk.a.toFixed(2) + 'deg'; } // đĩa mới (đổi bài) nhận ngay góc hiện tại, không chớp về 0
   { const ph = document.getElementById('phone'); if (ph) ph.classList.toggle('pvon', !!S.pv); } // v11: đèn/sóng nền Home bám S.pv, không bám thẻ .pv (đổi tab All/My Song thẻ đang nghe có thể không còn trên màn)
   const base = document.getElementById('base'); if (!base) return;
@@ -6387,6 +6433,7 @@ function exportLog(kind) {
 /* ================= phiên bản layout: v1.0 Đồng bộ · v2.0 Content First ================= */
 const VNOTE = {
   '11.0': 'v11.0 — <b>clone of v10.0</b> in an <b>EDM theme</b> (night-black base, neon cyan / magenta / electric violet / acid lime, sweeping lasers, equalizer bars on Home, glowing borders, italic caps titles, dark-glass popups with a laser line; Discover follows the same palette) and a new <b>BottomNav</b>: the Play CTA button is gone; instead the active tab gets a <b>CTA-sized frame</b> (116 pt wide, showing its icon, Home by default). When you switch tab the frame grows at the new tab while the <b>other icons slide</b> apart / together to re-space themselves around it. Everything else is identical to v10.0.',
+  '12.0': 'v12.0 — <b>clone of v11.0</b> (EDM theme, sliding-frame navigator) plus a <b>genre-reactive background</b>: while a song previews, the spotlights and sound waves take a colour and a rhythm per genre — Pop / K-Pop / J-Pop soft; Hip-hop jerkier; R&amp;B in 6/8; Latin light jolts in 2/4; EDM and Phonk the hardest strobes.',
   '10.0': 'v10.0 — <b>clone of v9.0</b>; only the song card changes: <b>no Leaderboard / Favorite buttons</b>, title / artist / stars + score start <b>at the card’s left edge</b>, difficulty chip removed – only <b>Hard</b> songs get a red <b>HARD ribbon</b> tucked into the top-left corner and the <b>genre chip</b> moves down to the old difficulty slot, next to the stars / crown + score. BottomNav: <b>Event → Leaderboard</b> (Casual, total of all songs). Home gets a 3rd tab <b>Endless</b> holding every Endless-ready song; the Casual ⇄ Endless switch on the card is gone.',
   '9.0': 'v9.0 — <b>clone of v8.0</b>; only the Casual / Endless pair changes: the other-mode card is <b>fully hidden</b> (normal-size card, one slot) and <b>3 large slide arrows</b> run out from <b>under the card’s right edge</b> with a fade (orange-yellow or purple, per <span class="kbd">fade arrow.png</span>). Swipe left / right on the card or tap the right edge to swap Casual ⇄ Endless.',
   '8.0': 'v8.0 — <b>clone of v7.0</b>; only songs with <b>Endless unlocked</b> (3★) change: instead of one card with a mode switch, they show <b>two separate cards – Casual and Endless – stacked</b>, slightly offset diagonally and wider than the other cards (front shifted left, back shifted right + down). <b>Swipe left or right</b> on the stack – or <b>tap the back card</b> – to bring the other card to the front (the front card slides out the way you swipe and goes behind). No mode switch button. The first time a song reaches 3★, the stack splits apart when you get back to Home.',
@@ -6474,23 +6521,23 @@ function e10Def(on) {
   else if (S.e10Bak) { SONGS.forEach(x => { x.stars = Math.max(x.stars || 0, S.e10Bak[x.id] || 0); }); S.e10Bak = null; }
 }
 function setVer(v, via) {
-  if (!['7.0', '8.0', '9.0', '10.0', '11.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
-  S.ver = ['2.0', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0', '11.0'].includes(v) ? '2.0' : '1.0'; S.v3 = ['3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0', '11.0'].includes(v); S.v4 = v === '4.0'; S.v5 = v === '5.0'; S.v6 = ['6.0', '7.0', '8.0', '9.0', '10.0', '11.0'].includes(v); S.v7 = ['7.0', '8.0', '9.0', '10.0', '11.0'].includes(v); S.v8 = ['8.0', '9.0', '10.0', '11.0'].includes(v); S.v9 = v === '9.0' || v === '10.0' || v === '11.0'; S.v10 = v === '10.0' || v === '11.0'; S.v11 = v === '11.0'; /* v11.0 = v10.0 + S.v11 (User Profile thiết kế lại kiểu mixer / đĩa than) */ /* v10.0 = v9.0 + S.v10 (song card: bỏ Leaderboard/Favorite, chữ sát trái, độ khó = ruy băng chéo góc trên-trái, thể loại xuống dòng sao/điểm) */ /* v9.0 = v8.0 + S.v9 (thẻ sau ngay dưới + mũi tên slide) */ // v8.0 = v7.0 + S.v8 (cặp thẻ Casual/Endless xếp chồng) // v7.0 = v6.0 + S.v7 (song card không đĩa) // v3.0/v4.0 kế thừa toàn bộ v2.3 (S.ver = '2.0'); v4.0 kế thừa v3.0
+  if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
+  S.ver = ['2.0', '3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(v) ? '2.0' : '1.0'; S.v3 = ['3.0', '4.0', '5.0', '6.0', '7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(v); S.v4 = v === '4.0'; S.v5 = v === '5.0'; S.v6 = ['6.0', '7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(v); S.v7 = ['7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(v); S.v8 = ['8.0', '9.0', '10.0', '11.0', '12.0'].includes(v); S.v9 = ['9.0', '10.0', '11.0', '12.0'].includes(v); S.v10 = ['10.0', '11.0', '12.0'].includes(v); S.v11 = v === '11.0' || v === '12.0'; S.v12 = v === '12.0'; /* v12.0 = v11.0 + S.v12 (đèn + sóng nhạc nền đổi nhịp/màu theo thể loại khi nghe thử) */ /* v11.0 = v10.0 + S.v11 (User Profile thiết kế lại kiểu mixer / đĩa than) */ /* v10.0 = v9.0 + S.v10 (song card: bỏ Leaderboard/Favorite, chữ sát trái, độ khó = ruy băng chéo góc trên-trái, thể loại xuống dòng sao/điểm) */ /* v9.0 = v8.0 + S.v9 (thẻ sau ngay dưới + mũi tên slide) */ // v8.0 = v7.0 + S.v8 (cặp thẻ Casual/Endless xếp chồng) // v7.0 = v6.0 + S.v7 (song card không đĩa) // v3.0/v4.0 kế thừa toàn bộ v2.3 (S.ver = '2.0'); v4.0 kế thừa v3.0
   { const tip = document.querySelector('#phone .e10tip'); if (tip) tip.remove(); }
   e10Def(S.v10); // v10.0: mặc định chưa bài nào ★★★ → không có Endless; rời v10 trả sao mẫu
   if (S.tab === 'lbt' && !S.v10) S.tab = S.v6 ? 'events' : 'collection'; else if (S.tab === 'events' && S.v10) S.tab = 'lbt'; // v10.0: ô thứ 4 của BottomNav = Leaderboard thay Event
-  const vk = S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver;
+  const vk = S.v12 ? '12.0' : S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver;
   applyV3Songs(S.v3); // v3.0/v4.0: ảnh + tên bài theo song card demo
-  $('#phone').classList.toggle('v2', S.ver === '2.0'); $('#phone').classList.toggle('v3', S.v3); $('#phone').classList.toggle('v4', S.v4); $('#phone').classList.toggle('v5', S.v5); $('#phone').classList.toggle('v6', S.v6); $('#phone').classList.toggle('v7', S.v7); $('#phone').classList.toggle('v8', S.v8); $('#phone').classList.toggle('v9', S.v9); $('#phone').classList.toggle('v10', S.v10); $('#phone').classList.toggle('v11', S.v11);
+  $('#phone').classList.toggle('v2', S.ver === '2.0'); $('#phone').classList.toggle('v3', S.v3); $('#phone').classList.toggle('v4', S.v4); $('#phone').classList.toggle('v5', S.v5); $('#phone').classList.toggle('v6', S.v6); $('#phone').classList.toggle('v7', S.v7); $('#phone').classList.toggle('v8', S.v8); $('#phone').classList.toggle('v9', S.v9); $('#phone').classList.toggle('v10', S.v10); $('#phone').classList.toggle('v11', S.v11); $('#phone').classList.toggle('v12', S.v12); if (!S.v12) delete $('#phone').dataset.gfx;
   document.querySelectorAll('#vers button').forEach(b => b.classList.toggle('on', b.dataset.v === vk));
   $('#vnote').innerHTML = VNOTE[vk];
   $('#verTag').textContent = UIV();
   try { localStorage.setItem('tileshop-layout-ver', vk); } catch (_) {}
-  try { history.replaceState(null, '', S.v11 ? '#v11' : S.v10 ? '#v10' : S.v9 ? '#v9' : S.v8 ? '#v8' : S.v7 ? '#v7' : S.v6 ? '#v6' : S.v5 ? '#v5' : S.v4 ? '#v4' : S.v3 ? '#v3' : S.ver === '2.0' ? '#v2' : '#v1'); } catch (_) {}
+  try { history.replaceState(null, '', S.v12 ? '#v12' : S.v11 ? '#v11' : S.v10 ? '#v10' : S.v9 ? '#v9' : S.v8 ? '#v8' : S.v7 ? '#v7' : S.v6 ? '#v6' : S.v5 ? '#v5' : S.v4 ? '#v4' : S.v3 ? '#v3' : S.ver === '2.0' ? '#v2' : '#v1'); } catch (_) {}
   dscPost('theme', {v:S.ver, poke:S.v11 ? 26 : 0, edm:!!S.v11}); if (typeof covT !== 'undefined') { fit(); coverSync(); }
   if (via) { stopPreview('version_change', true); Telemetry('layout_version', {v:vk, via}); paint(false); }
 }
-$('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && b.dataset.v !== (S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver)) setVer(b.dataset.v, 'panel'); };
+$('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && b.dataset.v !== (S.v12 ? '12.0' : S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver)) setVer(b.dataset.v, 'panel'); };
 
 /* ================= tiêu đề + ghi chú dưới điện thoại ================= */
 const topArg = () => (stack[stack.length - 1] || {}).arg;
@@ -6638,8 +6685,8 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
 })();
 let initVer = '10.0'; // 11/12/2026: v5.0 / v6.0 đã gỡ, mặc định v10.0; link cũ #v1–#v6 chuyển sang v10.0 // v1.0 và v2.3 đã gỡ khỏi bộ chọn (07/12/2026): mở mặc định v6.0; link / lựa chọn cũ #v1, #v2 chuyển sang v6.0
 try { initVer = localStorage.getItem('tileshop-layout-ver') || initVer; } catch (_) {}
-if (!['7.0', '8.0', '9.0', '10.0', '11.0'].includes(initVer)) initVer = '10.0';
-if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
+if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(initVer)) initVer = '10.0';
+if (location.hash === '#v12') initVer = '12.0'; else if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
 setVer(initVer);
 Telemetry('session_start', {proto:'tileshop-ui-sync', version:'2026-11-19', layout:UIV()});
 paint(false);
