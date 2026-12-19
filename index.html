@@ -594,6 +594,9 @@ body.notes-off #editNotes{display:none}
 @keyframes sbMeter{0%,100%{transform:scaleY(.35)}20%{transform:scaleY(1)}45%{transform:scaleY(.55)}70%{transform:scaleY(.85)}}
 @keyframes sbNote{0%{transform:translate(0,0) rotate(-8deg);opacity:0}12%{opacity:.8}50%{transform:translate(10px,-130px) rotate(6deg)}85%{opacity:.5}100%{transform:translate(-6px,-250px) rotate(-4deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#phone.v6 .sbg .sbb,#phone.v6 .sbg .sbwf,#phone.v6 .sbg .sbm{animation:none}#phone.v6 .sbg .sb5 b{animation:none;opacity:.35}}
+/* Ball Shop: rarity chip + status xếp 2 hàng dưới tên bóng (bprev cao thêm 20 px để cụm bóng giữ nguyên chỗ) */
+#phone.v6 .bprev .st{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:3px}
+#phone.v6 .subhead.tabhead .bprev{height:240px}
 /* Ball Shop: hạ cụm bóng preview + bệ + sân khấu nền (loa, bục, equalizer) xuống 16 px */
 #phone.v6 .tabhead .bprev .bimg{margin-bottom:-16px}
 #phone.v6 .tabhead .bprev .plat{position:relative;top:16px}
@@ -614,6 +617,10 @@ body.notes-off #editNotes{display:none}
 #phone.v6 .bprev .nm .mqt.run{max-width:none;overflow:visible;padding-right:10px;animation:cardMq 8s linear infinite}
 @media (prefers-reduced-motion:reduce){#phone.v6 .bprev .nm .mqt.run{animation:none}}
 #phone.v6 .bprev .st{margin-top:3px}
+/* căn tâm hình học của glyph vào tâm hình tròn (glyph vẽ lệch xuống trong khung 24×24) */
+.bt .why.gem svg{transform:translateY(-.9px)}
+.bt .why.pack svg{transform:translateY(-1.1px)}
+.bt .why.use svg,.bt .why.own svg{transform:translateY(-.5px)}
 #phone.v6 .bt .why.pack{background:linear-gradient(#ff9a3c,#e0541e)}
 #phone.v6 .bt .why.off{background:#4a4552;color:#d8d4de}
 #phone.v6 .bsi.u-pack{background:linear-gradient(#ff9a3c,#e0541e)}
