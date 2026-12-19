@@ -212,6 +212,7 @@ body.notes-off #editNotes{display:none}
 .dwave b{position:absolute;inset:0}
 .dwave i{position:absolute;left:50%;bottom:50%;width:4px;margin-left:-2px;margin-bottom:90px;height:var(--h);border-radius:2px;background:linear-gradient(to top,#ff4fb8,#ffe066);transform-origin:bottom center;animation:wv .66s ease-in-out infinite alternate}
 @keyframes spin{to{transform:rotate(360deg)}}
+#base .dwrap .disc{animation:none!important} /* quay bằng JS (dskLoop) */
 .hero .btn{margin-top:12px}
 .rail{position:absolute;top:8px;display:flex;flex-direction:column;gap:14px;z-index:3}
 .rail.l{left:8px}.rail.r{right:8px}
@@ -5655,7 +5656,20 @@ document.addEventListener('pointermove', e => {
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { const d = railDrag; railDrag = null; if (d && d.moved) { d.v.classList.remove('drag'); railHold.until = Date.now() + 350; } }, true));
 document.addEventListener('click', e => { if (Date.now() < (railHold.until || 0)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); // thả tay sau khi giữ: mũi tên có thể đã ẩn → không để cú thả bấm trúng icon bên dưới
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('rview')) railSync(); }, true);
+/* Đĩa Home: quay bằng JS để đổi tốc độ liên tục (chậm khi chờ → nhanh khi preview, và ngược lại) từ đúng góc hiện tại – CSS đổi animation-duration sẽ nhảy góc */
+let dsk = {a:0, v:360 / 14, t:0};
+(function dskLoop(now) {
+  const dt = dsk.t ? Math.min(.1, (now - dsk.t) / 1000) : 0; dsk.t = now;
+  const d = document.querySelector('#base .dwrap .disc');
+  if (d) {
+    const tg = d.classList.contains('spin') ? (S.pv ? 66 : 360 / 14) : 0;
+    dsk.v += (tg - dsk.v) * (1 - Math.exp(-dt / .45)); dsk.a = (dsk.a + dsk.v * dt) % 360;
+    d.style.rotate = dsk.a.toFixed(2) + 'deg';
+  }
+  requestAnimationFrame(dskLoop);
+})(0);
 function pvfxSync() {
+  { const d = document.querySelector('#base .dwrap .disc'); if (d && !d.style.rotate) d.style.rotate = dsk.a.toFixed(2) + 'deg'; } // đĩa mới (đổi bài) nhận ngay góc hiện tại, không chớp về 0
   { const ph = document.getElementById('phone'); if (ph) ph.classList.toggle('pvon', !!S.pv); } // v11: đèn/sóng nền Home bám S.pv, không bám thẻ .pv (đổi tab All/My Song thẻ đang nghe có thể không còn trên màn)
   const base = document.getElementById('base'); if (!base) return;
   const want = !!(S.v11 && S.pv && S.tab !== 'home');
