@@ -2903,10 +2903,10 @@ body.mobable #fullBtn{display:inline-flex}
 @keyframes edmSt{from{--st:0}to{--st:1}}
 #phone.v11 .hb8 .wv{scale:1 .03;transform-origin:50% 100%;opacity:.18!important;transition:scale .7s cubic-bezier(.4,0,.2,1),opacity .7s}
 #phone.v11 .hbg .hb6{scale:1 .04;transform-origin:50% 100%;opacity:.22;transition:scale .7s cubic-bezier(.4,0,.2,1),opacity .7s}
-#phone.v11 #base:has(.sc.pv) .hb8 .wv{scale:1 1;opacity:.9!important}
-#phone.v11 #base:has(.sc.pv) .hbg .hb6{scale:1 1;opacity:.6}
+#phone.v11.pvon #base .hb8 .wv{scale:1 1;opacity:.9!important}
+#phone.v11.pvon #base .hbg .hb6{scale:1 1;opacity:.6}
 #phone.v11 .hb7{--amp:0;transition:--amp .8s ease-in-out}
-#phone.v11 #base:has(.sc.pv) .hb7{--amp:1}
+#phone.v11.pvon #base .hb7{--amp:1}
 #phone.v11 .hb7 .bm:is(:nth-of-type(2),:nth-of-type(3)){display:block}
 #phone.v11 .hb7 .bm{opacity:calc(.32 + var(--st) * var(--amp) * .5);rotate:calc(var(--sw) * var(--amp) * 26deg);animation:edmBeam var(--d) ease-in-out var(--l) infinite alternate,edmSw .9s ease-in-out infinite alternate,edmSt .46s ease-in-out infinite alternate}
 #phone.v11 .hb7 .bm:nth-of-type(even){animation-duration:var(--d),.7s,.46s;animation-delay:var(--l),-.3s,-.23s}
@@ -2988,7 +2988,7 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v11 .pill .pb{background:linear-gradient(#00f0ff,#2d6bff);color:#001;box-shadow:0 0 0 1.5px #05031a,0 0 8px rgba(0,240,255,.8)}
 #phone.v11 .hvip{box-shadow:inset 0 0 0 1.5px var(--viprim),0 0 14px rgba(255,200,60,.35),0 2px 0 #7a4a00}
 /* v11: lớp đèn + sóng nhạc khi nghe thử mà đang ở tab khác Home */
-#phone.v11 #pvfx{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen}
+#phone.v11 #pvfx{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;background:none;opacity:0;transition:opacity .6s} /* nằm dưới #base: mọi thành phần của tab phủ lên đèn + sóng */
 #phone.v11 #pvfx.on{opacity:1}
 #phone.v11 #pvfx .hb8{bottom:68px;height:150px;-webkit-mask-image:none;mask-image:none}
 #phone.v11 #pvfx.on .hb7{--amp:1}
@@ -5656,6 +5656,7 @@ document.addEventListener('pointermove', e => {
 document.addEventListener('click', e => { if (Date.now() < (railHold.until || 0)) { e.stopImmediatePropagation(); e.preventDefault(); } }, true); // thả tay sau khi giữ: mũi tên có thể đã ẩn → không để cú thả bấm trúng icon bên dưới
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('rview')) railSync(); }, true);
 function pvfxSync() {
+  { const ph = document.getElementById('phone'); if (ph) ph.classList.toggle('pvon', !!S.pv); } // v11: đèn/sóng nền Home bám S.pv, không bám thẻ .pv (đổi tab All/My Song thẻ đang nghe có thể không còn trên màn)
   const base = document.getElementById('base'); if (!base) return;
   const want = !!(S.v11 && S.pv && S.tab !== 'home');
   let f = document.getElementById('pvfx');
@@ -5663,7 +5664,7 @@ function pvfxSync() {
     if (!want) return;
     const t = document.createElement('div'); t.innerHTML = HBG; f = t.firstElementChild;
     [...f.children].forEach(c => { if (!c.matches('.hb7,.hb8')) c.remove(); else if (c.matches('.hb8')) [...c.children].forEach(x => { if (!x.matches('.wv')) x.remove(); }); });
-    f.id = 'pvfx'; base.after(f); void f.offsetWidth;
+    f.id = 'pvfx'; base.before(f); void f.offsetWidth;
   }
   f.classList.toggle('on', want);
 }
