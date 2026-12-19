@@ -240,8 +240,17 @@ body.notes-off #editNotes{display:none}
 
 /* ball tab */
 .bprev{position:relative;height:250px;margin-top:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:16px}
-.bprev .bimg{width:132px;height:132px;border-radius:50%;background-size:120%;background-position:center;box-shadow:0 0 40px rgba(255,120,230,.45);animation:bob 1.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-14px)}}
+.bprev .bimg{width:132px;height:132px;border-radius:50%;background-size:120%;background-position:center;box-shadow:0 0 40px rgba(255,120,230,.45);animation:bob 1.15s linear infinite;transform-origin:50% 100%}
+@keyframes bobShadow{ /* bóng đổ trên bệ: cùng mốc + cùng easing với bob → bóng thấp = to, đậm; bóng cao = nhỏ, mờ */
+  0%,100%{transform:scale(1.12,1.1);opacity:1;animation-timing-function:cubic-bezier(.2,.75,.4,1)}
+  12%{transform:scale(1,1);opacity:.9;animation-timing-function:cubic-bezier(.2,.75,.4,1)}
+  50%{transform:scale(.52,.5);opacity:.42;animation-timing-function:cubic-bezier(.6,0,.85,.35)}}
+.bprev .plat{animation:bobShadow 1.15s linear infinite}
+@media (prefers-reduced-motion:reduce){.bprev .plat,.bprev .bimg{animation:none}}
+@keyframes bob{ /* bóng nảy: chạm bệ thấp hơn (+10 px, hơi bẹp), lên cao 34 px; lên chậm dần, rơi nhanh dần (gia tốc trọng trường) */
+  0%,100%{transform:translateY(10px) scale(1.07,.92);animation-timing-function:cubic-bezier(.2,.75,.4,1)}
+  12%{transform:translateY(0) scale(.98,1.03);animation-timing-function:cubic-bezier(.2,.75,.4,1)}
+  50%{transform:translateY(-34px) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.85,.35)}}
 .bprev .plat{width:170px;height:34px;margin-top:10px;border-radius:50%;background:radial-gradient(#ff9be8,#d02ca6 60%,transparent 62%);box-shadow:0 0 30px #ff4fc8}
 .bprev .nm{margin-top:10px;font-weight:900;font-size:17px}
 .bprev .st{font-size:13px;color:var(--mut)}
@@ -585,6 +594,10 @@ body.notes-off #editNotes{display:none}
 @keyframes sbMeter{0%,100%{transform:scaleY(.35)}20%{transform:scaleY(1)}45%{transform:scaleY(.55)}70%{transform:scaleY(.85)}}
 @keyframes sbNote{0%{transform:translate(0,0) rotate(-8deg);opacity:0}12%{opacity:.8}50%{transform:translate(10px,-130px) rotate(6deg)}85%{opacity:.5}100%{transform:translate(-6px,-250px) rotate(-4deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#phone.v6 .sbg .sbb,#phone.v6 .sbg .sbwf,#phone.v6 .sbg .sbm{animation:none}#phone.v6 .sbg .sb5 b{animation:none;opacity:.35}}
+/* Ball Shop: hạ cụm bóng preview + bệ + sân khấu nền (loa, bục, equalizer) xuống 16 px */
+#phone.v6 .tabhead .bprev .bimg{margin-bottom:-16px}
+#phone.v6 .tabhead .bprev .plat{position:relative;top:16px}
+#phone.v6 .sbg>svg{transform:translateY(16px)}
 /* v6.0+: Ball Shop – nền ô theo độ hiếm + 2 nút lọc 2 bên tên bóng */
 #phone.v6 .r-common{--rl:#b4b9c6;--rd:#555a68;--rb:rgba(220,225,235,.55)}
 #phone.v6 .r-uncommon{--rl:#5ee07a;--rd:#17702f;--rb:rgba(120,240,150,.6)}
