@@ -1618,6 +1618,20 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v10 .layer.discmenu.leaving>.dclose{animation:dcBounce .32s cubic-bezier(.3,1.6,.5,1) forwards;pointer-events:none}
 @keyframes dcBounce{0%{opacity:1;scale:1}28%{opacity:1;scale:.78}62%{opacity:1;scale:1.16}100%{opacity:0;scale:.5}}
 @keyframes dcOut{to{opacity:0;scale:.7}}
+/* 21/12/2026: v10 – đóng popup con của Setting = đảo ngược lúc mở, cùng tốc độ.
+   gs10 (Game Settings, Language): dùng lại chính keyframes lúc mở nhưng chạy ngược (animation-direction:reverse → đường cong cũng đảo): phần tử cuối rơi ra trước, tiêu đề sau cùng, rồi thẻ (gs10in ngược, nảy) biến mất, nền mờ đi. */
+#phone.v10 .layer.modal.leaving:has(.gs10) :is(.gs10>*,.gs10-chs>*,.gs10-pl>*,.gs10-chips>*,.gs10-rate>*,.mhead){animation:gs10dropR calc(.46s * var(--sc,1)) cubic-bezier(.2,1.5,.4,1) var(--dl,0s) reverse both}
+#phone.v10 .layer.modal.leaving:has(.gs10) .mcard{animation:gs10inR calc(.66s * var(--sc,1)) cubic-bezier(.2,1.25,.35,1) var(--cd,0s) reverse both;transform-origin:50% 0}
+/* (bản sao keyframes lúc mở với tên khác: cùng tên với animation lúc mở thì trình duyệt chỉ cập nhật animation cũ chứ không chạy lại) */
+@keyframes gs10dropR{0%{opacity:0;transform:translateY(26px) scale(.82)}60%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes gs10inR{0%{transform:translateY(-50%) translateY(-70px) scale(.5,.2) rotate(-5deg);opacity:0;filter:brightness(2.2) saturate(1.6)}35%{transform:translateY(-50%) scale(1.05,.97) rotate(1.2deg);opacity:1;filter:brightness(1.5) saturate(1.3)}55%{transform:translateY(-50%) scale(.985,1.015) rotate(-.5deg);filter:none}75%{transform:translateY(-50%) scale(1.01) rotate(.2deg)}100%{transform:translateY(-50%);opacity:1;filter:none}}
+/* popup thường: phần tử nảy rồi mất theo thứ tự ngược (--dl), sau đó thẻ nảy lên và biến mất */
+#phone.v10 .layer.modal.leaving:not(:has(.gs10)) :is(.mbin>*,.mfoot>*,.mhead){animation:pcPartOut .3s cubic-bezier(.5,0,.8,.6) var(--dl,0s) forwards}
+@keyframes pcPartOut{0%{opacity:1;transform:none}35%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:0;transform:translateY(26px) scale(.82)}}
+#phone.v10 .layer.modal.leaving:not(:has(.gs10)) .mcard{animation:pcCardOut .3s cubic-bezier(.4,0,.7,.5) var(--cd,.2s) forwards}
+@keyframes pcCardOut{0%{transform:translateY(-50%);opacity:1}35%{transform:translateY(-50%) scale(1.05,.97);opacity:1}100%{transform:translateY(-50%) scale(.85);opacity:0}}
+#phone.v10 .layer.modal.leaving>.backdrop{animation:fadeOut .2s calc(var(--ct,.3s) - .2s) forwards}
+@media (prefers-reduced-motion:reduce){#phone.v10 .layer.modal.leaving :is(.mcard,.mhead,.mbin>*,.mfoot>*){animation:none}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .layer.discmenu>.dclose{animation:none!important}#phone.v10 .layer.discmenu.leaving>.dclose{opacity:0}}
 @media (prefers-reduced-motion:reduce){#phone.v10 .topbar .ib:is(.av,.sq){transition:none}}
 /* 16/12/2026: v10 – nút Close (X) / Back còn lại (popup, offer, màn con, FTUE): nhún khi ấn như avatar/burger; nút close của Setting (.dclose) có hiệu ứng riêng nên loại ra */
@@ -3155,6 +3169,10 @@ body.mobable #fullBtn{display:inline-flex}
 .hbg .hx{display:none}
 #phone.v10:not(.v11) .dscslot{visibility:hidden} /* iframe Discover trong suốt: giấu chữ Loading */
 #phone.v10:not(.v11) .hbg .hx{display:block;position:absolute;pointer-events:none;width:var(--w);height:calc(var(--w) * .866);left:var(--x);top:var(--y);opacity:var(--o);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(125deg,rgba(0,240,255,.9),rgba(160,110,255,.85) 38%,rgba(255,79,184,.9) 66%,rgba(255,224,102,.85));mix-blend-mode:screen;filter:blur(.4px);animation:hxDrift var(--t) ease-in-out var(--l) infinite alternate,hxBounce var(--bt) cubic-bezier(.45,.05,.4,1.12) var(--l) infinite alternate}
+/* v10: dải sáng tỏa quanh đĩa (tia hb5 + quầng hb0) tắt khi không nghe thử; chỉ sáng lên cùng sóng nhạc của đĩa (--hamp = biên độ sóng) */
+#phone.v10:not(.v11) .hbg .hb5{opacity:calc(.5 * var(--hamp,0))}
+#phone.v10:not(.v11) .hbg :is(.hb2,.hb4){opacity:var(--hamp,0)} /* các mảng sáng mờ (hb2) + dải sáng ngang (hb4) quanh đĩa: cũng chỉ hiện cùng sóng nhạc khi preview */
+#phone.v10:not(.v11) .hbg .hb0{background:radial-gradient(50% 28% at 50% 34%,rgba(190,80,255,calc(.34 * var(--hamp,0))),rgba(190,80,255,0) 72%),radial-gradient(130% 80% at 50% 40%,rgba(0,0,0,0) 52%,rgba(10,0,22,.6) 100%)}
 @keyframes hxDrift{from{transform:translate(0,0) rotate(calc(var(--rt) * -.5))}to{transform:translate(var(--dx),var(--dy)) rotate(var(--rt))}}
 @keyframes hxBounce{from{translate:0 0;scale:1}to{translate:0 calc(var(--bn) * -1);scale:1.05}} /* nảy nhẹ: cubic-bezier có overshoot, biên độ theo cỡ (lớn 6 px, vừa 10, nhỏ 14) */
 @media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .hbg .hx{animation:none}}
@@ -5713,6 +5731,7 @@ function push(id, arg) {
   Telemetry('screen_view', {screen:id, type:typeOf(id), arg});
   if (id === 'event') S.seenEvent = true;
 }
+const SETPOPS = ['gameSettings', 'language', 'join', 'rateGame', 'tutorial', 'credits']; // popup mở từ Setting
 function pop(method) {
   const cur = stack[stack.length - 1];
   if (cur && cur.id === 'settings' && !cur.leaving) {
@@ -5727,6 +5746,29 @@ function pop(method) {
         if (!window.__fast) { const t0 = performance.now(); (function f(now) { const u = Math.min(1, (now - t0) / (dur * 1000)); S.dRot = r0 + (r1 - r0) * u * u; placeDisc(el); if (u < 1) requestAnimationFrame(f); else setTimeout(() => { S.dRot = r0; }, 300); })(t0); }
       } el.inert = true; const c = el.querySelector('.dclose'); if (c && !S.v10) c.classList.remove('x'); // v10: giữ dạng X và ẩn ngay (không về burger)
       setTimeout(() => { if (stack[stack.length - 1] === cur) pop(method); }, window.__fast ? 0 : (cur.holdMs || 430));
+      return;
+    }
+  }
+  if (S.v10 && cur && !cur.leaving && !window.__fast && SETPOPS.includes(cur.id) && !matchMedia('(prefers-reduced-motion: reduce)').matches) { // v10 (21/12/2026): popup con của Setting – đóng ngược lúc mở: các phần tử mất dần từ dưới lên (nảy ngược), rồi thẻ nảy và biến mất
+    const el = $('#layers').lastElementChild;
+    if (el && el.classList.contains('modal')) {
+      cur.leaving = true; el.classList.add('leaving'); el.inert = true;
+      const gs = !!el.querySelector('.gs10'), sel = gs ? '.gs10>*,.gs10-chs>*,.gs10-pl>*,.gs10-chips>*,.gs10-rate>*' : '.mbin>*,.mfoot>*';
+      const parts = [...el.querySelectorAll(sel)], hd = el.querySelector('.mhead'); let T;
+      if (gs) { // gs10: đúng đảo ngược lúc mở (cùng tốc độ): phần tử vào lúc .2 s + i·.07 s, dài .46 s; thẻ vào lúc 0, dài .66 s → đóng = chạy ngược cùng đường cong
+        const iv = parts.map(d => parseFloat(getComputedStyle(d).getPropertyValue('--i')) || 0), mx = Math.max(0, ...iv);
+        const Tn = Math.max(.66, .2 + mx * .07 + .46), f = Math.min(1, 1.0 / Tn); // tổng thời lượng đóng tối đa 1,0 s (ngắn hơn lúc mở): co đều mọi mốc và độ dài theo f (giữ nguyên thứ tự và đường cong)
+        T = Tn * f; el.style.setProperty('--sc', f.toFixed(4));
+        parts.forEach((d, k) => d.style.setProperty('--dl', ((Tn - (.2 + iv[k] * .07 + .46)) * f).toFixed(3) + 's'));
+        if (hd) hd.style.setProperty('--dl', ((Tn - .46) * f).toFixed(3) + 's');
+        el.style.setProperty('--cd', ((Tn - .66) * f).toFixed(3) + 's');
+      } else { // popup thường (lúc mở chỉ có thẻ pop .2 s): các phần tử mất dần từ dưới lên, rồi thẻ nảy và biến mất (~.26 s)
+        const rev = parts.slice().reverse(); if (hd) rev.push(hd);
+        rev.forEach((d, k) => d.style.setProperty('--dl', (k * .06).toFixed(3) + 's'));
+        const D = Math.max(0, (rev.length - 1) * .06 + .2); T = D + .3; el.style.setProperty('--cd', D.toFixed(3) + 's');
+      }
+      el.style.setProperty('--ct', T.toFixed(3) + 's');
+      setTimeout(() => { if (stack[stack.length - 1] === cur) pop(method); }, Math.round((T + .04) * 1000));
       return;
     }
   }
@@ -5783,6 +5825,7 @@ function applyAmp() {
   });
   const h = document.querySelector('#base .dwrap');
   if (h) { const a = pvAmp.hero || 0; h.style.setProperty('--amp', ease(a).toFixed(3)); h.classList.toggle('wv', a > 0); }
+  { const ph = document.getElementById('phone'); if (ph) ph.style.setProperty('--hamp', ease(pvAmp.hero || 0).toFixed(3)); } // v10: dải sáng quanh đĩa trong nền bám cùng biên độ với sóng nhạc của đĩa
 }
 function ampTick(now) {
   const dt = ampT ? Math.max(0, now - ampT) : 16; ampT = now;
