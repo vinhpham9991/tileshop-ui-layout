@@ -2942,9 +2942,10 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v11 .hb7 .bm{opacity:calc(.32 + var(--st) * var(--amp) * .5);rotate:calc(var(--sw) * var(--amp) * 26deg);animation:edmBeam var(--d) ease-in-out var(--l) infinite alternate,edmSw .9s ease-in-out infinite alternate,edmSt .46s ease-in-out infinite alternate}
 #phone.v11 .hb7 .bm:nth-of-type(even){animation-duration:var(--d),.7s,.46s;animation-delay:var(--l),-.3s,-.23s}
 #phone.v11 .hb7 .bm:is(:nth-of-type(2),:nth-of-type(3)){opacity:calc(var(--amp) * (.2 + var(--st) * .5))}
-#phone.v11 .sc>.dtheart{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:9;pointer-events:none;color:#ff2bd6;filter:drop-shadow(0 0 10px #ff2bd6);animation:dtHeart .75s ease-out forwards}
-#phone.v11 .sc>.dtheart.off{color:#9d93ad;filter:none}
-#phone.v11 .sc>.dtheart svg{width:100%;height:100%;fill:currentColor}
+#phone.v10 .sc>.dtheart{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:9;pointer-events:none;color:#ff2bd6;filter:drop-shadow(0 0 10px #ff2bd6);animation:dtHeart .75s ease-out forwards}
+#phone.v10:not(.v11) .sc>.dtheart:not(.off){color:#ff2a3d;filter:drop-shadow(0 0 10px #ff2a3d)}
+#phone.v10 .sc>.dtheart.off{color:#9d93ad;filter:none}
+#phone.v10 .sc>.dtheart svg{width:100%;height:100%;fill:currentColor}
 @keyframes dtHeart{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.2);opacity:1}100%{transform:scale(1) translateY(-14px);opacity:0}}
 #phone.v10 .pill .plus{display:none}
 #phone.v10 .pill .pic{position:relative;display:inline-grid;place-items:center;margin-right:5px}
@@ -3133,6 +3134,7 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10:not(.v11) #base .hero .dwrap::before{display:none}
 #phone.v10:not(.v11) .hbg .hb3{display:none} /* vòng tròn tỏa ra từ tâm đĩa ở nền; sóng tròn quanh đĩa (.dwave) giữ nguyên */
 .hbg .hx{display:none}
+#phone.v10:not(.v11) .dscslot{visibility:hidden} /* iframe Discover trong suốt: giấu chữ Loading */
 #phone.v10:not(.v11) .hbg .hx{display:block;position:absolute;pointer-events:none;width:var(--w);height:calc(var(--w) * .866);left:var(--x);top:var(--y);opacity:var(--o);clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:linear-gradient(125deg,rgba(0,240,255,.9),rgba(160,110,255,.85) 38%,rgba(255,79,184,.9) 66%,rgba(255,224,102,.85));mix-blend-mode:screen;filter:blur(.4px);animation:hxDrift var(--t) ease-in-out var(--l) infinite alternate}
 #phone.v10:not(.v11) .hbg .hx.a{--w:220px;--x:-60px;--y:90px;--o:.14;--t:26s;--l:0s}
 #phone.v10:not(.v11) .hbg .hx.b{--w:150px;--x:240px;--y:-10px;--o:.18;--t:21s;--l:-6s}
@@ -4573,7 +4575,7 @@ function renderBase() {
   if (S.v6 && baseCovered()) return; // v6.0+: Trang chủ bị lớp đục che → không vẽ lại; vẽ khi lộ ra (paint sau khi đóng lớp)
   const b = $('#base'); const c = b.querySelector('.content'); const sc = c ? c.scrollTop : 0; const same = b.dataset.tab === S.tab;
   const t = TABS[S.tab];
-  const bh = (S.v3 && S.tab === 'home' ? HBG : '') + (S.v6 && S.tab === 'ball' ? STUDIO_BG : '') + topTab() + (t.head ? `<div class="subhead tabhead" data-slot="fixed area">${t.head()}</div>` : '') + `<div class="content" data-slot="content">${t.body()}</div>` + (t.action ? `<div class="actionbar" data-slot="action-bar">${t.action()}</div>` : '') + nav();
+  const bh = (S.v3 && (S.tab === 'home' || (S.v10 && !S.v11 && ['discover', 'lbt', 'shop'].includes(S.tab))) ? HBG : '') + (S.v6 && S.tab === 'ball' ? STUDIO_BG : '') + topTab() + (t.head ? `<div class="subhead tabhead" data-slot="fixed area">${t.head()}</div>` : '') + `<div class="content" data-slot="content">${t.body()}</div>` + (t.action ? `<div class="actionbar" data-slot="action-bar">${t.action()}</div>` : '') + nav();
   if (S.v6) { mKids(b, mFrag(bh)); if (!same) { const c2 = b.querySelector('.content'); if (c2) c2.scrollTop = 0; } } else b.innerHTML = bh;
   b.dataset.tab = S.tab;
   if (S.v11) navSettle(b);
@@ -6087,6 +6089,7 @@ const ACT = {
     toast(on ? 'Added to Favorites – moved to the top of My Song' : 'Removed from Favorites');
     paint(false); // My Song sắp xếp lại: Favorite mới nhất lên đầu
     const b = document.querySelector(`#layers .layer:last-child .sc[data-sid="${id}"]:not(.s8b) .sfav, #base .sc[data-sid="${id}"]:not(.s8b) .sfav`); if (b && on) b.classList.add('pop');
+    if (S.v10) { const c = document.querySelector(`#layers .layer:last-child .sc[data-sid="${id}"]:not(.s8b), #base .sc[data-sid="${id}"]:not(.s8b)`); if (c) { const h = document.createElement('span'); h.className = 'dtheart' + (on ? '' : ' off'); h.innerHTML = ic('heart'); c.appendChild(h); setTimeout(() => h.remove(), 800); } } // v10+: trái tim bay lên cho cả nút Favorite lẫn chạm đúp (đỏ = bật, xám = tắt)
   },
   tokev:() => { const e = LE[0], v = S.le[e.id] || 0; Telemetry('token_event_bar_tap', {event:e.id, value:v, need:e.need}); toast(`${e.n}: ${Math.min(v, e.need)}/${e.need} – win songs to get tokens; milestones 5 → 💎10 · 10 → 🎟1 · 15 → 💎50 (simulated)`); },
   htab:k => {
@@ -6308,7 +6311,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.cfOpen) 
 /* v11: chạm đúp vào thân song card = bật/tắt Favorite, KHÔNG nghe thử (thẻ không nảy). Thẻ mở khóa: chạm 1 chờ 300 ms mới nghe thử (nếu có chạm 2 thì hủy); thẻ khóa: nghe thử ngay như cũ */
 let dtLast = {sid:null, t:0, tm:0, el:null}, dtPass = false;
 document.addEventListener('click', e => {
-  if (!S.v11 || !e.target.closest) return;
+  if (!S.v10 || !e.target.closest) return; // v10 + v11 (v12 kế thừa)
   if (dtPass) { dtPass = false; return; }
   const card = e.target.closest('#phone .sc[data-sid]'); if (!card || card.classList.contains('ftut')) return; // thẻ tutorial: không có Favorite → không double-tap
   const el = e.target.closest('[data-act]'); if (!el || (el !== card && !/^pv:/.test(el.dataset.act || ''))) return;
@@ -6317,7 +6320,7 @@ document.addEventListener('click', e => {
   if (dtLast.sid === sid && dtLast.tm && now - dtLast.t < 340) {
     clearTimeout(dtLast.tm); dtLast = {sid:null, t:0, tm:0, el:null};
     ACT.fav(sid);
-    const c = document.querySelector(`#phone .sc[data-sid="${sid}"]`);
+    const c = S.v10 ? null : document.querySelector(`#phone .sc[data-sid="${sid}"]`); // v10+: ACT.fav tự tạo trái tim
     if (c) { const h = document.createElement('span'); h.className = 'dtheart' + (S.likes[sid] ? '' : ' off'); h.innerHTML = ic('heart'); c.appendChild(h); setTimeout(() => h.remove(), 800); }
     return;
   }
