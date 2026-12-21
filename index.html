@@ -647,6 +647,11 @@ body.notes-off #editNotes{display:none}
 #phone.v6 .tabhead .bprev{height:220px}
 #phone.v6 .tabhead .bprev .bimg{width:112px;height:112px}
 #phone.v6 .tabhead .bprev .plat{width:140px;height:28px;margin-top:8px}
+/* v10 (21/12/2026): Ball Shop – vùng preview rộng hơn (danh sách ball hạ xuống ~56 pt), bóng preview to hơn; icon ball nhỏ lại, khoảng cách giãn ra (vẫn 4 icon / hàng) */
+#phone.v10 .subhead.tabhead .bprev{height:364px}
+#phone.v10 .tabhead .bprev .bimg{width:117px;height:117px;margin-bottom:-15px}
+#phone.v10 .tabhead .bprev .plat{width:141px;height:27px;margin-top:8px}
+#phone.v10 #base:has(.bprev) .bgrid{gap:16px 18px;padding-left:28px;padding-right:28px}
 #phone.v6 #base[data-tab="ball"] .topbar{height:56px} /* 10/12/2026: HUD Ball Shop theo chuẩn Trang chủ (56 pt, avatar y như Home); phần dưới lên 12 pt */
 #phone.v6 #base .sbg>svg,#phone.v6 #base .sbg>i{transform:translateY(-52px)}
 #phone.v6 #base:has(.bprev) .actionbar{justify-content:center}
@@ -732,6 +737,9 @@ body.notes-off #editNotes{display:none}
 .calpad.run{box-shadow:inset 0 0 0 3px #ffcf3f}
 .calpad.hit .ring{animation:ringHit .35s ease-out}
 .calpad{touch-action:none}
+/* v10: vòng vuốt đẩy xuống sát đáy vùng nội dung (gần nút Start/Stop, vừa tầm ngón cái); chữ hướng dẫn ở trên */
+.mbin:has(.calpad){display:flex;flex-direction:column;min-height:100%}
+.mbin:has(.calpad) .calpad{margin-top:auto;margin-bottom:4px}
 .calpad .calar{position:absolute;left:14px;right:14px;top:50%;margin-top:-16px;display:flex;justify-content:space-between;font-size:34px;line-height:32px;font-weight:900;color:#ffcf3f;pointer-events:none}
 .calpad .calar i{font-style:normal;opacity:.25;transition:opacity .12s,transform .12s}
 .calpad .calar[data-d=R] i:last-child,.calpad .calar[data-d=L] i:first-child{opacity:1;transform:scale(1.25);text-shadow:0 0 10px rgba(255,207,63,.8)}
@@ -919,6 +927,10 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 
 /* play + result */
 .layer.play{background:linear-gradient(#0f3a2a,#082417 40%,#06170f)!important}
+/* v10 (21/12/2026): nền màn chơi = ảnh theme ngẫu nhiên mỗi lượt chơi (--thm do thmPick đặt); Result dùng lại đúng ảnh đó + lớp tối/fade 4 cạnh (--v10dk) */
+#phone.v10{--thm:url(theme/t1.jpg)}
+#phone.v10:not(.v11) .layer.play{background:var(--thm) center/cover no-repeat,#06170f!important}
+#phone.v10:not(.v11) .layer.full.result:not(.play):not(:has(.ftg)):not(:has(.fts)){background:var(--v10dk),var(--thm) center/cover no-repeat,#1a0a2a}
 .phud{display:flex;align-items:center;gap:10px;padding:0 12px;height:56px;flex:none}
 .phud .ttl{flex:1;text-align:center}
 .phud .ttl b{display:block;font-size:17px}
@@ -965,6 +977,15 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .flowh p{margin:4px 0 0;color:var(--mut)}
 
 /* toast + ad sim */
+#phone .myadd{position:absolute;z-index:95;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 10px;border-radius:16px;background:linear-gradient(#4a1670,#2a0a45);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.7),0 8px 20px rgba(0,0,0,.55),0 0 16px rgba(255,111,207,.3);color:#fff;font-size:13.5px;white-space:nowrap;cursor:pointer;transform-origin:50% 100%;animation:myIn .5s cubic-bezier(.2,1.2,.4,1) both}
+#phone .myadd b{font-weight:900;letter-spacing:.01em}
+#phone .myadd .mi{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:0 0 0 2px #0b0212,0 0 10px rgba(255,111,207,.8)}
+#phone .myadd .mi svg{width:15px;height:15px}
+#phone .myadd::after{content:"";position:absolute;left:calc(50% + var(--cx,0px));bottom:-7px;width:14px;height:14px;margin-left:-7px;background:#2a0a45;transform:rotate(45deg);border-radius:0 0 4px 0;box-shadow:2px 2px 0 0 rgba(255,111,207,.7)}
+#phone .myadd.out{animation:myOut .34s cubic-bezier(.5,0,.8,.5) forwards;pointer-events:none}
+@keyframes myIn{0%{opacity:0;transform:translateY(20px) scale(.5)}55%{opacity:1;transform:translateY(-6px) scale(1.1)}78%{transform:translateY(1px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes myOut{0%{opacity:1;transform:none}30%{opacity:1;transform:translateY(-5px) scale(1.08)}100%{opacity:0;transform:translateY(20px) scale(.5)}}
+@media (prefers-reduced-motion:reduce){#phone .myadd,#phone .myadd.out{animation:none}#phone .myadd.out{opacity:0}}
 .toast{position:absolute;top:98px;left:50%;transform:translate(-50%,-10px);background:#fff;color:#3a0a4a;border-radius:20px;padding:8px 16px;font-weight:800;font-size:14px;z-index:80;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .adsim{position:absolute;inset:0;z-index:90;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;text-align:center}
@@ -2320,6 +2341,8 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .r3-stamp.fail{color:#ff8fa3;background:rgba(70,10,25,.6)}
 .r3-stamp.en{color:#ffd84a;background:rgba(70,45,0,.55)}
 .r3-stamp svg{width:22px;height:15px;vertical-align:-2px}
+/* v10: Result bước 1 – dấu mộc COMPLETED / FAILED đóng lên 3 sao thay cho chữ tiêu đề */
+.rs-stars .rs1-stamp{position:absolute;left:50%;top:50%;width:auto;height:auto;margin:0;display:block;z-index:4;padding:4px 16px;font-size:22px;border-width:3px;border-radius:10px;letter-spacing:.1em}
 @keyframes r3Stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(2.2)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}}
 .r3-song{max-width:340px;margin-top:0;font-size:28px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .55s,margin .55s}
 .r3-artist{font-size:14px;color:var(--mut);transition:font-size .55s}
@@ -2469,6 +2492,14 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .rn-tx em{font-size:11.5px;font-style:normal;font-weight:600;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rn-go{display:flex;flex-direction:column;align-items:center;flex:none;gap:0}
 .rbar.rs2 .rn-go svg{width:26px;height:26px}
+/* v10 (21/12/2026): nút phụ của thanh kết quả (Home / Play Again / Try Again) chỉ còn icon; chữ vẫn nằm trong DOM (ẩn trực quan) cho trình đọc màn hình */
+#phone.v10 .rbar.rs2 .btn.rmini:has(svg) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px}
+#phone.v10 .rbar.rs2 .btn.rmini:has(svg){position:relative}
+/* v10 (21/12/2026): option editor "Result CTA buttons" = Hexagon: 3 nút của thanh kết quả thành lục giác nằm ngang (nhọn hai bên, cùng dáng nút Play ở song card); clip-path cắt mất bóng đổ ngoài nên bỏ box-shadow, viền sáng vẽ bằng lớp nền */
+#phone.v10:not(.v11).hexcta .rbar .btn{--hx:17px;border-radius:0;box-shadow:none;clip-path:polygon(var(--hx) 0,calc(100% - var(--hx)) 0,100% 50%,calc(100% - var(--hx)) 100%,var(--hx) 100%,0 50%)}
+#phone.v10:not(.v11).hexcta .rbar.rs2 .btn.rmini{--hx:13px;border-radius:0}
+#phone.v10:not(.v11).hexcta .rbar.rs2 .rnext{padding:0 22px 0 20px}
+#phone.v10:not(.v11).hexcta .rbar .btn.b-sec,#phone.v10:not(.v11).hexcta .rbar .btn.b-ghost{background:linear-gradient(#5b2a86,#341055)}
 .rn-go i{font-size:10px;font-weight:900;font-style:normal;line-height:1}
 /* 08/12/2026 (v6.0+): Kết quả bước 2 – nút [Next Song] có khung cố định (cột giữa minmax(0,1fr)), tên bài / nghệ sĩ dài thì chạy chữ thay vì nới nút làm xê dịch [Home]/[Play Again];
    FTUE v8/v9 (.rs2t): chỉ còn [Next Song] rộng trọn hàng */
@@ -4002,7 +4033,7 @@ const songRow2 = (s, mode) => {
     <button class="sdisc" data-act="pv:${s.id}" data-tok="preview" aria-label="${pv ? 'Stop preview' : 'Preview'}"><span class="vin"></span><span class="lab" style="${lab}">${s.img ? '' : esc(s.t[0])}</span>${pv ? '<span class="eqb"><b></b><b></b><b></b></span>' : ic('music')}</button>${isDone(s) && !en && !S.v3 ? doneBadge : ''}
     ${S.v10 && !ft && favOK(s) ? `<button class="s10f${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
     <div class="stx"><b${S.v3 && favOK(s) && !favCorner() && !S.v7 ? ' class="hasfav"' : ''}><span class="mqt">${esc(s.t)}</span></b>${S.v3 && favOK(s) && !favCorner() && !S.v7 ? `<button class="sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}<small>${S.v10 ? '' : genreChip(s)}<span class="sa"><span class="mqt">${esc(s.a)}</span></span></small><span class="tags">${S.v10 ? '' : `<i class="dt ${DIFF[s.d][0]}">${DIFF[s.d][1]}</i>`}${lk && !S.v3 ? '<i class="lk">AD</i>' : ''}${S.v3 ? (lk || ft ? '' : en ? `${lbChip(s, lk, ft, en)}${rateTag(s, true, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : lbChip(s, lk, ft, en) + rateTag(s, false, true)) + (S.v10 ? genreChip(s) : '') /* v10.0 (11/12/2026): thể loại về dòng điểm, ngay bên phải sao/vương miện + điểm */ /* v3.0/v4.0: khoá QC → không sao/tiến độ; đã mở → luôn có sao + điểm (chưa chơi: sao tối, 0); bỏ % */ : en ? `${rateTag(s, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : `${s.stars || s.best ? rateTag(s, false) : ''}${s.pct && !isDone(s) ? `<i class="pc">${s.pct}%</i>` : ''}`}</span></div>
-    <button class="shex ${lk ? 'ad' : 'play'}${en ? ' en' : ''}" data-act="play:${s.id}"${en ? ' data-mode="endless"' : ''} data-tok="${lk ? 'ad' : 'primary'}" aria-label="${lk ? 'Watch an ad to play ' : 'Play '}${en ? 'Endless ' : ''}${esc(s.t)}">${ic(lk ? 'video' : en ? 'infin' : 'play')}${lk ? '<small>AD</small>' : ''}</button>
+    <button class="shex ${lk ? 'ad' : 'play'}${en ? ' en' : ''}" data-act="play:${s.id}"${en ? ' data-mode="endless"' : ''} data-tok="${lk ? 'ad' : 'primary'}" aria-label="${lk ? 'Watch an ad to play ' : 'Play '}${en ? 'Endless ' : ''}${esc(s.t)}">${ic(lk ? 'video' : en ? 'infin' : 'play')}${lk && !S.v10 ? '<small>AD</small>' : ''}</button>
     ${!S.v8 && (m === 'casual' || m === 'endless') ? (S.v6 ? modeSlide(s, en) : S.v5 ? modeSwitch(s, en) : S.v4 ? modeMini(s, en) : modeSeg(s, en)) : ''}<div class="swave" aria-hidden="true">${WAVE}</div>
   </div>`;
 };
@@ -4018,7 +4049,7 @@ const songRow = (s, mode) => {
     <span class="sdiff ${DIFF[s.d][0]}">${DIFF[s.d][1]}</span>${S.v3 && (s.tag || SPTAG[s.id]) ? `<span class="stags">${SPTAG[s.id] ? `<span class="stag sp ${SPTAG[s.id].toLowerCase()}">${SPTAG[s.id]}</span>` : ''}${s.tag ? `<span class="stag">${s.tag}</span>` : ''}</span>` : s.tag ? `<span class="stag">${s.tag}</span>` : ''}
     <button class="sdisc" data-act="pv:${s.id}" data-tok="preview" aria-label="${pv ? 'Stop' : 'Preview'}"><span class="vin"></span>${ic(pv ? 'pause' : 'play')}${isDone(s) || en ? '' : `<small>${s.pct || 0}%</small>`}</button>${isDone(s) && !en && !S.v3 ? doneBadge : ''}${en && s.img && S.crowns[s.id] ? `<span class="sacr" aria-hidden="true">${ic('crown')}</span>` : ''}
     <div class="stx"><b${S.v3 && favOK(s) && !favCorner() && !S.v7 ? ' class="hasfav"' : ''}><span class="mqt">${esc(s.t)}</span></b>${S.v3 && favOK(s) && !favCorner() && !S.v7 ? `<button class="sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}<small>${genreChip(s)}<span class="sa"><span class="mqt">${esc(s.a)}</span></span></small>${rateRow(s, en)}</div>
-    <button class="shex ${lk ? 'ad' : 'play'}${en ? ' en' : ''}" data-act="play:${s.id}"${en ? ' data-mode="endless"' : ''} data-tok="${lk ? 'ad' : 'primary'}" aria-label="${lk ? 'Watch an ad to play ' : 'Play '}${en ? 'Endless ' : ''}${esc(s.t)}">${ic(lk ? 'video' : en ? 'infin' : 'play')}${lk ? '<small>AD</small>' : ''}</button>
+    <button class="shex ${lk ? 'ad' : 'play'}${en ? ' en' : ''}" data-act="play:${s.id}"${en ? ' data-mode="endless"' : ''} data-tok="${lk ? 'ad' : 'primary'}" aria-label="${lk ? 'Watch an ad to play ' : 'Play '}${en ? 'Endless ' : ''}${esc(s.t)}">${ic(lk ? 'video' : en ? 'infin' : 'play')}${lk && !S.v10 ? '<small>AD</small>' : ''}</button>
     ${!S.v8 && (m === 'casual' || m === 'endless') ? (S.v6 ? modeSlide(s, en) : S.v5 ? modeSwitch(s, en) : S.v4 ? modeMini(s, en) : modeSeg(s, en)) : ''}<div class="swave" aria-hidden="true">${WAVE}</div>
   </div>`;
 };
@@ -5020,8 +5051,8 @@ function result1(R, s) {
   const spk = R.n ? [[6, 30, 1.0], [94, 26, 1.3], [16, 86, 1.5], [86, 84, 1.2], [50, -4, 1.7]].map(([x, y, t]) => `<i class="rs-spk" style="left:${x}%;top:${y}%;${d(t)}"></i>`).join('') : '';
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
     <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? 'Tap to continue' : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">
-      <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span><h2 class="rs-ttl">${ttl}</h2>${R.win || R.en ? '' : `<span class="rs-sub">Reached ${S.progress}%</span>`}</div>
-      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}</div>
+      <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span>${S.v10 && !R.en ? '' : `<h2 class="rs-ttl">${ttl}</h2>`}${R.win || R.en ? '' : `<span class="rs-sub">Reached ${S.progress}%</span>`}</div>
+      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win ? 'Completed' : 'Failed'}</span>` : ''}</div>
       <div class="rs-band" style="${d(RS_T.score - .15)}" data-slot="③ score"><span class="rs-score" id="rsScore">${fmt(rsScoreAt(R, el))}</span>${R.tut && S.v8 ? '' : R.newBest ? `<span class="rs-nb" style="${d(RS_T.best)}">${ic('trophy')}New best</span>` : `<span class="rs-bst" style="${d(RS_T.best)}">Best${R.en ? ' Endless' : ''}<b>${fmt(best)}</b></span>`}</div>
       ${R.tut && S.v8 ? rsTut(R, d) : R.le ? `<div class="rs-rew" data-slot="④ Live Event"><h4 style="${d(R.rew0)}">${R.leStatic ? 'Events running' : 'Rewards earned'}</h4><div class="le-row${R.leStatic ? ' static' : ''}">${R.leList.map((e, k) => leItem(e, R.le[k], R, d, el, R.rew0 + .1 + k * RS_T.rewGap)).join('')}</div></div>` : ''}
       ${rsTokBar(R, el)}
@@ -5168,9 +5199,22 @@ function rsUnlFly(R) {
     {transform:`translate(${dx}px,${dy}px) scale(.16) rotate(300deg)`, opacity:.9}
   ], {duration:dur, easing:'cubic-bezier(.5,0,.75,.4)', fill:'forwards'});
   an.onfinish = () => {
-    hm.classList.add('hit'); Telemetry('song_unlock_anim', {song_id:S.current, step:'home', result_session_id:S.resultSession});
+    hm.classList.add('hit'); Telemetry('song_unlock_anim', {song_id:S.current, step:'home', result_session_id:S.resultSession}); myAddedDlg(b);
     setTimeout(() => rsUnlEnd(R), sc ? 380 : 1);
   };
+}
+/* v10 (21/12/2026): đĩa vừa bay vào nút Home → dialog nhỏ "Added to My Song" nảy lên ngay trên nút Home; chạm để tắt, hoặc sau 2 s tự nảy xuống */
+function myAddedDlg(rect) {
+  if (!S.v10) return; const ph = $('#phone'); if (!ph) return; document.querySelectorAll('#phone .myadd').forEach(x => x.remove());
+  const pr = ph.getBoundingClientRect(), k = (pr.width / ph.offsetWidth) || 1, el = document.createElement('div');
+  el.className = 'myadd'; el.setAttribute('role', 'status'); el.innerHTML = `<span class="mi">${ic('music')}</span><b>Added to My Song</b>`;
+  const cx = (rect.left + rect.width / 2 - pr.left) / k; el.style.visibility = 'hidden'; ph.appendChild(el);
+  const hw = el.offsetWidth / 2 + 10, L = Math.max(hw, Math.min(ph.offsetWidth - hw, cx)); // hộp không tràn ra mép màn
+  el.style.left = L + 'px'; el.style.bottom = ((pr.bottom - rect.top) / k + 12) + 'px'; el.style.visibility = '';
+  el.style.setProperty('--cx', Math.max(-hw + 28, Math.min(hw - 28, cx - L)).toFixed(0) + 'px'); // mũi nhọn vẫn chỉ đúng nút Home khi hộp bị kẹp trong màn
+  let t = 0, gone = false;
+  const close = () => { if (gone) return; gone = true; clearTimeout(t); el.classList.add('out'); setTimeout(() => el.remove(), window.__fast ? 0 : 340); };
+  el.addEventListener('click', e => { e.stopPropagation(); close(); }); t = setTimeout(close, window.__fast ? 400 : 2000);
 }
 function rsUnlEnd(R) {
   if (!R.unl || R.unl.phase === 'done') return; clearTimeout(R.unl.timer); R.unl.phase = 'done';
@@ -5752,12 +5796,15 @@ function paint(anim) {
 }
 const curId = () => stack.length ? stack[stack.length - 1].id : S.tab;
 function typeOf(id) { return L[id] ? L[id].type : 'tab'; }
+const THM_N = 12; let thmLast = 0; // theme/t1..t12.jpg = ảnh từ Layout UI/Theme (1–4 Halloween, 61–64 pha lê, 8-* đồi núi → đã nén 720×1280)
+function thmPick() { let n; do n = 1 + Math.floor(Math.random() * THM_N); while (n === thmLast && THM_N > 1); thmLast = S.thm = n; const ph = document.getElementById('phone'); if (ph) ph.style.setProperty('--thm', `url(theme/t${n}.jpg)`); }
 function push(id, arg) {
   if (S.v6 && id === 'missions') { S.profTab = 'mission'; S.misTab = sdVisible() ? '7day' : 'daily'; id = 'profile'; } // v6.0+: 7-Day Missions nằm trong Profile › Mission
   else if (S.v6 && id === 'profile') S.profTab = 'profile';
   if (S.v6 && id === 'profile') S.cfOpen = null;
   if (id === 'settings') S.dRot = G().min;
   if (id === 'result') { S.rs = null; S.r1 = null; } // mỗi lần vào Kết quả là 1 phiên mới (2 bước bắt đầu lại từ bước 1)
+  if (S.v10 && (id === 'play' || (id === 'result' && !S.thm))) thmPick(); // v10: nền màn chơi = ảnh ngẫu nhiên trong theme/, giữ nguyên cho Result (cả 2 phase)
   stack.push({id, arg}); paint(true);
   Telemetry('screen_view', {screen:id, type:typeOf(id), arg});
   if (id === 'event') S.seenEvent = true;
@@ -6568,6 +6615,7 @@ function renderPanel() {
       ${S.v3 ? `<label class="opt"><input type="checkbox" data-o="tokEv" ${S.tokEv ? 'checked' : ''}>Token collection event (progress bar on Home)</label>
       ${S.v12 ? `<div class="opt">Preview background image (cover of the previewing song): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="pcv:on" class="${S.pcvOn !== false ? 'cur' : ''}">On</button><button data-j="pcv:off" class="${S.pcvOn === false ? 'cur' : ''}">Off</button></span></div>` : ''}
       ${S.v10 ? `<div class="opt">Home icon lists (scroll edges): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="redge:fade" class="${S.railEdge !== 'cut' ? 'cur' : ''}">1 · Fade + arrows over icons</button><button data-j="redge:cut" class="${S.railEdge === 'cut' ? 'cur' : ''}">2 · Hard cut + arrows below the cut</button></span></div>` : ''}
+      ${S.v10 && !S.v11 ? `<div class="opt">Result CTA buttons (Home · Next song · Play again): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="hexcta:off" class="${!S.hexCta ? 'cur' : ''}">Rounded square</button><button data-j="hexcta:on" class="${S.hexCta ? 'cur' : ''}">Hexagon</button></span></div>` : ''}
       ${S.v10 ? `<div class="opt">v10 Leaderboard tab: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lbt10:mix" class="${S.lbt10 !== 'split' ? 'cur' : ''}">1 · Merged (Casual + Endless) – default</button><button data-j="lbt10:split" class="${S.lbt10 === 'split' ? 'cur' : ''}">2 · Split Casual / Endless (banner)</button></span></div>
       <div class="opt">v10 Ball Shop filter: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="bf10:single" class="${S.bf10 !== 'multi' ? 'cur' : ''}">1 · Pick one (closes + applies) – default</button><button data-j="bf10:multi" class="${S.bf10 === 'multi' ? 'cur' : ''}">2 · Pick several</button></span></div>` : ''}
       ${S.v9 ? `<div class="opt">v9 slide arrows color: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="arw9:orange" class="${S.arw9 === 'orange' ? 'cur' : ''}">1 · Orange-yellow</button><button data-j="arw9:purple" class="${S.arw9 === 'purple' ? 'cur' : ''}">2 · Purple</button></span></div>` : ''}
@@ -6649,6 +6697,7 @@ $('#pbody').addEventListener('click', e => {
   if (j === 'lk7:badge' || j === 'lk7:glyph' || j === 'lk7:off') { S.lk7 = j.slice(4); Telemetry('option_change', {key:'v7_locked_icon', val:S.lk7}); paint(false); return; }
   if (j === 'lbm:corner' || j === 'lbm:card') { S.lbMode = j.slice(4); stopPreview('option', true); Telemetry('option_change', {key:'leaderboard_mode', val:S.lbMode}); paint(false); return; }
   if (j === 'pcv:on' || j === 'pcv:off') { S.pcvOn = j === 'pcv:on'; $('#phone').classList.toggle('nopcv', !S.pcvOn); Telemetry('option_change', {key:'preview_cover_bg', val:S.pcvOn}); paint(false); return; }
+  if (j === 'hexcta:on' || j === 'hexcta:off') { S.hexCta = j === 'hexcta:on'; $('#phone').classList.toggle('hexcta', !!S.hexCta); Telemetry('option_change', {key:'result_cta_shape', val:S.hexCta ? 'hexagon' : 'rounded'}); paint(false); return; }
   if (j === 'redge:fade' || j === 'redge:cut') { S.railEdge = j.slice(6); Telemetry('option_change', {key:'rail_edge', val:S.railEdge}); paint(false); return; }
   if (j === 'fav:inline' || j === 'fav:corner') { S.favPos = j.slice(4); Telemetry('option_change', {key:'fav_pos', val:S.favPos}); paint(false); return; }
   jumpTo(j);
