@@ -731,8 +731,12 @@ body.notes-off #editNotes{display:none}
 .calpad .ring{position:absolute;inset:-6px;border-radius:50%;border:3px solid #ffcf3f;opacity:0;pointer-events:none}
 .calpad.run{box-shadow:inset 0 0 0 3px #ffcf3f}
 .calpad.hit .ring{animation:ringHit .35s ease-out}
+.calpad{touch-action:none}
+.calpad .calar{position:absolute;left:14px;right:14px;top:50%;margin-top:-16px;display:flex;justify-content:space-between;font-size:34px;line-height:32px;font-weight:900;color:#ffcf3f;pointer-events:none}
+.calpad .calar i{font-style:normal;opacity:.25;transition:opacity .12s,transform .12s}
+.calpad .calar[data-d=R] i:last-child,.calpad .calar[data-d=L] i:first-child{opacity:1;transform:scale(1.25);text-shadow:0 0 10px rgba(255,207,63,.8)}
 @keyframes ringHit{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.12)}}
-.calp{margin:0;font-size:13.5px;color:#e8dbff;text-align:center;line-height:1.5}
+.calp{margin:0 0 6px;font-size:13.5px;color:#e8dbff;text-align:center;line-height:1.5}
 /* popup offer */
 .mcard.ocard{overflow:hidden;background:radial-gradient(90% 40% at 50% 12%,#ff5fcf44,transparent 70%),linear-gradient(180deg,#6a1a8a,#2e0840)}
 .ocard>.ib{position:absolute;right:10px;top:10px;z-index:5}
@@ -1714,6 +1718,10 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v10 .layer.discmenu .ditem{background:linear-gradient(#321055,#1d0833);box-shadow:inset 0 0 0 1.5px rgba(255,111,207,.6),inset 0 -8px 14px rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.55),0 0 14px rgba(255,111,207,.22);overflow:hidden}
 #phone.v10 .layer.discmenu .ditem::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(circle at 12% 50%,rgba(255,255,255,.05) 0 1px,transparent 1px 5px)}
 #phone.v10 .layer.discmenu .ditem .li{position:relative;width:42px;height:42px;background:radial-gradient(circle at 35% 28%,#ff9ad9,#d4249c);box-shadow:0 0 0 2.5px #0b0212,0 0 12px rgba(255,111,207,.85),inset 0 1.5px 0 rgba(255,255,255,.5);color:#fff}
+#phone.v10 .layer.discmenu .ditem .dmq{display:inline-block;white-space:nowrap}
+#phone.v10 .layer.discmenu .ditem .dmq.run{animation:cardMq 8s linear infinite;padding-right:4px}
+#phone.v10 .layer.discmenu .ditem :is(b,small).mqon{text-overflow:clip}
+@media (prefers-reduced-motion:reduce){#phone.v10 .layer.discmenu .ditem .dmq.run{animation:none}}
 #phone.v10 .layer.discmenu .ditem b{font-size:14.5px;font-weight:900;letter-spacing:.01em}
 #phone.v10 .layer.discmenu .ditem small{align-self:flex-start;max-width:100%;margin-top:3px;padding:2px 6px;border-radius:5px;background:#06120a;box-shadow:inset 0 1px 3px #000,0 0 0 1px #2a0f40;font:800 10.5px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:#3be07a;text-shadow:0 0 6px rgba(59,224,122,.7)}
 #phone.v10 .layer.discmenu .ditem:active{filter:brightness(1.2);box-shadow:inset 0 0 0 1.5px #ff79cf,0 0 18px rgba(255,111,207,.55)}
@@ -4180,12 +4188,12 @@ function offsetBlock() {
 }
 function calBody() {
   const c = S.cal, d = devName(S.audioDev);
-  const pad = `<button class="calpad${c.state === 'run' ? ' run' : ''}" id="calPad" aria-label="Tap to the beat"><span class="ring"></span><b id="calCnt">${c.state === 'run' ? `${c.taps.length}/${CAL_NEED}` : c.state === 'done' ? offTxt(c.result) : ''}</b><small>${c.state === 'run' ? 'Tap on each “click”' : c.state === 'done' ? 'measured' : 'Ready'}</small></button>`;
+  const pad = `<button class="calpad${c.state === 'run' ? ' run' : ''}" id="calPad" aria-label="Swipe left and right to the beat"><span class="ring"></span>${c.state === 'run' ? `<span class="calar" data-d="${c.taps.length % 2 ? 'L' : 'R'}"><i>‹</i><i>›</i></span>` : ''}<b id="calCnt">${c.state === 'run' ? `${c.taps.length}/${CAL_NEED}` : c.state === 'done' ? offTxt(c.result) : ''}</b><small>${c.state === 'run' ? 'Swipe on each “click”' : c.state === 'done' ? 'measured' : 'Ready'}</small></button>`;
   const info = c.state === 'idle'
-    ? `<p class="calp">Device: <b>${d}</b>. Turn the volume up, press <b>Start</b>, then tap the circle right when you hear the “click” (${CAL_NEED} times). You don't need to watch the screen – the circle does not flash on the beat.</p>`
-    : c.state === 'run' ? `<p class="calp">Playing a 100 BPM beat… tap evenly on each “click”.</p>`
-    : `<p class="calp">Spread between taps: ±${c.spread} ms. ${c.spread > 60 ? '<b style="color:#ffb3c7">Uneven – try again.</b>' : 'Stable result.'}<br>Current: ${offTxt(S.offsets[S.audioDev])} → new: <b>${offTxt(c.result)}</b></p>`;
-  return pad + info;
+    ? `<p class="calp">Device: <b>${d}</b>. Turn the volume up, press <b>Start</b>, then swipe left and right across the circle, crossing the middle right when you hear the “click” (${CAL_NEED} times). You don't need to watch the screen – the circle does not flash on the beat.</p>`
+    : c.state === 'run' ? `<p class="calp">Playing a 100 BPM beat… swipe evenly on each “click”, alternating right and left.</p>`
+    : `<p class="calp">Spread between swipes: ±${c.spread} ms. ${c.spread > 60 ? '<b style="color:#ffb3c7">Uneven – try again.</b>' : 'Stable result.'}<br>Current: ${offTxt(S.offsets[S.audioDev])} → new: <b>${offTxt(c.result)}</b></p>`;
+  return info + pad; // v10: chữ hướng dẫn lên trên, vùng vuốt hạ xuống thấp gần tầm ngón tay
 }
 function calFoot() {
   const c = S.cal;
@@ -4209,9 +4217,21 @@ function calStart() {
   clearTimeout(calTimer); calTimer = setTimeout(calFinish, (CAL_BEATS * CAL_GAP + 1.4) * 1000);
   Telemetry('calib_start', {device:S.audioDev}); paint(false);
 }
-function calTap() {
+function calSwipe(e, pad) { // vuốt trái-phải đúng nhịp: thời điểm tính = lúc ngón tay VƯỢT QUA tâm vòng tròn (vuốt ≥ 24 px); mỗi lần vuốt = 1 nhịp, vuốt xen kẽ phải/trái (mũi tên gợi ý)
+  e.preventDefault(); if (S.cal.state !== 'run') return;
+  const r = pad.getBoundingClientRect(), cx = r.left + r.width / 2, x0 = e.clientX; let done = false;
+  try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+  const mv = ev => {
+    if (done) return; const dx = ev.clientX - x0, cross = (x0 - cx) * (ev.clientX - cx) < 0, nearC = Math.abs(x0 - cx) < 12;
+    if ((cross && Math.abs(dx) >= 24) || (nearC && Math.abs(dx) >= 36)) { done = true; calTap(dx > 0 ? 'R' : 'L'); }
+  };
+  const up = () => { pad.removeEventListener('pointermove', mv); pad.removeEventListener('pointerup', up); pad.removeEventListener('pointercancel', up); };
+  pad.addEventListener('pointermove', mv); pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+}
+function calTap(dir) {
   const c = S.cal; if (c.state !== 'run') return;
   c.taps.push(calNow());
+  const ar = $('#calPad .calar'); if (ar) ar.dataset.d = c.taps.length % 2 ? 'L' : 'R';
   const el = $('#calCnt'); if (el) el.textContent = `${c.taps.length}/${CAL_NEED}`;
   const p = $('#calPad'); if (p) { p.classList.remove('hit'); void p.offsetWidth; p.classList.add('hit'); }
   if (c.taps.length >= CAL_NEED) { clearTimeout(calTimer); setTimeout(calFinish, 150); }
@@ -4220,7 +4240,7 @@ function calFinish() {
   const c = S.cal; if (c.state !== 'run') return;
   const diffs = c.taps.map(t => { let best = 1e9; c.beats.forEach(b => { if (Math.abs(t - b) < Math.abs(best)) best = t - b; }); return best * 1000; })
     .filter(d => Math.abs(d) < 400).slice(1); // bỏ lần chạm đầu (đang bắt nhịp)
-  if (diffs.length < 3) { c.state = 'idle'; toast('Not enough taps – try again'); paint(false); return; }
+  if (diffs.length < 3) { c.state = 'idle'; toast('Not enough swipes – try again'); paint(false); return; }
   const s = diffs.slice().sort((a, b) => a - b), med = s[Math.floor(s.length / 2)];
   c.result = Math.max(-300, Math.min(300, Math.round(med / 5) * 5));
   c.spread = Math.round((s[s.length - 1] - s[0]) / 2);
@@ -5303,9 +5323,9 @@ function adLoop() {
 
 /* ================= Cấu hình dạng nửa đĩa nhạc ================= */
 const DITEMS = [
-  ['sliders','Game Settings',() => 'Sound, vibration, Endless','open:gameSettings'],
+  ['sliders','Game Settings',() => S.v10 ? 'Sound, Music, Vibration and more' : 'Sound, vibration, Endless','open:gameSettings'],
   ['globe','Language',() => S.lang,'open:language'],
-  ['users','Community',() => 'Get more gems','open:join'],
+  ['users','Community',() => S.v10 ? 'Join our community to get free gems' : 'Get more gems','open:join'],
   ['star','Rate the game',() => 'Send us feedback','rateGame'],
   ['book','How to play',() => 'How to play','open:tutorial'],
   ['info','Support',() => 'Contact the team','toast:Open the support page (simulated)'],
@@ -5357,6 +5377,17 @@ function discPos(k) {
   const out = Math.max(0, g.aTop - ang, ang - g.aBot);            // độ đã xoay ra ngoài cung
   const opA = 1 - out / (g.da * .9), opS = (fx * fy - .35) / .45;  // mờ theo góc xoay + theo phần còn trong màn
   return {x:xc + DW / 2, y:yc, op:Math.max(0, Math.min(1, opA, opS)), sc:1, z:100 - Math.round(out)};
+}
+/* v10 (21/12/2026): chữ trong chip Setting dài hơn khung → chạy ngang (qua lại, dừng ở hai đầu như tên bài ở song card) để đọc hết */
+function ditemMq(root) {
+  if (!S.v10 || !root) return; const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('.ditem b, .ditem small').forEach(el => {
+    let sp = el.querySelector(':scope>.dmq');
+    if (!sp) { sp = document.createElement('span'); sp.className = 'dmq'; sp.textContent = el.textContent; el.textContent = ''; el.append(sp); }
+    const cs = getComputedStyle(el), avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), d = sp.scrollWidth - avail;
+    if (d > 1 && !rm && avail > 0) { sp.style.setProperty('--mq', -(d + 6) + 'px'); sp.style.animationDuration = (6 + d / 16).toFixed(1) + 's'; el.classList.add('mqon'); sp.classList.add('run'); }
+    else { sp.classList.remove('run'); el.classList.remove('mqon'); }
+  });
 }
 function placeDisc(root) {
   root = root || document.querySelector('.layer.discmenu'); if (!root) return;
@@ -5707,10 +5738,10 @@ function paint(anim) {
     e.inert = i !== stack.length - 1;
     e.classList.toggle('under', i !== stack.length - 1);
   });
-  const cp = host.querySelector('#calPad'); if (cp) cp.onpointerdown = e => { e.preventDefault(); calTap(); };
+  const cp = host.querySelector('#calPad'); if (cp) cp.onpointerdown = e => calSwipe(e, cp);
   const dm = host.querySelector('.layer.discmenu');
   if (dm) {
-    placeDisc(dm); if (!dm._bd) { bindDisc(dm); dm._bd = 1; } // v6.0+: lớp giữ nguyên qua các lần vẽ → chỉ gắn sự kiện 1 lần
+    placeDisc(dm); ditemMq(dm); if (!dm._bd) { bindDisc(dm); dm._bd = 1; } // v6.0+: lớp giữ nguyên qua các lần vẽ → chỉ gắn sự kiện 1 lần
     const c = dm.querySelector('.dclose');
     if (anim && dm === host.lastElementChild) setTimeout(() => c.classList.add('x'), 30); else c.classList.add('x');
   }
