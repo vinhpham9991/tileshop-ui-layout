@@ -575,6 +575,10 @@ html.lv2 .card:not(.dark)::after,html.lv2 .card.previewing:not(.dark)::after{bac
 html.lv2 .card.previewing:not(.dark)::before{background:#e64cf5}
 html.lv2 .card.previewing{filter:drop-shadow(0 0 8px rgba(238,83,249,.55))}
 html.lv2 .crow.top1{background:rgba(255,255,255,.06)}
+/* Layout UI v10: nền = bg/background_main.png (cùng ảnh nền của Layout UI); header / thanh phụ mờ trong suốt phủ lên ảnh */
+html.lv2.bgimg .screen,html.lv2.bgimg .layer{background:url(bg/background_main.png) center/cover no-repeat,#240835}
+html.lv2.bgimg .header,html.lv2.bgimg .sub-h{background:rgba(36,8,53,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.lv2.bgimg .chips-back{background:linear-gradient(90deg,rgba(36,8,53,.72) 60%,rgba(36,8,53,0))}
 /* tối đa 1 thanh neo trên nav: trình nghe thử hiện thì ẩn Hardcore Challenge (UX Audit §6) */
 html.lv2 body.mp-on .hcbar{display:none}
 html.lv2 body.mp-on .screen{--hc-h:0px}
@@ -2093,7 +2097,7 @@ log('discover_impression', { your_challenge_status: 'not_started' });
     if (m.type === 'dsc:sound') { $('optSound').checked = !!m.on; if (!m.on) clearInterval(aTimer); }
     else if (m.type === 'dsc:leave') { stopPreview(); MP.queue = []; mpShow(false); if (isOpen(hcModal)) closeHc(); }
     else if (m.type === 'dsc:retap') tab('discover', !!m.noSearch);
-    else if (m.type === 'dsc:theme') { document.documentElement.classList.toggle('lv2', m.v === '2.0'); document.documentElement.style.setProperty('--poke', (m.poke || 0) + 'px'); document.documentElement.classList.toggle('poke', !!m.poke); document.documentElement.classList.toggle('edm', !!m.edm); }
+    else if (m.type === 'dsc:theme') { document.documentElement.classList.toggle('lv2', m.v === '2.0'); document.documentElement.style.setProperty('--poke', (m.poke || 0) + 'px'); document.documentElement.classList.toggle('poke', !!m.poke); document.documentElement.classList.toggle('edm', !!m.edm); document.documentElement.classList.toggle('bgimg', !!m.bgimg); }
     else if (m.type === 'dsc:back') { if (!back()) post('back-unhandled'); }
     else if (m.type === 'dsc:played') {
       if (st.lastPlay && st.lastPlay.id === m.id) { if (m.win && st.lastPlay.ctx === 'hc') hcAfterPlay(m.id); st.lastPlay = null; }
