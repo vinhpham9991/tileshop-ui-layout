@@ -724,6 +724,7 @@ body.notes-off #editNotes{display:none}
 @keyframes fadeIn{from{opacity:0}}
 .mbody .lrow{margin:0 0 8px;width:100%}
 /* popup con của Cấu hình: cùng kích thước với Cài đặt trò chơi (361 × 594 pt) */
+#phone.v10 .layer.modal .mcard{zoom:.75;left:calc(12.5% + 16px);right:calc(12.5% + 16px)} /* v10: popup thu nhỏ 25% (mini leaderboard, settings, gói bán, event…) */
 .mcard.setpop{height:594px}
 .mcard.setpop .mbody{display:flex;flex-direction:column}
 .mcard.setpop .mbin{margin:auto 0;width:100%}
@@ -930,7 +931,7 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 /* v10 (21/12/2026): nền màn chơi = ảnh theme ngẫu nhiên mỗi lượt chơi (--thm do thmPick đặt); Result dùng lại đúng ảnh đó + lớp tối/fade 4 cạnh (--v10dk) */
 #phone.v10{--thm:url(theme/t1.jpg)}
 #phone.v10:not(.v11) .layer.play{background:var(--thm) center/cover no-repeat,#06170f!important}
-#phone.v10:not(.v11) .layer.full.result:not(.play):not(:has(.ftg)):not(:has(.fts)){background:var(--v10dk),var(--thm) center/cover no-repeat,#1a0a2a}
+#phone.v10:not(.v11) .layer.full.result:not(.play):not(:has(.ftg)):not(:has(.fts)){background:linear-gradient(rgba(2,1,10,.42),rgba(2,1,10,.42)),var(--v10dk),var(--thm) center/cover no-repeat,#1a0a2a}
 .phud{display:flex;align-items:center;gap:10px;padding:0 12px;height:56px;flex:none}
 .phud .ttl{flex:1;text-align:center}
 .phud .ttl b{display:block;font-size:17px}
@@ -2261,6 +2262,18 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .rs-stars span.on{filter:drop-shadow(0 0 10px rgba(255,190,40,.75));animation:rsStar .5s cubic-bezier(.3,1.6,.5,1) both}
 .rs-stars span.off{opacity:.22;filter:grayscale(1) brightness(1.4);animation:rsIn .35s ease-out both}
 @keyframes rsStar{0%{opacity:0;transform:scale(0) rotate(-40deg)}60%{opacity:1;transform:scale(1.3) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.rs1:has(>.rs-vfx){isolation:isolate}
+.rs1>.rs-vfx{position:absolute;inset:0;pointer-events:none;z-index:-1;animation:none;overflow:hidden}
+.rs-led{position:absolute;inset:0;animation:rsLedIn .7s ease-out both}
+.rs-led i{position:absolute;bottom:-14px;width:84px;margin-left:-42px;height:78%;transform-origin:50% 100%;background:linear-gradient(to top,var(--c),transparent 88%);clip-path:polygon(42% 100%,58% 100%,100% 0,0 0);filter:blur(6px);mix-blend-mode:screen;opacity:.6;animation:rsLed 3.2s ease-in-out infinite alternate both}
+@keyframes rsLedIn{from{opacity:0}to{opacity:1}}
+@keyframes rsLed{from{transform:rotate(var(--a0))}to{transform:rotate(var(--a1))}}
+.rs-fw{position:absolute;width:0;height:0}
+.rs-fw i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);opacity:0;animation:rsFw 6s ease-out infinite backwards}
+.rs-fw b{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;opacity:0;animation:rsFwR 6s ease-out infinite backwards}
+@keyframes rsFw{0%{transform:translate(0,0) scale(.5);opacity:0}2%{opacity:1}17%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}25%{transform:translate(var(--dx),calc(var(--dy) + 26px)) scale(.4);opacity:0}100%{transform:translate(var(--dx),calc(var(--dy) + 26px)) scale(.4);opacity:0}}
+@keyframes rsFwR{0%{transform:scale(.5);opacity:.9}8%{transform:scale(7);opacity:0}100%{transform:scale(7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rs-vfx{display:none}}
 .rs-spk{position:absolute;width:12px;height:12px;margin:-6px;background:#fff6c0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 3px #ffd23f);animation:rsTw 1.8s ease-in-out infinite both}
 @keyframes rsTw{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
 /* ③ dải điểm số: 2 vạch sáng trên/dưới, điểm lớn + Kỷ lục / Cao nhất */
@@ -2496,10 +2509,12 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 #phone.v10 .rbar.rs2 .btn.rmini:has(svg) .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:-1px}
 #phone.v10 .rbar.rs2 .btn.rmini:has(svg){position:relative}
 /* v10 (21/12/2026): option editor "Result CTA buttons" = Hexagon: 3 nút của thanh kết quả thành lục giác nằm ngang (nhọn hai bên, cùng dáng nút Play ở song card); clip-path cắt mất bóng đổ ngoài nên bỏ box-shadow, viền sáng vẽ bằng lớp nền */
-#phone.v10:not(.v11).hexcta .rbar .btn{--hx:17px;border-radius:0;box-shadow:none;clip-path:polygon(var(--hx) 0,calc(100% - var(--hx)) 0,100% 50%,calc(100% - var(--hx)) 100%,var(--hx) 100%,0 50%)}
-#phone.v10:not(.v11).hexcta .rbar.rs2 .btn.rmini{--hx:13px;border-radius:0}
+#phone.v10:not(.v11).hexcta .btn{--hx:17px;border-radius:0;box-shadow:none;clip-path:polygon(var(--hx) 0,calc(100% - var(--hx)) 0,100% 50%,calc(100% - var(--hx)) 100%,var(--hx) 100%,0 50%)}
+#phone.v10:not(.v11).hexcta .btn.rmini,#phone.v10:not(.v11).hexcta .rbar.rs2 .btn.rmini{--hx:13px;border-radius:0}
 #phone.v10:not(.v11).hexcta .rbar.rs2 .rnext{padding:0 22px 0 20px}
-#phone.v10:not(.v11).hexcta .rbar .btn.b-sec,#phone.v10:not(.v11).hexcta .rbar .btn.b-ghost{background:linear-gradient(#5b2a86,#341055)}
+#phone.v10:not(.v11).hexcta .btn.sm{--hx:14px}
+#phone.v10:not(.v11).hexcta .hvip{--hx:13px;border-radius:0;box-shadow:none;clip-path:polygon(var(--hx) 0,calc(100% - var(--hx)) 0,100% 50%,calc(100% - var(--hx)) 100%,var(--hx) 100%,0 50%);padding-left:calc(var(--hx) + 2px);padding-right:calc(var(--hx) + 2px)}
+#phone.v10:not(.v11).hexcta .btn.b-sec,#phone.v10:not(.v11).hexcta .btn.b-ghost{background:linear-gradient(#5b2a86,#341055)}
 .rn-go i{font-size:10px;font-weight:900;font-style:normal;line-height:1}
 /* 08/12/2026 (v6.0+): Kết quả bước 2 – nút [Next Song] có khung cố định (cột giữa minmax(0,1fr)), tên bài / nghệ sĩ dài thì chạy chữ thay vì nới nút làm xê dịch [Home]/[Play Again];
    FTUE v8/v9 (.rs2t): chỉ còn [Next Song] rộng trọn hàng */
@@ -3454,6 +3469,7 @@ Object.entries(BALL_SRC).forEach(([id, v]) => { const b = BALLS.find(x => x.id =
 const GENRES = [['Pop','#ff6fb1','#7a1a93'],['Hip-hop / Rap','#ffb347','#8a2a5a'],['EDM / Dance','#3de0ff','#3a2aa0'],['Rock','#ff7a4a','#5a1a1a'],['Classical','#e6c28a','#5a3a1a'],['Phonk','#c56bff','#2a0a4a'],['Indie','#7ae0a0','#1a4a4a'],['V-Pop','#ff4f6f','#6a0a3a']];
 
 const S = {
+  hexCta:true, adOff:true,
   tab:'home', gems:40, stars:2, vip:false, noads:false, avatar:'b1', frame:0, name:'Player',
   lang:'English', set:{music:true,sound:true,vib:false,endless:true,sens:50},
   ball:'b1', preview:'b1', owned:{b1:1}, adProg:{}, unlocked:{s6:1,s7:1,s8:1}, eventAds:0,
@@ -5049,10 +5065,19 @@ function result1(R, s) {
   const best = Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score);
   const ttl = R.en ? `${ic('infin')}Endless` : R.win ? 'Completed' : 'Failed';
   const spk = R.n ? [[6, 30, 1.0], [94, 26, 1.3], [16, 86, 1.5], [86, 84, 1.2], [50, -4, 1.7]].map(([x, y, t]) => `<i class="rs-spk" style="left:${x}%;top:${y}%;${d(t)}"></i>`).join('') : '';
+  let vfx = ''; // v10: chỉ khi thắng (3 sao) – pháo hoa + đèn LED chiếu, phase 1
+  if (S.v10 && !R.en && R.win && R.n >= 3) {
+    const t0 = RS_T.star + 2 * RS_T.starGap + .45;
+    const fw = [[18, 15, '#ffd23f', 0], [82, 13, '#ff5ad0', .7], [50, 7, '#5ae6ff', 1.5], [12, 38, '#9bff6a', 2.3], [88, 36, '#ffd23f', 3.0], [50, 24, '#ff8a3a', 3.9]];
+    const cols = ['#ffd23f', '#ff5ad0', '#5ae6ff', '#9bff6a'];
+    vfx = '<div class="rs-vfx" aria-hidden="true"><div class="rs-led" style="' + d(t0 - .2) + '">' +
+      [[8, '#ff3ad0', -34, -8], [30, '#3ad8ff', -10, 22], [70, '#ffd23f', 10, -22], [92, '#9b5bff', 34, 8]].map(([x, c, a0, a1], i) => `<i style="left:${x}%;--c:${c};--a0:${a0}deg;--a1:${a1}deg;animation-delay:${(-i * .7).toFixed(1)}s"></i>`).join('') + '</div>' +
+      fw.map(([x, y, c, t], b) => `<div class="rs-fw" style="left:${x}%;top:${y}%;--c:${c}"><b style="${d(t0 + t)}"></b>` + Array.from({length: 16}, (_, k) => { const ang = k / 16 * 6.2832, r = 64 + (k % 2) * 30 + b * 3; return `<i style="--dx:${(Math.cos(ang) * r).toFixed(0)}px;--dy:${(Math.sin(ang) * r).toFixed(0)}px;${k % 4 === 3 ? '--c:#fff;' : ''}${d(t0 + t)}"></i>`; }).join('') + '</div>').join('') + '</div>';
+  }
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
-    <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? 'Tap to continue' : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">
+    <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? 'Tap to continue' : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">${vfx}
       <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span>${S.v10 && !R.en ? '' : `<h2 class="rs-ttl">${ttl}</h2>`}${R.win || R.en ? '' : `<span class="rs-sub">Reached ${S.progress}%</span>`}</div>
-      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win ? 'Completed' : 'Failed'}</span>` : ''}</div>
+      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && R.n >= 3 ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : 'Failed'}</span>` : ''}</div>
       <div class="rs-band" style="${d(RS_T.score - .15)}" data-slot="③ score"><span class="rs-score" id="rsScore">${fmt(rsScoreAt(R, el))}</span>${R.tut && S.v8 ? '' : R.newBest ? `<span class="rs-nb" style="${d(RS_T.best)}">${ic('trophy')}New best</span>` : `<span class="rs-bst" style="${d(RS_T.best)}">Best${R.en ? ' Endless' : ''}<b>${fmt(best)}</b></span>`}</div>
       ${R.tut && S.v8 ? rsTut(R, d) : R.le ? `<div class="rs-rew" data-slot="④ Live Event"><h4 style="${d(R.rew0)}">${R.leStatic ? 'Events running' : 'Rewards earned'}</h4><div class="le-row${R.leStatic ? ' static' : ''}">${R.leList.map((e, k) => leItem(e, R.le[k], R, d, el, R.rew0 + .1 + k * RS_T.rewGap)).join('')}</div></div>` : ''}
       ${rsTokBar(R, el)}
@@ -6812,7 +6837,7 @@ function setVer(v, via) {
   if (S.tab === 'lbt' && !S.v10) S.tab = S.v6 ? 'events' : 'collection'; else if (S.tab === 'events' && S.v10) S.tab = 'lbt'; // v10.0: ô thứ 4 của BottomNav = Leaderboard thay Event
   const vk = S.v12 ? '12.0' : S.v11 ? '11.0' : S.v10 ? '10.0' : S.v9 ? '9.0' : S.v8 ? '8.0' : S.v7 ? '7.0' : S.v6 ? '6.0' : S.v5 ? '5.0' : S.v4 ? '4.0' : S.v3 ? '3.0' : S.ver;
   applyV3Songs(S.v3); // v3.0/v4.0: ảnh + tên bài theo song card demo
-  $('#phone').classList.toggle('v2', S.ver === '2.0'); $('#phone').classList.toggle('v3', S.v3); $('#phone').classList.toggle('v4', S.v4); $('#phone').classList.toggle('v5', S.v5); $('#phone').classList.toggle('v6', S.v6); $('#phone').classList.toggle('v7', S.v7); $('#phone').classList.toggle('v8', S.v8); $('#phone').classList.toggle('v9', S.v9); $('#phone').classList.toggle('v10', S.v10); $('#phone').classList.toggle('v11', S.v11); $('#phone').classList.toggle('v12', S.v12); $('#phone').classList.toggle('nopcv', S.pcvOn === false); if (!S.v12) delete $('#phone').dataset.gfx;
+  $('#phone').classList.toggle('v2', S.ver === '2.0'); $('#phone').classList.toggle('hexcta', !!S.hexCta); $('#phone').classList.toggle('v3', S.v3); $('#phone').classList.toggle('v4', S.v4); $('#phone').classList.toggle('v5', S.v5); $('#phone').classList.toggle('v6', S.v6); $('#phone').classList.toggle('v7', S.v7); $('#phone').classList.toggle('v8', S.v8); $('#phone').classList.toggle('v9', S.v9); $('#phone').classList.toggle('v10', S.v10); $('#phone').classList.toggle('v11', S.v11); $('#phone').classList.toggle('v12', S.v12); $('#phone').classList.toggle('nopcv', S.pcvOn === false); if (!S.v12) delete $('#phone').dataset.gfx;
   document.querySelectorAll('#vers button').forEach(b => b.classList.toggle('on', b.dataset.v === vk));
   $('#vnote').innerHTML = VNOTE[vk];
   $('#verTag').textContent = UIV();
