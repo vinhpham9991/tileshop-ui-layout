@@ -3146,8 +3146,8 @@ body.mobable #fullBtn{display:inline-flex}
 @keyframes hxDrift{from{transform:translate(0,0) rotate(-6deg)}to{transform:translate(26px,-34px) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .hbg .hx{animation:none}}
 /* v10 (21/12/2026): hình nền chung = bg/background_main.png (Layout UI/Background/background_main.png, 1080×1920); đèn/sóng vfx nằm phía trên như cũ. v11/v12 giữ nền EDM riêng. */
-#phone.v10:not(.v11){background:url(bg/background_main.png) center/cover no-repeat,#240835}
-#phone.v10:not(.v11) .layer.sub.lbl{background:url(bg/background_main.png) center/cover no-repeat,#240835} /* leaderboard của bài (sub-screen) cũng dùng ảnh nền */
+#phone.v10:not(.v11){--v10bg:linear-gradient(90deg,#000,transparent 8%,transparent 92%,#000),linear-gradient(180deg,#000 0,transparent 70px,transparent calc(100% - 40px),#000),linear-gradient(rgba(3,2,14,.46),rgba(3,2,14,.46)),url(bg/background_main.png) center/cover no-repeat,#240835;background:var(--v10bg)} /* + màn tối mờ .46 và fade đen 4 phía như ảnh cover v12 */
+#phone.v10:not(.v11) .layer.sub.lbl{background:var(--v10bg)} /* leaderboard của bài (sub-screen) cũng dùng ảnh nền */
 /* v12: chữ tên bài / nghệ sĩ của Song Disc (Home) và Song Card = trắng + viền đen (đọc được trên cover nền sáng) */
 #phone.v12 .hero h2,#phone.v12 .hero .har,#phone.v12 .sc.v2c .stx b,#phone.v12 .sc.v2c .stx small .sa{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 /* viền đen dày chỉ khi bật ảnh nền cover (mặc định v12 = tắt ảnh nền → không cần viền) */
