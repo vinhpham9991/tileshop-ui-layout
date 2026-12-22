@@ -927,6 +927,84 @@ input[type=range]{width:100%;accent-color:#ff6fcf;height:30px}
 .frame.sel{box-shadow:inset 0 0 0 3px var(--y1)}
 
 /* play + result */
+/* endless-booster (v13, 22/12/2026): pre-play – New Element → Booster selection → Booster intro → Prepare-Play, tất cả trước khi bóng nảy (ref: Layout UI/Pre-Play scene) */
+#phone .layer.play:has(.preplay)>.phud,#phone .layer.play:has(.preplay)>.track,#phone .layer.play:has(.preplay)>.simctl{visibility:hidden}
+.preplay{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center;color:#fff}
+.preplay.wait{cursor:pointer}
+.pp-road{position:absolute;left:0;bottom:16%;width:100%;height:64%;pointer-events:none}
+.pp-cur{position:absolute;left:16px;top:44px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-size:22px;font-weight:900}
+.pp-cur span{display:flex;align-items:center;gap:8px}.pp-cur svg{width:26px;height:26px}
+.pp-title{position:absolute;left:12px;right:12px;top:128px;font-size:22px;font-weight:900;text-shadow:0 2px 6px #000}
+.pp-ball{position:absolute;left:50%;bottom:33%;width:84px;height:84px;margin-left:-42px;border-radius:50%;background-color:#fff;background-size:118%;background-position:center;box-shadow:0 0 24px rgba(255,255,255,.7)}
+.pp-side{position:absolute;border:0;color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.pp-balls{left:0;bottom:26%;width:108px;height:96px;padding:0 14px 0 0;background:rgba(0,0,0,.55);clip-path:polygon(0 0,80% 0,100% 50%,80% 100%,0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.pp-balls i{width:48px;height:48px;border-radius:50%;background-color:#fff;background-size:118%;background-position:center}
+.pp-dot{position:absolute;left:84px;bottom:calc(26% + 74px);width:11px;height:11px;border-radius:50%;background:#ff2d3d;border:2px solid #fff}
+.pp-bst{right:0;top:49%;width:62px;height:58px;padding:6px;border-radius:12px 0 0 12px;background:linear-gradient(#e9c64a,#8f7416)}
+.pp-bst svg{width:100%;height:100%}
+.pp-hold{position:absolute;left:0;right:0;bottom:44px;pointer-events:none;font-size:18px;font-weight:900}
+.pp-strip{height:62px;margin:0 24px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14));display:flex;align-items:center;justify-content:flex-end;font-size:34px;letter-spacing:4px;line-height:1}
+.pp-hand svg{width:100%;height:100%}
+.pp-hand{display:block;width:74px;height:92px;margin:-26px auto 8px;animation:ppdrag 1.6s ease-in-out infinite}
+@keyframes ppdrag{0%,100%{transform:translateX(-26px)}50%{transform:translateX(44px)}}
+.pp-mask{position:absolute;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.pp-card{position:relative;width:100%;max-width:345px;border-radius:26px;padding:16px 18px 30px;animation:pppop .28s cubic-bezier(.2,1.3,.5,1)}
+@keyframes pppop{from{transform:scale(.85);opacity:0}}
+.pp-card h2{position:relative;margin:0;font-size:28px;font-weight:900;line-height:1.15}
+.pp-card p{position:relative;text-wrap:balance;margin:12px 0;font-size:15px;font-weight:700;line-height:1.3}
+.pp-ok{position:relative;isolation:isolate;margin:22px auto 0;display:block;min-width:154px;height:56px;padding:0 34px;border:0;cursor:pointer;background:none;color:#fff;font:inherit;font-size:23px;font-weight:900;text-shadow:0 2px 0 #0d5c12,0 0 3px #0d5c12;filter:drop-shadow(0 0 9px rgba(255,190,255,.75));transition:transform .08s,filter .12s}
+.pp-ok::before,.pp-ok::after{content:"";position:absolute;z-index:-1;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,20px 100%,0 50%)}
+.pp-ok::before{inset:0;background:linear-gradient(100deg,#fff04a,#b9f02b 22%,#fff36b 50%,#8fdc1e 78%,#ffe63a)}
+.pp-ok::after{inset:5px 7px;background:linear-gradient(#8ce21c,#35bf2b 52%,#17a035 53%,#25b52e)}
+.pp-ok:active{transform:translateY(2px) scale(.96);filter:brightness(.9)}
+.pp-ok:focus-visible{outline:0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff)}
+.pp-ok.flat{filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.pp-ok.flat::before{background:#1fcc31}.pp-ok.flat::after{display:none}.pp-ok.flat:active{filter:brightness(.85)}
+.pp-new{background:linear-gradient(160deg,#0227b0,#02015e 24%,#2f12a0 40%,#45108a 62%,#97048f) padding-box,linear-gradient(#0b3fb0,#5a22d8 45%,#d411e6) border-box;border:3px solid transparent;box-shadow:0 0 16px rgba(150,40,255,.45)}
+.pp-new h2{color:#ffe51f;font-size:26px}.pp-new h3{margin:6px 0 16px;font-size:19px;font-weight:800;color:#a3c4ff}
+.pp-intro{max-width:361px;overflow:hidden;background:radial-gradient(90% 26% at 50% 0,#fff02a,rgba(255,190,40,.75) 45%,transparent),linear-gradient(#ffb52b,#c2417f 20%,#6f1783 36%,#561089 62%,#3d0394)}
+.pp-intro::before{content:"";position:absolute;inset:0 0 62%;background:conic-gradient(from 146deg at 50% -30%,transparent,rgba(255,255,190,.32) 9deg,transparent 18deg 26deg,rgba(255,255,190,.28) 34deg,transparent 43deg 50deg,rgba(255,255,190,.3) 59deg,transparent 68deg);-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
+.pp-intro h2{font-size:29px;color:#ffc2ff;text-shadow:0 0 2px #7b1784,0 2px 0 #8a1c93,0 3px 0 #7b1784,1.5px 0 0 #7b1784,-1.5px 0 0 #7b1784,0 -1.5px 0 #7b1784}
+.pp-intro>svg{position:relative;display:block;width:112px;height:92px;margin:8px auto 0;animation:ppsq 1.8s ease-in-out infinite}
+.pp-chl,.pp-chr{animation:ppchl .9s ease-in-out infinite alternate}.pp-chr{animation-name:ppchr}
+@keyframes ppchl{to{transform:translateX(5px)}}@keyframes ppchr{to{transform:translateX(-5px)}}@keyframes ppsq{50%{transform:scale(1.04)}}
+.pp-spk{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff6b0;box-shadow:0 0 7px 2px #ffd94a;animation:ppspk 1.7s ease-in-out infinite}
+@keyframes ppspk{50%{opacity:.15;transform:translateY(-6px) scale(.6)}}
+pp-demo{position:relative;display:block;width:100%;aspect-ratio:462/330;border:4px solid #fff;border-radius:24px;overflow:hidden;background:#24094f;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+pp-demo:active{cursor:grabbing}pp-demo[kind=tidy]{aspect-ratio:500/352}
+pp-demo canvas{display:block;width:100%;height:100%}
+.pp-hint{position:absolute;left:0;right:0;bottom:7px;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 5px #000;pointer-events:none;transition:opacity .3s}
+pp-demo.used .pp-hint{opacity:0}
+.pp-tog{position:absolute;right:0;top:0;height:44px;padding:0 9px;border:0;background:none;color:#fff;font:inherit;font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px;cursor:pointer;text-shadow:0 1px 2px #000}
+.pp-tog i{position:relative;width:38px;height:22px;border-radius:11px;background:#5b4a78;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);transition:background .2s}
+.pp-tog i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.pp-tog[aria-pressed=true] i{background:#2fbf2c}.pp-tog[aria-pressed=true] i::after{transform:translateX(16px)}
+.pp-pick{max-width:316px;padding:16px 16px 28px}
+.pp-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.pp-pick h2{color:#fff3a0;font-style:italic;font-size:29px;text-shadow:0 2px 0 #6d0d12,0 3px 3px #4c0508;margin-bottom:12px}
+.pp-pick .pp-ok{margin-top:18px;filter:drop-shadow(0 0 10px rgba(255,170,190,.9))}
+.pp-box{position:relative;background:linear-gradient(#fffaf2,#fde3c9);border-radius:16px;padding:22px 6px 6px;box-shadow:0 0 0 2px #7d1512,0 0 0 4px rgba(255,150,90,.55)}
+.pp-box b{font-size:15px;color:#33256f}.pp-box p{color:#b8561c;font-size:13px;margin:8px 4px 10px;min-height:34px;display:grid;place-items:center}
+.pp-slots{display:flex;gap:8px;justify-content:center;margin-top:14px;align-items:flex-start}
+.pp-slot{width:82px;border:0;background:none;padding:0;font:inherit;font-size:11.5px;white-space:nowrap;letter-spacing:-.2px;font-weight:900;color:#a5430f;cursor:pointer;transition:transform .1s}
+.pp-slot:active{transform:scale(.94)}
+.pp-slot>i{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 auto 6px;border-radius:12px;border:3px solid #fff;overflow:hidden;background:radial-gradient(#77748a,#454358);box-shadow:0 0 0 1px #b9a99c;transition:background .15s,box-shadow .15s}
+.pp-slot>i svg{width:64px;height:62px}
+.pp-slot.on>i{background:radial-gradient(#a7f06b,#3fc92c);box-shadow:0 0 0 2px #59e636,0 0 13px 3px #7dff4d}
+.pp-slot:focus-visible{outline:0}.pp-slot:focus-visible>i{box-shadow:0 0 0 3px #33256f}
+.pp-slot em{position:absolute;right:-1px;bottom:-1px;width:29px;height:24px;border-radius:12px 0 0;background:#fff;display:grid;place-items:center}
+.pp-slot em svg{width:18px;height:18px}
+.pp-slot .ck{transform:scale(0);transform-origin:100% 100%;transition:transform .16s}.pp-slot.on .ck{transform:none}
+.pp-mode{margin:0 6px 8px;padding-top:12px;border-top:2px dashed #ecc3a0}
+.pp-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:48px;padding:3px;border-radius:24px;background:#e9bd99;box-shadow:inset 0 2px 4px rgba(120,50,10,.35)}
+.pp-seg::before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:21px;background:linear-gradient(#ff9d2e,#e2560f);box-shadow:0 2px 5px rgba(110,40,0,.45),inset 0 0 0 2px rgba(255,255,255,.55);transition:transform .22s cubic-bezier(.3,1.3,.6,1),background .2s}
+.pp-seg.en::before{transform:translateX(100%);background:linear-gradient(#a04bf5,#5b1fc4)}
+.pp-seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:900;color:#7a3a12;cursor:pointer;transition:color .15s}
+.pp-seg button svg{width:20px;height:20px}
+.pp-seg button[aria-checked=true]{color:#fff;text-shadow:0 1px 2px rgba(60,10,0,.6)}
+.pp-seg button:focus-visible{outline:3px solid #33256f;outline-offset:-3px;border-radius:21px}
+.pp-mode small{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#8a4315}
+.pp-slot.no{animation:ppno .34s}@keyframes ppno{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.pp-hand,.pp-card,.pp-card *,.pp-slot.no{animation:none!important}.pp-seg::before{transition:none}}
 .layer.play{background:linear-gradient(#0f3a2a,#082417 40%,#06170f)!important}
 /* v10 (21/12/2026): nền màn chơi = ảnh theme ngẫu nhiên mỗi lượt chơi (--thm do thmPick đặt); Result dùng lại đúng ảnh đó + lớp tối/fade 4 cạnh (--v10dk) */
 #phone.v10{--thm:url(theme/t1.jpg)}
@@ -2770,6 +2848,9 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 .sc.v2c>.s10f.on{color:#ff4d7d;box-shadow:inset 0 0 0 1.5px #ff4d7d}
 #phone.v10 .sc.v2c>.s10f:active{transform:scale(.88)}
 #phone.v10 .sc.v2c>.s10f:focus-visible{box-shadow:0 0 0 2px #fff}
+/* endless-booster (v13, 22/12/2026): Home không có tab → thanh Live Event nằm sát danh sách, bóng dưới chuyển sang thanh này khi neo */
+#phone.v13 #base .tkw{padding-bottom:8px}
+#phone.v13 #base .tkw.stuck{box-shadow:0 -8px 0 #1e072e,0 6px 10px -6px rgba(0,0,0,.6)}
 /* v10.0 (10/12/2026): khi cuộn danh sách – chỉ neo thanh Event + tab All Song/My Song; 2 icon cạnh thanh Event ẩn đi (không neo theo); nền neo đục, không thấy song card phía sau */
 #phone.v10 #base .tkw.stuck~.htabs{background:#1e072e;box-shadow:0 6px 10px -6px rgba(0,0,0,.6)}
 /* 10/12/2026: khi neo, thanh Event dài ra như bản gốc (361 pt, cách lề 16) – icon 2 bên đứng yên; một lớp nền đục hiện dần (::before) đè lên icon, thanh Event giãn ra phủ lên chỗ icon; bỏ neo thì ngược lại. Chuyển động .28s */
@@ -3258,7 +3339,7 @@ body.mobable #fullBtn{display:inline-flex}
 
   <aside class="panel" id="panel">
     <div class="phd"><h1>Layout UI sync</h1><button class="clp" id="panelTgl" aria-expanded="true" aria-controls="panel"><i>▾</i><span>Hide editor</span></button></div>
-    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button><button data-v="12.0">v12.0 · EDM + per-genre lights &amp; waves</button></div>
+    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button><button data-v="12.0">v12.0 · EDM + per-genre lights &amp; waves</button><button data-v="13.0">endless-booster</button></div>
     <div class="vtabs" id="ptabs" role="tablist">
       <button data-p="screens" class="on">Screens</button>
       <button data-p="rules">UI rules</button>
@@ -3447,6 +3528,7 @@ Object.entries(BALL_SRC).forEach(([id, v]) => { const b = BALLS.find(x => x.id =
 const GENRES = [['Pop','#ff6fb1','#7a1a93'],['Hip-hop / Rap','#ffb347','#8a2a5a'],['EDM / Dance','#3de0ff','#3a2aa0'],['Rock','#ff7a4a','#5a1a1a'],['Classical','#e6c28a','#5a3a1a'],['Phonk','#c56bff','#2a0a4a'],['Indie','#7ae0a0','#1a4a4a'],['V-Pop','#ff4f6f','#6a0a3a']];
 
 const S = {
+  ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-preplay') || '{}'); } catch (_) {} return {ppNew:o.ppNew !== false, ppIntro:o.ppIntro !== false, ppBoost:o.ppBoost !== false, ppPrep:o.ppPrep !== false, pre:null}; })(), // v13 pre-play: bật/tắt trong panel
   hexCta:true, adOff:true,
   tab:'home', gems:40, stars:2, vip:false, noads:false, avatar:'b1', frame:0, name:'Player',
   lang:'English', set:{music:true,sound:true,vib:false,endless:true,sens:50},
@@ -3877,7 +3959,8 @@ setInterval(() => {
 // v4.0 = v3.0 + nút đổi chế độ Cơ bản/Vô Hạn nằm dưới nút Play của song card (S.v3 vẫn bật để kế thừa toàn bộ v3.0)
 // v5.0 = v4.0 nhưng nút đổi chế độ là công tắc gạt trái-phải (S.v3 bật, S.v4 tắt, S.v5 bật)
 // v6.0 = v5.0 nhưng công tắc theo Layout UI/demo switch button.png: nút Play lục giác của thẻ là núm, trượt qua lại trên rãnh
-const UIV = () => (S.v12 ? 'v12.0' : S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : 'v6.0');
+const VKEY = () => (S.v13 ? 'v13.0' : S.v12 ? 'v12.0' : S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : 'v6.0');
+const UIV = () => S.v13 ? 'endless-booster' : VKEY(); // tên hiển thị + telemetry; v13 đổi tên thành “endless-booster” (22/12/2026), khoá nội bộ vẫn 13.0
 const isLocked = s => (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const WAVE = Array.from({length:46}, (_, i) => `<i style="--h:${88 + Math.round(((i * 37) % 72) * 20 / 71)}px;animation-delay:${(-i * .055).toFixed(3)}s;--k:${(Math.abs(i - 22.5) / 22.5).toFixed(3)}"></i>`).join('');
@@ -3902,7 +3985,7 @@ const EFX = `<span class="efx" aria-hidden="true"><i></i></span><span class="esp
    chip thể loại 🎤 trên tên bài · nhãn HOÀN THÀNH trên đĩa · hàng ♛/★ + điểm cao + ∞ · nút ▶/⏸ tròn cam giữa đĩa · vương miện nhỏ cạnh ảnh nghệ sĩ.
    [GIẢ ĐỊNH-PROTO] HOÀN THÀNH = đạt 3★; ♛ + số = điểm cao Endless (mẫu bài 1 = 1.847), ★ + số = điểm cao Casual; thể loại gán mẫu cho 20 bài. */
 const isDone = s => (s.stars || 0) >= 3;
-const lbChip = (s, lk, ft, en) => S.v10 && (en ? S.ebest[s.id] : s.best) && !ft && !lbCard(s) && (!lk || hasEndless(s)) ? `<button class="sgen slbc" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${ic('trophy')}</button>` : '';
+const lbChip = (s, lk, ft, en) => S.v10 && (en ? S.ebest[s.id] : s.best) && !ft && !lbCard(s) && (!lk || (s.stars || 0) >= 3) ? `<button class="sgen slbc" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${ic('trophy')}</button>` : '';
 const genreChip = s => s.g ? `<span class="sgen">${ic('mic')}${esc(s.g)}</span>` : '';
 // HOÀN THÀNH chỉ ở thẻ Casual/thẻ đơn: Endless lặp vô hạn, chỉ kết thúc khi thua nên không có trạng thái hoàn thành
 const doneBadge = `<span class="sdone">Completed</span>`;
@@ -3959,7 +4042,7 @@ function ftStart(step) {
   startPlay(ftSongs()[0].id); if (step === 'result') finishSong(3);
 }
 function ftEnd() { clearTimeout(ftT); if (S.ft8) S.ft8.on = false; if (S.ftResPrev) { S.resVer = S.ftResPrev; S.ftResPrev = null; } }
-const hasEndless = s => (s.stars || 0) >= 3;
+const hasEndless = s => !S.v13 && (s.stars || 0) >= 3; // endless-booster (v13): không có cơ chế mở khoá Endless → không tab Endless ở Home, không thông báo / thẻ Endless ở Kết quả
 // bài đạt 3★: mặc định hiện chế độ Endless; S.casualSel[id] = người chơi đã chọn Casual
 const enSel = s => hasEndless(s) && (S.v10 ? S.homeTab === 'endless' : !S.casualSel[s.id]); // v10.0: không còn đổi chế độ trên thẻ – Endless = tab riêng ở Home
 const homeCard = s => S.v10 ? songRow(s, S.homeTab === 'endless' && hasEndless(s) ? 'endlessFixed' : 'solo') : S.v8 && hasEndless(s) ? stack8(s) : songRow(s, !hasEndless(s) ? 'solo' : enSel(s) ? 'endless' : 'casual');
@@ -4437,6 +4520,7 @@ function e10Tip() {
   Telemetry('coachmark', {id:'endless_tab', action:'show', ui_variant:UIV()});
 }
 function homeTabsV3() {
+  if (S.v13) return `<div class="list home-list v3l" data-slot="song list (no tabs)">${SONGS.map(homeCard).join('')}</div>`; // endless-booster (22/12/2026): bỏ tab All Song / My Song và tính năng My Song – Home là một danh sách mọi bài
   const eOn = S.v10 && SONGS.some(hasEndless), eNew = eOn && SONGS.some(x => S.v8Fresh[x.id] && hasEndless(x)); // v10.0 (11/12/2026): chưa có bài ★★★ → không có tab Endless (2 tab); có ≥ 1 bài → tab thứ 3 xuất hiện, chấm đỏ khi vừa có bài mới mở Endless
   if (!eOn) S.e10Pop = 0; const pop = eNew && !S.e10Pop && !stack.length; if (pop) { S.e10Pop = 1; setTimeout(e10Tip, window.__fast ? 0 : 750); } // + hướng dẫn tab Endless (e10Tip) khi tab bật xong // hiệu ứng xuất hiện chạy 1 lần, lúc đang ở Home (không chạy ngầm dưới màn Kết quả)
   const my = mySongs(), t = eOn && S.homeTab === 'endless' ? 'endless' : S.homeTab === 'my' ? 'my' : 'all';
@@ -4527,7 +4611,7 @@ function homeV2(cs) {
       ${S.tokEv && false ? tokEvBar() : ''}
       ${S.firstSongDone || true ? '' : `<div class="hhint">${'Tap ▶ in the bottom bar to play · tap the disc to preview'}</div>`}
     </div>
-    ${S.tokEv ? `<div class="tkw" data-slot="Live Event bar (sticks with the tabs)">${tokEvBar()}</div>` : ''}${(!S.firstSongDone) && !(S.v10 && !S.v11) ? '<div class="hhint">Tap ▶ in the bottom bar to play · tap the disc to preview</div>' : ''}
+    ${S.tokEv ? `<div class="tkw" data-slot="Live Event bar (${S.v13 ? 'sticks to the top' : 'sticks with the tabs'})">${tokEvBar()}</div>` : ''}${(!S.firstSongDone) && !(S.v10 && !S.v11) ? '<div class="hhint">Tap ▶ in the bottom bar to play · tap the disc to preview</div>' : ''}
     ${homeTabsV3()}`;
 }
 
@@ -4740,7 +4824,7 @@ const L = {
     return `<div class="phud" data-slot="hud"><button class="ib" data-act="open:pause" aria-label="Pause">${ic('pause')}</button><div class="ttl"><b>${esc(s.t)}${S.endless ? ' · Endless' : ''}</b><div class="bar"><i style="width:${S.progress}%"></i></div><small style="display:block;font-size:12px;color:#9fd8bf;margin-top:3px">${devName(S.audioDev)} · offset ${offTxt(S.offsets[S.audioDev])}</small></div><div class="sc">${S.progress * 9}</div></div>
       <div class="track"><div class="lane"></div><div class="pball" style="${bimg(S.ball)}"></div></div>
       <div class="simctl" data-slot="prototype-controls"><div class="lbl">Simulation controls (not part of the game UI)</div>
-        <div class="two"><button class="btn sm simbtn" data-act="finish:3">Complete 3${ST4}</button>${ftOn() && ftNew() ? '' : `<button class="btn sm simbtn" data-act="finish:1">Complete 1${ST4}</button><button class="btn sm simbtn" data-act="fail">Thua</button>`}</div></div>${ftOn() ? ftPlayHint() : ''}`; // tutorial (v10 / v12): chỉ có Complete 3★, không có 1 sao và thua
+        <div class="two"><button class="btn sm simbtn" data-act="finish:3">Complete 3${ST4}</button>${ftOn() && ftNew() ? '' : `<button class="btn sm simbtn" data-act="finish:1">Complete 1${ST4}</button><button class="btn sm simbtn" data-act="fail">Thua</button>`}</div></div>${ftOn() ? ftPlayHint() : ''}${ppHtml()}`; // tutorial (v10 / v12): chỉ có Complete 3★, không có 1 sao và thua
   }},
   result:{type:'result', html:a => {
     if (S.resVer === '2step') return resultTwoStep(a);
@@ -4990,7 +5074,9 @@ function rsNav(R, s) {
   // 2 nút bên thu gọn (ô 66 pt: icon + chữ nhỏ); [Bài tiếp] chiếm phần còn lại và hiện thông tin bài sẽ chơi (bìa · tên · nghệ sĩ · ▶/QC)
   // bản 2 bước: thua → [Thử lại] thường (icon ↻, không QC) vì bài đã chơi = đã mở khoá; bản khác giữ quy tắc cũ (QC khi không VIP)
   const two = S.resVer === '2step' || !!R.r1; // R.r1 = Kết quả 1 màn của v10 (CTA như bản 2 bước)
-  const third = !R.win ? (two ? btn('sec', 'Retry', 'replay:free', {icon:'replay', cls:'rmini'}) : replayAd ? btn('ad', 'Retry', 'replay', {cls:'rmini'}) : btn('primary', 'Retry', 'replay', {icon:'replay', cls:'rmini'}))
+  const third = S.v13 && !R.win ? btn('sec', 'Try Again', 'replay:free', {icon:'replay', cls:'rmini'}) // endless-booster: thua = Try Again; thắng 3★ = Endless; thắng 1–2★ = Play Again
+    : S.v13 && !R.tut && S.runStars >= 3 ? btn('sec', 'Endless', 'endless', {icon:'infin', cls:'rmini'})
+    : !R.win ? (two ? btn('sec', 'Retry', 'replay:free', {icon:'replay', cls:'rmini'}) : replayAd ? btn('ad', 'Retry', 'replay', {cls:'rmini'}) : btn('primary', 'Retry', 'replay', {icon:'replay', cls:'rmini'}))
     : en && false ? btn('sec', 'Endless', 'endless', {icon:'infin', cls:'rmini'}) : btn('sec', 'Play Again', 'replay', {icon:'replay', cls:'rmini'}); // v6.0: thắng luôn là Chơi lại (Endless đã chơi được ngay trên song card ở trên)
   // bản 2 bước: [Thử lại] cùng kiểu nút phụ với [Trang chủ]/[Endless] → [Bài tiếp] luôn là CTA chính (vàng), kể cả khi thua (P2: 1 CTA chính mỗi màn)
   const lk = isLocked(nx), kind = lk ? 'ad' : R.win || two ? 'primary' : 'sec';
@@ -5119,7 +5205,7 @@ function rsUnlFly(R) {
 }
 /* v10 (21/12/2026): đĩa vừa bay vào nút Home → dialog nhỏ "Added to My Song" nảy lên ngay trên nút Home; chạm để tắt, hoặc sau 2 s tự nảy xuống */
 function myAddedDlg(rect) {
-  if (!S.v10) return; const ph = $('#phone'); if (!ph) return; document.querySelectorAll('#phone .myadd').forEach(x => x.remove());
+  if (!S.v10 || S.v13) return; const ph = $('#phone'); if (!ph) return; document.querySelectorAll('#phone .myadd').forEach(x => x.remove());
   const pr = ph.getBoundingClientRect(), k = (pr.width / ph.offsetWidth) || 1, el = document.createElement('div');
   el.className = 'myadd'; el.setAttribute('role', 'status'); el.innerHTML = `<span class="mi">${ic('music')}</span><b>Added to My Song</b>`;
   const cx = (rect.left + rect.width / 2 - pr.left) / k; el.style.visibility = 'hidden'; ph.appendChild(el);
@@ -6010,12 +6096,158 @@ function runAd(placement, done) {
   let n = 2; const iv = setInterval(() => { n--; const c = el.querySelector('#adc'); if (c) c.textContent = n; if (n <= 0) { clearInterval(iv); el.remove(); done && done(); } }, window.__fast ? 30 : 1000);
 }
 
+/* ================= endless-booster (v13): pre-play trước khi bóng nảy ================= */
+const PP_KEYS = [['ppNew', 'New Element popup'], ['ppBoost', 'Booster selection popup'], ['ppIntro', 'Booster introduction popup'], ['ppPrep', 'Prepare-Play screen (hold to start)']]; // thứ tự hiển thị
+const ppStep = () => S.v13 && S.pre ? (PP_KEYS.find(([k]) => S[k] && !S.pre.done[k]) || [])[0] : null;
+/* Icon vẽ lại bằng SVG theo ref (không dùng ảnh cắt) */
+const PP_CHV = (x, c) => `<path d="M${x} 28l9-6 17 17-17 17-9-6 10-11z" fill="${c}" stroke="#0d4a1c" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x + 9} 24l14 15" stroke="#d8ff8a" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
+const PP_TIDY = `<svg viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="ppg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8deaff"/><stop offset=".55" stop-color="#d3b6ff"/><stop offset="1" stop-color="#f3a8ff"/></linearGradient></defs><path d="M36 6h48q12 0 13 12l5 60q1 16-14 16H32q-15 0-14-16l5-60Q24 6 36 6z" fill="#c22be6" stroke="#fff" stroke-width="7"/><path d="M36 6h48q12 0 13 12l5 60q1 16-14 16H32q-15 0-14-16l5-60Q24 6 36 6z" fill="#c22be6" stroke="#5a1c86" stroke-width="2.5"/><path d="M37 9h46q10 0 11 10l4 46q1 12-12 12H34q-13 0-12-12l4-46Q27 9 37 9z" fill="url(#ppg)"/><path d="M36 15q2-3 7-3h16" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/><g class="pp-chl">${PP_CHV(1, '#1c8a35')}${PP_CHV(18, '#5fd42a')}</g><g class="pp-chr"><g transform="matrix(-1 0 0 1 120 0)">${PP_CHV(1, '#1c8a35')}${PP_CHV(18, '#5fd42a')}</g></g></svg>`;
+const PP_ROCKET = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ppr"><stop offset="0" stop-color="#d9dade"/><stop offset=".55" stop-color="#a9abb3"/><stop offset="1" stop-color="#74767f"/></linearGradient></defs><g transform="rotate(16 50 50)" stroke="#f1f1f4" stroke-width="2.5" stroke-linejoin="round"><path d="M34 54Q17 63 19 87l18-11zM66 54q17 9 15 33L63 76z" fill="#85878f"/><path d="M40 76l-3 13 8-3 5 10 5-10 8 3-3-13z" fill="#c9cad0"/><path d="M50 4Q74 26 69 60l-7 18H38l-7-18Q26 26 50 4z" fill="url(#ppr)"/><path d="M50 4q12 11 17 25-17 7-34 0Q38 15 50 4z" fill="#7d7f88"/><circle cx="50" cy="45" r="11" fill="#e4e5e9" stroke="#6b6d76"/><circle cx="50" cy="45" r="6.5" fill="#585a64" stroke="none"/><path d="M50 62v22" stroke="#6b6d76" stroke-width="6" stroke-linecap="round"/></g></svg>';
+const PP_WING = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="ppw" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#d5d5d9"/><stop offset="1" stop-color="#8f9099"/></radialGradient></defs><g fill="#8d9099" stroke="#eceef2" stroke-width="2.5" stroke-linejoin="round"><path id="ppwl" d="M37 62Q12 64 8 44q6 4 10 3Q4 36 8 14q7 11 15 14 14 6 21 26z"/><path d="M61 42Q63 22 82 10q-1 7 1 10 6-3 12-3-2 9-6 13 4 0 7 2-6 21-24 25z"/></g><path d="M18 47q9 1 17 8M20 31q12 5 19 19M83 20q-12 8-14 23M89 30q-10 4-14 15" stroke="#5e616b" stroke-width="2" fill="none"/><circle cx="55" cy="63" r="25" fill="url(#ppw)" stroke="#f6f6f8" stroke-width="2"/></svg>';
+const PP_LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="#2c4a86" stroke-width="3"/><path d="M5 10h14l1.5 12h-17z" fill="#5b8fe0" stroke="#2c4a86" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 13.5a1.8 1.8 0 0 1 1 3.3V19h-2v-2.200a1.800 1.800 0 0 1 1-3.300z" fill="#1c3160"/></svg>';
+const PP_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12.500l6 6L21 6.500" fill="none" stroke="#17701d" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.500 12.500l6 6L21 6.500" fill="none" stroke="#4fd02f" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PP_DESC = 'Brings the tiles closer together for an easier path';
+
+/* <pp-demo kind="conveyor|tidy">: khung minh họa chạy thật bằng Canvas. Tự chơi; kéo ngang = tự lái bóng; tidy có công tắc bật/tắt booster.
+   Tự dừng khi rời DOM. Reduced motion: đứng yên, chỉ chạy khi người dùng kéo / gạt. Luật ô giả là GIẢ ĐỊNH-PROTO suy từ ref (ô sáng có mũi tên = thật, ô tối = giả). */
+customElements.define('pp-demo', class extends HTMLElement {
+  connectedCallback() {
+    if (!this.cv) {
+      this.tidy = this.getAttribute('kind') === 'tidy';
+      this.innerHTML = '<canvas></canvas><span class="pp-hint">Drag to steer</span>' + (this.tidy ? '<button class="pp-tog" type="button" aria-label="Tile Tidy demo" aria-pressed="false"><span>OFF</span><i></i></button>' : '');
+      this.cv = this.querySelector('canvas'); this.g = this.cv.getContext('2d');
+      Object.assign(this, {t:0, k:0, on:false, autoT:0, manual:true, held:false, m:0, px:0, bx:0, msg:null, rm:matchMedia('(prefers-reduced-motion: reduce)').matches});
+      this.manual = false;
+      const at = e => { const r = this.cv.getBoundingClientRect(); this.px = Math.max(-.42, Math.min(.42, (e.clientX - r.left) / r.width - .5)); };
+      this.cv.addEventListener('pointerdown', e => { this.held = true; this.m = 1; this.classList.add('used'); at(e); try { this.cv.setPointerCapture(e.pointerId); } catch (_) {} });
+      this.cv.addEventListener('pointermove', e => { if (this.held) at(e); });
+      for (const n of ['pointerup', 'pointercancel']) this.cv.addEventListener(n, () => { this.held = false; });
+      const b = this.querySelector('.pp-tog'); if (b) b.addEventListener('click', () => { this.manual = true; this.setTidy(!this.on); });
+    }
+    this.last = 0; const loop = now => { this.raf = requestAnimationFrame(loop); this.step(this.last ? Math.min(.05, (now - this.last) / 1000) : 0); this.last = now; };
+    this.raf = requestAnimationFrame(loop);
+  }
+  disconnectedCallback() { cancelAnimationFrame(this.raf); }
+  setTidy(v) { this.on = v; this.autoT = 0; const b = this.querySelector('.pp-tog'); if (b) { b.setAttribute('aria-pressed', v); b.firstChild.textContent = v ? 'ON' : 'OFF'; } }
+  isRow(i) { return !this.tidy && ((i % 9) + 9) % 9 === 4; } // hàng băng chuyền
+  tx(i) { return (this.tidy ? .3 * Math.sin(i * 1.9) + .13 * Math.sin(i * .8) : .19 * Math.sin(i * 2.1) + .05) * (1 - .78 * this.k); }
+  land(i) { // chỉ chấm khi người dùng đang tự lái
+    if (this.m < .5) return;
+    const d = this.bx - this.tx(i), w = this.W2; let ok = Math.abs(d) <= w, fake = false;
+    if (this.isRow(i)) { const j = Math.round(d / (w * 2.32)); ok = Math.abs(d - j * w * 2.32) <= w && j % 3 === 0; fake = !ok; }
+    this.msg = {s:ok ? 'Perfect!' : fake ? 'Fake tile!' : 'Miss!', c:ok ? '#8dff5a' : '#ff6b7d', a:0};
+  }
+  step(dt) {
+    const run = !this.rm || this.held;
+    if (this.tidy && !this.manual && !this.rm && (this.autoT += dt) > (this.on ? 3.6 : 2)) this.setTidy(!this.on);
+    this.k += ((this.on ? 1 : 0) - this.k) * Math.min(1, this.rm ? 1 : dt * 5);
+    this.W2 = this.tidy ? .175 : .155;
+    if (!this.held) this.m = Math.max(0, this.m - dt * 1.6);
+    const i0 = Math.floor(this.t); if (run) this.t += dt * 1.75; const i = Math.floor(this.t), u = this.t - i, q = u * u * (3 - 2 * u);
+    const auto = this.tx(i) + (this.tx(i + 1) - this.tx(i)) * q; if (this.held) this.hx = (this.hx ?? auto) + (this.px - (this.hx ?? auto)) * Math.min(1, dt * 16); else if (!this.m) this.hx = null;
+    this.bx = this.hx == null ? auto : auto + (this.hx - auto) * this.m;
+    if (i !== i0) this.land(i);
+    if (this.msg && (this.msg.a += dt) > .8) this.msg = null;
+    this.draw(i, u);
+  }
+  quad(p, r) { const g = this.g, mid = [(p[0][0] + p[3][0]) / 2, (p[0][1] + p[3][1]) / 2]; g.beginPath(); g.moveTo(...mid); for (let n = 0; n < 4; n++) { const a = p[n], b = p[(n + 1) % 4]; g.arcTo(a[0], a[1], b[0], b[1], r); } g.closePath(); }
+  draw(i, u) {
+    const g = this.g, d = Math.min(3, Math.max(2, devicePixelRatio || 1)), W = this.cv.clientWidth, H = this.cv.clientHeight; if (!W) return;
+    if (this.cv.width !== Math.round(W * d) || this.cv.height !== Math.round(H * d)) { this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d); }
+    g.setTransform(d, 0, 0, d, 0, 0);
+    const hy = H * (this.tidy ? .13 : .24), C = H * (this.tidy ? .66 : .56), gap = this.tidy ? .5 : .62, dz = this.tidy ? .1 : .13;
+    const X = (x, z) => W * (.5 + x / z), Y = z => hy + C / z;
+    let f = g.createLinearGradient(0, 0, 0, H); f.addColorStop(0, '#2c0650'); f.addColorStop(.3, '#1b0540'); f.addColorStop(1, '#4a0d8c'); g.fillStyle = f; g.fillRect(0, 0, W, H);
+    if (this.tidy) for (let n = 13; n >= -1; n--) { // mũi tên hai bên dồn vào giữa
+      const z = 1 + (n - u) * gap; if (z < .6) continue; const y = Y(z), s = W * .02 / z, wave = .5 + .5 * Math.sin(this.t * 7 - n), al = (.18 + this.k * (.35 + .45 * wave)) * Math.min(1, 3.4 / z);
+      g.strokeStyle = this.k > .3 ? `rgba(150,255,130,${al})` : `rgba(225,215,255,${al + .1})`; g.lineWidth = Math.max(1, W * .008 / z); g.lineJoin = 'round';
+      for (const sd of [-1, 1]) for (const o of [.52, .43]) { const cx = X(sd * (o - .03 * this.k * wave), z); g.beginPath(); g.moveTo(cx + sd * s, y - s * .7); g.lineTo(cx - sd * s, y); g.lineTo(cx + sd * s, y + s * .7); g.stroke(); }
+    }
+    const tile = (x, z, fake, fade = 1) => {
+      const w = this.W2, a = z + dz, b = Math.max(.3, z - dz), p = [[X(x - w, a), Y(a)], [X(x + w, a), Y(a)], [X(x + w, b), Y(b)], [X(x - w, b), Y(b)]], al = fade * Math.min(1, Math.max(0, (8.2 - z) / 2)), h = H * .2 / z;
+      g.globalAlpha = al; const wl = g.createLinearGradient(0, Y(b), 0, Y(b) + h); wl.addColorStop(0, fake ? 'rgba(92,30,190,.75)' : 'rgba(205,30,245,.8)'); wl.addColorStop(1, 'rgba(110,10,190,0)'); g.fillStyle = wl; g.fillRect(p[3][0] + 2, Y(b) - 2, p[2][0] - p[3][0] - 4, h);
+      this.quad(p, W * .022 / z); if (!fake) { g.strokeStyle = 'rgba(214,30,255,.28)'; g.lineWidth = W * .034 / z; g.stroke(); g.strokeStyle = 'rgba(224,60,255,.5)'; g.lineWidth = W * .02 / z; g.stroke(); }
+      g.fillStyle = fake ? '#260a72' : '#df96ff'; g.fill(); g.strokeStyle = fake ? '#8a4bff' : '#fdeaff'; g.lineWidth = Math.max(1, W * .009 / z); g.stroke(); g.globalAlpha = 1;
+    };
+    for (let n = 14; n >= -1; n--) {
+      const r = i + n, z = 1 + (n - u) * gap; if (z < .45) continue; const x = this.tx(r);
+      if (!this.isRow(r)) { tile(x, z); continue; }
+      const pitch = this.W2 * 2.32, sl = x + (n - u) * .2, m = Math.ceil(.6 * z / pitch) + 2; // hàng trượt ngang; ô thật tới đúng đường khi bóng đáp
+      const fd = Math.min(1, Math.max(0, 5 - z)); // hàng ở xa hiện dần cho đỡ rối
+      for (let j = -m; j <= m; j++) if (!j || fd) tile(sl + j * pitch, z, j % 3 !== 0, j ? fd : 1);
+      g.globalAlpha = fd; if (z > .9 && fd) for (let j = -m; j <= m; j++) if (j % 3 === 0) { const ax = X(sl + j * pitch, z), s = W * .05 / Math.max(1.3, z * .62), ay = Y(z) - s * .5 - Math.abs(Math.sin(this.t * 4)) * s * .4; g.beginPath(); [[-.45, -1.1], [.45, -1.1], [.45, -.35], [.95, -.35], [0, .6], [-.95, -.35], [-.45, -.35]].forEach(([a, b], q) => g[q ? 'lineTo' : 'moveTo'](ax + a * s, ay + b * s)); g.closePath(); g.fillStyle = '#19c8f5'; g.fill(); g.strokeStyle = '#d7fbff'; g.lineWidth = 1.2; g.stroke(); } g.globalAlpha = 1;
+    }
+    const bx = X(this.bx, 1), R = W * .1, hop = 4 * u * (1 - u), gy = Y(1), sq = 1 - .16 * Math.max(0, 1 - hop * 5);
+    g.fillStyle = `rgba(60,0,110,${.45 - hop * .25})`; g.beginPath(); g.ellipse(bx, gy, R * (.8 - hop * .25), R * .2, 0, 0, 7); g.fill();
+    g.save(); g.translate(bx, gy + R * .12 - hop * H * .2); g.scale(R * (2 - sq), R * sq); g.translate(0, -1); this.shark(this.tidy); g.restore();
+    if (this.msg) { g.globalAlpha = Math.min(1, (.8 - this.msg.a) * 4); g.font = `900 ${W * .065}px ${getComputedStyle(this).fontFamily}`; g.textAlign = 'center'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#1b0540'; const ty = H * .3 - this.msg.a * 14; g.strokeText(this.msg.s, W / 2, ty); g.fillStyle = this.msg.c; g.fillText(this.msg.s, W / 2, ty); g.globalAlpha = 1; }
+  }
+  shark(front) { // nhân vật bóng mũ cá mập, đơn vị = bán kính; front = nhìn mặt (tidy), ngược lại nhìn lưng (conveyor)
+    const g = this.g, P = (d, c) => { g.fillStyle = c; g.fill(new Path2D(d)); }, E = (x, y, a, b, c, r = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); };
+    const wag = Math.sin(this.t * 9) * .08, body = g.createRadialGradient(-.3, -.5, .1, 0, 0, 1.15); body.addColorStop(0, '#a4ecff'); body.addColorStop(.55, '#55c4f2'); body.addColorStop(1, '#2a8fd6');
+    for (const s of [-1, 1]) { g.save(); g.scale(s, 1); g.rotate(wag); P('M.75 .1Q1.25 .2 1.48 .42Q1.15 .62 .72 .55Z', '#3aa5e2'); g.restore(); }
+    if (front) P('M-.14-.92Q.02-1.3 .3-1.32Q.2-1.08 .24-.88Z', '#3aa5e2');
+    E(0, 0, 1, 1, body);
+    g.save(); g.beginPath(); g.arc(0, 0, 1, 0, 7); g.clip(); E(0, 1.12, 1, .52, '#f4fbff'); g.restore();
+    for (const s of [-1, 1]) { E(s * .7, -.62, .23, .23, '#fff'); if (front) E(s * .74, -.62, .12, .13, '#1f2f63'); }
+    if (front) {
+      E(0, .1, .74, .56, '#2f7fb8'); E(0, .12, .69, .51, '#ffd3b8');
+      g.save(); g.beginPath(); g.ellipse(0, .12, .7, .52, 0, 0, 7); g.clip(); g.fillStyle = '#fff'; g.beginPath(); for (let n = -3; n < 3; n++) { const x = n * .24, y = -.42 + Math.abs(n + .5) * .045; g.moveTo(x, y); g.lineTo(x + .24, y); g.lineTo(x + .12, y + .25); g.closePath(); const v = .68 - Math.abs(n + .5) * .05; g.moveTo(x, v); g.lineTo(x + .24, v); g.lineTo(x + .12, v - .2); g.closePath(); } g.fill(); g.restore();
+      const bl = (this.t % 5) > 4.8 ? .15 : 1;
+      for (const s of [-1, 1]) { E(s * .29, .1, .14, .17 * bl, '#23392f'); if (bl === 1) { E(s * .29, .12, .1, .12, '#35b96b'); E(s * .29 - .04, .04, .045, .05, '#fff'); } E(s * .47, .29, .1, .06, 'rgba(255,120,120,.5)'); }
+      E(0, .35, .08, .1, '#d8414e');
+    } else {
+      P('M-.07-.72Q.02-.98 .1-.72Q.12-.42 0-.32Q-.1-.45-.07-.72Z', '#3399d8');
+      g.save(); g.translate(0, .45); g.rotate(wag * 2); P('M-.09-.1Q0-.2 .09-.1L.13 .42Q.05 .62-.03 .72Q-.13 .5-.09-.1Z', '#2f93d4'); g.restore();
+    }
+    E(-.36, -.62, .2, .1, 'rgba(255,255,255,.55)', -.5);
+  }
+});
+const ppCard = (k, on) => k === 'ppNew' ? `<div class="pp-card pp-new" role="dialog" aria-label="New element"><h2>NEW ELEMENT</h2><h3>FAKE CONVEYOR</h3><pp-demo kind="conveyor"></pp-demo><button class="pp-ok flat" data-act="ppNext:ppNew" data-tok="primary">GOT IT</button></div>`
+  : k === 'ppIntro' ? `<div class="pp-card pp-intro" role="dialog" aria-label="Booster introduction">${[[19, 3], [29, 14], [73, 2], [70, 9], [84, 15], [12, 17], [64, 19]].map(([x, y], n) => `<span class="pp-spk" style="left:${x}%;top:${y}%;animation-delay:-${n * .37}s"></span>`).join('')}<h2>Tile Tidy</h2>${PP_TIDY}<p>${PP_DESC}</p><pp-demo kind="tidy"></pp-demo><button class="pp-ok" data-act="ppNext:ppIntro" data-tok="primary">OK</button></div>`
+  : k === 'ppBoost' ? `<div class="pp-card pp-pick" role="dialog" aria-label="Booster selection"><svg class="pp-bg" viewBox="0 0 460 490" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ppk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5141f"/><stop offset=".42" stop-color="#b81a1c"/><stop offset=".72" stop-color="#ee5a10"/><stop offset="1" stop-color="#ffa21f"/></linearGradient></defs><path d="M34 5Q230-6 426 5Q452 7 454 34Q466 245 458 452Q456 480 430 483Q230 499 30 483Q4 480 2 452Q-6 245 6 34Q8 7 34 5Z" fill="url(#ppk)"/></svg><h2>HARD SONG</h2><div class="pp-box"><b>CHOOSE BOOSTER</b><div class="pp-slots"><button class="pp-slot${on ? ' on' : ''}" data-act="ppPick" data-tok="booster" aria-pressed="${on}" aria-label="Tile Tidy"><i>${PP_TIDY}<em class="ck">${PP_CHECK}</em></i></button>${[[PP_ROCKET, 18], [PP_WING, 21]].map(([v, at]) => `<button class="pp-slot" data-act="ppLocked:${at}" data-tok="booster" aria-label="Locked booster, unlocks at ${at} stars"><i>${v}<em>${PP_LOCK}</em></i>Unlock at ${at} ✦</button>`).join('')}</div><p aria-live="polite">${on ? PP_DESC : 'No booster selected'}</p>${ppModeHtml()}</div><button class="pp-ok" data-act="ppNext:ppBoost" data-tok="primary">PLAY</button></div>` : '';
+/* Chọn chế độ trong popup booster: chỉ hiện khi bài đã đạt 3★; mặc định theo cách vào bài (Home = Casual, nút Endless ở Result = Endless) */
+const PP_MODE = {casual:'Finish the song to earn stars', endless:'The song runs forever until you miss'};
+const ppModeHtml = () => { if (((songById(S.current) || {}).stars || 0) < 3) return ''; const m = S.endless ? 'endless' : 'casual';
+  return `<div class="pp-mode" data-slot="mode switch (song has 3 stars)"><div class="pp-seg${S.endless ? ' en' : ''}" role="radiogroup" aria-label="Play mode">${[['casual', 'Casual', 'star'], ['endless', 'Endless', 'infin']].map(([k, n, i]) => `<button type="button" role="radio" aria-checked="${k === m}" data-act="ppMode:${k}" data-tok="mode">${ic(i)}${n}</button>`).join('')}</div><small aria-live="polite">${PP_MODE[m]}</small></div>`; };
+const ppSay = s => { const p = document.querySelector('.pp-pick .pp-box p'); if (p) p.textContent = s; };
+function ppRoad() {
+  const tiles = [[350, 196, 92], [232, 118, 48], [160, 86, 34], [108, 66, 25], [70, 52, 19], [42, 42, 14], [20, 36, 11]];
+  const chev = [[398, 34], [262, 82], [186, 108], [132, 126]].map(([y, x]) => `<path d="M${x} ${y - 9}l18 9-18 7M${393 - x} ${y - 9}l-18 9 18 7" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/>`).join('');
+  return `<svg class="pp-road" viewBox="0 0 393 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M160 0L-70 500M233 0L463 500" stroke="#7dffb0" stroke-width="3" opacity=".6"/>${chev}${tiles.slice().reverse().map(([y, w, h]) => {
+    const t = w * .82, p = `M${196.5 - t / 2} ${y}H${196.5 + t / 2}L${196.5 + w / 2} ${y + h}H${196.5 - w / 2}Z`;
+    return `<path d="${p}" transform="translate(0 ${h * .3})" fill="#0a4a2c" opacity=".75"/><path d="${p}" fill="#1fae64" stroke="#e8fff2" stroke-width="${Math.max(2, w / 34)}" stroke-linejoin="round"/>${w < 190 ? `<path d="M196.5 ${y + h * .25}l${w * .15} ${h * .25}-${w * .15} ${h * .25}-${w * .15}-${h * .25}z" fill="#fff"/>` : ''}`;
+  }).join('')}</svg>`;
+}
+function ppHtml() {
+  const k = ppStep(); if (!k) return '';
+  const s = songById(S.current), wait = k === 'ppPrep', on = S.pre.boost;
+  const pop = ppCard(k, on);
+  return `<div class="preplay${wait ? ' wait' : ''}" data-slot="pre-play">${ppRoad()}
+    <div class="pp-cur"><span>${ic('gem')}${S.gems}</span><span>🔥 0</span></div><div class="pp-title">${esc(s.t)}${S.endless ? ' · Endless' : ''}</div><div class="pp-ball" style="${bimg(S.ball)}"></div>
+    ${wait ? `<button class="pp-side pp-balls" data-act="ppBalls" data-tok="nav"><i style="${bimg(S.ball)}"></i>BALL</button><span class="pp-dot"></span>${on && S.ppBoost ? `<button class="pp-side pp-bst" data-act="ppInfo" data-tok="booster" aria-label="Tile Tidy is active">${PP_TIDY}</button>` : ''}
+    <div class="pp-hold"><div class="pp-strip">›››</div><span class="pp-hand">${FT_HAND}</span>Hold and drag</div>` : ''}
+    ${pop ? `<div class="pp-mask" data-step="${k}">${pop}</div>` : ''}</div>`;
+}
+function ppDone(k) {
+  if (!S.pre || ppStep() !== k) return;
+  S.pre.done[k] = 1; Telemetry('preplay_step', {step:k, song_id:S.current, booster:S.pre.boost ? 'tile_tidy' : 'none', endless:!!S.endless, ui_variant:UIV()});
+  if (!ppStep()) S.pre = null; // hết bước → bóng bắt đầu nảy
+  paint(false);
+}
+document.addEventListener('pointerdown', e => { // Prepare-Play: giữ màn = bắt đầu (trừ nút BALL / booster)
+  if (!e.target.closest || !e.target.closest('#phone .layer.play .preplay.wait') || e.target.closest('button')) return;
+  ppDone('ppPrep');
+});
+document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && curId() === 'play' && ppStep() === 'ppPrep' && !e.target.closest('button,input,select')) { e.preventDefault(); ppDone('ppPrep'); } });
+
 /* ================= game flow ================= */
 let revIv = null;
 function startPlay(id, endless = false) {
   stopPreview('play', true);
   S.revHold = false;
   S.current = id; S.revived = false; S.progress = 0; S.endless = endless;
+  S.pre = S.v13 && !ftOn() && PP_KEYS.some(([k]) => S[k]) ? {done:{}, boost:true} : null; // FTUE có hướng dẫn riêng → không chèn pre-play
   replaceAll('play');
   const so = songById(id) || {};
   S.adNew = so.lock === 'ad' && S.adFresh && S.adFresh[id] ? id : null; // v10.0: bài QC vừa mở khoá bằng QC (S.adFresh), chơi lần đầu sau khi mở → vào My Song → chấm đỏ ở tab My Song khi về Home
@@ -6023,13 +6255,13 @@ function startPlay(id, endless = false) {
   Telemetry('song_start', {song_id:id, endless, play_source:(S.tapScreen || 'panel') + ':' + (S.tapLoc || 'other'), access_type:so.lock === 'ad' && !S.vip ? (S.unlocked[id] ? 'ad_unlocked' : 'ad') : so.lock === 'vip' ? 'subscription' : 'free', result_session_id:S.tapScreen === 'result' ? S.resultSession : null, ui_variant:UIV()});
   S.tapScreen = S.tapLoc = null;
 }
-function myDot10() { const s = songById(S.current); if (S.v10 && s && S.adNew === s.id && !ftOn() && inMySong(s)) { S.myNew = 1; delete S.adFresh[s.id]; Telemetry('home_tab_badge', {tab:'my', song_id:s.id, reason:'ad_song_played', ui_variant:UIV()}); } S.adNew = null; }
+function myDot10() { const s = songById(S.current); if (S.v10 && !S.v13 && s && S.adNew === s.id && !ftOn() && inMySong(s)) { S.myNew = 1; delete S.adFresh[s.id]; Telemetry('home_tab_badge', {tab:'my', song_id:s.id, reason:'ad_song_played', ui_variant:UIV()}); } S.adNew = null; }
 function finishSong(stars) {
   const tutRun = ftOn(); unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
   S.runStars = stars; S.progress = 100; if (tutRun) S.newBest = false; else saveBest(true);
   S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36);
   S.runStars = stars; S.progress = 100; S.lastFail = false; myDot10();
-  const s = songById(S.current); S.unlockNow = !tutRun && (s.stars || 0) < 3 && stars >= 3; if (S.v8 && S.unlockNow) S.v8Fresh[s.id] = 1; if (S.v10 && S.unlockNow) (S.e10Won = S.e10Won || {})[s.id] = 1; /* v8.0: lần đầu đạt 3★ → cụm thẻ tách đôi khi về Trang chủ */ if (!tutRun) s.stars = Math.max(s.stars || 0, stars);
+  const s = songById(S.current); const first3 = !tutRun && (s.stars || 0) < 3 && stars >= 3; S.unlockNow = first3 && !S.v13; if (S.v8 && S.unlockNow) S.v8Fresh[s.id] = 1; if (S.v10 && first3) (S.e10Won = S.e10Won || {})[s.id] = 1; /* v8.0: lần đầu đạt 3★ → cụm thẻ tách đôi khi về Trang chủ */ if (!tutRun) s.stars = Math.max(s.stars || 0, stars);
   if (S.endless && !tutRun) S.crowns[s.id] = Math.max(S.crowns[s.id] || 0, stars);
   S.stars += stars; S.gems += 5;
   replaceAll('result', 'win');
@@ -6147,6 +6379,16 @@ function rankOf(total) {
 
 /* ================= actions ================= */
 const ACT = {
+  ppNext:k => ppDone(k),
+  ppMode:m => { // đổi tại chỗ, không vẽ lại popup
+    if (!S.pre || !PP_MODE[m] || S.endless === (m === 'endless')) return; S.endless = m === 'endless';
+    const w = document.querySelector('.pp-mode'); if (w) { w.querySelector('.pp-seg').classList.toggle('en', S.endless); w.querySelectorAll('[role=radio]').forEach(b => b.setAttribute('aria-checked', b.dataset.act === 'ppMode:' + m)); w.querySelector('small').textContent = PP_MODE[m]; }
+    Telemetry('preplay_mode', {song_id:S.current, mode:m, ui_variant:UIV()});
+  },
+  ppPick:() => { if (!S.pre) return; const on = S.pre.boost = !S.pre.boost, b = document.querySelector('.pp-pick .pp-slot'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } ppSay(on ? PP_DESC : 'No booster selected'); },
+  ppLocked:n => { ppSay(`Locked – unlocks at ${n} ✦`); const b = document.querySelector(`.pp-slot[data-act="ppLocked:${n}"]`); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); } },
+  ppBalls:() => toast('Ball picker (simulated)'),
+  ppInfo:() => toast('Tile Tidy is active for this run'),
   pv:id => { if (S.pv === id) stopPreview('tap'); else startPreview(id);
     if (S.v10) document.querySelectorAll(`#phone .sc.v2c[data-sid="${id}"]`).forEach(c => { c.classList.remove('pvb'); void c.offsetWidth; c.classList.add('pvb'); setTimeout(() => c.classList.remove('pvb'), 520); }); // v10: bounce khi bật/tắt nghe thử (card vừa được vẽ lại sau paint)
   },
@@ -6161,13 +6403,14 @@ const ACT = {
   fav:id => {
     const on = !S.likes[id]; if (on) S.likes[id] = Date.now(); else delete S.likes[id];
     Telemetry('song_favorite', {song_id:id, on, screen:curId(), tab:S.tab === 'home' ? S.homeTab : null, ui_variant:UIV()});
-    toast(on ? 'Added to Favorites – moved to the top of My Song' : 'Removed from Favorites');
+    toast(on ? S.v13 ? 'Added to Favorites' : 'Added to Favorites – moved to the top of My Song' : 'Removed from Favorites');
     paint(false); // My Song sắp xếp lại: Favorite mới nhất lên đầu
     const b = document.querySelector(`#layers .layer:last-child .sc[data-sid="${id}"]:not(.s8b) .sfav, #base .sc[data-sid="${id}"]:not(.s8b) .sfav`); if (b && on) b.classList.add('pop');
     if (S.v10) { const c = document.querySelector(`#layers .layer:last-child .sc[data-sid="${id}"]:not(.s8b), #base .sc[data-sid="${id}"]:not(.s8b)`); if (c) { const h = document.createElement('span'); h.className = 'dtheart' + (on ? '' : ' off'); h.innerHTML = ic('heart'); c.appendChild(h); setTimeout(() => h.remove(), 800); } } // v10+: trái tim bay lên cho cả nút Favorite lẫn chạm đúp (đỏ = bật, xám = tắt)
   },
   tokev:() => { const e = LE[0], v = S.le[e.id] || 0; Telemetry('token_event_bar_tap', {event:e.id, value:v, need:e.need}); toast(`${e.n}: ${Math.min(v, e.need)}/${e.need} – win songs to get tokens; milestones 5 → 💎10 · 10 → 🎟1 · 15 → 💎50 (simulated)`); },
   htab:k => {
+    if (S.v13) return;
     if (k === 'endless' && S.v10 && !SONGS.some(hasEndless)) return; // v10.0: tab Endless chỉ có khi đã có bài ★★★
     if (S.homeTab === k || (k === 'endless' && !S.v10)) return;
     if (k === 'my') S.myNew = 0; // v10.0: vào My Song → tắt chấm đỏ (bài QC vừa chơi)
@@ -6481,7 +6724,7 @@ $('#ptabs').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 function jumpTo(id) {
   if (/^settings[1-4]$/.test(id)) { S.discVer = 'v' + id.slice(-1); clearStack(); S.tab = 'home'; paint(false); push('settings'); return; }
   if (TABS[id]) { clearStack(); S.tab = id; paint(false); Telemetry('screen_view', {screen:id, type:'tab', via:'panel'}); return; }
-  if (id === 'play') { startPlay(S.current); return; }
+  if (id === 'play') { if (S.v13 && S.ft8 && S.ft8.on) ftEnd(); startPlay(S.current); return; }
   if (id === 'rk34' || id === 'rk0') { S.rkOvt = id === 'rk0' ? 0 : null; toast(id === 'rk0' ? 'Daily rank: passes nobody (from the next result)' : 'Daily rank: passes 3–4 players (from the next result)'); renderPanel(); return; }
   if (/^lec[1-3]$/.test(id)) {
     S.leCount = +id.slice(3); toast(`Events running: ${S.leCount}`);
@@ -6495,7 +6738,7 @@ function jumpTo(id) {
   }
   if (id === 'resultWin') { S.newBest = false; S.unlockNow = false; S.runStars = 3; S.progress = 100; S.lastFail = false; replaceAll('result', 'win'); return; }
   if (id === 'resultFail') { S.newBest = false; S.progress = 47; S.lastFail = true; replaceAll('result', 'fail'); return; }
-  if (id === 'revive') { startPlay(S.current); S.progress = 47; S.revHold = true; failSong(); return; }
+  if (id === 'revive') { startPlay(S.current); S.pre = null; S.progress = 47; S.revHold = true; failSong(); return; }
   if (id === 'purchase') { clearStack(); S.tab = 'shop'; paint(false); push('purchase', 'noads'); return; }
   if (id === 'ftue' && S.v8) { ftStart('logo'); return; }
   if (id.startsWith('ft:')) { ftStart(id.slice(3)); return; }
@@ -6525,7 +6768,7 @@ function renderPanel() {
     ];
     const nm = {'prof:mission':'Profile › Mission', 'prof:collection':'Profile › Collection', resultWin:'Result · win', resultFail:'Result · fail', settings1:'v1 · Right edge', settings2:'v2 · Top-right corner', settings3:'v3 · Big disc, right edge', settings4:'v4 · Big disc, top-right corner'};
     h += `<h4>Now viewing</h4>${curBox}`;
-    h += `<h4>Scenarios</h4><div class="jump">${'<button class="scn" data-j="ballMilestone">🎁 Ball after 3 interstitials</button>'}<button class="scn" data-j="ftue">▶ New player (FTUE)</button>${S.v10 ? '<button class="scn" data-j="e10:lock">↺ Default: no ★★★ song (2 tabs, no Endless)</button><button class="scn" data-j="e10:one">★★★ Finish a song with 3 stars</button><button class="scn" data-j="e10:restore">↺ Restore sample stars</button><button class="scn" data-j="e10:ad">📺 Play an ad song → My Song dot</button>' : ''}${S.v8 ? `<span style="display:flex;flex-wrap:wrap;gap:6px;width:100%">${[['logo', '1 Logo'], ['load', '2 Loading'], ['vip', '3 VIP'], ['genre', '4 Genre'], ['song', '5 Song'], ['play', '6 Play'], ['result', '7 Result']].map(([k, t]) => `<button class="scn" data-j="ft:${k}">FTUE ${t}</button>`).join('')}</span>` : ''}<button class="scn" data-j="queue">⟳ Open game – popup queue</button><button class="scn" data-j="play">▶ Play 1 song</button><button class="scn" data-j="btplay">🎧 Switch audio device, then play</button></div>`;
+    h += `<h4>Scenarios</h4><div class="jump">${'<button class="scn" data-j="ballMilestone">🎁 Ball after 3 interstitials</button>'}<button class="scn" data-j="ftue">▶ New player (FTUE)</button>${S.v10 ? '<button class="scn" data-j="e10:lock">↺ Default: no ★★★ song' + (S.v13 ? '' : ' (2 tabs, no Endless)') + '</button><button class="scn" data-j="e10:one">★★★ Finish a song with 3 stars</button><button class="scn" data-j="e10:restore">↺ Restore sample stars</button>' + (S.v13 ? '' : '<button class="scn" data-j="e10:ad">📺 Play an ad song → My Song dot</button>') : ''}${S.v8 ? `<span style="display:flex;flex-wrap:wrap;gap:6px;width:100%">${[['logo', '1 Logo'], ['load', '2 Loading'], ['vip', '3 VIP'], ['genre', '4 Genre'], ['song', '5 Song'], ['play', '6 Play'], ['result', '7 Result']].map(([k, t]) => `<button class="scn" data-j="ft:${k}">FTUE ${t}</button>`).join('')}</span>` : ''}<button class="scn" data-j="queue">⟳ Open game – popup queue</button><button class="scn" data-j="play">▶ Play 1 song</button><button class="scn" data-j="btplay">🎧 Switch audio device, then play</button></div>`;
     h += `<h4>Profile simulation (v6.0+)</h4><div class="jump"><button data-j="+24">+24 hours (next day)</button><button data-j="sd:all">7-Day: finish all 21 missions</button><button data-j="ci:pop">Check-in popup</button><button data-j="ci:reset">Reset check-in</button><button data-j="pl:view">Another player's profile</button><button data-j="av:new">New avatar + frame (red dot)</button></div>`;
     grp.forEach(([g, ids]) => { h += `<h4>${g}</h4><div class="jump">${ids.map(x => `<button data-j="${x}" class="${(x === id || (id === 'settings' && x === 'settings' + S.discVer.slice(1)) || (id === 'result' && x === (stack[stack.length - 1].arg === 'win' ? 'resultWin' : 'resultFail'))) ? 'cur' : ''}">${nm[x] || NAMES[x]}</button>`).join('')}</div>`; });
     h += `<h4>Result screen version</h4><div class="jump"><button data-j="resv2" class="${S.resVer === '2step' ? 'cur' : ''}">2 steps: score → suggestions</button><button data-j="resv3" class="${S.resVer === 'inline' ? 'cur' : ''}">Inline-expanding (current_result)</button><button data-j="resv4" class="${S.resVer === 'inlineTut' ? 'cur' : ''}">Inline-expanding · Tutorial</button><button data-j="resv1" class="${S.resVer === '1step' ? 'cur' : ''}">1 screen (current)</button></div>
@@ -6534,7 +6777,7 @@ function renderPanel() {
       ${S.v10 ? `<div class="opt">Result · Daily rank: passes <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="rk34" class="${S.rkOvt === 0 ? '' : 'cur'}">3–4 players</button><button data-j="rk0" class="${S.rkOvt === 0 ? 'cur' : ''}">0 (no climb)</button></span></div>` : ''}
       <label class="opt"><input type="checkbox" data-o="leProg" ${S.leProg ? 'checked' : ''}>Live Event reward progress (off = token + amount only)</label>`;
     h += `${S.v10 && !S.v11 ? `<h4>Sound</h4>
-      <label class="opt"><input type="checkbox" data-o="mute" ${S.mute ? 'checked' : ''}>Mute all sound (song preview, Discover, calibration clicks; in-game Music setting unchanged)</label>` : ''}<h4>Simulated state</h4>
+      <label class="opt"><input type="checkbox" data-o="mute" ${S.mute ? 'checked' : ''}>Mute all sound (song preview, Discover, calibration clicks; in-game Music setting unchanged)</label>` : ''}${S.v13 ? `<h4>Pre-play (before the ball bounces)</h4>${PP_KEYS.map(([k, lb]) => `<label class="opt"><input type="checkbox" data-o="${k}" ${S[k] ? 'checked' : ''}>${lb}</label>`).join('')}<div class="jump"><button data-j="play">▶ Enter current song</button></div>` : ''}<h4>Simulated state</h4>
       <label class="opt"><input type="checkbox" data-o="firstSongDone" ${S.firstSongDone ? 'checked' : ''}>First song finished</label>
       <label class="opt"><input type="checkbox" data-o="lastFail" ${S.lastFail ? 'checked' : ''}>Last run was a fail</label>
       <label class="opt"><input type="checkbox" data-o="sysMsg" ${S.sysMsg ? 'checked' : ''}>System notice pending</label>
@@ -6544,7 +6787,7 @@ function renderPanel() {
       <label class="opt"><input type="checkbox" data-o="tokEv" ${S.tokEv ? 'checked' : ''}>Token collection event (progress bar on Home)</label>
       ${S.v12 ? `<div class="opt">Preview background image (cover of the previewing song): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="pcv:on" class="${S.pcvOn !== false ? 'cur' : ''}">On</button><button data-j="pcv:off" class="${S.pcvOn === false ? 'cur' : ''}">Off</button></span></div>` : ''}
       ${S.v10 ? `<div class="opt">Home icon lists (scroll edges): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="redge:fade" class="${S.railEdge !== 'cut' ? 'cur' : ''}">1 · Fade + arrows over icons</button><button data-j="redge:cut" class="${S.railEdge === 'cut' ? 'cur' : ''}">2 · Hard cut + arrows below the cut</button></span></div>` : ''}
-      ${S.v10 && !S.v11 ? `<div class="opt">Result CTA buttons (Home · Next song · Play again): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="hexcta:off" class="${!S.hexCta ? 'cur' : ''}">Rounded square</button><button data-j="hexcta:on" class="${S.hexCta ? 'cur' : ''}">Hexagon</button></span></div>` : ''}
+      ${S.v10 && !S.v11 ? `<div class="opt">Result CTA buttons (${S.v13 ? 'Home · Next song · Endless / Play again / Try again' : 'Home · Next song · Play again'}): <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="hexcta:off" class="${!S.hexCta ? 'cur' : ''}">Rounded square</button><button data-j="hexcta:on" class="${S.hexCta ? 'cur' : ''}">Hexagon</button></span></div>` : ''}
       ${S.v10 ? `<div class="opt">v10 Leaderboard tab: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="lbt10:mix" class="${S.lbt10 !== 'split' ? 'cur' : ''}">1 · Merged (Casual + Endless) – default</button><button data-j="lbt10:split" class="${S.lbt10 === 'split' ? 'cur' : ''}">2 · Split Casual / Endless (banner)</button></span></div>
       <div class="opt">v10 Ball Shop filter: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="bf10:single" class="${S.bf10 !== 'multi' ? 'cur' : ''}">1 · Pick one (closes + applies) – default</button><button data-j="bf10:multi" class="${S.bf10 === 'multi' ? 'cur' : ''}">2 · Pick several</button></span></div>` : ''}
       ${S.v9 ? `<div class="opt">v9 slide arrows color: <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px;flex-wrap:wrap"><button data-j="arw9:orange" class="${S.arw9 === 'orange' ? 'cur' : ''}">1 · Orange-yellow</button><button data-j="arw9:purple" class="${S.arw9 === 'purple' ? 'cur' : ''}">2 · Purple</button></span></div>` : ''}
@@ -6615,9 +6858,9 @@ $('#pbody').addEventListener('click', e => {
   }
   if (j === 'e10:lock' || j === 'e10:one' || j === 'e10:restore') { // v10.0: kịch bản tab Endless (khoá / bài đầu tiên đạt ★★★ / trả dữ liệu mẫu)
     if (!S.e10Bak) S.e10Bak = Object.fromEntries(SONGS.map(x => [x.id, x.stars || 0]));
-    if (j === 'e10:lock') { SONGS.forEach(x => { if ((x.stars || 0) >= 3) x.stars = 2; }); S.v8Fresh = {}; S.e10Won = {}; if (S.homeTab === 'endless') S.homeTab = 'all'; toast('Default: no song has ★★★ – Home has 2 tabs, no Endless'); }
-    else if (j === 'e10:one') { const s = SONGS.find(x => (x.stars || 0) < 3 && !isLocked(x)) || SONGS.find(x => (x.stars || 0) < 3); if (s) { s.stars = 3; S.v8Fresh[s.id] = 1; (S.e10Won = S.e10Won || {})[s.id] = 1; toast(`“${s.t}” reached ★★★ – Endless unlocked`); } }
-    else { SONGS.forEach(x => { x.stars = S.e10Bak[x.id]; }); S.e10Bak = null; S.v8Fresh = {}; S.e10Won = {}; toast('Sample stars restored (6 songs ★★★ → Endless tab shown)'); }
+    if (j === 'e10:lock') { SONGS.forEach(x => { if ((x.stars || 0) >= 3) x.stars = 2; }); S.v8Fresh = {}; S.e10Won = {}; if (S.homeTab === 'endless') S.homeTab = 'all'; toast(S.v13 ? 'Default: no song has ★★★' : 'Default: no song has ★★★ – Home has 2 tabs, no Endless'); }
+    else if (j === 'e10:one') { const s = SONGS.find(x => (x.stars || 0) < 3 && !isLocked(x)) || SONGS.find(x => (x.stars || 0) < 3); if (s) { s.stars = 3; if (!S.v13) S.v8Fresh[s.id] = 1; (S.e10Won = S.e10Won || {})[s.id] = 1; toast(`“${s.t}” reached ★★★${S.v13 ? '' : ' – Endless unlocked'}`); } }
+    else { SONGS.forEach(x => { x.stars = S.e10Bak[x.id]; }); S.e10Bak = null; S.v8Fresh = {}; S.e10Won = {}; toast(S.v13 ? 'Sample stars restored (6 songs ★★★)' : 'Sample stars restored (6 songs ★★★ → Endless tab shown)'); }
     Telemetry('option_change', {key:'v10_endless_demo', val:j.slice(4)}); clearStack(); S.tab = 'home'; paint(false); return;
   }
   if (j === 'bf10:single' || j === 'bf10:multi') { S.bf10 = j.slice(5); if (S.bf10 === 'single') Object.values(bfS()).forEach(f => Object.keys(f).slice(1).forEach(x => delete f[x])); S.bfOpen = null; Telemetry('option_change', {key:'v10_ball_filter', val:S.bf10}); clearStack(); S.tab = 'ball'; paint(false); return; } // về chọn 1: giữ mục đầu của mỗi bộ lọc
@@ -6631,7 +6874,7 @@ $('#pbody').addEventListener('click', e => {
   if (j === 'fav:inline' || j === 'fav:corner') { S.favPos = j.slice(4); Telemetry('option_change', {key:'fav_pos', val:S.favPos}); paint(false); return; }
   jumpTo(j);
 });
-$('#pbody').addEventListener('change', e => { if (e.target.dataset.pdev) { setDevice(e.target.value, 'panel'); return; } if (e.target.dataset.hev) { const k = e.target.dataset.hev; if (e.target.checked) S.homeEv[k] = 1; else delete S.homeEv[k]; paint(false); return; } const o = e.target.dataset.o; if (!o) return; S[o] = e.target.checked; if (o === 'mute') { try { localStorage.setItem('tileshop-layout-mute', S.mute ? '1' : '0'); } catch (_) {} audSync(); return; } if (o === 'vip') { S.owned.b8 = S.vip ? 1 : S.owned.b8; S.vipEnd = S.vip ? simNow() + VIP_TRIAL : null; } paint(false); });
+$('#pbody').addEventListener('change', e => { if (e.target.dataset.pdev) { setDevice(e.target.value, 'panel'); return; } if (e.target.dataset.hev) { const k = e.target.dataset.hev; if (e.target.checked) S.homeEv[k] = 1; else delete S.homeEv[k]; paint(false); return; } const o = e.target.dataset.o; if (!o) return; S[o] = e.target.checked; if (o === 'mute') { try { localStorage.setItem('tileshop-layout-mute', S.mute ? '1' : '0'); } catch (_) {} audSync(); return; } if (/^pp/.test(o)) { try { localStorage.setItem('tileshop-layout-preplay', JSON.stringify({ppNew:S.ppNew, ppIntro:S.ppIntro, ppBoost:S.ppBoost, ppPrep:S.ppPrep})); } catch (_) {} if (!ppStep()) S.pre = null; } if (o === 'vip') { S.owned.b8 = S.vip ? 1 : S.owned.b8; S.vipEnd = S.vip ? simNow() + VIP_TRIAL : null; } paint(false); });
 function exportLog(kind) {
   let blob;
   if (kind === 'json') blob = new Blob([JSON.stringify(LOG, null, 1)], {type:'application/json'});
@@ -6647,6 +6890,7 @@ function exportLog(kind) {
 const VNOTE = {
   '11.0': 'v11.0 — <b>clone of v10.0</b> in an <b>EDM theme</b> (night-black base, neon cyan / magenta / electric violet / acid lime, sweeping lasers, equalizer bars on Home, glowing borders, italic caps titles, dark-glass popups with a laser line; Discover follows the same palette) and a new <b>BottomNav</b>: the Play CTA button is gone; instead the active tab gets a <b>CTA-sized frame</b> (116 pt wide, showing its icon, Home by default). When you switch tab the frame grows at the new tab while the <b>other icons slide</b> apart / together to re-space themselves around it. Everything else is identical to v10.0.',
   '12.0': 'v12.0 — <b>clone of v11.0</b> (EDM theme, sliding-frame navigator) plus a <b>genre-reactive background</b>: while a song previews, the spotlights and sound waves take a colour and a rhythm per genre — Pop / K-Pop / J-Pop soft; Hip-hop jerkier; R&amp;B in 6/8; Latin light jolts in 2/4; EDM and Phonk the hardest strobes.',
+  '13.0': 'endless-booster (v13.0) — <b>clone of v10.0</b> without the Endless unlock: <b>no tabs</b> on Home (All Song / My Song / Endless; My Song feature removed), <b>no “Unlocked Endless Mode”</b> notice / Endless card on Result; Endless starts from the <b>third Result button</b> after a 3★ win.',
   '10.0': 'v10.0 — <b>clone of v9.0</b>; only the song card changes: <b>no Leaderboard / Favorite buttons</b>, title / artist / stars + score start <b>at the card’s left edge</b>, difficulty chip removed – only <b>Hard</b> songs get a red <b>HARD ribbon</b> tucked into the top-left corner and the <b>genre chip</b> moves down to the old difficulty slot, next to the stars / crown + score. BottomNav: <b>Event → Leaderboard</b> (Casual, total of all songs). Home gets a 3rd tab <b>Endless</b> holding every Endless-ready song; the Casual ⇄ Endless switch on the card is gone.',
   '9.0': 'v9.0 — <b>clone of v8.0</b>; only the Casual / Endless pair changes: the other-mode card is <b>fully hidden</b> (normal-size card, one slot) and <b>3 large slide arrows</b> run out from <b>under the card’s right edge</b> with a fade (orange-yellow or purple, per <span class="kbd">fade arrow.png</span>). Swipe left / right on the card or tap the right edge to swap Casual ⇄ Endless.',
   '8.0': 'v8.0 — <b>clone of v7.0</b>; only songs with <b>Endless unlocked</b> (3★) change: instead of one card with a mode switch, they show <b>two separate cards – Casual and Endless – stacked</b>, slightly offset diagonally and wider than the other cards (front shifted left, back shifted right + down). <b>Swipe left or right</b> on the stack – or <b>tap the back card</b> – to bring the other card to the front (the front card slides out the way you swipe and goes behind). No mode switch button. The first time a song reaches 3★, the stack splits apart when you get back to Home.',
@@ -6726,24 +6970,26 @@ function e10Def(on) {
   else if (S.e10Bak) { SONGS.forEach(x => { x.stars = Math.max(x.stars || 0, S.e10Bak[x.id] || 0); }); S.e10Bak = null; }
 }
 function setVer(v, via) {
-  if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
-  { const n = parseInt(v, 10); for (let k = 7; k <= 12; k++) S['v' + k] = n >= k; } // mỗi bản kế thừa bản trước: v8 = v7 + S.v8 … v12 = v11 + S.v12. v7 là bản nền; class v2 v3 v6 trên #phone luôn bật (CSS kế thừa)
+  if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0', '13.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
+  { const n = parseInt(v, 10); for (let k = 7; k <= 12; k++) S['v' + k] = n >= k; S.v13 = n === 13; if (S.v13) S.v11 = S.v12 = false; } // v13 = v10 + S.v13 (22/12/2026: nhân bản v10, không kế thừa EDM của v11/v12; sửa riêng v13 dùng S.v13 / #phone.v13) // // mỗi bản kế thừa bản trước: v8 = v7 + S.v8 … v12 = v11 + S.v12. v7 là bản nền; class v2 v3 v6 trên #phone luôn bật (CSS kế thừa)
   { const tip = document.querySelector('#phone .e10tip'); if (tip) tip.remove(); }
   e10Def(S.v10); // v10.0: mặc định chưa bài nào ★★★ → không có Endless; rời v10 trả sao mẫu
   if (S.tab === 'lbt' && !S.v10) S.tab = 'events'; else if (S.tab === 'events' && S.v10) S.tab = 'lbt'; // v10.0: ô thứ 4 của BottomNav = Leaderboard thay Event
-  const vk = UIV().slice(1);
+  if (S.v13) { S.homeTab = 'all'; S.myNew = 0; S.hFill = 0; if (via && ftOn()) { ftEnd(); S.ftue = false; clearStack(); S.tab = 'home'; } } // endless-booster: không có tab ở Home; đổi sang v13 khi đang ở FTUE → về thẳng Home
+  document.querySelectorAll('#phone .myadd').forEach(x => x.remove());
+  const vk = VKEY().slice(1);
   applyV3Songs(true); // ảnh + tên bài theo song card demo
-  $('#phone').classList.add('v2', 'v3', 'v6'); for (let k = 7; k <= 12; k++) $('#phone').classList.toggle('v' + k, S['v' + k]); $('#phone').classList.toggle('hexcta', !!S.hexCta); $('#phone').classList.toggle('nopcv', S.pcvOn === false); if (!S.v12) delete $('#phone').dataset.gfx;
+  $('#phone').classList.add('v2', 'v3', 'v6'); for (let k = 7; k <= 13; k++) $('#phone').classList.toggle('v' + k, S['v' + k]); $('#phone').classList.toggle('hexcta', !!S.hexCta); $('#phone').classList.toggle('nopcv', S.pcvOn === false); if (!S.v12) delete $('#phone').dataset.gfx;
   document.querySelectorAll('#vers button').forEach(b => b.classList.toggle('on', b.dataset.v === vk));
   $('#vnote').innerHTML = VNOTE[vk];
   $('#verTag').textContent = UIV();
-  audSync(); // tắt tiếng chỉ áp cho v10
+  audSync(); // tắt tiếng chỉ áp cho v10 và v13
   try { localStorage.setItem('tileshop-layout-ver', vk); } catch (_) {}
-  try { history.replaceState(null, '', '#v' + parseInt(vk, 10)); } catch (_) {}
+  try { history.replaceState(null, '', S.v13 ? '#endless-booster' : '#v' + parseInt(vk, 10)); } catch (_) {}
   dscPost('theme', {v:S.ver, poke:S.v11 ? 26 : 0, edm:!!S.v11, bgimg:!!(S.v10 && !S.v11)}); if (typeof covT !== 'undefined') { fit(); coverSync(); }
   if (via) { stopPreview('version_change', true); Telemetry('layout_version', {v:vk, via}); paint(false); }
 }
-$('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && 'v' + b.dataset.v !== UIV()) setVer(b.dataset.v, 'panel'); };
+$('#vers').onclick = e => { const b = e.target.closest('[data-v]'); if (b && 'v' + b.dataset.v !== VKEY()) setVer(b.dataset.v, 'panel'); };
 
 /* ================= tiêu đề + ghi chú dưới điện thoại ================= */
 const topArg = () => (stack[stack.length - 1] || {}).arg;
@@ -6751,7 +6997,7 @@ function renderSides(id, m) {
   const nm = id === 'result' ? `Result · ${topArg() === 'win' ? 'win' : 'fail'}` : id === 'settings' ? `Settings · ${({v1:'v1 right edge', v2:'v2 top-right corner', v3:'v3 big disc, right edge', v4:'v4 big disc, top-right corner'})[S.discVer]}` : (NAMES[id] || id);
   $('#editTitle').innerHTML = `${nm} <span class="typ">${TYPEN[typeOf(id)]}</span>`;
   const k2 = id === 'result' ? 'result' : id;
-  $('#editNotes').innerHTML = (S.v10 ? `<h5>v10.0 · clean song card + difficulty ribbon</h5><ul>${V10FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v9.0</h5>` : '') + (S.v9 ? `<h5>v9.0 · stacked straight + slide arrows</h5><ul>${V9FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v8.0</h5>` : '') + (S.v8 ? `<h5>v8.0 · Casual / Endless card stack</h5><ul>${V8FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v7.0</h5>` : '') + (S.v7 ? `<h5>v7.0 · song card without disc + Leaderboard / Favorite pair</h5><ul>${V7FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v6.0</h5>` : '') + (`<h5>v6.0 · Play button slides on the switch</h5><ul>${V6FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v5.0 / v4.0 / v3.0</h5>`) + ('') + ('') + (`<h5>v3.0 · Home with 2 tabs + Play button</h5><ul>${(V3FX[k2] || V3ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v2.3</h5>`) + (`<h5>v2.3 · theo UI Design System Reference v0.3</h5><ul>${(V2FX[k2] || V2ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v1.0</h5>`) +
+  $('#editNotes').innerHTML = (S.v13 ? '<h5>endless-booster (v13.0)</h5><ul><li>Opens directly on Home; the FTUE tutorial only runs from the panel (New player)</li><li>Home: no All Song / My Song / Endless tabs – one list with every song; the Live Event bar still sticks to the top when scrolling</li><li>My Song feature removed: no red dot, no “Added to My Song” dialog; the song-unlock animation on Result stays</li><li>Entering a song: New Element → Booster selection → Booster introduction → Prepare-Play (hold to start), then the ball bounces; each can be switched on/off in the panel (skipped during the FTUE tutorial)</li><li>Booster selection: once a song has 3★, a Casual / Endless switch appears under the boosters (Casual by default from Home)</li><li>Result: reaching 3★ no longer unlocks Endless – no notice, no Endless song card</li><li>Result buttons: 3★ win = Home · Next Song · Endless; 1–2★ win = Play Again; failed = Try Again</li><li>Everything below is inherited from v10.0; lines about Home tabs, My Song or the Endless unlock do not apply here</li></ul>' : '') + (S.v10 ? `<h5>v10.0 · clean song card + difficulty ribbon</h5><ul>${V10FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v9.0</h5>` : '') + (S.v9 ? `<h5>v9.0 · stacked straight + slide arrows</h5><ul>${V9FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v8.0</h5>` : '') + (S.v8 ? `<h5>v8.0 · Casual / Endless card stack</h5><ul>${V8FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v7.0</h5>` : '') + (S.v7 ? `<h5>v7.0 · song card without disc + Leaderboard / Favorite pair</h5><ul>${V7FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v6.0</h5>` : '') + (`<h5>v6.0 · Play button slides on the switch</h5><ul>${V6FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v5.0 / v4.0 / v3.0</h5>`) + ('') + ('') + (`<h5>v3.0 · Home with 2 tabs + Play button</h5><ul>${(V3FX[k2] || V3ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v2.3</h5>`) + (`<h5>v2.3 · theo UI Design System Reference v0.3</h5><ul>${(V2FX[k2] || V2ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v1.0</h5>`) +
     `<h5>${'Edited (v1.0)'}</h5><ul>${m.fx.map(x => `<li>${x}</li>`).join('')}</ul>` +
     (m.f.length ? `<p style="margin-top:8px">Related findings: ${m.f.map(f => `<span class="fid" title="${FIND[f] || ''}">${f}</span>`).join(' ')}</p>` : '');
 }
@@ -6891,13 +7137,13 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
 })();
 let initVer = '10.0'; // 11/12/2026: v5.0 / v6.0 đã gỡ, mặc định v10.0; link cũ #v1–#v6 chuyển sang v10.0 // v1.0 và v2.3 đã gỡ khỏi bộ chọn (07/12/2026): mở mặc định v6.0; link / lựa chọn cũ #v1, #v2 chuyển sang v6.0
 try { initVer = localStorage.getItem('tileshop-layout-ver') || initVer; } catch (_) {}
-if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0'].includes(initVer)) initVer = '10.0';
-if (location.hash === '#v12') initVer = '12.0'; else if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
+if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0', '13.0'].includes(initVer)) initVer = '10.0';
+if (location.hash === '#endless-booster' || location.hash === '#v13') initVer = '13.0'; else if (location.hash === '#v12') initVer = '12.0'; else if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
 setVer(initVer);
 Telemetry('session_start', {proto:'tileshop-ui-sync', version:'2026-11-19', layout:UIV()});
 paint(false);
 Telemetry('screen_view', {screen:'home', type:'tab'});
-if (S.v10 && !S.v11) ftStart('logo'); // v10: mặc định mở từ Logo FTUE (v11 / v12 mở thẳng Home)
+if (S.v10 && !S.v11 && !S.v13) ftStart('logo'); // v10: mặc định mở từ Logo FTUE (v11 / v12 / endless-booster mở thẳng Home; FTUE của v13 chạy từ panel)
 </script>
 </body>
 </html>
