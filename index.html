@@ -3530,7 +3530,7 @@ const GENRES = [['Pop','#ff6fb1','#7a1a93'],['Hip-hop / Rap','#ffb347','#8a2a5a'
 
 const S = {
   ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-preplay') || '{}'); } catch (_) {} return {ppNew:o.ppNew !== false, ppIntro:o.ppIntro !== false, ppBoost:o.ppBoost !== false, ppPrep:o.ppPrep !== false, pre:null}; })(), // v13 pre-play: bật/tắt trong panel
-  hexCta:true, adOff:true, rkPopOn:(() => { try { return localStorage.getItem('tileshop-layout-rkpop') !== '0'; } catch (_) { return true; } })(), // popup mini leaderboard ở Kết quả (v10+): bật/tắt trong panel, nhớ lựa chọn
+  hexCta:true, adOff:true, rkPopOn:(() => { try { return localStorage.getItem('tileshop-layout-rkpop') === '1'; } catch (_) { return false; } })(), // popup mini leaderboard ở Kết quả (v10+): mặc định tắt, bật/tắt trong panel, nhớ lựa chọn
  
   tab:'home', gems:40, stars:2, vip:false, noads:false, avatar:'b1', frame:0, name:'Player',
   lang:'English', set:{music:true,sound:true,vib:false,endless:true,sens:50},
