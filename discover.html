@@ -1083,16 +1083,16 @@ scroller.addEventListener('scroll', () => {
 function toTop() { scroller.scrollTo({ top: 0, behavior: 'smooth' }); setHidden(false); }
 
 /* preview + mini bar */
-let pv = null, actx = null, aTimer = null;
+let pv = null, actx = null, aTimer = null, aOut = null, aMute = false; // aMute: tắt tiếng từ panel Layout UI (dsc:mute)
 function startAudio(seed) {
   if (!$('optSound').checked) return;
-  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch { return; }
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); if (!aOut) { aOut = actx.createGain(); aOut.gain.value = aMute ? 0 : 1; aOut.connect(actx.destination); } } catch { return; }
   const scale = [0, 3, 5, 7, 10, 12, 15], base = 220 * Math.pow(2, (seed % 5) / 12); let step = 0;
   aTimer = setInterval(() => {
     const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
     o.type = 'triangle'; o.frequency.value = base * Math.pow(2, scale[(seed * 7 + step * 3 + (step >> 2)) % scale.length] / 12) * (step % 8 < 4 ? 2 : 1);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.06, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.25); step++;
+    o.connect(g).connect(aOut); o.start(t); o.stop(t + 0.25); step++;
   }, 190);
 }
 function stopPreview() {
@@ -2099,6 +2099,7 @@ log('discover_impression', { your_challenge_status: 'not_started' });
     if (e.source !== parent) return;
     const m = e.data || {};
     if (m.type === 'dsc:sound') { $('optSound').checked = !!m.on; if (!m.on) clearInterval(aTimer); }
+    else if (m.type === 'dsc:mute') { aMute = !!m.on; if (aOut) aOut.gain.setTargetAtTime(aMute ? 0 : 1, actx.currentTime, .01); }
     else if (m.type === 'dsc:leave') { stopPreview(); MP.queue = []; mpShow(false); if (isOpen(hcModal)) closeHc(); }
     else if (m.type === 'dsc:retap') tab('discover', !!m.noSearch);
     else if (m.type === 'dsc:theme') { document.documentElement.classList.toggle('lv2', m.v === '2.0'); document.documentElement.style.setProperty('--poke', (m.poke || 0) + 'px'); document.documentElement.classList.toggle('poke', !!m.poke); document.documentElement.classList.toggle('edm', !!m.edm); document.documentElement.classList.toggle('bgimg', !!m.bgimg); }
