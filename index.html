@@ -3287,7 +3287,7 @@ body.mobable #fullBtn{display:inline-flex}
 #phone:is(.v12,.v10:not(.v11)) .fts .sc.ftut .shex.play{transition:filter .3s}
 #phone:is(.v12,.v10:not(.v11)) .fts .sc.ftut:not(.pv) .shex.play{filter:grayscale(1) brightness(.72);pointer-events:none}
 /* v10 (23/12/2026): Tutorial Song có đĩa + kim ghi như Home (.fts10), đĩa ở trên, 4 thẻ bài ở dưới */
-#phone.v10:not(.v11) .fts.fts10 .fts-tip.fts-tip-b.off{animation:ftTipOff .3s ease-out forwards} /* đã nghe thử 1 bài → tắt dòng gợi ý (giữ chỗ, danh sách không nhảy) */
+#phone.v10:not(.v11) .fts.fts10 .fts-tip.fts-tip-b.off{animation:ftTipOff .3s ease-out forwards} /* đang nghe thử → ẩn dòng gợi ý (giữ chỗ, danh sách không nhảy); tắt nghe thử → hiện lại */
 @keyframes ftTipOff{to{opacity:0;visibility:hidden}}
 #phone.v10 .fts10 .hero{flex:none;height:auto;min-height:0;padding:16px 0 14px;z-index:1}
 #phone.v12 .fts .hbg{z-index:0}
@@ -4058,7 +4058,7 @@ function ftGo(id) {
   if (id === 'ftLogo') ftT = setTimeout(() => { if (curId() === 'ftLogo') ftGo('ftLoad'); }, window.__fast ? 0 : 1800);
   if (id === 'ftLoad') ftT = setTimeout(() => { if (curId() === 'ftLoad') ftGo(ftAfterLoad()); }, window.__fast ? 0 : 2800);
 }
-function ftStart(step) { S.ftTipOff = 0;
+function ftStart(step) {
   S.ft8 = {on:true, g:step === 'song' || step === 'play' || step === 'result' ? {pop:1} : {}, last:null, done:false, held:false};
   S.ftue = true; S.firstSongDone = false; S.seenEvent = false;
   if (!S.ftResPrev) S.ftResPrev = S.resVer; S.resVer = '2step'; // FTUE dùng Kết quả 2 bước; trả lại lựa chọn cũ khi kết thúc / bỏ qua
@@ -4841,7 +4841,7 @@ const L = {
     <p class="ft-hint" role="status">${n ? `${n} genre${n > 1 ? 's' : ''} selected` : 'Please choose at least 1 genre'}</p>
     ${n ? `<div class="ft-cta${S.ft8.ctaIn ? ' in' : ''}" data-slot="CTA (shown after 1 genre)">${btn('primary', 'Continue', 'ftCont', {cls:'block'})}</div>` : ''}</div>`; }},
   ftSong:{type:'ft', html:() => `<div class="fts${myTipV() ? ' fts10' : ''}" data-slot="FTUE 5 · Tutorial Song">${S.v12 ? HBG : ftNew() ? HBW : ''}<div class="fts-art" aria-hidden="true"></div>${ftTop(true, 'song')}<h2 class="ft-h fts-h">${ftNew() ? 'SELECT YOUR TUTORIAL SONG' : 'Let’s play your first song'}</h2>${ftNew() ? '' : '<p class="fts-tip">Tap song card to preview</p>'}${myTipV() ? ftDisc() : ''}
-    <div class="content fts-list" data-slot="content: tutorial song cards (treble clef, no tag, no stars/score)"><div class="list">${ftSongs().map(s => songRow({...s, lock:null, tag:null, ftut:1}, 'solo')).join('')}</div></div>${ftNew() ? `<p class="fts-tip fts-tip-b${myTipV() && S.ftTipOff ? ' off' : ''}"${myTipV() && S.ftTipOff ? ' aria-hidden="true"' : ''}>${myTipV() ? 'Tap song card to play preview' : 'Tap song card to on/off preview'}</p>` : ''}</div>`, onClose:() => stopPreview('back', true)},
+    <div class="content fts-list" data-slot="content: tutorial song cards (treble clef, no tag, no stars/score)"><div class="list">${ftSongs().map(s => songRow({...s, lock:null, tag:null, ftut:1}, 'solo')).join('')}</div></div>${ftNew() ? `<p class="fts-tip fts-tip-b${myTipV() && S.pv ? ' off' : ''}"${myTipV() && S.pv ? ' aria-hidden="true"' : ''}>${myTipV() ? 'Tap song card to play preview' : 'Tap song card to on/off preview'}</p>` : ''}</div>`, onClose:() => stopPreview('back', true)},
   genre:{type:'flow', html:() => `<div class="steps" style="padding-top:14px"><i class="on"></i><i></i></div>
     <div class="flowh"><h2>Which genres do you like?</h2><p>Pick at least 1 to suggest your first song</p></div>
     <div class="content" data-slot="content"><div class="genres">${GENRES.map((g, i) => `<button class="gen${S.genres[i] ? ' sel' : ''}" style="background:linear-gradient(135deg,${g[1]},${g[2]})" data-act="genre:${i}" aria-pressed="${!!S.genres[i]}"><span class="ck">${S.genres[i] ? ic('check') : ''}</span>${g[0]}</button>`).join('')}</div></div>
@@ -6186,7 +6186,7 @@ function startPreview(id) {
   const sw = !!S.pv;
   stopPreview('switch', true);
   const arm = S.v10 && !sw && discOn() && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  S.pv = id; if (curId() === 'ftSong') S.ftTipOff = 1; // v10: đã nghe thử ở Tutorial Song → tắt dòng gợi ý, không hiện lại trong lượt tutorial này
+  S.pv = id;
   if (arm) { try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) {} } // mở âm thanh ngay trong cú chạm (iOS), phát khi kim chạm đĩa (hẹn giờ ở dưới, tính từ lúc kim thực sự bắt đầu chạy)
   else pvSound(id);
   S.feat = id; // v3.0: đĩa lớn + nút Play đổi sang bài vừa nghe thử
