@@ -3289,6 +3289,14 @@ body.mobable #fullBtn{display:inline-flex}
 /* v10 (23/12/2026): Tutorial Song có đĩa + kim ghi như Home (.fts10), đĩa ở trên, 4 thẻ bài ở dưới */
 #phone.v10:not(.v11) .fts.fts10 .fts-tip.fts-tip-b.off{animation:ftTipOff .3s ease-out forwards} /* đang nghe thử → ẩn dòng gợi ý (giữ chỗ, danh sách không nhảy); tắt nghe thử → hiện lại */
 @keyframes ftTipOff{to{opacity:0;visibility:hidden}}
+/* v10 (23/12/2026): Kết quả tutorial, bản 2 bước, bước 1 – bóng to hơn */
+#phone.v10:not(.v11):not(.v13) .rs-tut{margin:30px 14px 0;gap:16px}
+#phone.v10:not(.v11):not(.v13) .rs-tut .rs-tball{width:116px;height:116px}
+/* v10: option tutorial_reward – dòng chữ thay [Next Song] */
+#phone.v10 .rbar.rs2.rwbar{display:flex;align-items:center;justify-content:center;min-height:94px}
+.rwbar p{margin:0;font-size:18px;font-weight:900;color:#ffe066;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:rwPulse 1.8s ease-in-out infinite}
+@keyframes rwPulse{50%{transform:scale(1.04);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.rwbar p{animation:none}}
 #phone.v10 .fts10 .hero{flex:none;height:auto;min-height:0;padding:16px 0 14px;z-index:1}
 #phone.v12 .fts .hbg{z-index:0}
 /* v10: màn Tutorial Song có equalizer chân màn như v12 (28 thanh, màu = tông chủ đạo của song card đang nghe thử --gwh, nhịp = kiểu nhịp của thể loại [data-rh]); chưa nghe thử thì thanh hạ thấp, mờ */
@@ -3987,7 +3995,7 @@ setInterval(() => {
 // v6.0 = v5.0 nhưng công tắc theo Layout UI/demo switch button.png: nút Play lục giác của thẻ là núm, trượt qua lại trên rãnh
 const VKEY = () => (S.v13 ? 'v13.0' : S.v12 ? 'v12.0' : S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : 'v6.0');
 const UIV = () => S.v13 ? 'endless-booster' : VKEY(); // tên hiển thị + telemetry; v13 đổi tên thành “endless-booster” (22/12/2026), khoá nội bộ vẫn 13.0
-const isLocked = s => (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
+const isLocked = s => !s.rew && (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const WAVE = Array.from({length:46}, (_, i) => `<i style="--h:${88 + Math.round(((i * 37) % 72) * 20 / 71)}px;animation-delay:${(-i * .055).toFixed(3)}s;--k:${(Math.abs(i - 22.5) / 22.5).toFixed(3)}"></i>`).join('');
 const DWAVE = Array.from({length:60}, (_, i) => `<b style="transform:rotate(${i * 6}deg)"><i style="--h:${14 + (i * 37) % 19}px;animation-delay:${(-i * .061).toFixed(3)}s"></i></b>`).join('');
@@ -4892,7 +4900,7 @@ const FRAMES = ['#7d2aa8','#ff4fc8','#3ddc84','#ffcf3f','#3aa8ff','#ff7a4a','#ff
 function result1Screen(win, s, sc) {
   const R = S.r1 || (S.r1 = {win, en:!!S.endless, tut:false, r1:true}), nx0 = rsNav(R, s), {en, third, next, home, nx} = nx0;
   const fresh = en && !R.en && S.unlockNow, lv = leActive(), RL = {leStatic:true}, dn = () => 'animation:none';
-  const ev = lv.length ? `<div class="rs-rew" data-slot="Live Events running (if any)"><h4>Events running</h4><div class="le-row">${lv.map(e => { const v = S.le[e.id] || 0; return leItem(e, {prev:v, now:v}, RL, dn, 0, 0); }).join('')}</div></div>` : '';
+  const ev = lv.length && !(myTipV() && S.resTut) ? `<div class="rs-rew" data-slot="Live Events running (if any)"><h4>Events running</h4><div class="le-row">${lv.map(e => { const v = S.le[e.id] || 0; return leItem(e, {prev:v, now:v}, RL, dn, 0, 0); }).join('')}</div></div>` : '';
   const end = en ? `<div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
     <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div>` : '';
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
@@ -4901,10 +4909,10 @@ function result1Screen(win, s, sc) {
       ${vipBtn6()}</div>
     ${ev}${end}
     ${resultV2(s, nx, win, true)}</div>
-    <div class="rbar rs2" data-slot="result-bar (fixed position) – same as the 2-step version">${home + next + third}</div>`;
+    ${rewOn() ? rewBar() : `<div class="rbar rs2" data-slot="result-bar (fixed position) – same as the 2-step version">${home + next + third}</div>`}`;
 }
 function resultV2(s, nx, win, noMission) {
-  const others = SONGS.filter(x => x.id !== s.id && x.id !== nx.id).slice(0, 7), n = Math.min(3, S.plays || 0); // DSR §5.3: 8 bài = 1 + 7, cuộn
+  const others = rewOn() ? SONGS.filter(x => x.id !== s.id).slice(0, 8).map(x => rewRow({...x, best:0, stars:0, pct:0, ftut:1})) : SONGS.filter(x => x.id !== s.id && x.id !== nx.id).slice(0, 7), n = Math.min(3, S.plays || 0); // DSR §5.3: 8 bài = 1 + 7, cuộn
   const mission = !noMission && !S.claimed.t1 && n <= 3 ? `<div class="card mprog"><div class="row"><span class="li">${ic('gift')}</span><div class="grow"><b>Day 1 mission · Play 3 songs</b><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div><b class="pn">${n}/3</b></div></div>` : '';
   return `${mission}${noMission ? '' : `<div class="sec-h">Next song</div><div class="list">${songRow(nx)}</div>`}
     <div class="sec-h">More suggestions <small>${others.length} songs · scroll to see</small></div><div class="list">${others.map(songRow).join('')}</div>`;
@@ -5077,7 +5085,7 @@ function result1(R, s) {
     vfx = '<div class="rs-vfx" aria-hidden="true">' + rsLedHtml(d(t0 - .2)) +
       fw.map(([x, y, c, t], b) => `<div class="rs-fw" style="left:${x}%;top:${y}%;--c:${c}"><b style="${d(t0 + t)}"></b>` + Array.from({length: 16}, (_, k) => { const ang = k / 16 * 6.2832, r = 64 + (k % 2) * 30 + b * 3; return `<i style="--dx:${(Math.cos(ang) * r).toFixed(0)}px;--dy:${(Math.sin(ang) * r).toFixed(0)}px;${k % 4 === 3 ? '--c:#fff;' : ''}${d(t0 + t)}"></i>`; }).join('') + '</div>').join('') + '</div>';
   }
-  return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
+  return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div>${R.tut && myTipV() ? '<span class="tb-sp"></span>' : `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>`}</div>
     <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? (rsBtn() ? 'Result' : 'Tap to continue') : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">${vfx}
       <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span>${S.v10 && !R.en ? '' : `<h2 class="rs-ttl">${ttl}</h2>`}</div>
       <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && R.n >= 3 ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : 'Failed'}</span>` : ''}</div>
@@ -5095,12 +5103,18 @@ function result1(R, s) {
    ② Chưa đạt 3★, hoặc THUA (kể cả bài đã 3★ từ trước): không thông báo, không thẻ Endless, chỉ có Gợi ý cho bạn.
    CTA thứ 3: thắng + 3★ = ∞ Endless · thắng chưa 3★ = Chơi lại · thua = Thử lại (bản 2 bước: nút phụ ↻ cùng kiểu Trang chủ/Endless, không QC, [Bài tiếp] là CTA chính; bản khác: QC nếu không VIP; chơi lại đúng chế độ vừa thua). */
 // gợi ý 20 bài + 3 CTA [Trang chủ] [Bài tiếp] [∞ Endless (thắng + 3★) | Chơi lại (thắng) | Thử lại (thua)] – dùng chung cho bản 2 bước và bản mở rộng tại chỗ
+/* v10 (23/12/2026): option "tutorial_reward" (panel, S.tutReward, mặc định tắt) – Kết quả tutorial (thắng): mọi bài trong danh sách đều mở khoá, thay [Next Song] bằng dòng chữ mời chọn 1 bài.
+   [GIẢ ĐỊNH-PROTO] phần thưởng = 1 bài: bài được chọn mở khoá hẳn (S.unlocked), các bài còn lại khoá như cũ khi về Home. */
+const rewOn = () => !!(S.tutReward && myTipV() && S.resTut && !S.lastFail && stack.some(x => x.id === 'result'));
+const rewRow = x => ({...x, lock:null, rew:1});
+const rewBar = an => `<div class="rbar rs2 rwbar${an || ''}" data-slot="tutorial_reward: text instead of [Next Song]"><p role="status">Pick and play your tutorial reward</p></div>`;
 function rsNav(R, s) {
   const tutS = !!(R.tut && S.v8); // FTUE v8/v9: bước 2 chỉ có [Next Song] = bài đầu tiên của danh sách gợi ý (bài đó vẫn nằm đầu danh sách)
   const tutN = tutS && ftNew(), pool = [...SONGS, ...RSONGS]; // v10 / v12: kết quả tutorial = chưa bài nào được chơi (không favorite / leaderboard / điểm / sao); [Next Song] luôn là bài đã mở khóa mà chưa chơi
   const nx = tutN ? (pool.find(x => x.id !== s.id && !isLocked(x) && !played(x)) || pool.find(x => x.id !== s.id && !isLocked(x)) || pool.find(x => x.id !== s.id)) : tutS ? pool.find(x => x.id !== s.id) : nextSong();
   let recs = pool.filter(x => x.id !== s.id && (tutS || x.id !== nx.id)).slice(0, 20);
   if (tutN) recs = recs.map(x => ({...x, best:0, stars:0, pct:0, ftut:1}));
+  if (rewOn()) recs = recs.map(rewRow);
   const replayAd = !R.win && !S.vip, en = R.win && hasEndless(s);
   // 2 nút bên thu gọn (ô 66 pt: icon + chữ nhỏ); [Bài tiếp] chiếm phần còn lại và hiện thông tin bài sẽ chơi (bìa · tên · nghệ sĩ · ▶/QC)
   // bản 2 bước: thua → [Thử lại] thường (icon ↻, không QC) vì bài đã chơi = đã mở khoá; bản khác giữ quy tắc cũ (QC khi không VIP)
@@ -5125,9 +5139,9 @@ function result2(R, s) {
       <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}
     ${S.v10 ? `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
     <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div></div>
-    <div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
+    ${rewOn() ? rewBar(an) : `<div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
       ${tutS ? next : home + next + third}
-    </div>${rsUnlHtml(R, s)}`;
+    </div>`}${rsUnlHtml(R, s)}`;
 }
 /* v3.0+: Kết quả bước 1 (bản 2 bước + mở rộng tại chỗ) có thanh sự kiện thu token “Micro Vàng” (như Trang chủ, bật/tắt chung S.tokEv).
    Thắng: token nhận được (= số sao, tối đa 6 hình bay) bay từ giữa màn hình theo đường cong vào đầu thanh, mỗi token tới nơi thanh nhích lên; xong hiện “+n”.
@@ -6379,7 +6393,7 @@ function startPlay(id, endless = false) {
 function myDot10() { const s = songById(S.current); if (S.v10 && !S.v13 && s && S.adNew === s.id && !ftOn() && inMySong(s)) { S.myNew = 1; delete S.adFresh[s.id]; Telemetry('home_tab_badge', {tab:'my', song_id:s.id, reason:'ad_song_played', ui_variant:UIV()}); } S.adNew = null;
   if (myTipV() && s && S.unlPend === s.id && !ftOn() && inMySong(s)) S.myNew = 1; } // v10 (23/12/2026): nhận đĩa của bài mới → chấm đỏ + dialog ở My Song khi về Home
 function finishSong(stars) {
-  const tutRun = ftOn(); unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
+  const tutRun = S.resTut = ftOn(); unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
   S.runStars = stars; S.progress = 100; if (tutRun) S.newBest = false; else saveBest(true);
   S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36);
   S.runStars = stars; S.progress = 100; S.lastFail = false; myDot10();
@@ -6396,7 +6410,7 @@ function failSong() {
   if (!S.revived) { S.revT = 8; push('revive'); startRevive(); }
   else toResultFail();
 }
-function toResultFail() { unlMark(); S.lastFail = true; if (ftOn()) S.newBest = false; else saveBest(false); myDot10(); S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36); setTimeout(interAfterSong, 0); if ((songById(S.current) || {}).ext) dscPost('played', {id:S.current, win:false}); replaceAll('result', 'fail'); Telemetry('song_fail', {song_id:S.current, progress:S.progress, result_session_id:S.resultSession, ui_variant:UIV()}); }
+function toResultFail() { S.resTut = ftOn(); unlMark(); S.lastFail = true; if (ftOn()) S.newBest = false; else saveBest(false); myDot10(); S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36); setTimeout(interAfterSong, 0); if ((songById(S.current) || {}).ext) dscPost('played', {id:S.current, win:false}); replaceAll('result', 'fail'); Telemetry('song_fail', {song_id:S.current, progress:S.progress, result_session_id:S.resultSession, ui_variant:UIV()}); }
 function startRevive() {
   stopRevive();
   revIv = setInterval(() => {
@@ -6624,7 +6638,8 @@ const ACT = {
     if (needCalib()) { S.pendingSong = id; S.pendingEndless = endless; push('calibAsk'); Telemetry('calib_prompt_shown', {device:S.audioDev}); return; }
     S.lastDev = S.audioDev;
     const s = songById(id);
-    if (s.lock === 'vip' && !S.vip) { push('vip'); toast('VIP-only song'); Telemetry('song_locked', {song:id, lock:'vip'}); return; }
+    if (rewOn()) { S.unlocked[id] = 1; S.rewSong = id; Telemetry('tutorial_reward_pick', {song_id:id, result_session_id:S.resultSession}); startPlay(id, false); return; } // tutorial_reward: chọn bài nào cũng chơi ngay, không quảng cáo
+    if (s.lock === 'vip' && !S.vip && S.rewSong !== id) { push('vip'); toast('VIP-only song'); Telemetry('song_locked', {song:id, lock:'vip'}); return; }
     const go = () => startPlay(id, endless);
     if (isLocked(s) && !(stack.length && stack[stack.length - 1].id === 'firstSong')) runAd('unlock_song', () => { S.unlocked[id] = 1; (S.adFresh = S.adFresh || {})[id] = 1; Telemetry('song_unlock', {song:id, via:'ad'}); go(); });
     else go();
@@ -6859,6 +6874,7 @@ function jumpTo(id) {
     if (stack.some(x => x.id === 'result')) replaceAll('result', stack.find(x => x.id === 'result').arg); else renderPanel();
     return;
   }
+  if (id === 'resultWin' || id === 'resultFail') S.resTut = false;
   if (id === 'resultWin') { S.newBest = false; S.unlockNow = false; S.runStars = 3; S.progress = 100; S.lastFail = false; replaceAll('result', 'win'); return; }
   if (id === 'resultFail') { S.newBest = false; S.progress = 47; S.lastFail = true; replaceAll('result', 'fail'); return; }
   if (id === 'revive') { startPlay(S.current); S.pre = null; S.progress = 47; S.revHold = true; failSong(); return; }
@@ -6898,7 +6914,7 @@ function renderPanel() {
       <div class="opt">Events running <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px">${[1,2,3].map(n => `<button data-j="lec${n}" class="${(S.leCount || 3) === n ? 'cur' : ''}">${n}</button>`).join('')}</span></div>
       ${(p => `<div class="opt">[Next Song] on Result: <b>${esc(p.song.t)}</b> · ${{open_unplayed:'1 · OPEN not played', video_ads_lt2:'2 · VIDEO needing < 2 ads', fallback_next_in_list:'fallback · next song in the list', v6_random_free:'v6 · random Free (play now)', v6_random_ads:'v6 · random Ads (needs an ad)'}[p.rule]}</div>`)(nextPick())}
       ${S.v10 ? `<div class="opt">Result · Daily rank: passes <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="rk34" class="${S.rkOvt === 0 ? '' : 'cur'}">3–4 players</button><button data-j="rk0" class="${S.rkOvt === 0 ? 'cur' : ''}">0 (no climb)</button></span></div>` : ''}
-      <label class="opt"><input type="checkbox" data-o="leProg" ${S.leProg ? 'checked' : ''}>Live Event reward progress (off = token + amount only)</label>${S.v10 ? `<label class="opt"><input type="checkbox" data-o="rkPopOn" ${S.rkPopOn ? 'checked' : ''}>Mini leaderboard popup (Daily ranking) after Result step 1</label>` : ''}`;
+      <label class="opt"><input type="checkbox" data-o="leProg" ${S.leProg ? 'checked' : ''}>Live Event reward progress (off = token + amount only)</label>${S.v10 ? `<label class="opt"><input type="checkbox" data-o="rkPopOn" ${S.rkPopOn ? 'checked' : ''}>Mini leaderboard popup (Daily ranking) after Result step 1</label>` : ''}${myTipV() ? `<label class="opt"><input type="checkbox" data-o="tutReward" ${S.tutReward ? 'checked' : ''}><b>tutorial_reward</b>&nbsp;– tutorial Result: all songs unlocked, text instead of [Next Song]</label>` : ''}`;
     h += `${S.v10 && !S.v11 ? `<h4>Sound</h4>
       <label class="opt"><input type="checkbox" data-o="mute" ${S.mute ? 'checked' : ''}>Mute all sound (song preview, Discover, calibration clicks; in-game Music setting unchanged)</label>` : ''}${S.v13 ? `<h4>Pre-play (before the ball bounces)</h4>${PP_KEYS.map(([k, lb]) => `<label class="opt"><input type="checkbox" data-o="${k}" ${S[k] ? 'checked' : ''}>${lb}</label>`).join('')}<div class="jump"><button data-j="play">▶ Enter current song</button></div>` : ''}<h4>Simulated state</h4>
       <label class="opt"><input type="checkbox" data-o="firstSongDone" ${S.firstSongDone ? 'checked' : ''}>First song finished</label>
