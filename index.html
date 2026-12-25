@@ -2901,7 +2901,7 @@ body.mobable #fullBtn{display:inline-flex}
 @keyframes armJit{0%,100%{translate:0 0}25%{translate:.2px .25px}50%{translate:0 0}75%{translate:-.2px -.15px}}
 /* kim trượt dần vào tâm đĩa theo tiến độ clip nghe thử (--pv-clip = 15 s; hết clip → JS (armReset) nhấc kim, đặt về rãnh ngoài rồi hạ xuống và chạy lại) */
 @keyframes armSlide{from{--armS:0deg}to{--armS:18deg}}
-#phone.v10 :is(#base,.fts10) .hero .tarm.on{animation:armBob 1.8s ease-in-out .5s infinite,armJit .9s linear .5s infinite,armSlide 15s linear .44s 1 forwards}
+#phone.v10 :is(#base,.fts10) .hero .tarm.on{animation:armBob 1.8s ease-in-out .5s infinite,armJit .9s linear .5s infinite,armSlide var(--armT,15s) linear .44s 1 forwards} /* --armT: thời lượng preview của bài có nhạc thật (PVM) */
 @media (prefers-reduced-motion:reduce){#phone.v10 :is(#base,.fts10) .hero .tarm.on{animation:none}}
 /* v10.0 (11/12/2026): Leaderboard (tab BottomNav) – 2 tab chế độ ở đáy, 1 banner chia đôi chéo: Casual (tím, sao vàng) | Endless (cam, ∞); nửa đang chọn sáng + nổi, nửa kia tối */
 /* v10 (11/12/2026): 2 bảng lọc gọn hơn – hàng 38 → 31 pt, hẹp hơn, chấm màu / huy hiệu nhỏ lại */
@@ -3286,6 +3286,33 @@ body.mobable #fullBtn{display:inline-flex}
 @media (prefers-reduced-motion:reduce){#phone:is(.v12,.v10:not(.v11)) .fts .fts-tip.fts-tip-b{animation:none}#phone.v10:not(.v11) .fts.fts10 .fts-tip.fts-tip-b.off{animation:none;opacity:0;visibility:hidden}}
 #phone:is(.v12,.v10:not(.v11)) .fts .sc.ftut .shex.play{transition:filter .3s}
 #phone:is(.v12,.v10:not(.v11)) .fts .sc.ftut:not(.pv) .shex.play{filter:grayscale(1) brightness(.72);pointer-events:none}
+#phone.v10:not(.v11) :is(.ftg,.fts).ftin{overflow:hidden;overflow:clip;pointer-events:none} /* v10 (24/12/2026): ô / thẻ / chữ đang chạy vào màn Genre hoặc Tutorial Song (ftEnter) – cắt phần còn ngoài khung, chưa nhận chạm */
+#phone.v10:not(.v11) .ftin .ftskip{opacity:0} /* Skip tutorial: ẩn tới khi mọi thứ dừng, rồi JS fade in tại chỗ */
+#phone.v10:not(.v11) .fts.fts10.ftin .fts-tip-b{animation:none!important} /* dòng gợi ý sáng đủ khi chạy vào, dừng rồi mới nháy; nghe thử bật giữa chừng thì cũng vào xong mới ẩn */
+/* v10 (24/12/2026): nền sống cho Genre + Tutorial Song (ftbSync): 1 nền chung #ftbg nằm dưới #layers → chạy liền khi đổi màn, vẽ lại không đụng tới, không trượt theo hiệu ứng vào màn.
+   Lớp: nền gốc (gradient + lớp tối) → quầng tím sáng/tối → ảnh đầu màn trôi + phóng → hạt sáng bay lên. Chỉ animate transform / opacity, ít animation (hạt gom thành dải) cho máy yếu; số chỉnh ở FTB (JS) */
+#phone.v10.ftb:not(.v11) :is(.layer.full.ft,.ftg,.fts){background:none}
+#phone.v10.ftb:not(.v11) :is(.ftg::before,.fts-art){display:none}
+#phone.v10.ftb #layers>.lhid{visibility:hidden} /* màn trên nay trong suốt → màn dưới phải ẩn ngay, không đợi .pcovh */
+#ftbg{position:absolute;inset:0;z-index:19;overflow:hidden;pointer-events:none;background:var(--v10dk),linear-gradient(#5a0a8a,#3c0668 40%,#2e0a5a 75%,#3a1a70)}
+#ftbg .fg{position:absolute;inset:0;background:radial-gradient(75% 34% at 50% 34%,rgba(176,64,255,.34),transparent 72%),radial-gradient(80% 26% at 50% 86%,rgba(255,64,200,.15),transparent 72%);opacity:var(--g0);animation:ftbGlow calc(var(--gt) / 2) ease-in-out infinite alternate}
+#ftbg .fa{position:absolute;left:0;top:0;width:100%;height:190px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+#ftbg .fa i{position:absolute;inset:-14px -40px;background:linear-gradient(rgba(3,2,14,.46),rgba(3,2,14,.46)),url(ftue/song-head.jpg) center/cover no-repeat;animation:ftbDrift calc(var(--dt) / 2) ease-in-out infinite alternate}
+#ftbg .fx{position:absolute;inset:0;transition:opacity .3s}
+#ftbg .fx>b{position:absolute;top:0;height:1820px;width:20%;background-size:100% 910px;background-repeat:repeat-y;opacity:var(--o1);animation:ftbUp var(--t) linear var(--l) infinite} /* mỗi dải vẽ sẵn vài hạt, lặp mỗi 910 px → bay lên 910 px là khớp lại, không lộ chỗ nối */
+@keyframes ftbGlow{to{opacity:var(--g1)}}
+@keyframes ftbDrift{from{transform:translate(-16px,4px) scale(1.01)}to{transform:translate(16px,-6px) scale(1.1)}}
+@keyframes ftbUp{0%,20%,40%,60%,80%,100%{opacity:var(--o1)}10%,30%,50%,70%,90%{opacity:var(--o0)}to{transform:translateY(-910px)}} /* bay lên + lấp lánh 5 nhịp mỗi lượt, gộp 1 animation cho nhẹ */
+#ftbg:is(.off,.pv) *{animation-play-state:paused!important} /* .off = tab bị ẩn; .pv = màn Song đang nghe thử: mọi animation dừng tại chỗ, tắt nghe thử thì chạy tiếp từ đó */
+#ftbg.pv .fx{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s} /* đang nghe thử: hạt + quầng tím mờ dần rồi ẩn; ảnh nền chỉ đứng yên */
+@media (prefers-reduced-motion:reduce){#ftbg .fx>b{display:none}#ftbg .fa i{animation:none;inset:0}#ftbg .fg{--g0:.7!important;--g1:.9!important;animation-duration:3s}}
+/* v10 (24/12/2026): bàn tay gợi ý ở Genre / Tutorial Song khi người chơi không thao tác (hand*). Opacity (HAND_OP) đặt 1 lần trên .fthand → các nét chồng nhau không loang; lớp trong nhún theo hướng ngón trỏ, gốc = đầu ngón */
+#phone .fthand{position:absolute;z-index:40;width:72px;margin:-4px 0 0 -26px;pointer-events:none;animation:ftHandIn .4s ease-out}
+#phone .fthand>i{display:block;transform:rotate(-16deg);transform-origin:36% 4%;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55));animation:ftHandTap 1.1s ease-in-out infinite}
+#phone .fthand svg{display:block;width:100%}
+@keyframes ftHandIn{from{opacity:0}}
+@keyframes ftHandTap{0%,100%{transform:rotate(-16deg) translateY(9px)}45%,60%{transform:rotate(-16deg) translateY(0) scale(.95)}}
+@media (prefers-reduced-motion:reduce){#phone .fthand,#phone .fthand>i{animation:none}}
 /* v10 (23/12/2026): Tutorial Song có đĩa + kim ghi như Home (.fts10), đĩa ở trên, 4 thẻ bài ở dưới */
 #phone.v10:not(.v11) .fts.fts10 .fts-tip.fts-tip-b.off{animation:ftTipOff .3s ease-out forwards} /* đang nghe thử → ẩn dòng gợi ý (giữ chỗ, danh sách không nhảy); tắt nghe thử → hiện lại */
 @keyframes ftTipOff{to{opacity:0;visibility:hidden}}
@@ -3295,6 +3322,12 @@ body.mobable #fullBtn{display:inline-flex}
 /* v10: option tutorial_reward – dòng chữ thay [Next Song] */
 #phone.v10 .rbar.rs2.rwbar{display:flex;align-items:center;justify-content:center;min-height:94px}
 .rwbar p{margin:0;font-size:18px;font-weight:900;color:#ffe066;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:rwPulse 1.8s ease-in-out infinite}
+/* v10 (24/12/2026): Kết quả tutorial – [See More] ở cuối danh sách bài */
+.rec-more{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;min-width:168px;height:44px;margin:14px auto 18px;padding:0 24px;border-radius:22px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);color:#fff;font-size:15px;font-weight:800}
+.rec-more::after{content:"";width:8px;height:8px;margin-top:-5px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.rec-more:active{background:rgba(255,255,255,.24)}
+.layer.result .list.rec-morel{padding-top:0;animation:fadeUp .3s ease-out}
+@media (prefers-reduced-motion:reduce){.layer.result .list.rec-morel{animation:none}}
 @keyframes rwPulse{50%{transform:scale(1.04);opacity:.85}}
 @media (prefers-reduced-motion:reduce){.rwbar p{animation:none}}
 #phone.v10 .fts10 .hero{flex:none;height:auto;min-height:0;padding:16px 0 14px;z-index:1}
@@ -3305,6 +3338,9 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10:not(.v11).pvon .fts .hbg .hb6{scale:1 1;opacity:.6;transition:scale .95s cubic-bezier(.3,.5,.35,1),opacity .7s ease-out,filter .7s;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(calc((var(--gwh,200) - 38) * 1deg)) brightness(1.25)}
 #phone.v10:not(.v11) .fts .hbg .hb6 b{flex:1;height:100%;border-radius:3px 3px 0 0;background:linear-gradient(0deg,#ff2bd6,#7a3cff 45%,#00f0ff);transform-origin:50% 100%;transform:scaleY(.2);animation:var(--eqk,eqPop) var(--eqd,1s) var(--eqe,ease-in-out) calc(var(--r,.5) * var(--eqj,.3s) * -1) infinite var(--eqdir,alternate)}
 @media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .fts .hbg .hb6 b{animation:none}}
+/* v10 (24–25/12/2026): bài có nhạc preview thật (PVM) → sóng của card (Tutorial Song, Home, Result) và equalizer chân màn (Tutorial Song) nảy theo phách. JS (pvbTick) gắn .pvbt vào đúng sóng của bài đang nghe, sóng bài khác giữ nhịp cũ; độ cao tính từ currentTime của audio: --pa hạ nhanh, --pb hạ chậm (0..1). Mỗi thanh pha 2 giá trị theo --k / --r nên không đều tăm tắp, nhưng đỉnh luôn đúng phách. Hình dáng, màu, mức thấp – cao như sóng cũ */
+#phone.v10:not(.v11) .sc.v2c>.swave.pvbt i{--m:calc(var(--pa,0) * (1 - var(--k,0)) + var(--pb,0) * var(--k,0));animation:none;transform:scaleY(calc(.18 + .82 * var(--m)));opacity:calc(.65 + .35 * var(--m))}
+#phone.v10:not(.v11) .fts .hbg .hb6.pvbt b{--m:calc(var(--pa,0) * (1 - var(--r,.5)) + var(--pb,0) * var(--r,.5));animation:none;transform:scaleY(calc(.3 * (.7 + .3 * var(--r,.5)) * (1 - var(--m)) + .95 * (.6 + .4 * var(--r,.5)) * var(--m)))}
 #phone.v12 .fts .hbg .hb8{bottom:0;height:200px}
 #phone.v12.pvon .fts .hb7{--amp:1}
 #phone.v12.pvon .fts .hb8 .wv{scale:1 1;opacity:.9!important}
@@ -4062,9 +4098,102 @@ const ftDisc = () => { const L = ftSongs(), c = L.find(x => x.id === S.pv) || L.
   return `<div class="hero" data-slot="disc + tonearm (same as Home)">${S.pv === c.id ? h : h.replace(`data-act="play:${c.id}"`, `data-act="pv:${c.id}"`).replace('data-tok="primary"', 'data-tok="preview"').replace('aria-label="Play ', 'aria-label="Preview ')}</div>`; };
 const ftSongIn = () => { push('ftSong'); const f = ftSongs()[0]; if (f && !ftNew()) { startPreview(f.id); Telemetry('ftue_autoplay_preview', {song_id:f.id}); } }; // vào màn Song: tự nghe thử bài đầu tiên
 function ftGo(id) {
-  clearTimeout(ftT); replaceAll(id);
+  clearTimeout(ftT); if (ftgEnd) ftgEnd(); replaceAll(id);
   if (id === 'ftLogo') ftT = setTimeout(() => { if (curId() === 'ftLogo') ftGo('ftLoad'); }, window.__fast ? 0 : 1800);
   if (id === 'ftLoad') ftT = setTimeout(() => { if (curId() === 'ftLoad') ftGo(ftAfterLoad()); }, window.__fast ? 0 : 2800);
+}
+/* v10 (24/12/2026): vào màn Genre (từ SUB / VIP) và Tutorial Song (từ Genre) – 2 pha:
+   1) TSL (0,32 s, như trượt đổi tab), tất cả cùng lúc: ô / thẻ thứ 1, 3, 5… vào từ mép trái, thứ 2, 4, 6… từ mép phải; chữ trên từ trái, chữ dưới từ phải. Nền, đĩa, kim, nút Back đứng sẵn. Cả màn inert.
+   2) Mọi thứ dừng → cả màn nhận chạm, Skip tutorial fade in tại chỗ 2 s và bấm được ngay từ lúc bắt đầu fade.
+   Pha nào bị hủy / không báo kết thúc (hẹn giờ dự phòng) / rời màn thì sang bước sau ngay, Skip luôn hiện. Dùng translate riêng, không đè transform nghiêng 3D của song card. Reduced motion: hiện luôn. */
+let ftgEnd = null; // khác null = đang chạy; gọi = kết thúc ngay cả 2 pha
+function ftEnter(go) {
+  if (ftgEnd) ftgEnd();
+  go(); if (!myTipV() || window.__fast) return;
+  const lay = $('#layers').lastElementChild, g = lay && lay.querySelector('.ftg,.fts'); if (!g) return;
+  lay.classList.remove('enter'); // thay cho slideIn của cả lớp
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const A = []; let tm = 0, sk = null, fd = null;
+  const open = () => { clearTimeout(tm); g.classList.remove('ftin'); g.inert = false; A.forEach(a => a.cancel()); };
+  const all = ftgEnd = () => { if (ftgEnd !== all) return; ftgEnd = null; open(); if (fd) fd.cancel(); handArm(); };
+  const guard = (a, f) => { const set = ms => { clearTimeout(tm); tm = setTimeout(f, ms); }; set(2000); a.ready.then(() => { if (ftgEnd === all && (f === all) === !!sk) set(a.effect.getTiming().duration + 400); }, () => {}); }; // dự phòng khi không có sự kiện kết thúc; đếm từ khung hình đầu để máy chậm không bị cắt ngang
+  const slid = () => {
+    if (ftgEnd !== all || sk) return;
+    sk = g.querySelector('.ftskip'); open(); if (!sk) return all();
+    fd = sk.animate([{opacity:0}, {opacity:1}], {duration:2000, easing:'ease-out', fill:'both'}); fd.onfinish = fd.oncancel = all; guard(fd, all);
+  };
+  tm = setTimeout(slid, 2000); g.classList.add('ftin'); g.inert = true;
+  const ph = $('#phone'), p = ph.getBoundingClientRect(), k = p.width / (ph.offsetWidth || p.width || 1) || 1, PAD = 20, M = []; // PAD: bóng đổ cũng nằm ngoài khung lúc bắt đầu
+  const add = (e, side, r) => M.push([e, side < 0 ? -((r.right - p.left) / k + PAD) : (p.right - r.left) / k + PAD]);
+  const txt = (e, side) => { if (!e) return; const r = document.createRange(); r.selectNodeContents(e); add(e, side, r.getBoundingClientRect()); };
+  g.querySelectorAll('.ftg-c,.fts-list>.list>*').forEach((e, i) => add(e, i % 2 ? 1 : -1, e.getBoundingClientRect()));
+  txt(g.querySelector('.ft-h'), -1); txt(g.querySelector('.ft-hint,.fts-tip-b'), 1);
+  M.forEach(([e, x]) => A.push(e.animate([{translate:`${x}px 0`}, {translate:'0 0'}], TSL))); // đo hết rồi mới chạy → cùng một mốc bắt đầu
+  A.forEach(a => { a.onfinish = a.oncancel = slid; }); guard(A[0], slid); handArm(); // bàn tay gợi ý: chờ Skip hiện hẳn mới đếm
+}
+/* v10 (24/12/2026): nền sống của Genre + Tutorial Song. Bật khi màn đầy trên cùng là 1 trong 2 màn này, gỡ hẳn khi rời; chỉ là CSS animation, không có vòng lặp JS hay timer. */
+const FTB = {
+  drift:12, // s: 1 vòng trôi + phóng ảnh đầu màn (đi rồi về)
+  glow:3.6, glowMin:.25, glowMax:1, // s: 1 nhịp quầng tím; độ sáng thấp nhất / cao nhất
+  dots:20, lanes:5, rise:[13, 22], size:[8, 17], // số hạt; số dải dọc (mỗi dải 1 tốc độ, 1 animation); s bay hết màn; px (gồm quầng mờ quanh hạt)
+  dotMin:.3, dotMax:.75, // độ sáng hạt khi lấp lánh (5 nhịp mỗi lượt bay, xem @keyframes ftbUp)
+  colors:['#ff8be0', '#c9a0ff', '#8fd8ff', '#ffd98a']
+};
+let ftb = null; // {el, ac}
+const ftbPv = t => ftb.el.classList.toggle('pv', t.id === 'ftSong' && !!S.pv); // màn Song đang nghe thử → tắt hiệu ứng nền; chỉ đổi lúc vẽ xong nên đổi thẳng bài khác không nháy
+function ftbSync() { // gọi cuối mỗi lần paint
+  const t = [...stack].reverse().find(x => !x.leaving && FULL_T.has(typeOf(x.id))), on = !!(myTipV() && t && (t.id === 'ftGenre' || t.id === 'ftSong')), ph = $('#phone');
+  if (ftb && on) ftbPv(t);
+  if (on === !!ftb) return;
+  ph.classList.toggle('ftb', on);
+  if (!on) { ftb.ac.abort(); ftb.el.remove(); ftb = null; return; }
+  const el = document.createElement('div'), r = (i, k) => ((i * k + 11) % 97) / 97, mix = ([a, b], u) => a + (b - a) * u; // r: số giả ngẫu nhiên cố định → lần nào cũng rải đều như nhau
+  el.id = 'ftbg'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = `--dt:${FTB.drift}s;--gt:${FTB.glow}s;--g0:${FTB.glowMin};--g1:${FTB.glowMax}`;
+  el.innerHTML = '<div class="fx"><div class="fg"></div></div><div class="fa"><i></i></div><div class="fx">' + Array.from({length:FTB.lanes}, (_, n) => { const T = mix(FTB.rise, r(n, 61)), W = 393 / FTB.lanes, m = Math.ceil((FTB.dots - n) / FTB.lanes), bg = [];
+    for (let i = n; i < FTB.dots; i += FTB.lanes) { const R = mix(FTB.size, r(i, 61)) / 2; bg.push(`radial-gradient(circle ${R.toFixed(1)}px at ${mix([R, W - R], r(i, 37)).toFixed(1)}px ${(910 * ((i - n) / FTB.lanes + .4 + .2 * r(i, 71)) / m).toFixed(0)}px,#fff,${FTB.colors[i % FTB.colors.length]} 26%,transparent)`); }
+    return `<b style="left:${(100 * n / FTB.lanes).toFixed(1)}%;width:${(100 / FTB.lanes).toFixed(1)}%;background-image:${bg.join()};--t:${T.toFixed(1)}s;--l:${(-T * r(n, 53)).toFixed(2)}s;--o0:${FTB.dotMin};--o1:${FTB.dotMax}"></b>`; }).join('') + '</div>';
+  ph.insertBefore(el, $('#layers')); ftb = {el, ac:new AbortController()}; ftbPv(t);
+  const vis = () => el.classList.toggle('off', document.hidden); vis(); document.addEventListener('visibilitychange', vis, {signal:ftb.ac.signal});
+}
+/* v10 (24/12/2026): bàn tay gợi ý. Genre / Tutorial Song: HAND_WAIT không thao tác → bàn tay chỉ vào ô genre / song card đầu tiên.
+   Đếm từ mốc muộn hơn: Skip tutorial hiện hẳn (ftgEnd về null) hoặc lần thao tác cuối (chạm, giữ, cuộn, phím; đang giữ thì chưa đếm). Có thao tác → ẩn ngay, đếm lại.
+   Đã chọn ≥ 1 genre / đã bấm 1 song card (hoặc đang nghe thử) → không hiện nữa ở màn đó; bỏ chọn hết genre → đếm lại. Rời màn, popup che, đổi phiên bản → handSync (cuối mỗi lần paint) gỡ tay, timer, listener.
+   Bàn tay nằm trong #phone, ngoài #layers → vẽ lại màn không xoá, không nhân đôi. Hình: SVG vẽ riêng cho prototype. */
+const HAND_WAIT = 2000, HAND_OP = .6; // ms chờ · độ đậm khi đã hiện hẳn
+const HAND_SVG = '<svg viewBox="0 0 80 98" aria-hidden="true"><g stroke="#2b0a4a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M30 79h33a4 4 0 0 1 4 4v7a5 5 0 0 1-5 5H32a5 5 0 0 1-5-5v-8z" fill="#ff4fb8"/><path d="M21 12a8 8 0 0 1 16 0v22.2a7.2 7.2 0 0 1 12.6 2.6 6.8 6.8 0 0 1 11.8 3 6 6 0 0 1 10.6 4V60c0 13-8.6 22-21 22H41c-8 0-13.4-3.2-17.6-9L8.6 53.4c-2.8-3.9-2-8.6 1.5-11 3.3-2.2 7.4-1.5 10.1 1.5l.8.9z" fill="#fff"/></g><path d="M70 46v14c0 11.6-7.6 20-19 20H41c-5 0-8.8-1.4-12-4 14 1.6 31-3.5 33.5-31z" fill="#e2d2f8"/><path d="M37 35v18M49.7 38v16M61.5 41.5v12M21 45v9" fill="none" stroke="#2b0a4a" stroke-width="3" stroke-linecap="round"/><path d="M26 13.5v13" fill="none" stroke="#e2d2f8" stroke-width="3" stroke-linecap="round"/></svg>';
+let hnd = null; // {top: mục stack của màn, ac, ro, tm, el, down, pick}
+const handPick = t => { if (t.id === 'ftGenre') return Object.keys(S.ft8.g).length > 0; if (S.pv) t.picked = true; return !!t.picked; };
+function handHide() { if (!hnd) return; clearTimeout(hnd.tm); hnd.tm = 0; if (hnd.el) { hnd.el.remove(); hnd.el = null; } }
+function handArm() { handHide(); if (hnd && !hnd.pick && !hnd.down && !ftgEnd) hnd.tm = setTimeout(handShow, HAND_WAIT); }
+function handPlace(el) { // đầu ngón trỏ đặt ở phần hình của ô / thẻ, tránh tên, tim và nút Play; thẻ đầu bị cuộn khuất thì lấy thẻ đầu tiên còn thấy
+  const lay = $('#layers').lastElementChild, ph = $('#phone'), p = ph.getBoundingClientRect(), k = p.width / (ph.offsetWidth || p.width || 1) || 1, box = (lay.querySelector('.fts-list') || ph).getBoundingClientRect(), g = hnd.top.id === 'ftGenre';
+  for (const e of lay.querySelectorAll('.ftg-c,.fts-list>.list>*')) {
+    const r = e.getBoundingClientRect(), x = r.left + r.width * (g ? .62 : .58), y = r.top + r.height * .6;
+    if (y > box.top && y < box.bottom) { el.style.left = (x - p.left) / k + 'px'; el.style.top = (y - p.top) / k + 'px'; return true; }
+  }
+  return false;
+}
+function handShow() {
+  const h = hnd; if (!h) return; handHide(); if (h.pick || h.down || ftgEnd || stack[stack.length - 1] !== h.top) return;
+  const el = document.createElement('span'); el.className = 'fthand'; el.setAttribute('aria-hidden', 'true'); el.style.opacity = HAND_OP; el.innerHTML = `<i>${HAND_SVG}</i>`;
+  if (handPlace(el)) { $('#phone').appendChild(el); h.el = el; }
+}
+function handSync() {
+  const t = stack[stack.length - 1], on = myTipV() && t && !t.leaving && (t.id === 'ftGenre' || t.id === 'ftSong');
+  if (hnd && (!on || hnd.top !== t)) { handHide(); hnd.ac.abort(); hnd.ro.disconnect(); hnd = null; }
+  if (!hnd && ftgEnd) ftgEnd(); // hiệu ứng vào của màn vừa rời / vừa bị che: kết thúc luôn
+  if (!on) return;
+  if (hnd) { const n = handPick(t); if (n !== hnd.pick) { hnd.pick = n; handArm(); } return; }
+  const h = hnd = {top:t, ac:new AbortController(), ro:new ResizeObserver(() => { if (h.el) handPlace(h.el); }), tm:0, el:null, down:false, pick:handPick(t)}, ph = $('#phone');
+  const ev = e => {
+    if (e.type === 'pointerup' || e.type === 'pointercancel') { if (h.down) { h.down = false; handArm(); } return; } // thả ngoài khung vẫn tính
+    if (e.type !== 'keydown' && !(e.target instanceof Node && ph.contains(e.target))) return; // bấm panel bên cạnh không phải thao tác chơi
+    if (e.type === 'pointerdown') h.down = true;
+    if (e.type === 'click' && t.id === 'ftSong' && e.target.closest('.fts-list .sc')) h.pick = t.picked = true;
+    handArm();
+  };
+  for (const n of ['pointerdown', 'pointerup', 'pointercancel', 'click', 'wheel', 'scroll', 'keydown']) window.addEventListener(n, ev, {capture:true, passive:true, signal:h.ac.signal});
+  h.ro.observe(ph); handArm();
 }
 function ftStart(step) {
   S.ft8 = {on:true, g:step === 'song' || step === 'play' || step === 'result' ? {pop:1} : {}, last:null, done:false, held:false};
@@ -4078,7 +4207,7 @@ function ftStart(step) {
   ftSongIn(); if (step === 'song') return;
   startPlay(ftSongs()[0].id); if (step === 'result') finishSong(3);
 }
-function ftEnd() { clearTimeout(ftT); if (S.ft8) S.ft8.on = false; if (S.ftResPrev) { S.resVer = S.ftResPrev; S.ftResPrev = null; } }
+function ftEnd() { clearTimeout(ftT); if (ftgEnd) ftgEnd(); if (S.ft8) S.ft8.on = false; if (S.ftResPrev) { S.resVer = S.ftResPrev; S.ftResPrev = null; } }
 const hasEndless = s => !S.v13 && (s.stars || 0) >= 3; // endless-booster (v13): không có cơ chế mở khoá Endless → không tab Endless ở Home, không thông báo / thẻ Endless ở Kết quả
 // bài đạt 3★: mặc định hiện chế độ Endless; S.casualSel[id] = người chơi đã chọn Casual
 const enSel = s => hasEndless(s) && (S.v10 ? S.homeTab === 'endless' : !S.casualSel[s.id]); // v10.0: không còn đổi chế độ trên thẻ – Endless = tab riêng ở Home
@@ -4462,7 +4591,7 @@ const inMySong = x => played(x) && !isLocked(x); // bài còn khoá QC (dù đã
 // v3.0–v6.0: Favorite = S.likes[id] (mốc thời gian lúc chọn; dùng chung với “Bài yêu thích” ở Bộ sưu tập). My Song: Favorite lên đầu (mới → cũ), sau đó các bài còn lại theo thứ tự danh sách
 // v6.0: bài free / đã mở khoá (không còn khoá QC) đều có Favorite (như Leaderboard); bài được Favorite vào My Song (lên đầu) dù chưa chơi
 const favOK = s => (!isLocked(s));
-const mySongs = () => { const all = [...SONGS, ...RSONGS].filter(x => inMySong(x) || (S.likes[x.id] && !isLocked(x))), fav = all.filter(x => S.likes[x.id]).sort((a, b) => S.likes[b.id] - S.likes[a.id]); return [...fav, ...all.filter(x => !S.likes[x.id])]; };
+const mySongs = () => { const all = [...SONGS, ...RSONGS, ...PHSONGS].filter(x => inMySong(x) || (S.likes[x.id] && !isLocked(x))), fav = all.filter(x => S.likes[x.id]).sort((a, b) => S.likes[b.id] - S.likes[a.id]); return [...fav, ...all.filter(x => !S.likes[x.id])]; };
 /* ================= v3.0: Bảng xếp hạng (mở từ icon bục nhận thưởng ở góc trái song card) =================
    Theo Layout UI/leaderboard.jpg, chỉnh theo design system: trang con (‹ trên-trái, không ✕), đăng nhập 3 nút như Hồ sơ, 2 phạm vi [bài này | All Song] (pill),
    3 kỳ Hàng ngày / Hàng tuần / Toàn cầu (tab chữ gạch chân), hàng = huy chương top 3 / số hạng · avatar · tên · điểm (bỏ nút Delete của bản debug),
@@ -4915,7 +5044,7 @@ function resultV2(s, nx, win, noMission) {
   const others = rewOn() ? SONGS.filter(x => x.id !== s.id).slice(0, 8).map(x => rewRow({...x, best:0, stars:0, pct:0, ftut:1})) : SONGS.filter(x => x.id !== s.id && x.id !== nx.id).slice(0, 7), n = Math.min(3, S.plays || 0); // DSR §5.3: 8 bài = 1 + 7, cuộn
   const mission = !noMission && !S.claimed.t1 && n <= 3 ? `<div class="card mprog"><div class="row"><span class="li">${ic('gift')}</span><div class="grow"><b>Day 1 mission · Play 3 songs</b><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div><b class="pn">${n}/3</b></div></div>` : '';
   return `${mission}${noMission ? '' : `<div class="sec-h">Next song</div><div class="list">${songRow(nx)}</div>`}
-    <div class="sec-h">More suggestions <small>${others.length} songs · scroll to see</small></div><div class="list">${others.map(songRow).join('')}</div>`;
+    <div class="sec-h">More suggestions <small>${others.length + (tutMore() && S.recMore ? PHSONGS.length : 0)} songs · scroll to see</small></div><div class="list">${others.map(songRow).join('')}</div>${moreHtml(rewOn())}`;
 }
 /* Logic nút [Bài tiếp] ở Kết quả (theo yêu cầu 27/11):
    1. Bài OPEN chưa chơi đầu tiên đủ điều kiện (theo thứ tự danh sách, khác bài vừa chơi). OPEN = đã mở khoá – miễn phí, đã mở bằng QC hoặc đang VIP (không nhất thiết vốn miễn phí).
@@ -5108,6 +5237,10 @@ function result1(R, s) {
 const rewOn = () => !!(S.tutReward && myTipV() && S.resTut && !S.lastFail && stack.some(x => x.id === 'result'));
 const rewRow = x => ({...x, lock:null, rew:1});
 const rewBar = an => `<div class="rbar rs2 rwbar${an || ''}" data-slot="tutorial_reward: text instead of [Next Song]"><p role="status">Pick and play your tutorial reward</p></div>`;
+/* v10 (24/12/2026): Kết quả tutorial – cuối danh sách có [See More]; chạm → thêm 20 thẻ placeholder (PHSONGS), nút ẩn đi. S.recMore tự về false ở lượt Kết quả sau. */
+const tutMore = () => myTipV() && (S.resTut || S.resVer === 'inlineTut');
+const moreHtml = ft => !tutMore() ? '' : !S.recMore ? '<button class="rec-more" data-act="recMore" data-slot="See More: adds 20 placeholder songs">See More</button>'
+  : `<div class="list rec-morel" data-slot="20 placeholder songs">${PHSONGS.map(x => { const y = ft ? {...x, best:0, stars:0, pct:0, ftut:1} : x; return songRow(rewOn() ? rewRow(y) : y); }).join('')}</div>`;
 function rsNav(R, s) {
   const tutS = !!(R.tut && S.v8); // FTUE v8/v9: bước 2 chỉ có [Next Song] = bài đầu tiên của danh sách gợi ý (bài đó vẫn nằm đầu danh sách)
   const tutN = tutS && ftNew(), pool = [...SONGS, ...RSONGS]; // v10 / v12: kết quả tutorial = chưa bài nào được chơi (không favorite / leaderboard / điểm / sao); [Next Song] luôn là bài đã mở khóa mà chưa chơi
@@ -5138,7 +5271,7 @@ function result2(R, s) {
     ${en ? `<div class="rs2-pin${an}" data-slot="pinned: notice + Endless card (no scroll)"><div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
       <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}
     ${S.v10 ? `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
-    <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div></div>
+    <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div>${moreHtml(true)}</div>
     ${rewOn() ? rewBar(an) : `<div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
       ${tutS ? next : home + next + third}
     </div>`}${rsUnlHtml(R, s)}`;
@@ -5358,7 +5491,7 @@ function resultInline(a) {
     <div class="r3-body${an2}" data-slot="Suggestions (appear in step 2, no title)">
       <div class="content" data-slot="content: Endless unlock (if any) + Suggestions – scroll together">${r3Fresh(R, s) ? `
       <div class="r3-pin" data-slot="first Endless unlock – scrolls with the list"><div class="rs2-unlock fresh" role="status"><span class="ui">${ic('infin')}</span><div class="grow">${'<b>Unlocked Endless Mode</b>'}</div></div>
-      <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}<div class="list">${recs.map(x => songRow(x)).join('')}</div></div></div>
+      <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}<div class="list">${recs.map(x => songRow(x)).join('')}</div>${moreHtml(true)}</div></div>
     <div class="rbar rs2${an2}" data-slot="result-bar (slides up in step 2)">${home}${next}${third}</div>
   </div>`;
 }
@@ -5742,8 +5875,10 @@ const RSONGS = [
   {id:'s25',g:'Latin',t:'Despacito',a:'Luis Fonsi',d:'e',c:['#ffc46b','#a2410a']},
   {id:'s26',g:'Pop',t:'Counting Stars',a:'OneRepublic',d:'m',c:['#b0a0ff','#2a1a6a']}
 ];
+// bài placeholder của [See More] ở Kết quả tutorial (v10): không hiện ở list Trang chủ; đã chơi thì vào My Song như bài thường
+const PHSONGS = Array.from({length:20}, (_, i) => { const n = String(i + 1).padStart(2, '0'); return {id:'ph' + n, g:['Pop','V-Pop','K-Pop','Latin','Hiphop'][i % 5], t:'Placeholder ' + n, a:'Artist ' + n, d:'emh'[i % 3], c:[['#7fb2ff','#23357a'],['#ff9fb4','#8a1f4a'],['#8fe0b0','#1f5a48'],['#ffc46b','#a2410a'],['#b0a0ff','#2a1a6a']][i % 5], ...(i % 3 === 2 ? {lock:'ad', ads:2} : {})}; });
 const XSONGS = []; // bài mở từ Khám phá (catalogue Discovery) – chỉ dùng cho gameplay/kết quả, không hiện ở list Trang chủ
-const songById = id => SONGS.find(s => s.id === id) || RSONGS.find(s => s.id === id) || XSONGS.find(s => s.id === id);
+const songById = id => SONGS.find(s => s.id === id) || RSONGS.find(s => s.id === id) || XSONGS.find(s => s.id === id) || PHSONGS.find(s => s.id === id);
 let dscFrame = null, dscReady = false, dscSound = null, dscWasOn = false;
 function dscPost(type, data = {}) { if (dscFrame && dscReady) dscFrame.contentWindow.postMessage({type:'dsc:' + type, ...data}, '*'); }
 function dscPlace() {
@@ -5843,6 +5978,7 @@ function coverSync() {
   else covT = setTimeout(() => { if (baseCovered()) ph.classList.add('pcovh'); }, 320); // sau hiệu ứng trượt vào (.22s)
 }
 function paint(anim) {
+  if (pvm && pvm.scr !== pvmScr()) stopPreview('screen_change', true); // nhạc preview thật chỉ sống ở màn đã bấm nghe
   honorSync(); // v6.0+: đủ điều kiện → vinh danh tự vào Collection
   const host = $('#layers');
   const keep = [...host.children].map(e => [...e.querySelectorAll('.content,.mbody,.obody,.agscr')].map(x => x.scrollTop));
@@ -5864,7 +6000,7 @@ function paint(anim) {
   if (anim && host.lastElementChild && (!fresh || fresh.has(host.lastElementChild))) host.lastElementChild.classList.add('enter');
   coverSync(); renderBase(); cardMarquee(host);
   $('#base').inert = stack.length > 0;
-  renderPanel(); myTipSync();
+  renderPanel(); myTipSync(); ftbSync(); handSync(); pvmWarm();
 }
 const curId = () => stack.length ? stack[stack.length - 1].id : S.tab;
 function typeOf(id) { return L[id] ? L[id].type : 'tab'; }
@@ -5985,10 +6121,73 @@ function audOut(ac) {
 function audSync() {
   const v = audMuted() ? 0 : 1;
   audMaster.forEach((g, ac) => { g.gain.cancelScheduledValues(ac.currentTime); g.gain.setTargetAtTime(v, ac.currentTime, .01); });
+  if (pvm) pvm.el.muted = !v;
   dscPost('mute', {on:!v});
 }
+/* v10 (24–25/12/2026): nhạc preview thật ở Tutorial Song, Home và Result (PVM_SCR). Thêm bài = thêm 1 dòng (id trong SONGS). Cắt lại file thì đo lại rồi sửa dur, beat0, fadeIn (số đo: tmp/music-20261224).
+   Dự phòng: thiếu file / phát lỗi → quay về âm preview tổng hợp + sóng cũ. */
+const PVM = {
+  s27:{src:'songcard/2PhutHon-preview.mp3', dur:30, bpm:128, beat0:.0705, bpb:4, fadeIn:.02, fadeOut:1.5} // cắt từ giây 3,75 của bài gốc = ngay trước lúc nhạc vào hẳn. Đơn vị s; beat0 = phách đầu, cũng là đầu ô nhịp, theo currentTime; fade đã nằm sẵn trong file, ở đây để sóng giảm theo. fadeIn phải ngắn hơn beat0, không thì phách đầu bị nhỏ đi
+};
+const PVM_SCR = ['ftSong', 'home', 'result'];
+let pvm = null; // preview đang dùng nhạc thật: {id, d, el, on: đã tới lúc phát, tm, scr: màn bắt đầu nghe}
+const pvmScr = () => { const t = [...stack].reverse().find(x => !x.leaving && FULL_T.has(typeOf(x.id))); return t ? t.id : S.tab; }; // popup che lên không tính là đổi màn
+const pvmFor = id => PVM_SCR.includes(curId()) && myTipV() && S.set.music && PVM[id] && !PVM[id].bad ? PVM[id] : null;
+function pvmWarm() { // cuối mỗi lần paint: màn đang hiện có thẻ của bài → tải sẵn (1 lần) để bấm là phát được ngay
+  Object.keys(PVM).forEach(id => { const d = pvmFor(id); if (!d || d.warm || d.hold || (pvm && pvm.d === d) || !document.querySelector(`#phone .sc[data-sid="${id}"]`)) return; const el = d.warm = new Audio(); el.preload = 'auto'; el.onerror = () => { d.bad = true; d.warm = null; }; el.src = d.src; });
+}
+function pvmOpen(id) { // gọi ngay trong cú chạm: load() ở đây để iOS cho phép phát sau khi kim chạm đĩa
+  const d = pvmFor(id), ph = $('#phone'); pvbOff();
+  if (!d) { ph.style.removeProperty('--armT'); return; }
+  ph.style.setProperty('--armT', d.dur + 's');
+  const el = d.warm || new Audio(), me = pvm = {id, d, el, on:false, tm:0, scr:pvmScr()}; d.warm = null;
+  el.preload = 'auto'; el.muted = audMuted(); el.onerror = () => pvmFail(me); el.onended = () => { // hết bài: như preview v10 hiện nay = lặp lại; màn có đĩa thì đợi kim nhấc về rãnh ngoài
+    if (pvm !== me) return; armReset(id);
+    me.tm = setTimeout(() => { if (pvm === me) { el.currentTime = 0; pvmPlay(id); } }, !discOn() || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ARM_MS * 1.3);
+  };
+  if (!el.src) el.src = d.src; if (el.readyState < 1) el.load(); pvbOn(me);
+}
+function pvmPlay(id) {
+  const me = pvm; if (!me || me.id !== id) return false;
+  me.on = true; const p = me.el.play(); if (p) p.catch(() => pvmFail(me)); return true;
+}
+function pvmFail(me) {
+  if (pvm !== me) return; // đã dừng / đã đổi bài: play() bị hủy là bình thường
+  if (me.el.error) me.d.bad = true; // thiếu file, không giải mã được → lần sau khỏi thử lại
+  pvmClose(); pvbOff(); $('#phone').style.removeProperty('--armT');
+  if (S.pv !== me.id) return; if (me.on) pvSound(me.id); clearTimeout(pvClipT); pvClipT = setTimeout(() => armReset(me.id), PV_CLIP);
+}
+function pvmClose(fade) { // fade: chỉ khi bấm dừng; đổi bài, rời màn, vào chơi thì tắt ngay để không chồng tiếng
+  const me = pvm; if (!me) return; pvm = null; clearTimeout(me.tm); const el = me.el; el.onended = el.onerror = null;
+  const off = () => { el.pause(); me.d.hold = false; if (!el.error) { el.volume = 1; el.currentTime = 0; me.d.warm = me.d.warm || el; } }; // giữ lại phần đã tải cho lần nghe sau
+  if (!fade || el.paused || el.readyState < 3) return off();
+  me.d.hold = true; const t0 = performance.now(), iv = setInterval(() => { const v = 1 - (performance.now() - t0) / 200; if (v > 0) el.volume = v; else { clearInterval(iv); off(); } }, 25); // 0,2 s theo giờ thật, máy chậm không kéo dài
+}
+/* nhịp sóng: chỉ chạy khi đang nghe bài có PVM; dừng thì hạ dần trong PV_FADE rồi trả sóng về như cũ */
+let pvb = null; // {me, ct, at: currentTime mới nhất và lúc nhận, a, b, end}
+function pvbPos(q, now) { // nội suy giữa 2 lần currentTime cập nhật, luôn neo lại theo audio; audio dừng / khựng thì đứng
+  const el = q.me.el, ct = el.currentTime; if (ct !== q.ct) { q.ct = ct; q.at = now; }
+  return el.paused || el.ended || el.seeking || el.readyState < 3 ? ct : ct + Math.min(.25, Math.max(0, now - q.at) / 1000);
+}
+function pvbPulse(d, t, D) { // đỉnh đúng phách; dâng trong 14 % cuối của phách trước, rồi hạ; đầu ô nhịp mạnh hơn
+  const x = (t - d.beat0) * d.bpm / 60, n = Math.floor(x), p = x - n, amp = k => (k % d.bpb + d.bpb) % d.bpb ? .8 : 1;
+  const u = Math.max(0, (p - .86) / .14), up = amp(n + 1) * u * u, env = Math.max(0, Math.min(1, t / d.fadeIn, (D - t) / d.fadeOut));
+  return [5, 2.6].map(k => env * Math.max(up, amp(n) * Math.exp(-k * p)));
+}
+function pvbOn(me) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // như sóng cũ: đứng yên
+  pvb = {me, ct:-1, at:0, a:0, b:0, end:0, raf:0}; pvbTick(performance.now());
+}
+function pvbTick(now) {
+  const q = pvb; if (!q) return; let k = 1;
+  if (pvm === q.me) { [q.a, q.b] = q.me.on ? pvbPulse(q.me.d, pvbPos(q, now), q.me.el.duration || q.me.d.dur) : [0, 0]; }
+  else { q.end = q.end || now; k = 1 - (now - q.end) / PV_FADE; if (k <= 0) return pvbOff(); }
+  document.querySelectorAll(`#phone .sc[data-sid="${q.me.id}"]>.swave,#layers .fts .hb6`).forEach(e => { e.classList.add('pvbt'); e.style.setProperty('--pa', (q.a * k).toFixed(3)); e.style.setProperty('--pb', (q.b * k).toFixed(3)); }); // tìm lại mỗi khung → vẽ lại, đổi tab danh sách không làm mất nhịp
+  q.raf = requestAnimationFrame(pvbTick);
+}
+function pvbOff() { if (!pvb) return; cancelAnimationFrame(pvb.raf); pvb = null; document.querySelectorAll('#phone .pvbt').forEach(e => { e.classList.remove('pvbt'); e.style.removeProperty('--pa'); e.style.removeProperty('--pb'); }); }
 function pvSound(id) {
-  if (!S.set.music) return;
+  if (!S.set.music || pvmPlay(id)) return;
   try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) { return; }
   const seed = SONGS.findIndex(s => s.id === id) + 1, scale = [0, 2, 4, 7, 9, 12, 14, 16], base = 220 * Math.pow(2, (seed % 5) / 12);
   pvGain = pvAC.createGain(); pvGain.gain.setValueAtTime(0, pvAC.currentTime); pvGain.gain.linearRampToValueAtTime(.05, pvAC.currentTime + PV_FADE / 1000); pvGain.connect(audOut(pvAC));
@@ -6186,7 +6385,7 @@ function armReset(id) {
   const f = armAngle(), up = 'drop-shadow(0 9px 6px rgba(0,0,0,.45))', dn = 'drop-shadow(0 3px 2px rgba(0,0,0,.55))', rot = d => 'rotate(' + d.toFixed(2) + 'deg)';
   a.getAnimations().forEach(x => { if (!(x instanceof CSSAnimation)) x.cancel(); });
   const an = a.animate([{transform:rot(f), filter:dn}, {transform:rot(f) + ' scale(1.06)', filter:up, offset:.16}, {transform:rot(22) + ' scale(1.06)', filter:up, offset:.8}, {transform:rot(22), filter:dn}], {duration:ARM_MS * 1.3, easing:'cubic-bezier(.4,0,.3,1)'});
-  an.onfinish = () => { if (S.pv !== id || !a.isConnected) return; a.style.animation = 'none'; void a.offsetWidth; a.style.animation = ''; pvClipT = setTimeout(() => armReset(id), PV_CLIP + 440); }; // chạy lại trượt từ 22° (khớp liền mạch với đích của lượt nhấc)
+  an.onfinish = () => { if (S.pv !== id || !a.isConnected) return; a.style.animation = 'none'; void a.offsetWidth; a.style.animation = ''; if (!pvm) pvClipT = setTimeout(() => armReset(id), PV_CLIP + 440); }; // chạy lại trượt từ 22° (khớp liền mạch với đích của lượt nhấc)
 }
 function armAngle() { const a = dq('.hero .tarm'); if (!a) return 22; const m = new DOMMatrix(getComputedStyle(a).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; } // góc hiện tại của kim (độ) – kim đã trượt vào đĩa thì lúc nhấc ra bắt đầu từ góc đó
 function armAnim(on, from) {
@@ -6200,20 +6399,20 @@ function startPreview(id) {
   const sw = !!S.pv;
   stopPreview('switch', true);
   const arm = S.v10 && !sw && discOn() && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  S.pv = id;
-  if (arm) { try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) {} } // mở âm thanh ngay trong cú chạm (iOS), phát khi kim chạm đĩa (hẹn giờ ở dưới, tính từ lúc kim thực sự bắt đầu chạy)
+  S.pv = id; pvmOpen(id);
+  if (arm) { if (!pvm) try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) {} } // mở âm thanh ngay trong cú chạm (iOS), phát khi kim chạm đĩa (hẹn giờ ở dưới, tính từ lúc kim thực sự bắt đầu chạy)
   else pvSound(id);
   S.feat = id; // v3.0: đĩa lớn + nút Play đổi sang bài vừa nghe thử
   if (sw) pvAmp.hero = 0; // đổi bài: đĩa lớn hiện bài mới → sóng quanh đĩa tăng lại từ 0
   kickAmp();
   pvTimer = S.v10 ? null : setTimeout(() => stopPreview('auto_15s'), 15000); // v10: nghe thử lặp mãi tới khi người dùng tắt (không tự dừng sau 15 s)
   Telemetry('preview_start', {song:id, screen:curId()}); paint(false);
-  clearTimeout(pvClipT); if (S.v10 && (S.tab === 'home' || discOn()) && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches) pvClipT = setTimeout(() => armReset(id), PV_CLIP + 470); // hết 15 s: kim reset
+  clearTimeout(pvClipT); if (S.v10 && (S.tab === 'home' || discOn()) && !pvm && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches) pvClipT = setTimeout(() => armReset(id), PV_CLIP + 470); // hết 15 s: kim reset (bài có PVM: reset khi nhạc hết)
   if (arm) { const n = ++pvArmN, an = armAnim(true), go = () => { if (n === pvArmN && S.pv === id) pvArmT = setTimeout(() => { if (n === pvArmN && S.pv === id) pvSound(id); }, ARM_LAND); }; an && an.ready ? an.ready.then(go, go) : go(); } // 11/12/2026: đếm ARM_LAND từ khung hình đầu của kim → tiếng luôn khớp lúc kim chạm đĩa dù máy chậm
 }
 function stopPreview(reason, noPaint) {
   if (!S.pv) return;
-  Telemetry('preview_stop', {song:S.pv, reason}); S.pv = null; pvSilence(); clearTimeout(pvTimer); clearTimeout(pvArmT); clearTimeout(pvClipT); pvArmN++; kickAmp();
+  Telemetry('preview_stop', {song:S.pv, reason}); S.pv = null; pvmClose(reason === 'tap'); pvSilence(); clearTimeout(pvTimer); clearTimeout(pvArmT); clearTimeout(pvClipT); pvArmN++; kickAmp();
   const aa = noPaint || !S.v10 ? 22 : armAngle(); // (đọc trước khi vẽ lại)
   if (!noPaint) { paint(false); armAnim(false, aa); }
 }
@@ -6224,6 +6423,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function runAd(placement, done) {
   if (S.adOff) { Telemetry('ad_sim', {placement, skipped:true}); done && done(); return; } // editor: tắt quảng cáo → bỏ qua màn QC giả lập, không chờ
   if (!S.adReady) { toast('Ad not ready – try again later'); Telemetry('ad_no_fill', {placement}); return; }
+  if (pvm) stopPreview('ad'); // quảng cáo che màn → tắt nhạc preview thật
   Telemetry('ad_sim', {placement});
   const el = document.createElement('div'); el.className = 'adsim';
   el.innerHTML = '<b>Ad (simulated)</b><span id="adc">2</span><small>Prototype shortened to 2 seconds</small>';
@@ -6653,11 +6853,11 @@ const ACT = {
   endless:() => startPlay(S.current, true),
   goHome:() => goHome(),
   ftNext:() => { const c = curId(); if (c === 'ftLogo') ftGo('ftLoad'); else if (c === 'ftLoad') ftGo(ftAfterLoad()); },
-  ftVipClose:() => { Telemetry('ftue_vip_close', {}); ftGo('ftGenre'); },
-  ftVipTry:() => { S.vip = true; S.owned.b8 = 1; S.vipEnd = simNow() + VIP_TRIAL; Telemetry('vip_trial_start', {from:'ftue'}); toast('3-day VIP trial started (simulated)'); ftGo('ftGenre'); },
+  ftVipClose:() => { Telemetry('ftue_vip_close', {}); ftEnter(() => ftGo('ftGenre')); },
+  ftVipTry:() => { S.vip = true; S.owned.b8 = 1; S.vipEnd = simNow() + VIP_TRIAL; Telemetry('vip_trial_start', {from:'ftue'}); toast('3-day VIP trial started (simulated)'); ftEnter(() => ftGo('ftGenre')); },
   ftVipAll:() => toast('Plan list / legal pages – not built in this prototype'),
   ftGenre:k => { const g = S.ft8.g, n0 = Object.keys(g).length; if (g[k]) delete g[k]; else g[k] = 1; S.ft8.last = g[k] ? k : null; S.ft8.ctaIn = !n0 && !!g[k]; Telemetry('ftue_genre', {genre:k, on:!!g[k]}); paint(false); },
-  ftCont:() => { const gs = Object.keys(S.ft8.g); if (!gs.length) return; S.ft8.last = null; S.ft8.ctaIn = false; Telemetry('ftue_genre_done', {genres:gs.join(',')}); ftSongIn(); },
+  ftCont:() => { const gs = Object.keys(S.ft8.g); if (!gs.length) return; S.ft8.last = null; S.ft8.ctaIn = false; Telemetry('ftue_genre_done', {genres:gs.join(',')}); ftEnter(ftSongIn); },
   ftSkip:step => { Telemetry('ftue_skip', {step, ui_variant:UIV()}); ftEnd(); S.ftue = false; clearStack(); S.tab = 'home'; paint(false); toast('Tutorial skipped'); },
   ftPlaySkip:() => { Telemetry('ftue_play_skip', {song_id:S.current}); finishSong(3); },
   recMore:() => { S.recMore = true; paint(false); Telemetry('result_more_recs'); },
