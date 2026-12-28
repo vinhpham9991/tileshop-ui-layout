@@ -1083,6 +1083,7 @@ scroller.addEventListener('scroll', () => {
 function toTop() { scroller.scrollTo({ top: 0, behavior: 'smooth' }); setHidden(false); }
 
 /* preview + mini bar */
+let pvHook = null; // khi nhúng trong index.html: báo trang ngoài biết đang nghe thử hay không
 let pv = null, actx = null, aTimer = null, aOut = null, aMute = false; // aMute: tắt tiếng từ panel Layout UI (dsc:mute)
 function startAudio(seed) {
   if (!$('optSound').checked) return;
@@ -1099,7 +1100,7 @@ function stopPreview() {
   if (!pv) return;
   clearInterval(aTimer);
   scr.querySelectorAll('.previewing').forEach(e => e.classList.remove('previewing'));
-  clearTimeout(pv.t); pv = null;
+  clearTimeout(pv.t); pv = null; if (pvHook) pvHook(false);
   mpSync();
 }
 function startPreview(el) {
@@ -1108,7 +1109,7 @@ function startPreview(el) {
   el.classList.add('previewing');
   MP.ended = false;
   pv = { el, id: s.id, t: setTimeout(() => { MP.ended = true; stopPreview(); }, PV_MS) };
-  startAudio(idx(s));
+  startAudio(idx(s)); if (pvHook) pvHook(true);
   log('song_preview', { song_acm_id: s.id, location: playType(el)[0] });
   if (VER === '1.1') mpOnStart(el);
 }
@@ -2066,6 +2067,7 @@ log('discover_impression', { your_challenge_status: 'not_started' });
 (() => {
   if (window.parent === window) return;
   const post = (type, data = {}) => parent.postMessage({ type: 'dsc:' + type, ...data }, '*');
+  pvHook = on => post('pv', { on });
   if (document.documentElement.classList.contains('embed')) { // Layout UI v11: chuyển tiếp pointer để cha nhận hold-ở-mép + vuốt đổi tab navigator
     let armed = false;
     ['down', 'move', 'up'].forEach(ph => addEventListener('pointer' + ph, e => post('edge', {ph, x:e.clientX, y:e.clientY}), true));
