@@ -1018,6 +1018,7 @@ pp-demo.used .pp-hint{opacity:0}
 .layer.play{background:linear-gradient(#0f3a2a,#082417 40%,#06170f)!important}
 /* v10 (21/12/2026): nền màn chơi = ảnh theme ngẫu nhiên mỗi lượt chơi (--thm do thmPick đặt); Result dùng lại đúng ảnh đó + lớp tối/fade 4 cạnh (--v10dk) */
 #phone.v10{--thm:url(theme/t1.jpg)}
+#phone .layer.play>play-scene{position:absolute;inset:0;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #phone.v10:not(.v11) .layer.play{background:var(--thm) center/cover no-repeat,#06170f!important}
 #phone.v10:not(.v11) .layer.full.result:not(.play):not(:has(.ftg)):not(:has(.fts)){background:linear-gradient(rgba(2,1,10,.42),rgba(2,1,10,.42)),var(--v10dk),var(--thm) center/cover no-repeat,#1a0a2a}
 .phud{display:flex;align-items:center;gap:10px;padding:0 12px;height:56px;flex:none}
@@ -2451,6 +2452,40 @@ pp-demo.used .pp-hint{opacity:0}
 .r3-stamp svg{width:22px;height:15px;vertical-align:-2px}
 /* v10: Result bước 1 – dấu mộc COMPLETED / FAILED đóng lên 3 sao thay cho chữ tiêu đề */
 .rs-stars .rs1-stamp{position:absolute;left:50%;top:50%;width:auto;height:auto;margin:0;display:block;z-index:4;padding:4px 16px;font-size:22px;border-width:3px;border-radius:10px;letter-spacing:.1em}
+/* v14 (28/12/2026): nhãn COMPLETED nằm DƯỚI 3 sao, không che sao */
+#phone.v14.v10.v2 .rs-stars:has(>.rs1-stamp){margin-bottom:50px}
+#phone.v14.v10.v2 .rs-stars>.rs1-stamp{top:calc(100% + 24px);font-size:19px;padding:3px 16px;animation-name:uxStamp}
+#phone.v14.v10.v2 .r3 .rs-stars{margin-bottom:46px}
+#phone.v14.v10.v2 .r3.s2 .rs-stars{margin-bottom:8px}
+#phone.v14.v10.v2 .r3 .rs-stars>.r3-stamp{top:calc(100% + 20px);animation-name:uxStamp}
+/* Kết quả 1 màn: dấu mộc cũng nằm dưới 3 sao */
+#phone.v14.v10.v2 .r1-st:has(>.r1-stamp){margin-bottom:46px}
+#phone.v14.v10.v2 .r1-st>.r1-stamp{top:calc(100% + 24px);width:auto;margin:0;padding:3px 16px;font-size:19px;white-space:nowrap;animation-name:uxStamp}
+@keyframes uxStamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(1.8)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}}
+/* thua nhẹ nhàng (popup v10 thu nhỏ 75% nên cỡ nút ở .uxrf / .uxlink = cỡ thật ÷ 0,75, để ≥ 44 pt): thanh "đã đi được bao xa" + nút */
+.uxp{display:grid;justify-items:center;gap:12px;width:100%}.uxp>b{font-size:19px;font-weight:900;color:#fff}.uxp>small{font-size:13.5px;font-weight:700;color:#ffe08a}
+.uxp-b{position:relative;width:min(250px,86%);height:14px;border-radius:7px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1.5px rgba(228,140,255,.55)}
+.uxp-b>i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#b34bff,#ff5ad0 60%,#ffd23f)}
+.uxp-b>em{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;filter:grayscale(1) brightness(1.05)}.uxp-b>em.on{filter:drop-shadow(0 0 5px rgba(255,200,40,.9))}
+.uxp .st4{display:block;width:100%;height:100%;background:linear-gradient(160deg,#fffbd0,#ffd23f 45%,#f59a00);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.uxp-b>u{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dcd4ee 70%,#a79ac4);box-shadow:0 0 10px rgba(255,255,255,.8)}
+.uxp-w{width:100%;margin-top:22px;animation:rsIn .35s ease-out both}
+.uxrev{padding:6px 0 4px;text-align:center}.uxrf{display:grid;gap:12px;width:100%}.uxrf .btn{min-height:68px;font-size:20px}
+.uxlink{min-height:60px;border:0;background:none;color:#d9c8f2;font:inherit;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.rs-next.two{gap:12px;padding:0 24px}.rs-next.two .btn{width:auto;flex:1;min-height:56px}.rs-next.two .btn.b-primary{flex:1.9;font-size:19px}
+/* Home mở dần: tab chưa mở = icon mờ + ổ khoá, không phải nút */
+#phone .nav>.nlk{position:relative;display:grid;place-items:center;color:#cdbbe9;opacity:.3}.nav>.nlk>svg{width:28px;height:28px}.nav>.nlk>i{position:absolute;left:50%;top:50%;margin:1px 0 0 4px;color:#fff}.nav>.nlk>i svg{display:block;width:15px;height:15px}
+.hvip-sp{display:block;height:14px}
+/* vùng chạm ≥ 44 pt cho tay trẻ: tim, cúp (gộp sao + điểm), mũi tên cuộn */
+#phone.v14.v10.v2 .sc.v2c>.s10f{left:-3px;top:calc(50% - 22px);width:44px;height:44px;background:none!important;box-shadow:none!important}
+#phone.v14.v10.v2 .sc.v2c>.s10f::before{inset:5px;z-index:-1;border-radius:50%;background:rgba(22,4,40,.7);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+#phone.v14.v10.v2 .sc.v2c>.s10f.on::before{box-shadow:inset 0 0 0 2px #ff4d7d}
+#phone.v14.v10.v2 .sc.v2c>.s10f svg{width:21px;height:21px}
+#phone.v14.v10 .sc.v2c .stx .tags .s10lb{flex:none;height:44px;margin:-20px 0 -8px;padding:0;border:0;background:none;display:flex;align-items:flex-end;font:inherit;color:#ffe08a;cursor:pointer;position:relative;z-index:2;-webkit-tap-highlight-color:transparent}
+#phone.v14.v10 .sc.v2c .stx .tags .s10lb>span{display:flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 7px;border-radius:13px;background:rgba(70,40,8,.82);box-shadow:inset 0 0 0 1.5px rgba(255,207,63,.75)}
+#phone.v14.v10 .sc.v2c .stx .tags .s10lb>span>svg{width:19px;height:19px}
+#phone.v14.v10 .sc.v2c .stx .tags .s10lb .rt2{background:none;box-shadow:none;padding:0}
+#phone.v14.v10 .sc.v2c .stx .tags .s10lb:active{transform:scale(.95)}
 @keyframes r3Stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(2.2)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}}
 .r3-song{max-width:340px;margin-top:0;font-size:28px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .55s,margin .55s}
 .r3-artist{font-size:14px;color:var(--mut);transition:font-size .55s}
@@ -3187,6 +3222,9 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 #base .hero .rar.up{top:0}
 #phone.v10 #base .hero .rar.dn{bottom:0}
 #phone.v10 #base .hero .rar svg{width:20px;height:20px}
+#phone.v14.v10.v2 #base .hero .rar{width:64px;height:44px;margin-left:-32px;place-items:start center}
+#phone.v14.v10.v2 #base .hero .rar.dn{place-items:end center;bottom:-8px}
+#phone.v14.v10.v2 #base .hero .rar svg{width:28px;height:28px}
 #phone.v10 #base .hero .rar:disabled{opacity:0;pointer-events:none}
 #phone.v10 #base .hero .rar.rdot::after{content:"";position:absolute;right:-4px;top:1px;width:9px;height:9px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 0 1.5px #fff,0 0 6px rgba(255,59,78,.8)}
 #phone.v10 #base .hero .rar:not(:disabled):active{transform:scale(.9)}
@@ -3441,7 +3479,7 @@ body.mobable #fullBtn{display:inline-flex}
 
   <aside class="panel" id="panel">
     <div class="phd"><h1>Layout UI sync</h1><button class="clp" id="panelTgl" aria-expanded="true" aria-controls="panel"><i>▾</i><span>Hide editor</span></button></div>
-    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button><button data-v="12.0">v12.0 · EDM + per-genre lights &amp; waves</button><button data-v="13.0">endless-booster</button></div>
+    <div class="vtabs vers" id="vers" role="tablist" aria-label="Layout version"><button data-v="7.0">v7.0 · No disc, LB + Fav</button><button data-v="8.0">v8.0 · Casual / Endless card stack</button><button data-v="9.0">v9.0 · Stacked straight + slide arrows</button><button data-v="10.0">v10.0 · Clean card + difficulty ribbon</button><button data-v="11.0">v11.0 · EDM + sliding-frame navigator</button><button data-v="12.0">v12.0 · EDM + per-genre lights &amp; waves</button><button data-v="13.0">endless-booster</button><button data-v="14.0">v14.0 · New tutorial + kid-friendly UX</button></div>
     <div class="vtabs" id="ptabs" role="tablist">
       <button data-p="screens" class="on">Screens</button>
       <button data-p="rules">UI rules</button>
@@ -3631,6 +3669,8 @@ const GENRES = [['Pop','#ff6fb1','#7a1a93'],['Hip-hop / Rap','#ffb347','#8a2a5a'
 
 const S = {
   ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-preplay') || '{}'); } catch (_) {} return {ppNew:o.ppNew !== false, ppIntro:o.ppIntro !== false, ppBoost:o.ppBoost !== false, ppPrep:o.ppPrep !== false, pre:null}; })(), // v13 pre-play: bật/tắt trong panel
+  ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-playscene') || '{}'); } catch (_) {} return {psScene:o.psScene !== false, psBanner:o.psBanner !== false, psAuto:!!o.psAuto, psBar:o.psBar === 'h' ? 'h' : 'v', psRun:0, psScore:null}; })(), ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-ux') || '{}'); } catch (_) {} return {uxFail:o.uxFail !== false, uxHome:o.uxHome !== false, hsN:0, hsForce:null, hsSeen:0, giftNx:null}; })(), // phương án thử v14 (panel: UX trial)
+  ciOn:(() => { try { return localStorage.getItem('tileshop-layout-checkin') === '1'; } catch (_) { return false; } })(), // ciOn: Daily login (check-in) của v10, mặc định TẮT · màn chơi v10 theo video (panel: Play scene)
   trans:(() => { try { return localStorage.getItem('tileshop-layout-trans') === 'disc' ? 'disc' : 'curtain'; } catch (_) { return 'curtain'; } })(), // kiểu chuyển màn (editor)
   hexCta:true, adOff:true, rkPopOn:(() => { try { return localStorage.getItem('tileshop-layout-rkpop') === '1'; } catch (_) { return false; } })(), // popup mini leaderboard ở Kết quả (v10+): mặc định tắt, bật/tắt trong panel, nhớ lựa chọn
  
@@ -3639,7 +3679,7 @@ const S = {
   ball:'b1', preview:'b1', owned:{b1:1}, adProg:{}, unlocked:{s6:1,s7:1,s8:1}, eventAds:0,
   firstSongDone:true, lastFail:false, rewardReady:true, claimed:{}, sysMsg:false,
   snooze:{}, seenEvent:false, clock:0, current:'s1', revived:false, runStars:0, endless:false, resVer:'2step', rs:null, login:null, le:{e1:2, e2:2, e3:14}, leProg:true, leCount:3, casualSel:{}, crowns:{s1:1, s7:2, s8:3, s9:1, s10:2}, ebest:{s1:1847, s7:3260, s8:5120, s9:980, s10:2415},
-  mute:(() => { try { return localStorage.getItem('tileshop-layout-mute') === '1'; } catch (_) { return false; } })(), ver:'2.0', v12:false, tokEv:true, favPos:'inline', railEdge:'fade', pcvOn:false, lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
+  mute:(() => { try { return localStorage.getItem('tileshop-layout-mute') === '1'; } catch (_) { return false; } })(), ver:'2.0', v12:false, tokEv:true, favPos:'inline', railEdge:'fade', pcvOn:false, lbMode:'corner', lk7:'glyph', arw9:'orange', homeEv:{achievement:1, starrush:1, chest:1, season:1}, v3:false, v4:false, v5:false, v6:false, v7:false, v8:false, v9:false, v10:false, v11:false, v14:false, lbtP:'d', v8Fresh:{}, homeTab:'all', tickets:3, newBalls:{}, avNew:{}, frNew:{7:1}, bnNew:{n5:1}, banner:'n0', bnOwned:{}, editBn:null, edSeen:{}, plays:0, recMore:false, inter:0, adReady:true, resultSession:null, genres:{}, ftue:false, likes:{s1:1,s3:1}, editAv:null, editFr:null, editTab:'av', tutStep:0
 };
 
 /* ================= telemetry ================= */
@@ -3780,6 +3820,18 @@ const ciMonth = () => { const t = new Date(simNow()); t.setHours(0, 0, 0, 0); co
   return Array.from({length:n}, (_, i) => { const d = new Date(y, m, i + 1); return {d, k:dkey(d), n:i + 1, r:CI_MS[i + 1] || 10, ms:!!CI_MS[i + 1], rel:Math.sign(d - t)}; }); };
 const ciS = () => { if (!S.ci) { S.ci = {}; ciMonth().forEach(x => { if (x.rel < 0 && x.n % 4) S.ci[x.k] = 'ok'; }); } return S.ci; }; // mẫu: các ngày đã qua đều nhận, trừ ngày 4, 8, … (bị lỡ)
 const ciToday = () => ciMonth().find(x => x.rel === 0);
+/* ===== Phương án thử, chỉ v14 (28/12/2026), bật/tắt ở panel "UX trial" =====
+   uxFail: thua không đếm ngược, không mất lượt; [Try Again] là nút chính ở mọi bước; 3 bài đầu chơi tiếp miễn phí.
+   uxHome: Home mở dần theo số bài đã chơi xong sau tutorial (thắng hoặc thua); 3 bài đầu bài kế là bài dễ, không cần xem QC, không có QC chen giữa. [GIẢ ĐỊNH-PROTO] mốc HS_AT */
+const HS_AT = {bar:1, mis:1, lbt:1, my:1, shop:2, ball:2, discover:2, ev:3, iap:5}, HS_NM = {bar:'Golden Mic event', mis:'Missions', lbt:'Leaderboard', my:'My Song', shop:'Shop', ball:'Balls', discover:'Discover', ev:'Events', iap:'Special offers'};
+const uxF = () => S.v14 && S.uxFail, uxH = () => S.v14 && S.uxHome, hsN = () => S.hsForce ?? S.hsN, hsOk = k => !uxH() || !(k in HS_AT) || hsN() >= HS_AT[k], uxNew = () => uxH() && hsN() < 3, uxFree = () => uxF() && hsN() < 3;
+const uxSave = () => { try { localStorage.setItem('tileshop-layout-ux', JSON.stringify({uxFail:S.uxFail, uxHome:S.uxHome})); } catch (_) {} };
+function hsGift() { // bài kế tặng trong 3 bài đầu: chưa chơi, không Hard, dễ trước, ưu tiên bài có nhạc thật; giữ nguyên tới khi vào chơi
+  const ok = x => x && x.id !== S.current && !played(x); let g = S.giftNx && songById(S.giftNx); if (ok(g)) return g;
+  const rk = x => ({e:0, m:2, h:9}[x.d] ?? 2) + (PVM[x.id] ? 0 : 1); g = [...SONGS, ...RSONGS].filter(x => ok(x) && x.lock !== 'vip').sort((a, b) => rk(a) - rk(b))[0]; if (g) S.giftNx = g.id; return g || null; }
+function hsNews() { if (!uxH() || curId() !== 'home') return; const n = hsN(), L = Object.keys(HS_AT).filter(k => HS_AT[k] > S.hsSeen && HS_AT[k] <= n); S.hsSeen = Math.max(S.hsSeen, n); if (L.length) { toast('New on Home: ' + L.map(k => HS_NM[k]).join(' · ')); Telemetry('home_stage_open', {songs:n, items:L.join(','), ui_variant:UIV()}); } }
+const uxBar = p => { const nx = [33, 67, 100].find(v => v > p) || 100; return `<div class="uxp" role="img" aria-label="You reached ${p}% of the song"><b>You reached ${p}%</b><span class="uxp-b"><i style="width:${p}%"></i>${[33, 67, 100].map(v => `<em class="${p >= v ? 'on' : ''}" style="left:${v}%"><i class="st4"></i></em>`).join('')}<u style="left:${p}%"></u></span><small>Only ${nx - p}% more to the ${nx === 33 ? 'first' : nx === 67 ? 'second' : 'third'} star</small></div>`; };
+const ciOff = () => myTipV() && !S.ciOn; // v10 (28/12/2026): Daily login tắt mặc định, bật ở panel → tắt = không tự hiện popup, không có dòng check-in, không tính chấm đỏ
 const ciDone = () => !!ciS()[ciToday().k];
 const ciLbl = x => `${MON[x.d.getMonth()].slice(0, 3)} ${x.n}`;
 const ciCal = () => { const M = ciMonth(), lead = (M[0].d.getDay() + 6) % 7, got = M.filter(x => ciS()[x.k]).length;
@@ -3808,7 +3860,7 @@ const mt = () => { const m = S.misTab; if (m === '7day' && !sdVisible()) return 
 const taskReady = ([k, , p, m]) => p >= m && !S.claimed[k];
 const sdRow = t => [t[0], t[1], sdP(t), t[2], t[3]];
 const misDots = () => ({'7day':sdVisible() && (SD.slice(0, sdDay()).flat().map(sdRow).some(taskReady) || (sdN() === 21 && !S.claimed.sdg)),
-  daily:!ciDone() || DAILY6.some(taskReady) || (DAILY6.every(t => S.claimed[t[0]]) && !S.claimed.mdc), challenge:false});
+  daily:(!ciOff() && !ciDone()) || DAILY6.some(taskReady) || (DAILY6.every(t => S.claimed[t[0]]) && !S.claimed.mdc), challenge:false});
 const starTxt = t => t.replace(/★/g, ST4);
 function honorArt(h, big, fs) { // fs: ép trạng thái (hồ sơ người khác = earned). trophy: cúp 3 hạng; badge: huy hiệu lục giác có icon. Chưa đạt: tối + ổ khoá
   const st = fs || hState(h), uid = h.id + (big ? 'B' : 's');
@@ -3954,7 +4006,7 @@ function misBody6() {
   if (m === '7day') return sdBody();
   if (m === 'daily') {
     const now = new Date(simNow()), left = Math.max(0, (new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now) / 6e4), done = DAILY6.filter(t => S.claimed[t[0]]).length;
-    return `${ciRow()}<div class="mhd"><div class="grow"><b>Daily missions</b><small>Resets in ${Math.floor(left / 60)}h ${Math.floor(left % 60)}m</small></div><span class="mcnt">${done}/${DAILY6.length}</span></div>${DAILY6.map(task6).join('')}
+    return `${ciOff() ? '' : ciRow()}<div class="mhd"><div class="grow"><b>Daily missions</b><small>Resets in ${Math.floor(left / 60)}h ${Math.floor(left % 60)}m</small></div><span class="mcnt">${done}/${DAILY6.length}</span></div>${DAILY6.map(task6).join('')}
       <div class="dchest${done === DAILY6.length ? ' full' : ''}"><span class="gi">${ic('gift')}</span><div class="grow"><b>Daily chest</b><small>Claim all ${DAILY6.length} missions → bonus 30 gems</small><div class="bar"><i style="width:${done / DAILY6.length * 100}%"></i></div></div>${S.claimed.mdc ? btn('sec', 'Claimed', '', {cls:'sm', dis:true}) : done === DAILY6.length ? btn('primary', 'Open', 'claim:mdc:30', {cls:'sm'}) : `<span class="stl">${done}/${DAILY6.length}</span>`}</div>`;
   }
   const ord = {locked:0, ready:0, earned:1}, list = [...HONORS].sort((a, b) => ord[hState(a)] - ord[hState(b)]);
@@ -4063,9 +4115,9 @@ setInterval(() => {
 // v4.0 = v3.0 + nút đổi chế độ Cơ bản/Vô Hạn nằm dưới nút Play của song card (S.v3 vẫn bật để kế thừa toàn bộ v3.0)
 // v5.0 = v4.0 nhưng nút đổi chế độ là công tắc gạt trái-phải (S.v3 bật, S.v4 tắt, S.v5 bật)
 // v6.0 = v5.0 nhưng công tắc theo Layout UI/demo switch button.png: nút Play lục giác của thẻ là núm, trượt qua lại trên rãnh
-const VKEY = () => (S.v13 ? 'v13.0' : S.v12 ? 'v12.0' : S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : 'v6.0');
+const VKEY = () => (S.v14 ? 'v14.0' : S.v13 ? 'v13.0' : S.v12 ? 'v12.0' : S.v11 ? 'v11.0' : S.v10 ? 'v10.0' : S.v9 ? 'v9.0' : S.v8 ? 'v8.0' : S.v7 ? 'v7.0' : 'v6.0');
 const UIV = () => S.v13 ? 'endless-booster' : VKEY(); // tên hiển thị + telemetry; v13 đổi tên thành “endless-booster” (22/12/2026), khoá nội bộ vẫn 13.0
-const isLocked = s => !s.rew && (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip; // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
+const isLocked = s => !s.rew && (s.lock === 'ad' || (S.v10 && s.lock !== 'vip' && !ftOn())) && !S.unlocked[s.id] && !S.vip && !(S.giftNx === s.id && uxNew()); // v10 (14/12/2026): mọi bài đều khoá lúc đầu (mở bằng QC), trừ bài hướng dẫn FTUE
 // màu nền thẻ cho các bài có ảnh nghệ sĩ (lấy theo bản gốc, sẫm hơn để chữ trắng đọc được)
 const WAVE = Array.from({length:46}, (_, i) => `<i style="--h:${88 + Math.round(((i * 37) % 72) * 20 / 71)}px;animation-delay:${(-i * .055).toFixed(3)}s;--k:${(Math.abs(i - 22.5) / 22.5).toFixed(3)}"></i>`).join('');
 const DWAVE = Array.from({length:60}, (_, i) => `<b style="transform:rotate(${i * 6}deg)"><i style="--h:${14 + (i * 37) % 19}px;animation-delay:${(-i * .061).toFixed(3)}s"></i></b>`).join('');
@@ -4231,7 +4283,7 @@ function handSync() {
 }
 function ftStart(step) {
   S.ft8 = {on:true, g:step === 'song' || step === 'play' || step === 'result' ? {pop:1} : {}, last:null, done:false, held:false};
-  S.ftue = true; S.firstSongDone = false; S.seenEvent = false;
+  S.ftue = true; S.firstSongDone = false; S.seenEvent = false; S.hsN = S.hsSeen = 0; S.giftNx = S.hsForce = null;
   if (!S.ftResPrev) S.ftResPrev = S.resVer; S.resVer = '2step'; // FTUE dùng Kết quả 2 bước; trả lại lựa chọn cũ khi kết thúc / bỏ qua
   Telemetry('ftue_start', {from:step, ui_variant:UIV()});
   if (step === 'logo') return ftGo('ftLogo');
@@ -4301,7 +4353,7 @@ const songRow2 = (s, mode) => {
     ${en ? ERING : ''}<div class="sface"${s.card ? ` style="--art:url(${A[s.card]})"` : ''}>${S.v10 && HFX[s.id] || ''}</div>${en ? EFX : ''}${ft ? '' : (s.tag || SPTAG[s.id]) ? `<span class="stags">${SPTAG[s.id] ? `<span class="stag sp ${SPTAG[s.id].toLowerCase()}">${SPTAG[s.id]}</span>` : ''}${s.tag ? `<span class="stag">${s.tag}</span>` : ''}</span>` : s.tag ? `<span class="stag">${s.tag}</span>` : ''}${ft ? (S.v10 ? '' : `<span class="s7lk glyph" aria-hidden="true">${ic('clef')}</span>`) : v7Side(s, lk, en)}${S.v10 && d10(s) ? `<span class="sdrib ${d10(s)}" aria-label="Difficulty: ${D10L[d10(s)]}"><b>${D10L[d10(s)]}</b></span>` : ''}${(!S.v7) && (!lk || hasEndless(s)) && !lbCard(s) ? `<button class="slb" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}${en ? ' (Endless)' : ''}">${lbIco(en)}</button>` : ''}${favCorner() && favOK(s) ? `<button class="sfav sfc${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
     <button class="sdisc" data-act="pv:${s.id}" data-tok="preview" aria-label="${pv ? 'Stop preview' : 'Preview'}"><span class="vin"></span><span class="lab" style="${lab}">${s.img ? '' : esc(s.t[0])}</span>${pv ? '<span class="eqb"><b></b><b></b><b></b></span>' : ic('music')}</button>${isDone(s) && !en && false ? doneBadge : ''}
     ${S.v10 && !ft && favOK(s) ? `<button class="s10f${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}
-    <div class="stx"><b${favOK(s) && !favCorner() && !S.v7 ? ' class="hasfav"' : ''}><span class="mqt">${esc(s.t)}</span></b>${favOK(s) && !favCorner() && !S.v7 ? `<button class="sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}<small>${S.v10 ? '' : genreChip(s)}<span class="sa"><span class="mqt">${esc(s.a)}</span></span></small><span class="tags">${S.v10 ? '' : `<i class="dt ${DIFF[s.d][0]}">${DIFF[s.d][1]}</i>`}${lk && false ? '<i class="lk">AD</i>' : ''}${(lk || ft ? '' : en ? `${lbChip(s, lk, ft, en)}${rateTag(s, true, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : lbChip(s, lk, ft, en) + rateTag(s, false, true)) + (S.v10 ? genreChip(s) : '')}</span></div>
+    <div class="stx"><b${favOK(s) && !favCorner() && !S.v7 ? ' class="hasfav"' : ''}><span class="mqt">${esc(s.t)}</span></b>${favOK(s) && !favCorner() && !S.v7 ? `<button class="sfav${S.likes[s.id] ? ' on' : ''}" data-act="fav:${s.id}" data-tok="favorite" aria-pressed="${!!S.likes[s.id]}" aria-label="${S.likes[s.id] ? 'Remove from favorites' : 'Favorite'} ${esc(s.t)}">${ic('heart')}</button>` : ''}<small>${S.v10 ? '' : genreChip(s)}<span class="sa"><span class="mqt">${esc(s.a)}</span></span></small><span class="tags">${S.v10 ? '' : `<i class="dt ${DIFF[s.d][0]}">${DIFF[s.d][1]}</i>`}${lk && false ? '<i class="lk">AD</i>' : ''}${(lk || ft ? '' : en ? `${lbChip(s, lk, ft, en)}${rateTag(s, true, true)}<i class="inf" aria-label="Endless">${ic('infin')}</i>` : S.v14 && lbChip(s, lk, ft, en) ? `<button class="slbc s10lb" data-act="lb:${s.id}" data-tok="leaderboard" aria-label="Leaderboard ${esc(s.t)}, best ${fmt(s.best)}"><span>${ic('trophy')}${rateTag(s, false, true)}</span></button>` : lbChip(s, lk, ft, en) + rateTag(s, false, true)) + (S.v10 ? genreChip(s) : '')}</span></div>
     <button class="shex ${lk ? 'ad' : 'play'}${en ? ' en' : ''}" data-act="play:${s.id}"${en ? ' data-mode="endless"' : ''} data-tok="${lk ? 'ad' : 'primary'}" aria-label="${lk ? 'Watch an ad to play ' : 'Play '}${en ? 'Endless ' : ''}${esc(s.t)}">${ic(lk ? 'video' : en ? 'infin' : 'play')}${lk && !S.v10 ? '<small>AD</small>' : ''}</button>
     ${!S.v8 && (m === 'casual' || m === 'endless') ? (modeSlide(s, en)) : ''}<div class="swave" aria-hidden="true">${WAVE}</div>
   </div>`;
@@ -4323,16 +4375,17 @@ function topTab() {
    Khám phá không có TopBar (search là đầu trang); Cửa hàng chỉ 💎; Bộ sưu tập ⭐ + 💎 */
 function topTabV2() {
   const t = S.tab, home = t === 'home', av = home || t === 'ball';
-  const cur = t === 'discover' || (S.v10 && t === 'lbt') ? [] : t === 'shop' ? (S.v10 ? ['ticket', 'gem'] : ['gem']) : ['star', 'ticket', 'gem']; // v3.0: thêm ô vé
+  const cur = t === 'discover' || (S.v10 && t === 'lbt') ? [] : t === 'shop' ? (S.v10 ? ['ticket', 'gem'] : ['gem']) : ['star', 'ticket', 'gem'].filter(k => k !== 'ticket' || hsOk('shop')); // v3.0: thêm ô vé
   if (!av && !cur.length) return '';
   const pill = k => k === 'star' ? `<span class="pill" data-fk="star">${ic('star')}${S.stars}</span>`
     : k === 'ticket' ? (S.v10 ? `<button class="pill tk" data-fk="ticket" data-act="gotoShop:tickets" aria-label="Tickets: ${S.tickets} – buy more"><span class="pic">${ic('ticket')}<i class="pb">+</i></span>${S.tickets}</button>` : `<button class="pill tk" data-fk="ticket" data-act="toast:Event tickets: ${S.tickets} tickets – used to enter events / challenges (simulated)" aria-label="Tickets: ${S.tickets}">${ic('ticket')}${S.tickets}</button>`)
     : t === 'shop' && !S.v10 ? `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>`
+    : !hsOk('shop') ? `<span class="pill" data-fk="gem">${ic('gem')}${fmt(S.gems)}</span>`
     : S.v10 ? `<button class="pill" data-fk="gem" data-act="gotoShop" aria-label="Gems – open Shop"><span class="pic">${ic('gem')}<i class="pb">+</i></span>${fmt(S.gems)}</button>`
     : `<button class="pill" data-act="gotoShop" aria-label="Gems – open Shop">${ic('gem')}${fmt(S.gems)}<span class="plus">+</span></button>`;
   const shopVip = S.v10 && t === 'ball'; // Ball Shop: nút VIP “Unlock Premium Balls” ở góc phải, cạnh HUD
   return `<div class="topbar${av ? ' tabbar' : ''}${shopVip ? ' shopvip' : ''}" data-slot="topbar">
-    ${av && !shopVip ? `<button class="ib av" data-gh="1" style="${bimg(S.avatar)}" data-act="open:profile" aria-label="Profile${S.vip ? ' – VIP' : ''}${profNew() ? ' – new' : ''}">${S.vip ? (VRIB) : ''}${profDot()}</button>` : ''}
+    ${av && !shopVip ? `<button class="ib av" data-gh="1" style="${bimg(S.avatar)}" data-act="open:profile" aria-label="Profile${S.vip ? ' – VIP' : ''}${hsOk('ev') && profNew() ? ' – new' : ''}">${S.vip ? (VRIB) : ''}${hsOk('ev') ? profDot() : ''}</button>` : ''}
     <div class="cur">${cur.map(pill).join('')}</div>
     ${home ? `<button class="ib sq" data-gh="1" data-act="open:settings" aria-label="Settings">${ic('menu')}</button>` : av ? (shopVip ? vipBtn6(' shopv') : '<span class="tb-sp" style="width:56px"></span>') : ''}</div>`;
 }
@@ -4364,8 +4417,8 @@ function npMarquee(np) {
    → random 1 bài khác bài đang chọn cho cả đĩa lớn và nút Play. [GIẢ ĐỊNH-PROTO] random đều trong All Song (gồm bài khoá QC). */
 let lastTop = null;
 function pickFeat(reason) {
-  const pool = SONGS.filter(x => x.id !== S.feat);
-  S.feat = pool[Math.floor(Math.random() * pool.length)].id;
+  const pool = SONGS.filter(x => x.id !== S.feat), gift = uxNew() && hsGift();
+  S.feat = gift ? gift.id : pool[Math.floor(Math.random() * pool.length)].id;
   Telemetry('home_feature', {song_id:S.feat, reason, access:isLocked(songById(S.feat)) ? 'ad' : 'free', ui_variant:UIV()});
 }
 function featOnScreen() {
@@ -4392,7 +4445,7 @@ function nav() {
     navCur = cur; navIds = items.map(x => x[0]);
     return `<nav class="nav n11" data-slot="bottom-nav">${items.map(([id, i, l], n) => `<button class="${n === (navShown ?? cur) ? 'on' : ''}" style="${navGeo(n, g)}" data-act="tab:${id}" aria-current="${S.tab === id ? 'page' : 'false'}" aria-label="${l}">${ic(i)}${id === 'shop' && !S.claimed.daily ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
   }
-  return `<nav class="nav" data-slot="bottom-nav">${items.map(([id, i, l]) => (id === 'home') && S.tab === 'home' ? navPlay() : `<button class="${S.tab === id ? 'on' : ''}" data-act="tab:${id}" aria-current="${S.tab === id ? 'page' : 'false'}"${S.v10 ? ` aria-label="${l}"` : ''}>${ic(i)}${S.v10 ? '' : `<span>${l}</span>`}${(id === 'shop' && !S.claimed.daily) || (v2 && id === 'ball' && Object.keys(S.newBalls).length) ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
+  return `<nav class="nav" data-slot="bottom-nav">${items.map(([id, i, l]) => (id === 'home') && S.tab === 'home' ? navPlay() : !hsOk(id) ? `<span class="nlk" role="img" aria-label="${l} – opens after ${HS_AT[id]} songs">${ic(i)}<i>${ic('lock')}</i></span>` : `<button class="${S.tab === id ? 'on' : ''}" data-act="tab:${id}" aria-current="${S.tab === id ? 'page' : 'false'}"${S.v10 ? ` aria-label="${l}"` : ''}>${ic(i)}${S.v10 ? '' : `<span>${l}</span>`}${(id === 'shop' && !S.claimed.daily && hsOk('ev')) || (v2 && id === 'ball' && Object.keys(S.newBalls).length) ? '<i class="dot"></i>' : ''}</button>`).join('')}</nav>`;
 }
 
 /* ================= Độ trễ âm thanh (audio offset / calibration) ================= */
@@ -4724,14 +4777,14 @@ function homeTabsV3() {
   if (S.v13) return `<div class="list home-list v3l" data-slot="song list (no tabs)">${SONGS.map(homeCard).join('')}</div>`; // endless-booster (22/12/2026): bỏ tab All Song / My Song và tính năng My Song – Home là một danh sách mọi bài
   const eOn = S.v10 && SONGS.some(hasEndless), eNew = eOn && SONGS.some(x => S.v8Fresh[x.id] && hasEndless(x)); // v10.0 (11/12/2026): chưa có bài ★★★ → không có tab Endless (2 tab); có ≥ 1 bài → tab thứ 3 xuất hiện, chấm đỏ khi vừa có bài mới mở Endless
   if (!eOn) S.e10Pop = 0; const pop = eNew && !S.e10Pop && !stack.length; if (pop) { S.e10Pop = 1; setTimeout(e10Tip, window.__fast ? 0 : 750); } // + hướng dẫn tab Endless (e10Tip) khi tab bật xong // hiệu ứng xuất hiện chạy 1 lần, lúc đang ở Home (không chạy ngầm dưới màn Kết quả)
-  const my = mySongs(), t = eOn && S.homeTab === 'endless' ? 'endless' : S.homeTab === 'my' ? 'my' : 'all';
+  if (!hsOk('my')) S.homeTab = 'all'; const my = mySongs(), t = eOn && S.homeTab === 'endless' ? 'endless' : S.homeTab === 'my' ? 'my' : 'all';
   if (t === 'my' && S.myNew && !stack.length) S.myNew = 0; // v10.0: đang mở My Song khi về Home → coi như đã xem
   const tab = (k, l) => `<button role="tab" class="${t === k ? 'on' : ''}${k === 'endless' ? ' het' + (pop ? ' pop' : '') : ''}" aria-selected="${t === k}" data-act="htab:${k}" data-tok="tab">${l}${(k === 'endless' && eNew && t !== 'endless') || (k === 'my' && S.v10 && S.myNew && t !== 'my') ? '<i class="dot" aria-label="new"></i>' : ''}</button>`;
   // v10.0 (11/12/2026): tab thứ 3 “Endless” – chỉ bài đã mở Endless (3★ Casual), thẻ ở chế độ Endless cố định; All Song / My Song chỉ còn thẻ Casual. Không đổi chế độ trên thẻ.
   const list = t === 'endless' ? SONGS.filter(hasEndless) : t === 'my' ? my : SONGS, nm = {all:'All Song', my:'My Song', endless:'Endless'}[t];
   const empty = t === 'endless' ? `<div class="hempty" data-slot="Endless empty"><b>No Endless songs yet</b><small>Get ★★★ on a song in Casual to unlock its Endless mode here.</small>${btn('sec', 'See All Song', 'htab:all', {cls:'sm'})}</div>`
     : `<div class="hempty" data-slot="My Song empty"><b>You haven't played any songs yet</b><small>Songs you have played at least once show up here.</small>${btn('sec', 'See All Song', 'htab:all', {cls:'sm'})}</div>`;
-  return `<div class="htabs" role="tablist" aria-label="Song list" data-slot="header All Song / My Song${eOn ? ' / Endless' : ''} (sticky on scroll)">${tab('all', 'All Song')}${tab('my', 'My Song')}${eOn ? tab('endless', 'Endless') : ''}</div>
+  return `${hsOk('my') ? '' : '<!--'}<div class="htabs" role="tablist" aria-label="Song list" data-slot="header All Song / My Song${eOn ? ' / Endless' : ''} (sticky on scroll)">${tab('all', 'All Song')}${tab('my', 'My Song')}${eOn ? tab('endless', 'Endless') : ''}</div>${hsOk('my') ? '' : '-->'}
     ${list.length ? `<div class="list home-list v3l${S.htabIn ? ' in-' + S.htabIn : ''}" data-slot="list ${nm}">${list.map(s => t === 'endless' && S.v8Fresh[s.id] ? homeCard(s).replace('<div class="sc ', '<div class="sc e10new ') : homeCard(s)).join('')}</div>${t === 'endless' ? `<div class="hent" data-slot="Endless tab footnote">${ic('crown')}<span>Get 3 stars a song to unlock Endless in here</span></div>` : t === 'my' && S.v10 ? `<div class="hent" data-slot="My Song footnote">${ic('lock')}<span>Unlock a song to keep it in here</span></div>` : ''}`
       : empty}${S.v10 && S.hFill ? `<div class="hfill" aria-hidden="true" style="height:${S.hFill}px"></div>` : ''}`; // v10: đệm cuối để danh sách ngắn (My Song / Endless ≥ 1 bài) vẫn giữ nguyên vị trí cuộn đã neo
 }
@@ -4790,6 +4843,7 @@ const homeRailV3 = () => {
     HOME_EV.filter(x => !used.has(x) && x !== tk && x.id !== 'summer').forEach(x => ev.push(mk('l')(x)));
     HOME_EXTRA_IAP.forEach(x => iap.push(mk('r')(x)));
   }
+  if (uxH()) { iap.forEach(x => { x.dot = false; }); return [...(hsOk('ev') ? ev : hsOk('mis') ? ev.filter(x => x.lb === 'Achievements').map(x => ({...x, dot:false})) : []), ...(hsOk('iap') ? iap : [])]; } // mở dần; gói bán không có chấm đỏ (chấm chỉ dành cho quà nhận được)
   return [...ev, ...iap];
 };
 function homeV2(cs) {
@@ -4806,13 +4860,13 @@ function homeV2(cs) {
   return `<div class="hero">
       <div class="rail l${S.v10 && S.railEdge === 'cut' ? ' cut' : ''}" data-slot="rail-left (progress)">${left}</div>
       <div class="rail r${S.v10 && S.railEdge === 'cut' ? ' cut' : ''}" data-slot="rail-right (events/offers)">${right}</div>
-      ${vipBtn6()}
+      ${hsOk('iap') ? vipBtn6() : '<span class="hvip-sp" aria-hidden="true"></span>'}
       <h2><span class="mqt">${esc(cs.t)}</span></h2><div class="har"><span class="mqt">${esc(cs.a)}</span></div>${starsRow(cs.stars || 0)}
       ${heroDisc(cs)}
       ${S.tokEv && false ? tokEvBar() : ''}
       ${S.firstSongDone || true ? '' : `<div class="hhint">${'Tap ▶ in the bottom bar to play · tap the disc to preview'}</div>`}
     </div>
-    ${S.tokEv ? `<div class="tkw" data-slot="Live Event bar (${S.v13 ? 'sticks to the top' : 'sticks with the tabs'})">${tokEvBar()}</div>` : ''}${(!S.firstSongDone) && !(S.v10 && !S.v11) ? '<div class="hhint">Tap ▶ in the bottom bar to play · tap the disc to preview</div>' : ''}
+    ${S.tokEv && hsOk('bar') ? `<div class="tkw" data-slot="Live Event bar (${S.v13 ? 'sticks to the top' : 'sticks with the tabs'})">${tokEvBar()}</div>` : ''}${(!S.firstSongDone) && !(S.v10 && !S.v11) ? '<div class="hhint">Tap ▶ in the bottom bar to play · tap the disc to preview</div>' : ''}
     ${homeTabsV3()}`;
 }
 
@@ -4963,9 +5017,9 @@ const L = {
   ballReward:{type:'modal', title:'New ball received', body:id => { const b = BALLS.find(x => x.id === id); return `<div style="text-align:center;padding:4px 0"><div style="width:120px;height:120px;margin:0 auto 10px;border-radius:50%;background-size:118%;background-position:center;${bimg(id)};box-shadow:0 0 24px rgba(230,76,245,.35)"></div><h3 style="margin:0;font-size:18px">${b.n}</h3><p style="margin:4px 0 0;color:var(--mut);font-size:13px">Reward for 3 interstitial ads · saved to your ball collection</p></div>`; },
     foot:id => btn('primary', 'Equip', 'ballEquip:' + id, {icon:'check', cls:'block'}),
     onClose:m => { if (DISMISS.includes(m)) { const id = (stackTopArg || {}).ball; toast('Saved – the new ball is at the top of the Balls tab'); Telemetry('ball_reward_action', {ball_id:id, action:'later', via:m, equipped_after:false}); } }},
-  revive:{type:'modal', blocking:true, title:'Continue?', body:() => `<div class="revring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle id="revArc" cx="18" cy="18" r="16" fill="none" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="100.5" stroke-dashoffset="${(100.5 * (1 - S.revT / 8)).toFixed(1)}" stroke-linecap="round"/></svg><b id="revT">${S.revT}</b></div>
+  revive:{type:'modal', blocking:true, title:() => uxF() ? 'So close!' : 'Continue?', body:() => uxF() ? `<div class="uxrev">${S.endless ? `<p>Your score: <b>${fmt(runScore(false))}</b></p>` : uxBar(S.progress)}</div>` : `<div class="revring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3"/><circle id="revArc" cx="18" cy="18" r="16" fill="none" stroke="#ffcf3f" stroke-width="3" stroke-dasharray="100.5" stroke-dashoffset="${(100.5 * (1 - S.revT / 8)).toFixed(1)}" stroke-linecap="round"/></svg><b id="revT">${S.revT}</b></div>
     <p style="text-align:center;margin:0 0 4px;color:var(--mut)">1 revive per run</p>`,
-    foot:() => `<div style="display:grid;gap:10px;width:100%">${S.adReady ? btn('ad', 'Watch Ad · Revive', 'revive', {cls:'block'}) : btn('ad', 'Ad not ready yet', '', {cls:'block', dis:true}) + '<div class="nofill">Try again in a few seconds, or end the run.</div>'}${btn('sec', 'End run', 'skipRevive', {cls:'block'})}${S.vip ? '' : `<button class="vipalt" data-act="open:vip" data-tok="vip">${ic('crown')}<span><b>VIP: revive without ads</b><small>3-day trial, then 29,000 VND/week · cancel anytime</small></span></button>`}</div>`},
+    foot:() => uxF() ? `<div class="uxrf">${uxFree() ? btn('primary', 'Keep Going · Free', 'reviveFree', {icon:'play', cls:'block tnudge'}) + btn('sec', 'Try Again', 'retryNow', {icon:'replay', cls:'block'}) : btn('primary', 'Try Again', 'retryNow', {icon:'replay', cls:'block tnudge'}) + (S.adReady ? btn('ad', 'Keep Going', 'revive', {cls:'block'}) : btn('ad', 'Ad not ready yet', '', {cls:'block', dis:true}))}<button class="uxlink" data-act="skipRevive" data-tok="text">See my score</button></div>` : `<div style="display:grid;gap:10px;width:100%">${S.adReady ? btn('ad', 'Watch Ad · Revive', 'revive', {cls:'block'}) : btn('ad', 'Ad not ready yet', '', {cls:'block', dis:true}) + '<div class="nofill">Try again in a few seconds, or end the run.</div>'}${btn('sec', 'End run', 'skipRevive', {cls:'block'})}${S.vip ? '' : `<button class="vipalt" data-act="open:vip" data-tok="vip">${ic('crown')}<span><b>VIP: revive without ads</b><small>3-day trial, then 29,000 VND/week · cancel anytime</small></span></button>`}</div>`},
   calib:{type:'modal', size:'set', title:'Latency calibration', body:() => calBody(), foot:() => calFoot(),
     onClose:() => { clearTimeout(calTimer); S.cal = {state:'idle', taps:[], beats:[], result:null, spread:0}; }},
   calibAsk:{type:'modal', title:'New audio device', body:() => `<div style="text-align:center"><div class="ri" style="margin:4px auto;width:auto"><span class="ic" style="width:84px;height:84px;border-radius:26px">${ic(DEVS[S.audioDev].ic)}</span></div><p style="margin:10px 0 4px">Playing through <b>${devName(S.audioDev)}</b> – latency not calibrated.</p><p style="margin:0;color:var(--mut);font-size:13px">${DEVS[S.audioDev].sim ? 'Bluetooth audio usually arrives 150–250 ms late. ' : ''}Calibrate for about 10 seconds so notes match the tiles.</p></div>`,
@@ -5022,6 +5076,7 @@ const L = {
     <div class="content" data-slot="content"><div class="list">${SONGS.slice(0, 4).map(s => songRow({...s, lock:null})).join('')}</div></div>`},
   play:{type:'play', html:() => {
     const s = songById(S.current);
+    if (psOn()) return `<play-scene data-slot="play scene (playscene.js, from game-play.mp4)"></play-scene>${ftOn() ? '<button class="ftpskip" data-act="ftPlaySkip" data-tok="ftue_skip_play" aria-label="Skip to the result">Skip' + ic('next') + '</button>' : ''}${ppHtml()}`;
     return `<div class="phud" data-slot="hud"><button class="ib" data-act="open:pause" aria-label="Pause">${ic('pause')}</button><div class="ttl"><b>${esc(s.t)}${S.endless ? ' · Endless' : ''}</b><div class="bar"><i style="width:${S.progress}%"></i></div><small style="display:block;font-size:12px;color:#9fd8bf;margin-top:3px">${devName(S.audioDev)} · offset ${offTxt(S.offsets[S.audioDev])}</small></div><div class="sc">${S.progress * 9}</div></div>
       <div class="track"><div class="lane"></div><div class="pball" style="${bimg(S.ball)}"></div></div>
       <div class="simctl" data-slot="prototype-controls"><div class="lbl">Simulation controls (not part of the game UI)</div>
@@ -5061,15 +5116,15 @@ const FRAMES = ['#7d2aa8','#ff4fc8','#3ddc84','#ffcf3f','#3aa8ff','#ff7a4a','#ff
 // S8 v2.2 (DSR §5.3): Performance → 1–2 tín hiệu tiến độ → Bài tiếp theo (bài mà nút "Bài tiếp" sẽ chơi) → 7 gợi ý khác, cuộn
 /* v10: Kết quả 1 màn. Thay thẻ nhiệm vụ bằng ① Event đang chạy (nếu có) ② Endless (nếu bài đã 3★ và thắng: thông báo + thẻ Endless, như bước 2 của bản 2 bước); CTA = rbar.rs2 [Home] [Next Song] [Play Again | Retry] */
 function result1Screen(win, s, sc) {
-  const R = S.r1 || (S.r1 = {win, en:!!S.endless, tut:false, r1:true}), nx0 = rsNav(R, s), {en, third, next, home, nx} = nx0;
+  const R = S.r1 || (S.r1 = {win, en:!!S.endless, tut:false, r1:true, prog:S.progress}), nx0 = rsNav(R, s), {en, third, next, home, nx} = nx0;
   const fresh = en && !R.en && S.unlockNow, lv = leActive(), RL = {leStatic:true}, dn = () => 'animation:none';
   const ev = lv.length && !(myTipV() && S.resTut) ? `<div class="rs-rew" data-slot="Live Events running (if any)"><h4>Events running</h4><div class="le-row">${lv.map(e => { const v = S.le[e.id] || 0; return leItem(e, {prev:v, now:v}, RL, dn, 0, 0); }).join('')}</div></div>` : '';
   const end = en ? `<div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
     <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div>` : '';
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
     <div class="content" data-slot="content">
-    <div class="rhead r1s"><h2>${esc(s.t)}</h2><div class="r1-st">${starsRow(win ? S.runStars : 0, 'bigstars')}${win && S.runStars >= 3 ? '<span class="r1-stamp" role="img" aria-label="Completed with 3 stars">COMPLETED</span>' : win ? '' : '<span class="r1-stamp bad" role="img" aria-label="Failed">FAILED</span>'}</div><div class="score">${fmt(sc)}</div><div class="best">Best ${fmt(Math.max(sc, s.best || 0))}</div>
-      ${vipBtn6()}</div>
+    <div class="rhead r1s"><h2>${esc(s.t)}</h2><div class="r1-st">${starsRow(win ? S.runStars : 0, 'bigstars')}${win && S.runStars >= 3 ? '<span class="r1-stamp" role="img" aria-label="Completed with 3 stars">COMPLETED</span>' : win ? '' : `<span class="r1-stamp bad" role="img" aria-label="${uxF() ? 'So close' : 'Failed'}">${uxF() ? 'SO CLOSE!' : 'FAILED'}</span>`}</div><div class="score">${fmt(sc)}</div><div class="best">Best ${fmt(Math.max(sc, s.best || 0))}</div>
+      ${hsOk('iap') ? vipBtn6() : ''}</div>
     ${ev}${end}
     ${resultV2(s, nx, win, true)}</div>
     ${rewOn() ? rewBar() : `<div class="rbar rs2" data-slot="result-bar (fixed position) – same as the 2-step version">${home + next + third}</div>`}`;
@@ -5090,7 +5145,8 @@ const isOpen = s => s.lock === 'vip' ? !!S.vip : !isLocked(s);
 // v6.0: [Next Song] ở Kết quả = random Free (chơi ngay) hoặc Ads (cần xem QC) mỗi lần ra Kết quả; chọn 1 lần / lượt (S.rs.v6nx) để vẽ lại không đổi bài
 function v6NextPick() {
   const R = S.rs || S.r1; if (R && R.v6nx && songById(R.v6nx.song.id)) return R.v6nx; // S.r1 = trạng thái nhẹ của Kết quả 1 màn (giữ [Next Song] ổn định khi vẽ lại)
-  const pool = [...SONGS, ...RSONGS].filter(x => x.id !== S.current), free = pool.filter(x => !isLocked(x)), ads = pool.filter(x => isLocked(x));
+  if (uxNew()) { const g = hsGift(); if (g) { const p = {song:g, rule:'ux_easy_gift'}; if (R) R.v6nx = p; return p; } }
+  const pool = [...SONGS, ...RSONGS].filter(x => x.id !== S.current && !(uxF() && S.lastFail && x.d === 'h')), free = pool.filter(x => !isLocked(x)), ads = pool.filter(x => isLocked(x));
   let type = Math.random() < .5 ? 'free' : 'ads', list = type === 'free' ? free : ads; if (!list.length) { type = type === 'free' ? 'ads' : 'free'; list = type === 'free' ? free : ads; }
   const p = {song:list[Math.floor(Math.random() * list.length)], rule:'v6_random_' + type}; if (R) R.v6nx = p; return p;
 }
@@ -5132,9 +5188,9 @@ function rsState(a) {
   const le = leList.map(e => { const prev = S.le[e.id]; S.le[e.id] = prev + gain; return {prev, now:prev + gain, gain}; });
   // ④ Live Event hiện ngay sau dải điểm (đã bỏ ô Nhiệm vụ khỏi Kết quả)
   const rew0 = RS_T.rew;
-  const end = tut ? rew0 + 1.1 : rew0 + .1 + (leList.length - 1) * RS_T.rewGap + (win && S.leProg ? .95 : .45);
+  const end = tut ? rew0 + 1.1 : !hsOk('ev') ? rew0 + .3 : rew0 + .1 + (leList.length - 1) * RS_T.rewGap + (win && S.leProg ? .95 : .45);
   const unl = S.unlPend === S.current && !tut ? {phase:'wait'} : null; S.unlPend = null;
-  S.rs = {unl, tut, step:1, t0:Date.now(), win, en, n, score:runScore(win), newBest:!!S.newBest && (win || en), rew, le, leList, leStatic:!win, rew0, end, pausedAt:null, pendingBall:null, enter2:false};
+  S.rs = {unl, tut, step:1, t0:Date.now(), win, en, n, prog:S.progress, score:runScore(win), newBest:!!S.newBest && (win || en), rew, le, leList, leStatic:!win, rew0, end, pausedAt:null, pendingBall:null, enter2:false};
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) S.rs.t0 -= end * 1000;
   Telemetry('result_step_view', {step:1, result:win ? 'win' : 'fail', endless:en, result_session_id:S.resultSession});
   if (tut) { Telemetry(win ? 'ftue_complete' : 'ftue_song_fail', {song_id:S.current, ui_variant:UIV()}); if (win) S.ft8.done = true; }
@@ -5251,11 +5307,11 @@ function result1(R, s) {
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div>${R.tut && myTipV() ? '<span class="tb-sp"></span>' : `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>`}</div>
     <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? (rsBtn() ? 'Result' : 'Tap to continue') : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">${vfx}
       <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span>${S.v10 && !R.en ? '' : `<h2 class="rs-ttl">${ttl}</h2>`}</div>
-      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && R.n >= 3 ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : 'Failed'}</span>` : ''}</div>
+      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && (R.n >= 3 || uxF()) ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : uxF() ? (R.win ? 'Well done!' : 'So close!') : 'Failed'}</span>` : ''}</div>
       <div class="rs-band" style="${d(RS_T.score - .15)}" data-slot="③ score"><span class="rs-score" id="rsScore">${fmt(rsScoreAt(R, el))}</span>${R.newBest && !R.tut ? `<span class="rs-nb" style="${d(RS_T.best)}">${ic('trophy')}New best</span>` : `<span class="rs-bst" style="${d(RS_T.best)}">Best${R.en ? ' Endless' : ''}<b>${fmt(best)}</b></span>`}</div>
-      ${R.tut && S.v8 ? rsTut(R, d) : R.le ? `<div class="rs-rew" data-slot="④ Live Event"><h4 style="${d(R.rew0)}">${R.leStatic ? 'Events running' : 'Rewards earned'}</h4><div class="le-row${R.leStatic ? ' static' : ''}">${R.leList.map((e, k) => leItem(e, R.le[k], R, d, el, R.rew0 + .1 + k * RS_T.rewGap)).join('')}</div></div>` : ''}
+      ${uxF() && !R.win && !R.en && !R.tut ? `<div class="uxp-w" style="${d(RS_T.best)}">${uxBar(R.prog)}</div>` : ''}${R.tut && S.v8 ? rsTut(R, d) : R.le && hsOk('ev') ? `<div class="rs-rew" data-slot="④ Live Event"><h4 style="${d(R.rew0)}">${R.leStatic ? 'Events running' : 'Rewards earned'}</h4><div class="le-row${R.leStatic ? ' static' : ''}">${R.leList.map((e, k) => leItem(e, R.le[k], R, d, el, R.rew0 + .1 + k * RS_T.rewGap)).join('')}</div></div>` : ''}
       ${rsTokBar(R, el)}
-      ${rsBtn() ? `<div class="rs-next" style="${d(R.end)}" data-slot="⑤ [Next] – shows when the animation ends or is skipped by a tap">${btn('primary', 'Next', 'rs1next', R.tut ? {cls:'tnudge'} : {})}</div>` : `<div class="rs-tap" style="${d(R.end)}" data-slot="⑤ tap anywhere (2-step version: no countdown, only moves on tap)">Tap anywhere to continue</div>`}
+      ${rsBtn() && uxF() && !R.win && !R.en && !R.tut ? `<div class="rs-next two" style="${d(R.end)}" data-slot="⑤ fail: [Try Again] is the main button">${btn('primary', 'Try Again', 'replay:free', {icon:'replay', cls:'tnudge'})}${btn('sec', 'Next', 'rs1next')}</div>` : rsBtn() ? `<div class="rs-next" style="${d(R.end)}" data-slot="⑤ [Next] – shows when the animation ends or is skipped by a tap">${btn('primary', 'Next', 'rs1next', R.tut ? {cls:'tnudge'} : {})}</div>` : `<div class="rs-tap" style="${d(R.end)}" data-slot="⑤ tap anywhere (2-step version: no countdown, only moves on tap)">Tap anywhere to continue</div>`}
       ${rsUnlHtml(R, s)}
     </div>`;
 }
@@ -5278,7 +5334,7 @@ const moreHtml = ft => !tutMore() ? '' : !S.recMore ? '<button class="rec-more" 
 function rsNav(R, s) {
   const tutS = !!(R.tut && S.v8); // FTUE v8/v9: bước 2 chỉ có [Next Song] = bài đầu tiên của danh sách gợi ý (bài đó vẫn nằm đầu danh sách)
   const tutN = tutS && ftNew(), pool = [...SONGS, ...RSONGS]; // v10 / v12: kết quả tutorial = chưa bài nào được chơi (không favorite / leaderboard / điểm / sao); [Next Song] luôn là bài đã mở khóa mà chưa chơi
-  const nx = tutN ? (pool.find(x => x.id !== s.id && !isLocked(x) && !played(x)) || pool.find(x => x.id !== s.id && !isLocked(x)) || pool.find(x => x.id !== s.id)) : tutS ? pool.find(x => x.id !== s.id) : nextSong();
+  const nx = tutN && uxNew() && hsGift() || (tutN ? (pool.find(x => x.id !== s.id && !isLocked(x) && !played(x)) || pool.find(x => x.id !== s.id && !isLocked(x)) || pool.find(x => x.id !== s.id)) : tutS ? pool.find(x => x.id !== s.id) : nextSong());
   let recs = pool.filter(x => x.id !== s.id && (tutS || x.id !== nx.id)).slice(0, 20);
   if (tutN) recs = recs.map(x => ({...x, best:0, stars:0, pct:0, ftut:1}));
   if (rewOn()) recs = recs.map(rewRow);
@@ -5294,6 +5350,8 @@ function rsNav(R, s) {
   const lk = isLocked(nx), kind = lk ? 'ad' : R.win || two ? 'primary' : 'sec';
   const next = `<button class="btn b-${kind} rnext${R.tut ? ' tnudge' : ''}" data-act="play:${nx.id}" data-tok="${kind}" aria-label="Next song: ${esc(nx.t)} – ${esc(nx.a)}${lk ? ' (watch an ad to play)' : ''}"><span class="rn-cov" style="${artBg(nx, 42)}">${nx.img ? '' : esc(nx.t[0])}</span><span class="rn-tx"><small>Next Song</small><b><span class="mqt">${esc(nx.t)}</span></b><em><span class="mqt">${esc(nx.a)}</span></em></span><span class="rn-go">${ic(lk ? 'video' : 'play')}${lk ? '<i>AD</i>' : ''}</span></button>`;
   const home = btn('sec', 'Home', 'goHome', {icon:'home', cls:'rmini'});
+  if (uxF() && !R.win && !R.tut) return {nx, recs, en, home, tutS, third:btn('sec', 'Next Song', 'play:' + nx.id, {icon:lk ? 'video' : 'next', cls:'rmini', aria:`Next song: ${esc(nx.t)}${lk ? ' (watch an ad to play)' : ''}`}), // thua: nút to = chơi lại bài vừa thua, bài kế thành nút nhỏ
+    next:`<button class="btn b-primary rnext tnudge" data-act="replay:free" data-tok="primary" aria-label="Try again: ${esc(s.t)}"><span class="rn-cov" style="${artBg(s, 42)}">${s.img ? '' : esc(s.t[0])}</span><span class="rn-tx"><small>Try Again</small><b><span class="mqt">${esc(s.t)}</span></b><em><span class="mqt">${R.en ? 'Endless' : `You reached ${R.prog}%`}</span></em></span><span class="rn-go">${ic('replay')}</span></button>`};
   return {nx, recs, en, third, next, home, tutS};
 }
 function result2(R, s) {
@@ -5304,7 +5362,7 @@ function result2(R, s) {
   return `${led}<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
     ${en ? `<div class="rs2-pin${an}" data-slot="pinned: notice + Endless card (no scroll)"><div class="rs2-unlock${fresh ? ' fresh' : ''}" role="status" data-slot="Endless unlock notice"><span class="ui">${ic('infin')}</span><div class="grow">${fresh ? '<b>Unlocked Endless Mode</b>' : `<b>${fresh ? 'Endless unlocked!' : 'Endless is open – keep playing'}</b><small>${fresh ? `Got 3${ST4} “${esc(s.t)}”. ` : ''}Play endlessly until you miss to win ♛ crowns.</small>`}</div></div>
       <div class="list rs2-en" data-slot="song card in Endless mode">${songRow(s, 'endlessFixed')}</div></div>` : ''}
-    ${S.v10 ? `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
+    ${S.v10 ? !hsOk('iap') ? '' : `<div class="rs2-vip${an}" data-slot="VIP button (v10: replaces the Suggested title)">${vipBtn6()}</div>` : `<div class="sec-h rs2-rech${an}">Suggested for you<small>${recs.length} songs · scroll to see</small></div>`}
     <div class="content rs2-recs${an}" data-slot="content: Suggestions (only this part scrolls)"><div class="list">${recs.map(x => songRow(x)).join('')}</div>${moreHtml(true)}</div>
     ${rewOn() ? rewBar(an) : `<div class="rbar rs2${tutS ? ' rs2t' : ''}${an}" data-slot="result-bar (fixed position)">
       ${tutS ? next : home + next + third}
@@ -5315,7 +5373,7 @@ function result2(R, s) {
    Thua: thanh đứng yên. Thời gian tính theo đồng hồ bước 1 (rsEl) nên vẽ lại / bỏ qua hiệu ứng vẫn đúng. */
 const TOK_FLY = {gap:.13, dur:.7};
 function rsTokInit(R, t) {
-  if (R.tokK || false || !S.tokEv || R.tut) return;
+  if (R.tokK || !hsOk('bar') || !S.tokEv || R.tut) return;
   const k = R.le && R.le[0] ? R.le[0] : {prev:S.le.e1 || 0, gain:0};
   R.tokK = {prev:k.prev, gain:R.win ? k.gain : 0, need:LE[0].need, n:R.win ? Math.min(6, k.gain) : 0};
   R.tokT = t; R.end = Math.max(R.end, t + (R.tokK.n ? (R.tokK.n - 1) * TOK_FLY.gap + TOK_FLY.dur + .45 : .3));
@@ -5508,7 +5566,7 @@ function resultInline(a) {
   if (!R.tokK && !R.tut && true && S.tokEv) { const t = R.win ? RI_T.rew + (R.leList.length - 1) * RI_T.rewGap + .55 : .7; rsTokInit(R, t); if (R.tokK) { R.misT = Math.max(R.misT, R.end - .5); R.end = R.misT + .2 + .75; } }
   const el = rsEl(R), d = x => `animation-delay:${(x - el).toFixed(2)}s`, s2 = R.step === 2, full = el >= R.end, an2 = s2 && R.enter2 ? ' rs2-in' : '';
   const best = R.tut ? R.score : Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score); // bài tutorial = lần chơi đầu: Best = điểm vừa đạt
-  const lbl = R.en ? `${ic('infin')} ENDLESS` : R.win ? 'COMPLETED' : `FAILED`; // dấu mộc đóng lên 3 sao (như COMPLETED ở current_result.png)
+  const lbl = R.en ? `${ic('infin')} ENDLESS` : R.win ? 'COMPLETED' : uxF() ? 'SO CLOSE!' : 'FAILED'; // dấu mộc đóng lên 3 sao (như COMPLETED ở current_result.png)
   const {recs, third, next, home} = rsNav(R, s);
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
   <div class="r3${s2 ? ' s2' : ''}"${s2 ? '' : ` data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? 'Tap to continue' : 'Tap to skip the animation'}"`} data-slot="Inline-expanding result">
@@ -5550,7 +5608,7 @@ function r3Expand() {
 function rsNext(via) {
   const R = S.rs; if (!R || R.step !== 1) return;
   Telemetry('result_continue', {via, result_session_id:S.resultSession});
-  if (!S.vip && !S.noads && !S.adOff && S.resVer !== 'inlineTut') { // bản 2 bước và bản mở rộng tại chỗ: chen quảng cáo video giả lập giữa bước 1 và 2 (bài hướng dẫn: không)
+  if (!S.vip && !S.noads && !S.adOff && S.resVer !== 'inlineTut' && !uxNew()) { // bản 2 bước và bản mở rộng tại chỗ: chen quảng cáo video giả lập giữa bước 1 và 2 (bài hướng dẫn: không)
     R.step = 'ad'; R.adT0 = Date.now(); R.adPaused = null;
     const b = interGrant('result_step1_to_2'); if (b) R.pendingBall = b; // bản 2 bước: lượt interstitial được tính khi quảng cáo thật sự hiện
     Telemetry('ad_interstitial_show', {placement:'result_step1_to_2', sim:true, result_session_id:S.resultSession});
@@ -6047,7 +6105,7 @@ function push(id, arg) {
   if (id === 'profile') S.cfOpen = null;
   if (id === 'settings') S.dRot = G().min;
   if (id === 'result') { S.rs = null; S.r1 = null; } // mỗi lần vào Kết quả là 1 phiên mới (2 bước bắt đầu lại từ bước 1)
-  if (S.v10 && (id === 'play' || (id === 'result' && !S.thm))) thmPick(); // v10: nền màn chơi = ảnh ngẫu nhiên trong theme/, giữ nguyên cho Result (cả 2 phase)
+  if (S.v10 && (id === 'play' || (id === 'result' && !S.thm))) { thmPick(); if (psOn()) { const ph = document.getElementById('phone'); if (ph) ph.style.setProperty('--thm', 'url(play/bg-orange.jpg)'); } } // v10: nền màn chơi = ảnh ngẫu nhiên trong theme/, giữ nguyên cho Result (cả 2 phase)
   stack.push({id, arg}); paint(true);
   Telemetry('screen_view', {screen:id, type:typeOf(id), arg});
   if (id === 'event') S.seenEvent = true;
@@ -6477,6 +6535,7 @@ function runAd(placement, done) {
 
 /* ================= endless-booster (v13): pre-play trước khi bóng nảy ================= */
 const PP_KEYS = [['ppNew', 'New Element popup'], ['ppBoost', 'Booster selection popup'], ['ppIntro', 'Booster introduction popup'], ['ppPrep', 'Prepare-Play screen (hold to start)']]; // thứ tự hiển thị
+const psOn = () => myTipV() && S.psScene; // 28/12/2026: v10 dùng màn chơi dựng theo video (playscene.js); tắt trong panel = màn chơi mô phỏng cũ
 const ppKeys = () => S.v13 ? PP_KEYS : myTipV() ? PP_KEYS.filter(([k]) => k === 'ppPrep') : []; // 28/12/2026: v10 cũng qua màn Prepare-Play sau khi chọn bài (bài thường + tutorial), không có 3 popup New Element / booster
 const ppStep = () => S.pre ? (ppKeys().find(([k]) => S[k] && !S.pre.done[k]) || [])[0] : null;
 /* Icon vẽ lại bằng SVG theo ref (không dùng ảnh cắt) */
@@ -6601,6 +6660,7 @@ function ppRoad() {
 }
 function ppHtml() {
   const k = ppStep(); if (!k) return '';
+  if (psOn()) return `<div class="preplay wait" data-slot="Prepare-Play (drawn by the play scene)">${ftOn() ? '' : `<button class="pp-side pp-balls" data-act="ppBalls" data-tok="nav"><i style="${bimg(S.ball)}"></i>BALL</button><span class="pp-dot"></span>`}</div>`;
   const s = songById(S.current), wait = k === 'ppPrep', on = S.pre.boost;
   const pop = ppCard(k, on);
   return `<div class="preplay${wait ? ' wait' : ''}" data-slot="pre-play">${ppRoad()}
@@ -6626,9 +6686,10 @@ document.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Ent
 let revIv = null;
 function startPlay(id, endless = false) {
   stopPreview('play', true);
-  S.revHold = false;
+  S.revHold = false; if (S.giftNx === id && uxNew()) S.unlocked[id] = 1; S.giftNx = null;
   S.current = id; S.revived = false; S.progress = 0; S.endless = endless;
   S.pre = !(S.v13 && ftOn()) && ppKeys().some(([k]) => S[k]) ? {done:{}, boost:!!S.v13} : null; // v13: FTUE có hướng dẫn riêng → không chèn pre-play; v10: tutorial cũng có Prepare-Play
+  S.psRun = (S.psRun || 0) + 1; S.psScore = null;
   replaceAll('play');
   const so = songById(id) || {};
   S.adNew = so.lock === 'ad' && S.adFresh && S.adFresh[id] ? id : null; // v10.0: bài QC vừa mở khoá bằng QC (S.adFresh), chơi lần đầu sau khi mở → vào My Song → chấm đỏ ở tab My Song khi về Home
@@ -6639,7 +6700,7 @@ function startPlay(id, endless = false) {
 function myDot10() { const s = songById(S.current); if (S.v10 && !S.v13 && s && S.adNew === s.id && !ftOn() && inMySong(s)) { S.myNew = 1; delete S.adFresh[s.id]; Telemetry('home_tab_badge', {tab:'my', song_id:s.id, reason:'ad_song_played', ui_variant:UIV()}); } S.adNew = null;
   if (myTipV() && s && S.unlPend === s.id && !ftOn() && inMySong(s)) S.myNew = 1; } // v10 (23/12/2026): nhận đĩa của bài mới → chấm đỏ + dialog ở My Song khi về Home
 function finishSong(stars) {
-  const tutRun = S.resTut = ftOn(); unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
+  const tutRun = S.resTut = ftOn(); if (!tutRun) S.hsN++; unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
   S.runStars = stars; S.progress = 100; if (tutRun) S.newBest = false; else saveBest(true);
   S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36);
   S.runStars = stars; S.progress = 100; S.lastFail = false; myDot10();
@@ -6653,10 +6714,10 @@ function finishSong(stars) {
 }
 function failSong() {
   S.progress = S.progress || 47;
-  if (!S.revived) { S.revT = 8; push('revive'); startRevive(); }
+  if (!S.revived) { S.revT = 8; push('revive'); if (!uxF()) startRevive(); } // uxFail: không đếm ngược
   else toResultFail();
 }
-function toResultFail() { S.resTut = ftOn(); unlMark(); S.lastFail = true; if (ftOn()) S.newBest = false; else saveBest(false); myDot10(); S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36); setTimeout(interAfterSong, 0); if ((songById(S.current) || {}).ext) dscPost('played', {id:S.current, win:false}); replaceAll('result', 'fail'); Telemetry('song_fail', {song_id:S.current, progress:S.progress, result_session_id:S.resultSession, ui_variant:UIV()}); }
+function toResultFail() { S.resTut = ftOn(); if (!S.resTut) S.hsN++; unlMark(); S.lastFail = true; if (ftOn()) S.newBest = false; else saveBest(false); myDot10(); S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36); setTimeout(interAfterSong, 0); if ((songById(S.current) || {}).ext) dscPost('played', {id:S.current, win:false}); replaceAll('result', 'fail'); Telemetry('song_fail', {song_id:S.current, progress:S.progress, result_session_id:S.resultSession, ui_variant:UIV()}); }
 function startRevive() {
   stopRevive();
   revIv = setInterval(() => {
@@ -6771,6 +6832,7 @@ function curDraw(G, sides, W, H) {
   });
 }
 /* Kiểu chuyển màn chọn ở editor (S.trans): 'curtain' = cánh gà (mặc định), 'disc' = đĩa nhạc. Mỗi kiểu là 1 bộ {step(dt), hold(), open(), shut() đã che kín?, gone() đã biến mất?}; curtain() lo phần chung: chặn bấm đúp, loading, đổi màn lúc che kín. */
+function psSave() { try { localStorage.setItem('tileshop-layout-playscene', JSON.stringify({psScene:S.psScene, psBanner:S.psBanner, psAuto:S.psAuto, psBar:S.psBar})); } catch (_) {} if (playScene) { playScene.opt = {banner:S.psBanner, bar:S.psBar, auto:S.psAuto}; if (!S.psBanner) playScene.ban = null; } }
 const TRANS = [['curtain', 'Stage curtains'], ['disc', 'Vinyl disc']];
 function clothDrv(el, W, H) {
   const G = curGfx(); if (!G) return null; el.prepend(G.cv);
@@ -6843,7 +6905,8 @@ setTimeout(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) 
 function goHome() {
   if (S.ft8 && S.ft8.on) ftEnd(); // v8/v9 FTUE kết thúc khi về Trang chủ
   clearStack(); S.tab = 'home'; paint(false); Telemetry('screen_view', {screen:'home', type:'tab'});
-  if (S.ftue) { S.ftue = false; S.firstSongDone = true; toast('FTUE done – paid offers can now be queued'); setTimeout(() => runQueue('after_ftue'), 700); }
+  if (S.ftue) { S.ftue = false; S.firstSongDone = true; if (!uxH()) toast('FTUE done – paid offers can now be queued'); setTimeout(() => runQueue('after_ftue'), 700); }
+  setTimeout(hsNews, 900);
 }
 
 /* ================= popup queue ================= */
@@ -6854,11 +6917,11 @@ function runQueue(reason = 'session_start') {
   S.tab = 'home'; paint(false);
   const c = [
     {id:'system', pri:'1 · System', ok:S.sysMsg, why:S.sysMsg ? 'Maintenance notice active' : 'No notice'},
-    ...([{id:'checkin', pri:'2 · Check-in', ok:!ciDone() && S.ciShown !== ciToday().k, why:ciDone() ? 'Checked in today' : S.ciShown === ciToday().k ? 'Already shown today' : 'First open today, not checked in'}]),
-    {id:'rewardNotice', pri:'2 · Rewards', ok:S.rewardReady && !S.claimed.t1 && !snoozed('rewardNotice'), why:S.claimed.t1 ? 'Claimed' : snoozed('rewardNotice') ? 'Snoozed for 24 hours' : 'Unclaimed mission gift'},
-    {id:'event', pri:'3 · Event', ok:!S.seenEvent && !snoozed('event') && !S.owned.b7, why:S.owned.b7 ? 'Pack claimed' : S.seenEvent ? 'Already seen this session' : snoozed('event') ? 'Snoozed for 24 hours' : 'New event not seen yet'},
-    {id:'vip', pri:'4 · IAP', ok:S.firstSongDone && !S.lastFail && !S.vip && !snoozed('vip'), why:!S.firstSongDone ? 'First song not finished → blocked' : S.lastFail ? 'Just failed → no IAP offer' : S.vip ? 'Already VIP' : snoozed('vip') ? 'Snoozed for 24 hours' : 'Eligible'},
-    {id:'noads', pri:'4 · IAP', ok:S.firstSongDone && !S.lastFail && !S.noads && !snoozed('noads'), why:!S.firstSongDone ? 'First song not finished → blocked' : S.lastFail ? 'Just failed → no IAP offer' : S.noads ? 'Purchased' : snoozed('noads') ? 'Snoozed for 24 hours' : 'Eligible'}
+    ...([{id:'checkin', pri:'2 · Check-in', ok:!ciOff() && !ciDone() && S.ciShown !== ciToday().k, why:ciOff() ? 'Daily login is off in the editor' : ciDone() ? 'Checked in today' : S.ciShown === ciToday().k ? 'Already shown today' : 'First open today, not checked in'}]),
+    {id:'rewardNotice', pri:'2 · Rewards', ok:hsOk('ev') && S.rewardReady && !S.claimed.t1 && !snoozed('rewardNotice'), why:!hsOk('ev') ? 'Not open yet (Home opens gradually)' : S.claimed.t1 ? 'Claimed' : snoozed('rewardNotice') ? 'Snoozed for 24 hours' : 'Unclaimed mission gift'},
+    {id:'event', pri:'3 · Event', ok:hsOk('ev') && !S.seenEvent && !snoozed('event') && !S.owned.b7, why:!hsOk('ev') ? 'Not open yet (Home opens gradually)' : S.owned.b7 ? 'Pack claimed' : S.seenEvent ? 'Already seen this session' : snoozed('event') ? 'Snoozed for 24 hours' : 'New event not seen yet'},
+    {id:'vip', pri:'4 · IAP', ok:hsOk('iap') && S.firstSongDone && !S.lastFail && !S.vip && !snoozed('vip'), why:!S.firstSongDone ? 'First song not finished → blocked' : S.lastFail ? 'Just failed → no IAP offer' : S.vip ? 'Already VIP' : snoozed('vip') ? 'Snoozed for 24 hours' : 'Eligible'},
+    {id:'noads', pri:'4 · IAP', ok:hsOk('iap') && S.firstSongDone && !S.lastFail && !S.noads && !snoozed('noads'), why:!S.firstSongDone ? 'First song not finished → blocked' : S.lastFail ? 'Just failed → no IAP offer' : S.noads ? 'Purchased' : snoozed('noads') ? 'Snoozed for 24 hours' : 'Eligible'}
   ];
   const shown = c.find(x => x.ok);
   c.forEach(x => x.res = x === shown ? 'SHOWN' : x.ok ? 'Snoozed → still on the rail' : '—');
@@ -6905,7 +6968,7 @@ function eventGrant(via) {
 }
 
 /* Xếp hạng theo tổng điểm: mỗi bài khác nhau tính 1 lần bằng điểm cao nhất của bài đó (chơi lại chỉ cập nhật khi cao hơn) */
-const runScore = win => win ? 300 + S.runStars * 160 : S.progress * 9;
+const runScore = win => psOn() && S.psScore != null ? S.psScore : win ? 300 + S.runStars * 160 : S.progress * 9;
 /* v10 (14/12/2026): lần đầu chơi 1 bài (mở khoá) → Kết quả bước 1 có đĩa bìa bay ra "You've unlocked a song!" rồi bay vào icon Home; phải gọi TRƯỚC saveBest (best còn 0) */
 function unlMark() {
   const s = songById(S.current); S.unlPend = null;
@@ -6916,9 +6979,10 @@ function unlMark() {
 }
 function saveBest(win) {
   const s = songById(S.current); if (!s) return;
-  if (S.endless) { const e = runScore(win); S.newBest = e > (S.ebest[s.id] || 0); if (S.newBest) S.ebest[s.id] = e; return; }
+  const first = b => myTipV() && !b; // v10: lần đầu chơi bài → Result hiện Best = điểm vừa đạt, không gắn nhãn "New best"
+  if (S.endless) { const e = runScore(win), b = S.ebest[s.id] || 0; S.newBest = e > b && !first(b); if (e > b) S.ebest[s.id] = e; return; }
   const sc = runScore(win), before = s.best || 0;
-  S.newBest = sc > before;
+  S.newBest = sc > before && !first(before);
   if (sc > before) { s.best = sc; Telemetry('song_best_update', {song_id:s.id, best_before:before, best_after:sc}); }
 }
 function scoreTotals() {
@@ -7067,6 +7131,8 @@ const ACT = {
   finish:n => finishSong(+n),
   fail:() => failSong(),
   revive:() => runAd('revive', () => { S.revived = true; stopRevive(); stack.pop(); Telemetry('revive', {song:S.current}); paint(false); toast('Revived!'); }),
+  reviveFree:() => { S.revived = true; stopRevive(); stack.pop(); Telemetry('revive', {song:S.current, via:'free_new_player'}); paint(false); toast('Keep going!'); },
+  retryNow:() => { const en = S.endless; stopRevive(); if (!ftOn()) saveBest(false); Telemetry('layer_close', {screen:'revive', type:'modal', method:'retry'}); curtain(() => startPlay(S.current, en)); },
   skipRevive:() => { stopRevive(); Telemetry('layer_close', {screen:'revive', type:'modal', method:'skip_button'}); toResultFail(); },
   replay:m => { const en = S.endless, go = () => curtain(() => startPlay(S.current, en)); if (m !== 'free' && !S.vip && S.lastFail) runAd('replay', go); else go(); }, // 'free' = chơi lại không cần QC (bản 2 bước)
   endless:() => curtain(() => startPlay(S.current, true)),
@@ -7334,6 +7400,10 @@ function renderPanel() {
       ${(p => `<div class="opt">[Next Song] on Result: <b>${esc(p.song.t)}</b> · ${{open_unplayed:'1 · OPEN not played', video_ads_lt2:'2 · VIDEO needing < 2 ads', fallback_next_in_list:'fallback · next song in the list', v6_random_free:'v6 · random Free (play now)', v6_random_ads:'v6 · random Ads (needs an ad)'}[p.rule]}</div>`)(nextPick())}
       ${S.v10 ? `<div class="opt">Result · Daily rank: passes <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="rk34" class="${S.rkOvt === 0 ? '' : 'cur'}">3–4 players</button><button data-j="rk0" class="${S.rkOvt === 0 ? 'cur' : ''}">0 (no climb)</button></span></div>` : ''}
       <label class="opt"><input type="checkbox" data-o="leProg" ${S.leProg ? 'checked' : ''}>Live Event reward progress (off = token + amount only)</label>${S.v10 ? `<label class="opt"><input type="checkbox" data-o="rkPopOn" ${S.rkPopOn ? 'checked' : ''}>Mini leaderboard popup (Daily ranking) after Result step 1</label>` : ''}${myTipV() ? `<label class="opt"><input type="checkbox" data-o="tutReward" ${S.tutReward ? 'checked' : ''}><b>tutorial_reward</b>&nbsp;– tutorial Result: all songs unlocked, text instead of [Next Song]</label>` : ''}`;
+    if (myTipV()) h += `<h4>Play scene</h4><label class="opt"><input type="checkbox" data-o="psScene" ${S.psScene ? 'checked' : ''}>Play scene from game-play.mp4 (off = old simulated scene)</label>${S.psScene ? `<label class="opt"><input type="checkbox" data-o="psBanner" ${S.psBanner ? 'checked' : ''}>Instruction banner</label><label class="opt"><input type="checkbox" data-o="psAuto" ${S.psAuto ? 'checked' : ''}>Auto-play (ball follows the tiles)</label><div class="opt">Progress bar <span class="jump"><button data-j="psbar:v" class="${S.psBar !== 'h' ? 'cur' : ''}">Vertical</button><button data-j="psbar:h" class="${S.psBar === 'h' ? 'cur' : ''}">Horizontal</button></span></div><div class="jump"><button data-j="play">▶ Play current song</button>${curId() === 'play' ? `<button data-j="psend:3">Complete 3★</button>${ftOn() ? '' : '<button data-j="psend:1">Complete 1★</button><button data-j="psend:0">Fail</button>'}` : ''}</div>` : ''}`;
+    if (S.v14) h += `<h4>UX trial</h4><label class="opt"><input type="checkbox" data-o="uxFail" ${S.uxFail ? 'checked' : ''}>Friendly fail (no countdown, Try Again is the main button, first 3 songs continue free)</label>
+      <label class="opt"><input type="checkbox" data-o="uxHome" ${S.uxHome ? 'checked' : ''}>Home opens gradually (first 3 songs: next song is easy and free, no ads in between)</label>${S.uxHome ? `<div class="opt">Songs finished: <b>${hsN()}</b> <span class="jump">${[0, 1, 2, 3, 5].map(n => `<button data-j="hs:${n}" class="${S.hsForce === n ? 'cur' : ''}">${n === 5 ? '5+ (all open)' : n}</button>`).join('')}<button data-j="hs:auto" class="${S.hsForce == null ? 'cur' : ''}">Real count</button></span></div>` : ''}`;
+    if (myTipV()) h += `<h4>Daily login</h4><label class="opt"><input type="checkbox" data-o="ciOn" ${S.ciOn ? 'checked' : ''}>Daily login (check-in): popup on game open + row in Profile › Mission › Daily</label>`;
     h += `<h4>Screen transition</h4><div class="jump">${TRANS.map(([k, n]) => `<button data-j="tr:${k}" class="${S.trans === k ? 'cur' : ''}">${n}</button>`).join('')}</div><div class="opt">Tap = select and preview. Used when entering a song and going Home from Result.</div>`;
     h += `${S.v10 && !S.v11 ? `<h4>Sound</h4>
       <label class="opt"><input type="checkbox" data-o="mute" ${S.mute ? 'checked' : ''}>Mute all sound (song preview, Discover, calibration clicks; in-game Music setting unchanged)</label>` : ''}${myTipV() ? `<label class="opt"><input type="checkbox" data-o="ppPrep" ${S.ppPrep ? 'checked' : ''}>Prepare-Play screen after picking a song (hold to start)</label>` : ''}${S.v13 ? `<h4>Pre-play (before the ball bounces)</h4>${PP_KEYS.map(([k, lb]) => `<label class="opt"><input type="checkbox" data-o="${k}" ${S[k] ? 'checked' : ''}>${lb}</label>`).join('')}<div class="jump"><button data-j="play">▶ Enter current song</button></div>` : ''}<h4>Simulated state</h4>
@@ -7403,11 +7473,14 @@ $('#pbody').addEventListener('click', e => {
   if (j === 'btplay') { clearStack(); S.tab = 'home'; paint(false); setDevice(S.audioDev === 'bth' ? 'bts' : 'bth', 'panel'); ACT.play(S.current); return; }
   if (j === '+24') { S.clock += 24; toast('+24 hours: snoozes have expired'); paint(false); renderPanel(); return; }
   if (j === 'sd:all') { S.sdAll = 1; SD.flat().forEach(t => S.claimed[t[0]] = 1); toast('7-Day: all 21 missions done & claimed – claim the grand reward'); paint(false); renderPanel(); return; }
+  if (/^hs:/.test(j)) { S.hsForce = j === 'hs:auto' ? null : +j.slice(3); S.giftNx = null; S.hsSeen = hsN(); if (S.ft8 && S.ft8.on) ftEnd(); S.ftue = false; clearStack(); S.tab = 'home'; paint(false); renderPanel(); return; }
   if (j === 'ci:pop') { push('checkin'); return; }
   if (j === 'pl:view') { push('player', 3); return; }
   if (j === 'av:new') { const b = BALLS.find(x => !S.owned[x.id]) || BALLS.find(x => x.id !== S.avatar); S.owned[b.id] = 1; avNewAdd(b.id); S.frNew = {...(S.frNew || {}), [(S.frame + 3) % FRAMES.length]:1}; toast(`New avatar ${b.n} + new frame – see the red dots`); paint(false); renderPanel(); return; }
   if (j === 'ci:reset') { S.ci = null; S.ciShown = null; toast('Check-in reset'); paint(false); renderPanel(); return; }
   if (j === 'reset') { location.reload(); return; }
+  if (/^psbar:/.test(j)) { S.psBar = j.slice(6); psSave(); renderPanel(); return; }
+  if (/^psend:/.test(j)) { if (curId() !== 'play') return; const n = +j.slice(6); if (playScene && playScene.score) S.psScore = playScene.score; if (n) finishSong(n); else failSong(); return; }
   if (/^tr:/.test(j)) { if (curBusy) return; S.trans = j.slice(3); try { localStorage.setItem('tileshop-layout-trans', S.trans); } catch (_) {} renderPanel(); curtain(() => {}); return; } // chọn kiểu chuyển màn + xem thử tại chỗ
   if (j === 'ballMilestone') { S.inter = 2; startPlay(S.current); setTimeout(() => finishSong(3), window.__fast ? 0 : 500); return; }
   if (j === 'csv' || j === 'json') { exportLog(j); return; }
@@ -7440,7 +7513,7 @@ $('#pbody').addEventListener('click', e => {
   if (j === 'fav:inline' || j === 'fav:corner') { S.favPos = j.slice(4); Telemetry('option_change', {key:'fav_pos', val:S.favPos}); paint(false); return; }
   jumpTo(j);
 });
-$('#pbody').addEventListener('change', e => { if (e.target.dataset.pdev) { setDevice(e.target.value, 'panel'); return; } if (e.target.dataset.hev) { const k = e.target.dataset.hev; if (e.target.checked) S.homeEv[k] = 1; else delete S.homeEv[k]; paint(false); return; } const o = e.target.dataset.o; if (!o) return; S[o] = e.target.checked; if (o === 'mute') { try { localStorage.setItem('tileshop-layout-mute', S.mute ? '1' : '0'); } catch (_) {} audSync(); return; } if (/^pp/.test(o)) { try { localStorage.setItem('tileshop-layout-preplay', JSON.stringify({ppNew:S.ppNew, ppIntro:S.ppIntro, ppBoost:S.ppBoost, ppPrep:S.ppPrep})); } catch (_) {} if (!ppStep()) S.pre = null; } if (o === 'rkPopOn') { try { localStorage.setItem('tileshop-layout-rkpop', S.rkPopOn ? '1' : '0'); } catch (_) {} if (!S.rkPopOn && curId() === 'rkPop') { pop('option_off'); return; } } if (o === 'vip') { S.owned.b8 = S.vip ? 1 : S.owned.b8; S.vipEnd = S.vip ? simNow() + VIP_TRIAL : null; } paint(false); });
+$('#pbody').addEventListener('change', e => { if (e.target.dataset.pdev) { setDevice(e.target.value, 'panel'); return; } if (e.target.dataset.hev) { const k = e.target.dataset.hev; if (e.target.checked) S.homeEv[k] = 1; else delete S.homeEv[k]; paint(false); return; } const o = e.target.dataset.o; if (!o) return; S[o] = e.target.checked; if (o === 'mute') { try { localStorage.setItem('tileshop-layout-mute', S.mute ? '1' : '0'); } catch (_) {} audSync(); return; } if (/^ps/.test(o)) psSave(); if (/^ux/.test(o)) { uxSave(); S.giftNx = null; if (curId() === 'revive') { if (S.uxFail) stopRevive(); else { S.revT = 8; startRevive(); } } } if (o === 'ciOn') { try { localStorage.setItem('tileshop-layout-checkin', S.ciOn ? '1' : '0'); } catch (_) {} if (!S.ciOn && curId() === 'checkin') { pop('option_off'); return; } } if (/^pp/.test(o)) { try { localStorage.setItem('tileshop-layout-preplay', JSON.stringify({ppNew:S.ppNew, ppIntro:S.ppIntro, ppBoost:S.ppBoost, ppPrep:S.ppPrep})); } catch (_) {} if (!ppStep()) S.pre = null; } if (o === 'rkPopOn') { try { localStorage.setItem('tileshop-layout-rkpop', S.rkPopOn ? '1' : '0'); } catch (_) {} if (!S.rkPopOn && curId() === 'rkPop') { pop('option_off'); return; } } if (o === 'vip') { S.owned.b8 = S.vip ? 1 : S.owned.b8; S.vipEnd = S.vip ? simNow() + VIP_TRIAL : null; } paint(false); });
 function exportLog(kind) {
   let blob;
   if (kind === 'json') blob = new Blob([JSON.stringify(LOG, null, 1)], {type:'application/json'});
@@ -7456,6 +7529,7 @@ function exportLog(kind) {
 const VNOTE = {
   '11.0': 'v11.0 — <b>clone of v10.0</b> in an <b>EDM theme</b> (night-black base, neon cyan / magenta / electric violet / acid lime, sweeping lasers, equalizer bars on Home, glowing borders, italic caps titles, dark-glass popups with a laser line; Discover follows the same palette) and a new <b>BottomNav</b>: the Play CTA button is gone; instead the active tab gets a <b>CTA-sized frame</b> (116 pt wide, showing its icon, Home by default). When you switch tab the frame grows at the new tab while the <b>other icons slide</b> apart / together to re-space themselves around it. Everything else is identical to v10.0.',
   '12.0': 'v12.0 — <b>clone of v11.0</b> (EDM theme, sliding-frame navigator) plus a <b>genre-reactive background</b>: while a song previews, the spotlights and sound waves take a colour and a rhythm per genre — Pop / K-Pop / J-Pop soft; Hip-hop jerkier; R&amp;B in 6/8; Latin light jolts in 2/4; EDM and Phonk the hardest strobes.',
+  '14.0': 'v14.0 — <b>clone of v10.0</b> with a <b>new tutorial song</b> (10 lane-wide tiles → 10 half-width zigzag tiles → 3 s flight “Ready to get serious?” → normal play) and a <b>UX trial</b>: friendly fail (no countdown, Try Again first), Home opens gradually, COMPLETED label under the stars, touch areas ≥ 44 pt for heart / trophy / scroll arrows.',
   '13.0': 'endless-booster (v13.0) — <b>clone of v10.0</b> without the Endless unlock: <b>no tabs</b> on Home (All Song / My Song / Endless; My Song feature removed), <b>no “Unlocked Endless Mode”</b> notice / Endless card on Result; Endless starts from the <b>third Result button</b> after a 3★ win.',
   '10.0': 'v10.0 — <b>clone of v9.0</b>; only the song card changes: <b>no Leaderboard / Favorite buttons</b>, title / artist / stars + score start <b>at the card’s left edge</b>, difficulty chip removed – only <b>Hard</b> songs get a red <b>HARD ribbon</b> tucked into the top-left corner and the <b>genre chip</b> moves down to the old difficulty slot, next to the stars / crown + score. BottomNav: <b>Event → Leaderboard</b> (Casual, total of all songs). Home gets a 3rd tab <b>Endless</b> holding every Endless-ready song; the Casual ⇄ Endless switch on the card is gone.',
   '9.0': 'v9.0 — <b>clone of v8.0</b>; only the Casual / Endless pair changes: the other-mode card is <b>fully hidden</b> (normal-size card, one slot) and <b>3 large slide arrows</b> run out from <b>under the card’s right edge</b> with a fade (orange-yellow or purple, per <span class="kbd">fade arrow.png</span>). Swipe left / right on the card or tap the right edge to swap Casual ⇄ Endless.',
@@ -7536,8 +7610,8 @@ function e10Def(on) {
   else if (S.e10Bak) { SONGS.forEach(x => { x.stars = Math.max(x.stars || 0, S.e10Bak[x.id] || 0); }); S.e10Bak = null; }
 }
 function setVer(v, via) {
-  if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0', '13.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
-  { const n = parseInt(v, 10); for (let k = 7; k <= 12; k++) S['v' + k] = n >= k; S.v13 = n === 13; if (S.v13) S.v11 = S.v12 = false; } // v13 = v10 + S.v13 (22/12/2026: nhân bản v10, không kế thừa EDM của v11/v12; sửa riêng v13 dùng S.v13 / #phone.v13) // // mỗi bản kế thừa bản trước: v8 = v7 + S.v8 … v12 = v11 + S.v12. v7 là bản nền; class v2 v3 v6 trên #phone luôn bật (CSS kế thừa)
+  if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0', '13.0', '14.0'].includes(v)) v = '10.0'; // 11/12/2026: gỡ v5.0, v6.0 khỏi bộ chọn (code S.v6 vẫn là nền của v7+) // 08/12/2026: chỉ còn v5.0 và v6.0 trong bộ chọn // v1.0 / v2.3 không còn trong prototype
+  { const n = parseInt(v, 10); for (let k = 7; k <= 12; k++) S['v' + k] = n >= k; S.v13 = n === 13; S.v14 = n === 14; if (S.v13 || S.v14) S.v11 = S.v12 = false; } /* v14 = v10 + S.v14 (28/12/2026: tutorial mới + phương án thử UX; sửa riêng v14 dùng S.v14 / #phone.v14) */ // v13 = v10 + S.v13 (22/12/2026: nhân bản v10, không kế thừa EDM của v11/v12; sửa riêng v13 dùng S.v13 / #phone.v13) // // mỗi bản kế thừa bản trước: v8 = v7 + S.v8 … v12 = v11 + S.v12. v7 là bản nền; class v2 v3 v6 trên #phone luôn bật (CSS kế thừa)
   { const tip = document.querySelector('#phone .e10tip'); if (tip) tip.remove(); }
   e10Def(S.v10); // v10.0: mặc định chưa bài nào ★★★ → không có Endless; rời v10 trả sao mẫu
   if (S.tab === 'lbt' && !S.v10) S.tab = 'events'; else if (S.tab === 'events' && S.v10) S.tab = 'lbt'; // v10.0: ô thứ 4 của BottomNav = Leaderboard thay Event
@@ -7545,7 +7619,7 @@ function setVer(v, via) {
   document.querySelectorAll('#phone .myadd').forEach(x => x.remove());
   const vk = VKEY().slice(1);
   applyV3Songs(true); // ảnh + tên bài theo song card demo
-  $('#phone').classList.add('v2', 'v3', 'v6'); for (let k = 7; k <= 13; k++) $('#phone').classList.toggle('v' + k, S['v' + k]); $('#phone').classList.toggle('hexcta', !!S.hexCta); $('#phone').classList.toggle('nopcv', S.pcvOn === false); if (!S.v12) delete $('#phone').dataset.gfx;
+  $('#phone').classList.add('v2', 'v3', 'v6'); for (let k = 7; k <= 14; k++) $('#phone').classList.toggle('v' + k, S['v' + k]); $('#phone').classList.toggle('hexcta', !!S.hexCta); $('#phone').classList.toggle('nopcv', S.pcvOn === false); if (!S.v12) delete $('#phone').dataset.gfx;
   document.querySelectorAll('#vers button').forEach(b => b.classList.toggle('on', b.dataset.v === vk));
   $('#vnote').innerHTML = VNOTE[vk];
   $('#verTag').textContent = UIV();
@@ -7563,7 +7637,7 @@ function renderSides(id, m) {
   const nm = id === 'result' ? `Result · ${topArg() === 'win' ? 'win' : 'fail'}` : id === 'settings' ? `Settings · ${({v1:'v1 right edge', v2:'v2 top-right corner', v3:'v3 big disc, right edge', v4:'v4 big disc, top-right corner'})[S.discVer]}` : (NAMES[id] || id);
   $('#editTitle').innerHTML = `${nm} <span class="typ">${TYPEN[typeOf(id)]}</span>`;
   const k2 = id === 'result' ? 'result' : id;
-  $('#editNotes').innerHTML = (S.v13 ? '<h5>endless-booster (v13.0)</h5><ul><li>Opens directly on Home; the FTUE tutorial only runs from the panel (New player)</li><li>Home: no All Song / My Song / Endless tabs – one list with every song; the Live Event bar still sticks to the top when scrolling</li><li>My Song feature removed: no red dot, no “Added to My Song” dialog; the song-unlock animation on Result stays</li><li>Entering a song: New Element → Booster selection → Booster introduction → Prepare-Play (hold to start), then the ball bounces; each can be switched on/off in the panel (skipped during the FTUE tutorial)</li><li>Booster selection: once a song has 3★, a Casual / Endless switch appears under the boosters (Casual by default from Home)</li><li>Result: reaching 3★ no longer unlocks Endless – no notice, no Endless song card</li><li>Result buttons: 3★ win = Home · Next Song · Endless; 1–2★ win = Play Again; failed = Try Again</li><li>Everything below is inherited from v10.0; lines about Home tabs, My Song or the Endless unlock do not apply here</li></ul>' : '') + (S.v10 ? `<h5>v10.0 · clean song card + difficulty ribbon</h5><ul>${V10FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v9.0</h5>` : '') + (S.v9 ? `<h5>v9.0 · stacked straight + slide arrows</h5><ul>${V9FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v8.0</h5>` : '') + (S.v8 ? `<h5>v8.0 · Casual / Endless card stack</h5><ul>${V8FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v7.0</h5>` : '') + (S.v7 ? `<h5>v7.0 · song card without disc + Leaderboard / Favorite pair</h5><ul>${V7FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v6.0</h5>` : '') + (`<h5>v6.0 · Play button slides on the switch</h5><ul>${V6FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v5.0 / v4.0 / v3.0</h5>`) + ('') + ('') + (`<h5>v3.0 · Home with 2 tabs + Play button</h5><ul>${(V3FX[k2] || V3ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v2.3</h5>`) + (`<h5>v2.3 · theo UI Design System Reference v0.3</h5><ul>${(V2FX[k2] || V2ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v1.0</h5>`) +
+  $('#editNotes').innerHTML = (S.v14 ? `<h5>v14.0 · new tutorial + UX trial</h5><ul><li>Tutorial song: 10 lane-wide tiles, 10 half-width tiles, a 3 s flight with “Ready to get serious?”, then normal tiles; every tile from the half-width part on zigzags on the beat; cheer words on the first off-center hits</li><li>Fail: no countdown, “So close!” + progress bar; first 3 songs continue free, later Try Again is the main button; the next song is never a hard one</li><li>Home opens step by step after 1 / 2 / 3 / 5 songs</li><li>Result: COMPLETED label sits under the 3 stars</li><li>Touch areas: heart 44×44, trophy 110×44, scroll arrows 64×44</li></ul><h5 style="margin-top:10px">Inherited from v10.0</h5>` : '') + (S.v13 ? '<h5>endless-booster (v13.0)</h5><ul><li>Opens directly on Home; the FTUE tutorial only runs from the panel (New player)</li><li>Home: no All Song / My Song / Endless tabs – one list with every song; the Live Event bar still sticks to the top when scrolling</li><li>My Song feature removed: no red dot, no “Added to My Song” dialog; the song-unlock animation on Result stays</li><li>Entering a song: New Element → Booster selection → Booster introduction → Prepare-Play (hold to start), then the ball bounces; each can be switched on/off in the panel (skipped during the FTUE tutorial)</li><li>Booster selection: once a song has 3★, a Casual / Endless switch appears under the boosters (Casual by default from Home)</li><li>Result: reaching 3★ no longer unlocks Endless – no notice, no Endless song card</li><li>Result buttons: 3★ win = Home · Next Song · Endless; 1–2★ win = Play Again; failed = Try Again</li><li>Everything below is inherited from v10.0; lines about Home tabs, My Song or the Endless unlock do not apply here</li></ul>' : '') + (S.v10 ? `<h5>v10.0 · clean song card + difficulty ribbon</h5><ul>${V10FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v9.0</h5>` : '') + (S.v9 ? `<h5>v9.0 · stacked straight + slide arrows</h5><ul>${V9FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v8.0</h5>` : '') + (S.v8 ? `<h5>v8.0 · Casual / Endless card stack</h5><ul>${V8FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v7.0</h5>` : '') + (S.v7 ? `<h5>v7.0 · song card without disc + Leaderboard / Favorite pair</h5><ul>${V7FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v6.0</h5>` : '') + (`<h5>v6.0 · Play button slides on the switch</h5><ul>${V6FX.map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v5.0 / v4.0 / v3.0</h5>`) + ('') + ('') + (`<h5>v3.0 · Home with 2 tabs + Play button</h5><ul>${(V3FX[k2] || V3ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v2.3</h5>`) + (`<h5>v2.3 · theo UI Design System Reference v0.3</h5><ul>${(V2FX[k2] || V2ALL).map(x => `<li>${x}</li>`).join('')}</ul><h5 style="margin-top:10px">Inherited from v1.0</h5>`) +
     `<h5>${'Edited (v1.0)'}</h5><ul>${m.fx.map(x => `<li>${x}</li>`).join('')}</ul>` +
     (m.f.length ? `<p style="margin-top:8px">Related findings: ${m.f.map(f => `<span class="fid" title="${FIND[f] || ''}">${f}</span>`).join(' ')}</p>` : '');
 }
@@ -7703,13 +7777,14 @@ addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEv
 })();
 let initVer = '10.0'; // 11/12/2026: v5.0 / v6.0 đã gỡ, mặc định v10.0; link cũ #v1–#v6 chuyển sang v10.0 // v1.0 và v2.3 đã gỡ khỏi bộ chọn (07/12/2026): mở mặc định v6.0; link / lựa chọn cũ #v1, #v2 chuyển sang v6.0
 try { initVer = localStorage.getItem('tileshop-layout-ver') || initVer; } catch (_) {}
-if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0', '13.0'].includes(initVer)) initVer = '10.0';
-if (location.hash === '#endless-booster' || location.hash === '#v13') initVer = '13.0'; else if (location.hash === '#v12') initVer = '12.0'; else if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
+if (!['7.0', '8.0', '9.0', '10.0', '11.0', '12.0', '13.0', '14.0'].includes(initVer)) initVer = '10.0';
+if (location.hash === '#v14') initVer = '14.0'; else if (location.hash === '#endless-booster' || location.hash === '#v13') initVer = '13.0'; else if (location.hash === '#v12') initVer = '12.0'; else if (location.hash === '#v11') initVer = '11.0'; else if (location.hash === '#v10') initVer = '10.0'; else if (location.hash === '#v9') initVer = '9.0'; else if (location.hash === '#v8') initVer = '8.0'; else if (location.hash === '#v7') initVer = '7.0'; else if (/^#v[1-6]$/.test(location.hash)) initVer = '10.0';
 setVer(initVer);
 Telemetry('session_start', {proto:'tileshop-ui-sync', version:'2026-11-19', layout:UIV()});
 paint(false);
 Telemetry('screen_view', {screen:'home', type:'tab'});
 if (S.v10 && !S.v11 && !S.v13) ftStart('logo'); // v10: mặc định mở từ Logo FTUE (v11 / v12 / endless-booster mở thẳng Home; FTUE của v13 chạy từ panel)
 </script>
+<script src="playscene.js"></script>
 </body>
 </html>
