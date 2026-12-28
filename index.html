@@ -1985,13 +1985,13 @@ pp-demo.used .pp-hint{opacity:0}
 #phone.v8 .ftl-usp span{display:inline-flex;align-items:center;gap:10px}
 #phone.v8 .ftl-usp svg{width:24px;height:24px}
 /* loading icon: bóng trắng nhảy qua lại trên 5 tile trắng (mỗi bước 0,36 s); tile sáng lên khi bóng chạm */
-#phone.v8 .ftld{position:absolute;left:50%;bottom:72px;width:150px;height:44px;margin-left:-75px}
-#phone.v8 .ftld i{position:absolute;bottom:3px;left:calc(var(--k) * 32px);width:22px;height:7px;border-radius:3px;background:#fff;box-shadow:0 3px 0 #c58bff,0 0 10px rgba(255,255,255,.3)}
-#phone.v8 .ftld i::before,#phone.v8 .ftld i::after{content:"";position:absolute;inset:-4px -4px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 0 14px #fff,0 0 22px #e2a8ff;opacity:0;animation:ftFl 2.88s linear infinite;animation-delay:var(--a)}
-#phone.v8 .ftld i::after{animation-delay:var(--b)}
+:is(#phone.v8,#curtain) .ftld{position:absolute;left:50%;bottom:72px;width:150px;height:44px;margin-left:-75px}
+:is(#phone.v8,#curtain) .ftld i{position:absolute;bottom:3px;left:calc(var(--k) * 32px);width:22px;height:7px;border-radius:3px;background:#fff;box-shadow:0 3px 0 #c58bff,0 0 10px rgba(255,255,255,.3)}
+:is(#phone.v8,#curtain) .ftld i::before,:is(#phone.v8,#curtain) .ftld i::after{content:"";position:absolute;inset:-4px -4px;border-radius:6px;background:rgba(255,255,255,.85);box-shadow:0 0 14px #fff,0 0 22px #e2a8ff;opacity:0;animation:ftFl 2.88s linear infinite;animation-delay:var(--a)}
+:is(#phone.v8,#curtain) .ftld i::after{animation-delay:var(--b)}
 @keyframes ftFl{0%{opacity:.9}14%{opacity:0}100%{opacity:0}}
-#phone.v8 .ftld .bx{position:absolute;left:5px;bottom:13px;width:12px;height:12px;animation:ftX 1.44s linear infinite alternate}
-#phone.v8 .ftld .bx b{display:block;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 4px #e9d4ff;animation:ftY .18s ease-out infinite alternate}
+:is(#phone.v8,#curtain) .ftld .bx{position:absolute;left:5px;bottom:13px;width:12px;height:12px;animation:ftX 1.44s linear infinite alternate}
+:is(#phone.v8,#curtain) .ftld .bx b{display:block;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 4px #e9d4ff;animation:ftY .18s ease-out infinite alternate}
 @keyframes ftX{to{transform:translateX(128px)}}
 @keyframes ftY{to{transform:translateY(-22px)}}
 @media (prefers-reduced-motion:reduce){#phone.v8 .ftld .bx,#phone.v8 .ftld .bx b,#phone.v8 .ftld i::before,#phone.v8 .ftld i::after{animation:none}#phone.v8 .ftld .bx{transform:translateX(64px)}}
@@ -2399,6 +2399,17 @@ pp-demo.used .pp-hint{opacity:0}
 .rs1:has(>.rs-next){padding-bottom:104px}
 .rs1>.rs-next{position:absolute;left:0;right:0;bottom:32px;z-index:2;display:flex;justify-content:center;pointer-events:none;animation:rsNextIn .35s cubic-bezier(.2,1.4,.4,1) both}
 .rs-next .btn{width:200px;pointer-events:auto}
+/* 28/12/2026: Kết quả tutorial – [Next] / [Next Song] bounce phóng to / thu nhỏ (scale) + glow sáng nhẹ theo đúng nhịp bounce (dùng scale riêng để không đè transform của :active) */
+/* 28/12/2026: cánh gà sân khấu chuyển màn (JS: curtain()) */
+#curtain{background:none;position:absolute;inset:0;z-index:9000;overflow:hidden;pointer-events:auto;border-radius:inherit}
+#curtain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* loading = quả bóng nhảy trên 5 tile của màn Loading (FT_LD) */
+#curtain .cld{position:absolute;left:50%;bottom:72px;width:150px;height:44px;margin-left:-75px} /* cùng chỗ với .ftld ở màn Loading */
+#curtain .cld .ftld{left:0;bottom:0;margin:0}
+#curtain .cld::before{content:"";position:absolute;left:50%;top:50%;width:290px;height:150px;translate:-50% -50%;background:radial-gradient(closest-side,rgba(20,0,8,.75),rgba(20,0,8,0))}
+@keyframes tnNudge{0%,100%{scale:1;filter:drop-shadow(0 0 2px rgba(255,214,64,.15))}50%{scale:1.08;filter:drop-shadow(0 0 12px rgba(255,214,64,.7))}}
+.btn.tnudge{animation:tnNudge 1.1s ease-in-out .5s infinite}
+@media (prefers-reduced-motion:reduce){.btn.tnudge{animation:none}}
 .rs1:has(>.unl) .rs-next{visibility:hidden}
 @keyframes rsNextIn{from{opacity:0;visibility:hidden;transform:translateY(14px) scale(.9)}to{opacity:1;visibility:visible;transform:none}}
 .rs-tap b{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-variant-numeric:tabular-nums}
@@ -3129,6 +3140,11 @@ body.mobable #fullBtn{display:inline-flex}
 #phone.v10 :is(#base,.fts10) .hero .dwave b:nth-child(3){border-color:#ffe066;animation-delay:-1.4s}
 #phone.v10 :is(#base,.fts10) .hero .dwave i{display:none}
 @keyframes dwRing{0%{scale:.74;opacity:.95}100%{scale:1.3;opacity:0}}
+/* 28/12/2026: bài có nhạc preview thật (PVM) → 3 vòng sóng quanh đĩa không chạy theo giờ nữa mà theo phách: JS (pvbTick) đặt --r0..2 = tuổi vòng (0..1, 0 = vừa sinh ra đúng phách), --re = độ mạnh (fade vào/ra của file). Cùng đường cong với dwRing: nở ra nhanh lúc mới sinh rồi chậm lại, mờ dần */
+#phone.v10 :is(#base,.fts10) .hero .dwave.pvbt b:nth-child(-n+3){animation:none;--v:calc(1 - var(--u,0));scale:calc(.74 + .56 * (1 - var(--v) * var(--v)));opacity:calc(var(--re,0) * .95 * var(--v) * var(--v))}
+#phone.v10 :is(#base,.fts10) .hero .dwave.pvbt b:nth-child(1){--u:var(--r0,0)}
+#phone.v10 :is(#base,.fts10) .hero .dwave.pvbt b:nth-child(2){--u:var(--r1,0)}
+#phone.v10 :is(#base,.fts10) .hero .dwave.pvbt b:nth-child(3){--u:var(--r2,0)}
 @media (prefers-reduced-motion:reduce){#phone.v10 :is(#base,.fts10) .hero .dwave b:nth-child(-n+3){animation:none;opacity:.5}}
 /* v10 (18/12/2026): rail trái/phải cuộn được: nâng sát nút Profile / Settings; mũi tên ▲ ▼ chồng lên mép trên/dưới, chỉ hiện ở phía còn nội dung và phía đó mờ dần; chạm = cuộn 2 ô, giữ = cuộn liên tục */
 @property --mt{syntax:'<length>';inherits:false;initial-value:0px}
@@ -3340,7 +3356,7 @@ body.mobable #fullBtn{display:inline-flex}
 @media (prefers-reduced-motion:reduce){#phone.v10:not(.v11) .fts .hbg .hb6 b{animation:none}}
 /* v10 (24–25/12/2026): bài có nhạc preview thật (PVM) → sóng của card (Tutorial Song, Home, Result) và equalizer chân màn (Tutorial Song) nảy theo phách. JS (pvbTick) gắn .pvbt vào đúng sóng của bài đang nghe, sóng bài khác giữ nhịp cũ; độ cao tính từ currentTime của audio: --pa hạ nhanh, --pb hạ chậm (0..1). Mỗi thanh pha 2 giá trị theo --k / --r nên không đều tăm tắp, nhưng đỉnh luôn đúng phách. Hình dáng, màu, mức thấp – cao như sóng cũ */
 #phone.v10:not(.v11) .sc.v2c>.swave.pvbt i{--m:calc(var(--pa,0) * (1 - var(--k,0)) + var(--pb,0) * var(--k,0));animation:none;transform:scaleY(calc(.18 + .82 * var(--m)));opacity:calc(.65 + .35 * var(--m))}
-#phone.v10:not(.v11) .fts .hbg .hb6.pvbt b{--m:calc(var(--pa,0) * (1 - var(--r,.5)) + var(--pb,0) * var(--r,.5));animation:none;transform:scaleY(calc(.3 * (.7 + .3 * var(--r,.5)) * (1 - var(--m)) + .95 * (.6 + .4 * var(--r,.5)) * var(--m)))}
+#phone.v10:not(.v11) :is(.fts,#base) .hbg .hb6.pvbt b{--m:calc(var(--pa,0) * (1 - var(--r,.5)) + var(--pb,0) * var(--r,.5));animation:none;transform:scaleY(calc(.3 * (.7 + .3 * var(--r,.5)) * (1 - var(--m)) + .95 * (.6 + .4 * var(--r,.5)) * var(--m)))}
 #phone.v12 .fts .hbg .hb8{bottom:0;height:200px}
 #phone.v12.pvon .fts .hb7{--amp:1}
 #phone.v12.pvon .fts .hb8 .wv{scale:1 1;opacity:.9!important}
@@ -5203,7 +5219,7 @@ const rsBtn = () => !!(S.v10 && !S.v11 && !S.v13 && S.resVer === '2step'); // v1
 function result1(R, s) {
   rsTokInit(R, R.rew0 + .1 + (R.leList.length - 1) * RS_T.rewGap + .75); rsRkInit(R);
   const el = rsEl(R), d = x => `animation-delay:${(x - el).toFixed(2)}s`, full = el >= R.end;
-  const best = Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score);
+  const best = R.tut ? R.score : Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score); // bài tutorial = lần chơi đầu: Best = điểm vừa đạt
   const ttl = R.en ? `${ic('infin')}Endless` : R.win ? 'Completed' : 'Failed';
   const spk = R.n ? [[6, 30, 1.0], [94, 26, 1.3], [16, 86, 1.5], [86, 84, 1.2], [50, -4, 1.7]].map(([x, y, t]) => `<i class="rs-spk" style="left:${x}%;top:${y}%;${d(t)}"></i>`).join('') : '';
   let vfx = ''; // v10: chỉ khi thắng (3 sao) – pháo hoa + đèn LED chiếu, phase 1
@@ -5218,10 +5234,10 @@ function result1(R, s) {
     <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? (rsBtn() ? 'Result' : 'Tap to continue') : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">${vfx}
       <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span>${S.v10 && !R.en ? '' : `<h2 class="rs-ttl">${ttl}</h2>`}</div>
       <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && R.n >= 3 ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : 'Failed'}</span>` : ''}</div>
-      <div class="rs-band" style="${d(RS_T.score - .15)}" data-slot="③ score"><span class="rs-score" id="rsScore">${fmt(rsScoreAt(R, el))}</span>${R.tut && S.v8 ? '' : R.newBest ? `<span class="rs-nb" style="${d(RS_T.best)}">${ic('trophy')}New best</span>` : `<span class="rs-bst" style="${d(RS_T.best)}">Best${R.en ? ' Endless' : ''}<b>${fmt(best)}</b></span>`}</div>
+      <div class="rs-band" style="${d(RS_T.score - .15)}" data-slot="③ score"><span class="rs-score" id="rsScore">${fmt(rsScoreAt(R, el))}</span>${R.newBest && !R.tut ? `<span class="rs-nb" style="${d(RS_T.best)}">${ic('trophy')}New best</span>` : `<span class="rs-bst" style="${d(RS_T.best)}">Best${R.en ? ' Endless' : ''}<b>${fmt(best)}</b></span>`}</div>
       ${R.tut && S.v8 ? rsTut(R, d) : R.le ? `<div class="rs-rew" data-slot="④ Live Event"><h4 style="${d(R.rew0)}">${R.leStatic ? 'Events running' : 'Rewards earned'}</h4><div class="le-row${R.leStatic ? ' static' : ''}">${R.leList.map((e, k) => leItem(e, R.le[k], R, d, el, R.rew0 + .1 + k * RS_T.rewGap)).join('')}</div></div>` : ''}
       ${rsTokBar(R, el)}
-      ${rsBtn() ? `<div class="rs-next" style="${d(R.end)}" data-slot="⑤ [Next] – shows when the animation ends or is skipped by a tap">${btn('primary', 'Next', 'rs1next')}</div>` : `<div class="rs-tap" style="${d(R.end)}" data-slot="⑤ tap anywhere (2-step version: no countdown, only moves on tap)">Tap anywhere to continue</div>`}
+      ${rsBtn() ? `<div class="rs-next" style="${d(R.end)}" data-slot="⑤ [Next] – shows when the animation ends or is skipped by a tap">${btn('primary', 'Next', 'rs1next', R.tut ? {cls:'tnudge'} : {})}</div>` : `<div class="rs-tap" style="${d(R.end)}" data-slot="⑤ tap anywhere (2-step version: no countdown, only moves on tap)">Tap anywhere to continue</div>`}
       ${rsUnlHtml(R, s)}
     </div>`;
 }
@@ -5258,7 +5274,7 @@ function rsNav(R, s) {
     : en && false ? btn('sec', 'Endless', 'endless', {icon:'infin', cls:'rmini'}) : btn('sec', 'Play Again', 'replay', {icon:'replay', cls:'rmini'}); // v6.0: thắng luôn là Chơi lại (Endless đã chơi được ngay trên song card ở trên)
   // bản 2 bước: [Thử lại] cùng kiểu nút phụ với [Trang chủ]/[Endless] → [Bài tiếp] luôn là CTA chính (vàng), kể cả khi thua (P2: 1 CTA chính mỗi màn)
   const lk = isLocked(nx), kind = lk ? 'ad' : R.win || two ? 'primary' : 'sec';
-  const next = `<button class="btn b-${kind} rnext" data-act="play:${nx.id}" data-tok="${kind}" aria-label="Next song: ${esc(nx.t)} – ${esc(nx.a)}${lk ? ' (watch an ad to play)' : ''}"><span class="rn-cov" style="${artBg(nx, 42)}">${nx.img ? '' : esc(nx.t[0])}</span><span class="rn-tx"><small>Next Song</small><b><span class="mqt">${esc(nx.t)}</span></b><em><span class="mqt">${esc(nx.a)}</span></em></span><span class="rn-go">${ic(lk ? 'video' : 'play')}${lk ? '<i>AD</i>' : ''}</span></button>`;
+  const next = `<button class="btn b-${kind} rnext${R.tut ? ' tnudge' : ''}" data-act="play:${nx.id}" data-tok="${kind}" aria-label="Next song: ${esc(nx.t)} – ${esc(nx.a)}${lk ? ' (watch an ad to play)' : ''}"><span class="rn-cov" style="${artBg(nx, 42)}">${nx.img ? '' : esc(nx.t[0])}</span><span class="rn-tx"><small>Next Song</small><b><span class="mqt">${esc(nx.t)}</span></b><em><span class="mqt">${esc(nx.a)}</span></em></span><span class="rn-go">${ic(lk ? 'video' : 'play')}${lk ? '<i>AD</i>' : ''}</span></button>`;
   const home = btn('sec', 'Home', 'goHome', {icon:'home', cls:'rmini'});
   return {nx, recs, en, third, next, home, tutS};
 }
@@ -5473,7 +5489,7 @@ function resultInline(a) {
   if (R.step === 1) setTimeout(rsLoop, 0);
   if (!R.tokK && !R.tut && true && S.tokEv) { const t = R.win ? RI_T.rew + (R.leList.length - 1) * RI_T.rewGap + .55 : .7; rsTokInit(R, t); if (R.tokK) { R.misT = Math.max(R.misT, R.end - .5); R.end = R.misT + .2 + .75; } }
   const el = rsEl(R), d = x => `animation-delay:${(x - el).toFixed(2)}s`, s2 = R.step === 2, full = el >= R.end, an2 = s2 && R.enter2 ? ' rs2-in' : '';
-  const best = Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score);
+  const best = R.tut ? R.score : Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score); // bài tutorial = lần chơi đầu: Best = điểm vừa đạt
   const lbl = R.en ? `${ic('infin')} ENDLESS` : R.win ? 'COMPLETED' : `FAILED`; // dấu mộc đóng lên 3 sao (như COMPLETED ở current_result.png)
   const {recs, third, next, home} = rsNav(R, s);
   return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div><span class="pill">${ic('gem')}${fmt(S.gems)}</span></div>
@@ -5481,7 +5497,7 @@ function resultInline(a) {
     <div class="r3-hd" data-slot="song info + stars + score + rewards">
       <div class="r3-song" style="${d(.05)}">${esc(s.t)}</div><div class="r3-artist" style="${d(.1)}">${esc(s.a)}</div>
       <div class="rs-stars${el >= RI_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RI_T.star + i * RI_T.starGap : .2)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}<b class="r3-stamp ${R.en ? 'en' : R.win ? 'win' : 'fail'}" style="${d(R.n ? RI_T.star + (R.n - 1) * RI_T.starGap + .45 : .45)}">${lbl}</b></div>
-      <div class="r3-score" style="${d(.4)}"><b id="rsScore">${fmt(rsScoreAt(R, el))}</b>${R.newBest ? `<span class="nb">${ic('trophy')}New best</span>` : `<span>Best${R.en ? ' Endless' : ''} ${fmt(best)}</span>`}</div>
+      <div class="r3-score" style="${d(.4)}"><b id="rsScore">${fmt(rsScoreAt(R, el))}</b>${R.newBest && !R.tut ? `<span class="nb">${ic('trophy')}New best</span>` : `<span>Best${R.en ? ' Endless' : ''} ${fmt(best)}</span>`}</div>
       ${!R.win || R.tut ? '' : s2 ? r3LeRow(R) : `<div class="r3-band" style="${d(RI_T.rew - .1)}" data-slot="reward band (reward_ui.png): text + 1–3 tokens, whole group centered"><h4>Your<br>rewards</h4>${R.leList.map((e, k) => `<span class="r3-tk" style="${d(RI_T.rew + k * RI_T.rewGap)}" role="img" aria-label="${R.le[k].gain} token ${e.n}"><i style="color:${e.c}">${ic(e.tok)}</i><b>×${R.le[k].gain}</b></span>`).join('')}</div>`}
       ${!s2 ? rsTokBar(R, el) : ''}
       ${R.tut ? `<p class="r3-tut${R.win ? '' : ' fail'}" style="${d(R.msgT)}" data-slot="tutorial complete message (step 1 only)">${R.win ? `<i>${ic('gift')}</i>Congrats, you finished the tutorial` : 'Almost there! Retry to finish the tutorial'}</p>` : r3Mission(R, d)}
@@ -6127,7 +6143,11 @@ function audSync() {
 /* v10 (24–25/12/2026): nhạc preview thật ở Tutorial Song, Home và Result (PVM_SCR). Thêm bài = thêm 1 dòng (id trong SONGS). Cắt lại file thì đo lại rồi sửa dur, beat0, fadeIn (số đo: tmp/music-20261224).
    Dự phòng: thiếu file / phát lỗi → quay về âm preview tổng hợp + sóng cũ. */
 const PVM = {
-  s27:{src:'songcard/2PhutHon-preview.mp3', dur:30, bpm:128, beat0:.0705, bpb:4, fadeIn:.02, fadeOut:1.5} // cắt từ giây 3,75 của bài gốc = ngay trước lúc nhạc vào hẳn. Đơn vị s; beat0 = phách đầu, cũng là đầu ô nhịp, theo currentTime; fade đã nằm sẵn trong file, ở đây để sóng giảm theo. fadeIn phải ngắn hơn beat0, không thì phách đầu bị nhỏ đi
+  s27:{src:'songcard/2PhutHon-preview.mp3', dur:30, bpm:128, beat0:.0705, bpb:4, fadeIn:.02, fadeOut:1.5}, // cắt từ giây 3,75 của bài gốc = ngay trước lúc nhạc vào hẳn. Đơn vị s; beat0 = phách đầu, cũng là đầu ô nhịp, theo currentTime; fade đã nằm sẵn trong file, ở đây để sóng giảm theo. fadeIn phải ngắn hơn beat0, không thì phách đầu bị nhỏ đi
+  /* 28/12/2026: cắt 30 s từ Song/*.mp3 (libmp3lame 192k, fade vào 0,02 s, ra 1,5 s), bắt đầu đúng lúc nhạc vào lại sau đoạn lặng. Đo bpm/beat0 bằng tmp/music-20261228/analyze*.py (đã cộng +.0245 s bù độ trễ khung phân tích, hiệu chuẩn bằng file 2 phút hơn) */
+  s11:{src:'songcard/spooky-scary-skeletons-preview.mp3', dur:30, bpm:128, beat0:.594, bpb:4, fadeIn:.02, fadeOut:1.5}, // cắt từ giây 7,5; trống đánh ở nhịp 64 → 128 bpm thì phách chẵn ăn vào nốt phụ
+  s5:{src:'songcard/lose-control-preview.mp3', dur:30, bpm:80, beat0:.362, bpb:4, fadeIn:.02, fadeOut:1.5}, // cắt từ giây 31,15 (bản gốc ~160 bpm, cảm nhận nửa nhịp = 80)
+  s3:{src:'songcard/chihiro-preview.mp3', dur:30, bpm:110, beat0:.571, bpb:4, fadeIn:.02, fadeOut:1.5} // cắt từ giây 70,85
 };
 const PVM_SCR = ['ftSong', 'home', 'result'];
 let pvm = null; // preview đang dùng nhạc thật: {id, d, el, on: đã tới lúc phát, tm, scr: màn bắt đầu nghe}
@@ -6174,18 +6194,23 @@ function pvbPulse(d, t, D) { // đỉnh đúng phách; dâng trong 14 % cuối c
   const u = Math.max(0, (p - .86) / .14), up = amp(n + 1) * u * u, env = Math.max(0, Math.min(1, t / d.fadeIn, (D - t) / d.fadeOut));
   return [5, 2.6].map(k => env * Math.max(up, amp(n) * Math.exp(-k * p)));
 }
+function pvbRings(d, t, D) { // 3 vòng sóng quanh đĩa: mỗi phách sinh 1 vòng mới đúng phách (vòng i ra đời ở phách ≡ i mod 3), sống 3 phách; trả về [tuổi vòng 0..2 (0..1), độ mạnh]
+  const x = (t - d.beat0) * d.bpm / 60, env = Math.max(0, Math.min(1, t / d.fadeIn, (D - t) / d.fadeOut));
+  return [[0, 1, 2].map(i => (((x - i) / 3) % 1 + 1) % 1), env];
+}
 function pvbOn(me) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // như sóng cũ: đứng yên
-  pvb = {me, ct:-1, at:0, a:0, b:0, end:0, raf:0}; pvbTick(performance.now());
+  pvb = {me, ct:-1, at:0, a:0, b:0, u:[0, 0, 0], re:0, end:0, raf:0}; pvbTick(performance.now());
 }
 function pvbTick(now) {
   const q = pvb; if (!q) return; let k = 1;
-  if (pvm === q.me) { [q.a, q.b] = q.me.on ? pvbPulse(q.me.d, pvbPos(q, now), q.me.el.duration || q.me.d.dur) : [0, 0]; }
+  if (pvm === q.me) { const t = pvbPos(q, now), D = q.me.el.duration || q.me.d.dur; [q.a, q.b] = q.me.on ? pvbPulse(q.me.d, t, D) : [0, 0]; [q.u, q.re] = q.me.on ? pvbRings(q.me.d, t, D) : [[0, 0, 0], 0]; }
   else { q.end = q.end || now; k = 1 - (now - q.end) / PV_FADE; if (k <= 0) return pvbOff(); }
-  document.querySelectorAll(`#phone .sc[data-sid="${q.me.id}"]>.swave,#layers .fts .hb6`).forEach(e => { e.classList.add('pvbt'); e.style.setProperty('--pa', (q.a * k).toFixed(3)); e.style.setProperty('--pb', (q.b * k).toFixed(3)); }); // tìm lại mỗi khung → vẽ lại, đổi tab danh sách không làm mất nhịp
+  document.querySelectorAll(`#phone .sc[data-sid="${q.me.id}"]>.swave,#layers .fts .hb6,#base .hbg .hb6`).forEach(e => { e.classList.add('pvbt'); e.style.setProperty('--pa', (q.a * k).toFixed(3)); e.style.setProperty('--pb', (q.b * k).toFixed(3)); }); // tìm lại mỗi khung → vẽ lại, đổi tab danh sách không làm mất nhịp
+  document.querySelectorAll('#phone .hero .dwave').forEach(e => { e.classList.add('pvbt'); q.u.forEach((u, i) => e.style.setProperty('--r' + i, u.toFixed(3))); e.style.setProperty('--re', (q.re * k).toFixed(3)); }); // vòng sóng quanh đĩa
   q.raf = requestAnimationFrame(pvbTick);
 }
-function pvbOff() { if (!pvb) return; cancelAnimationFrame(pvb.raf); pvb = null; document.querySelectorAll('#phone .pvbt').forEach(e => { e.classList.remove('pvbt'); e.style.removeProperty('--pa'); e.style.removeProperty('--pb'); }); }
+function pvbOff() { if (!pvb) return; cancelAnimationFrame(pvb.raf); pvb = null; document.querySelectorAll('#phone .pvbt').forEach(e => { e.classList.remove('pvbt'); ['--pa', '--pb', '--r0', '--r1', '--r2', '--re'].forEach(v => e.style.removeProperty(v)); }); }
 function pvSound(id) {
   if (!S.set.music || pvmPlay(id)) return;
   try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) { return; }
@@ -6621,6 +6646,137 @@ function startRevive() {
   }, window.__fast ? 40 : 1000);
 }
 function stopRevive() { if (revIv) clearInterval(revIv); revIv = null; }
+/* 28/12/2026: chuyển màn kiểu cánh gà sân khấu – 2 cánh từ 2 bên khép vào → loading → mở ra 2 bên. Dùng cho: vào chơi bài (Play / Next Song / Play Again / Endless), Home từ Kết quả. Tắt khi prefers-reduced-motion, window.__fast hoặc máy không có WebGL (đổi màn ngay).
+   Vải là mô phỏng vật lý, không phải keyframe. Mỗi cánh = CUR_P.K múi × CUR_P.M hàng:
+   · hàng trên cùng = móc treo trên ray: motor kéo móc đầu, các móc sau bị kéo khi vải căng (dmax) và bị dồn khi vải chụm (dmin) → nếp gấp giãn / dồn lan dần
+   · các hàng dưới = dây treo có trọng lượng (càng lên cao càng căng) → thân vải trễ theo quán tính, đung đưa rồi tắt dần
+   Màn mới chỉ được dựng khi 2 cánh đã che kín thật (đo trên vải), sau đó mép không được hở lại cho tới lúc mở. Đơn vị: x = bề ngang màn (0 = mép ngoài, .5 = giữa), t = giây. */
+let curBusy = false;
+const CUR_T = {hold:960, ball:1.5, maxClose:1700, maxOpen:1900}; // ms; hold = thời gian loading sau khi che kín = bóng nhảy hết 5 tile (1,44 s / ball); ball = tốc độ so với màn Loading (FT_LD dùng chung); max* = chốt an toàn
+const CUR_P = {K:11, M:18, x0:-.25, shut:.53, gone:-.13, squeeze:.18, len:1.08,
+  swing:1.0, drag:1.7, inner:26, // swing = chu kỳ đung đưa (s): lớn = vải nặng, chậm; drag = cản không khí; inner = ma sát trong vải (lớn = mềm, ít rung)
+  close:{w:8.5, z:.86, a:15, v:2.3}, open:{w:6.2, z:.95, a:9, v:2.1}}; // motor: w độ gắt, z giảm chấn, a gia tốc tối đa, v tốc độ tối đa
+function curSide(seed, late, swing) { // 1 cánh; late = kéo trễ hơn chút, swing = hệ số chu kỳ → 2 cánh không giống hệt nhau
+  const {K, M, x0, shut, squeeze} = CUR_P, N = M + 1, dmax = (shut - x0) / K, dmin = dmax * squeeze, X = new Float64Array((K + 1) * N), V = new Float64Array(X.length), A = new Float64Array(X.length);
+  for (let k = 0; k <= K; k++) for (let j = 0; j <= M; j++) X[k * N + j] = x0 + dmin * k;
+  const g = Math.pow(5.23 / (CUR_P.swing * swing), 2) * M, lead = K * N;
+  const q = {X, V, K, M, N, dmax, seed, t:-late, mode:'close', lock:false};
+  q.step = h => {
+    q.t += h; const m = CUR_P[q.mode], tg = q.mode === 'close' ? shut : CUR_P.gone, {drag, inner} = CUR_P;
+    for (let k = 1; k <= K; k++) for (let j = 0; j <= M; j++) {
+      const i = k * N + j, x = X[i], v = V[i]; let a = 0;
+      if (!j && k === K) { // móc đầu: motor
+        a = q.t < 0 ? 0 : Math.max(-m.a, Math.min(m.a, m.w * m.w * (tg - x) - 2 * m.z * m.w * v)); if (v * a > 0 && Math.abs(v) >= m.v) a = 0;
+      } else {
+        const link = (o, s) => { const d = (x - X[o]) * s, f = d > dmax ? d - dmax : d < dmin ? d - dmin : 0; a -= s * f * (j ? 500 : 1500) + (v - V[o]) * (f ? 14 : j ? 2.2 : .6); }; // hàng xóm: chỉ kéo khi căng, chỉ đẩy khi dồn
+        link(i - N, 1); if (k < K) link(i + N, -1);
+        if (!j) a -= 2.4 * v; // ma sát móc trên ray
+        else {
+          a -= g * ((M - j + 1) * (x - X[i - 1]) + (M - j) * (j < M ? x - X[i + 1] : 0));
+          a -= inner * ((v - V[i - 1]) + (j < M ? v - V[i + 1] : 0)) + drag * v;
+          a += .32 * (j / M) * Math.sin(q.t * 2.1 + k * .55 + j * .16 + seed); // gió nhẹ
+        }
+      }
+      A[i] = a;
+    }
+    for (let i = N; i < X.length; i++) { V[i] += A[i] * h; X[i] += V[i] * h; }
+    for (let j = 0; j <= M; j++) for (let k = K - 1; k > 0; k--) { // múi không lộn qua nhau; múi ở mép giữ dày hơn
+      const i = k * N + j, lim = X[i + N] - dmin * (k === K - 1 ? 1.6 : .45); if (X[i] > lim) { X[i] = lim; if (V[i] > V[i + N]) V[i] = V[i + N]; }
+    }
+    for (let j = 0; j <= M; j++) { // 2 mép gặp nhau ở giữa: vải chạm vải, nảy lại rất ít
+      const i = lead + j; if (X[i] > shut + .012) { X[i] = shut + .012; if (V[i] > 0) V[i] *= -.12; }
+      if (q.lock && X[i] < .506) { X[i] = .506; if (V[i] < 0) V[i] = 0; }
+    }
+  };
+  q.min = () => { let m = 9; for (let j = 0; j <= M; j++) m = Math.min(m, X[lead + j]); return m; };
+  q.max = () => { let m = -9; for (let i = 0; i < X.length; i++) m = Math.max(m, X[i]); return m; };
+  return q;
+}
+let curGL = null;
+function curGfx() { // WebGL, tạo 1 lần rồi dùng lại
+  if (curGL && !curGL.gl.isContextLost()) return curGL;
+  const cv = document.createElement('canvas'), gl = cv.getContext('webgl', {alpha:true, antialias:true, premultipliedAlpha:true}); if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute vec4 c;attribute float m;uniform vec2 r;varying vec4 vc;varying float vm;void main(){vc=c;vm=m;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec4 vc;varying float vm;uniform float dir,K,seed;
+void main(){
+  float u=vc.x,v=vc.y,s=clamp(vc.z,0.,1.15),k=vc.w;
+  if(vm>.5&&vm<1.5){float e=1.-u;gl_FragColor=vec4(0.,0.,0.,.5*e*e*vc.z);return;} // bóng đổ của mép màn
+  if(vm>1.5){float t=u*2.-1.;gl_FragColor=vec4(mix(vec3(.55,.33,.08),vec3(1.,.83,.42),clamp(1.-t*t*1.1+.18*dir*t,0.,1.))*mix(1.,.8,v)*(.9+.1*sin(v*420.)),1.);return;} // dải viền vàng ở mép (bện thừng)
+  float ph=6.2832*u+.55*sin(u*2.3+v*2.1+seed)+k*2.2*v; // múi vải: lệch nhẹ theo chiều dọc và theo độ nghiêng
+  float am=mix(2.3,.85,smoothstep(.15,1.,s)); // vải dồn → múi sâu, vải căng → múi nông
+  float sl=am*(cos(ph)+.26*cos(2.*ph+1.3+u*1.7)),hg=.5+.5*sin(ph);
+  vec3 n=normalize(vec3(-sl*dir,k*.5*dir,1.)),l=normalize(vec3(-.42,.3,.86));
+  float d=max(dot(n,l),0.),ao=mix(mix(.3,.62,smoothstep(.2,1.,s)),1.,smoothstep(0.,.85,hg));
+  float rim=pow(1.-n.z,2.),sp=pow(max(dot(n,normalize(l+vec3(0.,0.,1.))),0.),22.);
+  float lit=(.2+.95*d)*ao,lead=K-u;
+  vec3 c=vec3(.66,.055,.15)*lit+vec3(1.,.32,.38)*(rim*d*.3+sp*.1)*ao; // nhung đỏ: sáng mềm + viền lông nhung
+  c*=mix(1.,.72,smoothstep(.45,1.,v))*mix(.7,1.,smoothstep(.03,.16,v));
+  vec3 au=vec3(.98,.74,.27)*(.3+.85*d)*mix(.75,1.,ao)+vec3(1.,.9,.6)*sp*.35;
+  float tr=1.-smoothstep(.034,.038,v);
+  tr=max(tr,smoothstep(.888,.891,v)*(1.-smoothstep(.904,.907,v)));
+  c=mix(c,c*.55,(1.-tr)*max(1.-smoothstep(.1,.45,lead),1.-smoothstep(.038,.05,v))); // bóng sát viền vàng
+  gl_FragColor=vec4(mix(c,au,tr),1.);
+}`));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('curtain shader', gl.getProgramInfoLog(pr)); return null; }
+  gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+  [['p', 2, 0], ['c', 4, 8], ['m', 1, 24]].forEach(([n, z, o]) => { const a = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, z, gl.FLOAT, false, 28, o); });
+  const U = {}; ['r', 'dir', 'K', 'seed'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+  const SU = 4, SV = 2, nu = CUR_P.K * SU + 1, nv = CUR_P.M * SV + 1, buf = new Float32Array((nu + 4) * nv * 7), ix = []; // lưới vẽ mịn hơn lưới vật lý (nội suy cong) → mép và nếp không gãy khúc
+  const quad = (a, b) => { for (let j = 0; j < nv - 1; j++) { const p = a * nv + j, q = b * nv + j; ix.push(p, q, p + 1, q, q + 1, p + 1); } };
+  quad(nu, nu + 1); for (let i = 0; i < nu - 1; i++) quad(i, i + 1); quad(nu + 2, nu + 3); // bóng → vải → viền
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW);
+  return curGL = {cv, gl, U, SU, SV, nu, nv, buf, n:ix.length};
+}
+function curDraw(G, sides, W, H) {
+  const {cv, gl, U, SU, SV, nu, nv, buf} = G, dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.r, W, H); gl.uniform1f(U.K, CUR_P.K);
+  const cr = (a, b, c, d, t) => b + .5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a))), cl = (v, m) => v < 0 ? 0 : v > m ? m : v;
+  [1, 0].forEach(sd => { // cánh phải trước, cánh trái đè nhẹ lên ở giữa
+    const q = sides[sd], {X, K, M, N, dmax} = q, at = (k, j) => k > K ? 2 * X[K * N + j] - X[(K - 1) * N + j] : X[cl(k, K) * N + j], seg = CUR_P.len * H / (nv - 1), px = x => sd ? W - x * W : x * W;
+    const put = (i, j, x, y, a, b, c, d, m) => { const o = (i * nv + j) * 7; buf[o] = px(x); buf[o + 1] = y; buf[o + 2] = a; buf[o + 3] = b; buf[o + 4] = c; buf[o + 5] = d; buf[o + 6] = m; };
+    for (let i = 0; i < nu; i++) {
+      const k = Math.min(K - 1, Math.floor(i / SU)), f = i / SU - k, col = j => cr(k ? at(k - 1, j) : 2 * at(0, j) - at(1, j), at(k, j), at(k + 1, j), at(k + 2, j), f); let y = 0, xp = 0, lean = 0;
+      const c = []; for (let j = 0; j <= M; j++) c.push(col(j));
+      for (let j = 0; j < nv; j++) {
+        const r = Math.min(M - 1, Math.floor(j / SV)), x = cr(c[r ? r - 1 : 0], c[r], c[r + 1], c[Math.min(M, r + 2)], j / SV - r);
+        if (j) { const dx = cl((x - xp) * W + seg * .9, seg * 1.8) - seg * .9; y += Math.sqrt(seg * seg - dx * dx); lean += (dx / seg - lean) * .5; } xp = x; // vải không giãn: nghiêng bao nhiêu thì gấu nhấc lên bấy nhiêu
+        const e = Math.min(M, Math.round(j / SV)), s = (at(k + 1, e) - at(k, e)) / dmax; put(i, j, x, y, i / SU, j / (nv - 1), s, lean, 0);
+        if (i === nu - 1) { const o = Math.min(1, Math.max(0, (x + .1) * 8)); put(nu, j, x, y, 0, 0, o, 0, 1); put(nu + 1, j, x + 38 / W, y, 1, 0, o, 0, 1); put(nu + 2, j, x - 6 / W, y, 0, j / (nv - 1), 1, 0, 2); put(nu + 3, j, x + 1 / W, y, 1, j / (nv - 1), 1, 0, 2); }
+      }
+    }
+    gl.uniform1f(U.dir, sd ? -1 : 1); gl.uniform1f(U.seed, q.seed); gl.bufferData(gl.ARRAY_BUFFER, buf, gl.DYNAMIC_DRAW); gl.drawElements(gl.TRIANGLES, G.n, gl.UNSIGNED_SHORT, 0);
+  });
+}
+let curNow = null; // cánh gà đang chạy (để kiểm)
+function curtain(fn) {
+  if (curBusy) return; // đang chuyển màn: bỏ qua lần bấm thứ hai
+  const ph = document.getElementById('phone'), G = ph && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches ? curGfx() : null;
+  if (!G) return fn();
+  curBusy = true;
+  const el = document.createElement('div'); el.id = 'curtain'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `<div class="cld">${FT_LD}</div>`; el.prepend(G.cv); ph.appendChild(el);
+  const D = el.querySelector('.cld'), W = ph.clientWidth, H = ph.clientHeight, S2 = [curSide(.4, 0, 1), curSide(2.9, .045, 1.07)], me = curNow = {sides:S2, phase:'close', log:{}}, t0 = performance.now(); let last = t0, acc = 0, raf = 0, tm = 0;
+  D.style.opacity = 0;
+  const end = () => { if (me.phase === 'end') return; me.phase = 'end'; me.log.end = performance.now() - t0; cancelAnimationFrame(raf); clearTimeout(tm); el.remove(); curBusy = false; };
+  const open = () => { me.phase = 'open'; me.log.open = performance.now() - t0; D.animate([{opacity:1}, {opacity:0}], {duration:180, fill:'both'}); S2.forEach((q, i) => { q.mode = 'open'; q.lock = false; q.t = Math.min(q.t, 1e3); }); clearTimeout(tm); tm = setTimeout(end, CUR_T.maxOpen); };
+  const shut = () => { // đã che kín → đổi màn phía sau
+    if (me.phase !== 'close') return; me.phase = 'hold'; me.log.shut = performance.now() - t0; S2.forEach(q => { q.lock = true; });
+    D.getAnimations({subtree:true}).forEach(a => { a.currentTime = 0; a.playbackRate = CUR_T.ball; }); // bóng luôn bắt đầu từ tile đầu
+    D.animate([{opacity:0}, {opacity:1}], {duration:160, fill:'both'}); clearTimeout(tm); tm = setTimeout(open, CUR_T.hold); fn();
+  };
+  tm = setTimeout(shut, CUR_T.maxClose); // tab ẩn → rAF đứng: vẫn đổi màn
+  const tick = now => {
+    if (me.phase === 'end') return; acc += Math.min(.1, Math.max(0, (now - last) / 1000)); last = now;
+    while (acc >= 1 / 240) { S2.forEach(q => q.step(1 / 240)); acc -= 1 / 240; }
+    curDraw(G, S2, W, H); raf = requestAnimationFrame(tick);
+    if (me.phase === 'close' && S2.every(q => q.min() > .508)) shut();
+    else if (me.phase === 'open' && S2.every(q => q.max() < -.01)) end();
+  };
+  raf = requestAnimationFrame(tick);
+}
+setTimeout(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) curGfx(); }, 1200); // dựng shader sẵn để lần đầu không khựng
 function goHome() {
   if (S.ft8 && S.ft8.on) ftEnd(); // v8/v9 FTUE kết thúc khi về Trang chủ
   clearStack(); S.tab = 'home'; paint(false); Telemetry('screen_view', {screen:'home', type:'tab'});
@@ -6838,9 +6994,9 @@ const ACT = {
     if (needCalib()) { S.pendingSong = id; S.pendingEndless = endless; push('calibAsk'); Telemetry('calib_prompt_shown', {device:S.audioDev}); return; }
     S.lastDev = S.audioDev;
     const s = songById(id);
-    if (rewOn()) { S.unlocked[id] = 1; S.rewSong = id; Telemetry('tutorial_reward_pick', {song_id:id, result_session_id:S.resultSession}); startPlay(id, false); return; } // tutorial_reward: chọn bài nào cũng chơi ngay, không quảng cáo
+    if (rewOn()) { S.unlocked[id] = 1; S.rewSong = id; Telemetry('tutorial_reward_pick', {song_id:id, result_session_id:S.resultSession}); curtain(() => startPlay(id, false)); return; } // tutorial_reward: chọn bài nào cũng chơi ngay, không quảng cáo
     if (s.lock === 'vip' && !S.vip && S.rewSong !== id) { push('vip'); toast('VIP-only song'); Telemetry('song_locked', {song:id, lock:'vip'}); return; }
-    const go = () => startPlay(id, endless);
+    const go = () => curtain(() => startPlay(id, endless));
     if (isLocked(s) && !(stack.length && stack[stack.length - 1].id === 'firstSong')) runAd('unlock_song', () => { S.unlocked[id] = 1; (S.adFresh = S.adFresh || {})[id] = 1; Telemetry('song_unlock', {song:id, via:'ad'}); go(); });
     else go();
   },
@@ -6849,9 +7005,9 @@ const ACT = {
   fail:() => failSong(),
   revive:() => runAd('revive', () => { S.revived = true; stopRevive(); stack.pop(); Telemetry('revive', {song:S.current}); paint(false); toast('Revived!'); }),
   skipRevive:() => { stopRevive(); Telemetry('layer_close', {screen:'revive', type:'modal', method:'skip_button'}); toResultFail(); },
-  replay:m => { const en = S.endless, go = () => startPlay(S.current, en); if (m !== 'free' && !S.vip && S.lastFail) runAd('replay', go); else go(); }, // 'free' = chơi lại không cần QC (bản 2 bước)
-  endless:() => startPlay(S.current, true),
-  goHome:() => goHome(),
+  replay:m => { const en = S.endless, go = () => curtain(() => startPlay(S.current, en)); if (m !== 'free' && !S.vip && S.lastFail) runAd('replay', go); else go(); }, // 'free' = chơi lại không cần QC (bản 2 bước)
+  endless:() => curtain(() => startPlay(S.current, true)),
+  goHome:() => curtain(goHome),
   ftNext:() => { const c = curId(); if (c === 'ftLogo') ftGo('ftLoad'); else if (c === 'ftLoad') ftGo(ftAfterLoad()); },
   ftVipClose:() => { Telemetry('ftue_vip_close', {}); ftEnter(() => ftGo('ftGenre')); },
   ftVipTry:() => { S.vip = true; S.owned.b8 = 1; S.vipEnd = simNow() + VIP_TRIAL; Telemetry('vip_trial_start', {from:'ftue'}); toast('3-day VIP trial started (simulated)'); ftEnter(() => ftGo('ftGenre')); },
