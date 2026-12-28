@@ -4182,6 +4182,14 @@ let ftT = 0;
 const ftAfterLoad = () => S.vip ? 'ftGenre' : 'ftVip'; // VIP mở trước Genre (người chơi đã VIP thì bỏ qua)
 const ftNew = () => S.v12 || (S.v10 && !S.v11); // logic tutorial mới (không auto-preview, Play xám tới khi preview, tiêu đề mới): v10 và v12; vfx nền chỉ ở v12
 // v10 (23/12/2026): đĩa ở màn Tutorial Song = bài đang / vừa nghe thử trong 4 bài, chưa nghe bài nào thì là bài đầu. Chạm đĩa: chưa nghe → nghe thử; đang nghe → vào chơi (như Home, và đúng luật Play chỉ sáng khi đã nghe thử)
+// 28/12/2026: chỉ v10 – vào màn Tutorial Song chưa có đĩa; lần nghe thử đầu tiên đĩa hiện ra và đẩy danh sách xuống, từ đó ở lại (tắt nghe thử không ẩn). S.ft8.disc về rỗng ở lượt FTUE mới
+const ftNoDisc = () => myTipV() && !S.v14 && !!S.ft8 && !S.ft8.disc;
+const ftListEls = () => [...document.querySelectorAll('#layers .fts10 :is(.fts-list,.fts-tip-b)')];
+function ftDiscIn(y0) { // y0: vị trí danh sách trước khi vẽ lại → trượt từ đó xuống chỗ mới
+  const h = dq('.hero'), L = ftListEls(); if (!h || !L.length || window.__fast || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ph = $('#phone'), k = ph.getBoundingClientRect().width / (ph.offsetWidth || 1) || 1, dy = (y0 - L[0].getBoundingClientRect().top) / k, o = {duration:420, easing:'cubic-bezier(.25,.9,.3,1)'};
+  L.forEach(e => e.animate([{translate:`0 ${dy}px`}, {translate:'0 0'}], o)); h.animate([{opacity:0, scale:.7}, {opacity:1, scale:1}], o);
+}
 const ftDisc = () => { const L = ftSongs(), c = L.find(x => x.id === S.pv) || L.find(x => x.id === S.feat) || L[0]; if (!c) return ''; const h = heroDisc(c).replace('class="disc', 'class="disc spin');
   return `<div class="hero" data-slot="disc + tonearm (same as Home)">${S.pv === c.id ? h : h.replace(`data-act="play:${c.id}"`, `data-act="pv:${c.id}"`).replace('data-tok="primary"', 'data-tok="preview"').replace('aria-label="Play ', 'aria-label="Preview ')}</div>`; };
 const ftSongIn = () => { push('ftSong'); const f = ftSongs()[0]; if (f && !ftNew()) { startPreview(f.id); Telemetry('ftue_autoplay_preview', {song_id:f.id}); } }; // vào màn Song: tự nghe thử bài đầu tiên
@@ -5067,7 +5075,7 @@ const L = {
     <div class="ftg-grid">${G8.map(g => `<button class="ftg-c${S.ft8.g[g.k] ? ' on' : ''}${S.ft8.last === g.k ? ' pop' : ''}" style="background-image:url(ftue/genre-${g.k}.jpg)" data-act="ftGenre:${g.k}" data-tok="genre" aria-pressed="${!!S.ft8.g[g.k]}" aria-label="${g.n}"><span class="ftg-hc" aria-hidden="true">${ic('heart')}</span></button>`).join('')}</div>
     <p class="ft-hint" role="status">${n ? `${n} genre${n > 1 ? 's' : ''} selected` : 'Please choose at least 1 genre'}</p>
     ${n ? `<div class="ft-cta${S.ft8.ctaIn ? ' in' : ''}" data-slot="CTA (shown after 1 genre)">${btn('primary', 'Continue', 'ftCont', {cls:'block'})}</div>` : ''}</div>`; }},
-  ftSong:{type:'ft', html:() => `<div class="fts${myTipV() ? ' fts10' : ''}" data-slot="FTUE 5 · Tutorial Song">${S.v12 ? HBG : ftNew() ? HBW : ''}<div class="fts-art" aria-hidden="true"></div>${ftTop(true, 'song')}<h2 class="ft-h fts-h">${ftNew() ? 'SELECT YOUR TUTORIAL SONG' : 'Let’s play your first song'}</h2>${ftNew() ? '' : '<p class="fts-tip">Tap song card to preview</p>'}${myTipV() ? ftDisc() : ''}
+  ftSong:{type:'ft', html:() => `<div class="fts${myTipV() ? ' fts10' : ''}" data-slot="FTUE 5 · Tutorial Song">${S.v12 ? HBG : ftNew() ? HBW : ''}<div class="fts-art" aria-hidden="true"></div>${ftTop(true, 'song')}<h2 class="ft-h fts-h">${ftNew() ? 'SELECT YOUR TUTORIAL SONG' : 'Let’s play your first song'}</h2>${ftNew() ? '' : '<p class="fts-tip">Tap song card to preview</p>'}${myTipV() && !ftNoDisc() ? ftDisc() : ''}
     <div class="content fts-list" data-slot="content: tutorial song cards (treble clef, no tag, no stars/score)"><div class="list">${ftSongs().map(s => songRow({...s, lock:null, tag:null, ftut:1}, 'solo')).join('')}</div></div>${ftNew() ? `<p class="fts-tip fts-tip-b${myTipV() && S.pv ? ' off' : ''}"${myTipV() && S.pv ? ' aria-hidden="true"' : ''}>${myTipV() ? 'Tap song card to play preview' : 'Tap song card to on/off preview'}</p>` : ''}</div>`, onClose:() => stopPreview('back', true)},
   genre:{type:'flow', html:() => `<div class="steps" style="padding-top:14px"><i class="on"></i><i></i></div>
     <div class="flowh"><h2>Which genres do you like?</h2><p>Pick at least 1 to suggest your first song</p></div>
@@ -5132,10 +5140,10 @@ function result1Screen(win, s, sc) {
     ${rewOn() ? rewBar() : `<div class="rbar rs2" data-slot="result-bar (fixed position) – same as the 2-step version">${home + next + third}</div>`}`;
 }
 function resultV2(s, nx, win, noMission) {
-  const others = rewOn() ? SONGS.filter(x => x.id !== s.id).slice(0, 8).map(x => rewRow({...x, best:0, stars:0, pct:0, ftut:1})) : SONGS.filter(x => x.id !== s.id && x.id !== nx.id).slice(0, 7), n = Math.min(3, S.plays || 0); // DSR §5.3: 8 bài = 1 + 7, cuộn
+  const others = rec8() ? recCut([...SONGS, ...RSONGS, ...PHSONGS].filter(x => x.id !== s.id && (rewOn() || x.id !== nx.id)).slice(0, 20).map(x => rewOn() ? rewRow({...x, best:0, stars:0, pct:0, ftut:1}) : x)) : rewOn() ? SONGS.filter(x => x.id !== s.id).slice(0, 8).map(x => rewRow({...x, best:0, stars:0, pct:0, ftut:1})) : SONGS.filter(x => x.id !== s.id && x.id !== nx.id).slice(0, 7), n = Math.min(3, S.plays || 0); // DSR §5.3: 8 bài = 1 + 7, cuộn
   const mission = !noMission && !S.claimed.t1 && n <= 3 ? `<div class="card mprog"><div class="row"><span class="li">${ic('gift')}</span><div class="grow"><b>Day 1 mission · Play 3 songs</b><div class="bar"><i style="width:${n / 3 * 100}%"></i></div></div><b class="pn">${n}/3</b></div></div>` : '';
   return `${mission}${noMission ? '' : `<div class="sec-h">Next song</div><div class="list">${songRow(nx)}</div>`}
-    <div class="sec-h">More suggestions <small>${others.length + (tutMore() && S.recMore ? PHSONGS.length : 0)} songs · scroll to see</small></div><div class="list">${others.map(songRow).join('')}</div>${moreHtml(rewOn())}`;
+    <div class="sec-h">More suggestions <small>${others.length + (rec8() ? S.recMore ? recX.length : 0 : tutMore() && S.recMore ? PHSONGS.length : 0)} songs · scroll to see</small></div><div class="list">${others.map(songRow).join('')}</div>${moreHtml(rewOn())}`;
 }
 /* Logic nút [Bài tiếp] ở Kết quả (theo yêu cầu 27/11):
    1. Bài OPEN chưa chơi đầu tiên đủ điều kiện (theo thứ tự danh sách, khác bài vừa chơi). OPEN = đã mở khoá – miễn phí, đã mở bằng QC hoặc đang VIP (không nhất thiết vốn miễn phí).
@@ -5331,15 +5339,20 @@ const rewRow = x => ({...x, lock:null, rew:1});
 const rewBar = an => `<div class="rbar rs2 rwbar${an || ''}" data-slot="tutorial_reward: text instead of [Next Song]"><p role="status">Pick and play your tutorial reward</p></div>`;
 /* v10 (24/12/2026): Kết quả tutorial – cuối danh sách có [See More]; chạm → thêm 20 thẻ placeholder (PHSONGS), nút ẩn đi. S.recMore tự về false ở lượt Kết quả sau. */
 const tutMore = () => myTipV() && (S.resTut || S.resVer === 'inlineTut');
-const moreHtml = ft => !tutMore() ? '' : !S.recMore ? '<button class="rec-more" data-act="recMore" data-slot="See More: adds 20 placeholder songs">See More</button>'
+// 28/12/2026: chỉ v10 – mọi màn Kết quả: 8 bài, [See More] mở đủ 20 (thiếu bài thì bù bằng PHSONGS). recX = các bài sau bài thứ 8, đã qua cùng bước xử lý với 8 bài đầu
+const rec8 = () => myTipV() && !S.v14; let recX = [];
+const recCut = L => { if (!rec8()) return L; recX = L.slice(8, 20); return L.slice(0, 8); };
+const moreHtml = ft => rec8() ? !recX.length ? '' : S.recMore ? `<div class="list rec-morel" data-slot="songs 9–20">${recX.map(x => songRow(x)).join('')}</div>` : '<button class="rec-more" data-act="recMore" data-slot="See More: opens songs 9–20">See More</button>' : !tutMore() ? '' : !S.recMore ? '<button class="rec-more" data-act="recMore" data-slot="See More: adds 20 placeholder songs">See More</button>'
   : `<div class="list rec-morel" data-slot="20 placeholder songs">${PHSONGS.map(x => { const y = ft ? {...x, best:0, stars:0, pct:0, ftut:1} : x; return songRow(rewOn() ? rewRow(y) : y); }).join('')}</div>`;
 function rsNav(R, s) {
   const tutS = !!(R.tut && S.v8); // FTUE v8/v9: bước 2 chỉ có [Next Song] = bài đầu tiên của danh sách gợi ý (bài đó vẫn nằm đầu danh sách)
   const tutN = tutS && ftNew(), pool = [...SONGS, ...RSONGS]; // v10 / v12: kết quả tutorial = chưa bài nào được chơi (không favorite / leaderboard / điểm / sao); [Next Song] luôn là bài đã mở khóa mà chưa chơi
   const nx = tutN && uxNew() && hsGift() || (tutN ? (pool.find(x => x.id !== s.id && !isLocked(x) && !played(x)) || pool.find(x => x.id !== s.id && !isLocked(x)) || pool.find(x => x.id !== s.id)) : tutS ? pool.find(x => x.id !== s.id) : nextSong());
   let recs = pool.filter(x => x.id !== s.id && (tutS || x.id !== nx.id)).slice(0, 20);
+  if (rec8()) recs = [...recs, ...PHSONGS.filter(x => x.id !== s.id && x.id !== nx.id)].slice(0, 20);
   if (tutN) recs = recs.map(x => ({...x, best:0, stars:0, pct:0, ftut:1}));
   if (rewOn()) recs = recs.map(rewRow);
+  recs = recCut(recs);
   const replayAd = !R.win && !S.vip, en = R.win && hasEndless(s);
   // 2 nút bên thu gọn (ô 66 pt: icon + chữ nhỏ); [Bài tiếp] chiếm phần còn lại và hiện thông tin bài sẽ chơi (bìa · tên · nghệ sĩ · ▶/QC)
   // bản 2 bước: thua → [Thử lại] thường (icon ↻, không QC) vì bài đã chơi = đã mở khoá; bản khác giữ quy tắc cũ (QC khi không VIP)
@@ -6503,6 +6516,7 @@ function armAnim(on, from, start) { // start: góc xuất phát khi on (đổi b
 function startPreview(id) {
   const sw = !!S.pv, a0 = sw && S.v10 && discOn() ? armAngle() : 0; // góc kim trước khi đổi bài (đọc trước khi vẽ lại)
   stopPreview('switch', true);
+  const dy0 = curId() === 'ftSong' && ftNoDisc() && ftListEls()[0] ? ftListEls()[0].getBoundingClientRect().top : null; if (dy0 !== null) S.ft8.disc = true;
   const arm = S.v10 && discOn() && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   S.pv = id; pvmOpen(id);
   if (arm) { if (!pvm) try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); pvAC.resume(); } catch (_) {} } // mở âm thanh ngay trong cú chạm (iOS), phát khi kim chạm đĩa (hẹn giờ ở dưới, tính từ lúc kim thực sự bắt đầu chạy)
@@ -6511,7 +6525,7 @@ function startPreview(id) {
   if (sw) pvAmp.hero = 0; // đổi bài: đĩa lớn hiện bài mới → sóng quanh đĩa tăng lại từ 0
   kickAmp();
   pvTimer = S.v10 ? null : setTimeout(() => stopPreview('auto_15s'), 15000); // v10: nghe thử lặp mãi tới khi người dùng tắt (không tự dừng sau 15 s)
-  Telemetry('preview_start', {song:id, screen:curId()}); paint(false);
+  Telemetry('preview_start', {song:id, screen:curId()}); paint(false); if (dy0 !== null) ftDiscIn(dy0);
   clearTimeout(pvClipT); if (S.v10 && (S.tab === 'home' || discOn()) && !pvm && !window.__fast && !matchMedia('(prefers-reduced-motion: reduce)').matches) pvClipT = setTimeout(() => armReset(id), PV_CLIP + 470); // hết 15 s: kim reset (bài có PVM: reset khi nhạc hết)
   if (arm) { const a = sw && dq('.hero .tarm.on'); if (a) { a.style.animation = 'none'; void a.offsetWidth; a.style.animation = ''; } // đổi bài: thời gian preview tính lại từ 0 → kim trượt lại từ đầu
     const n = ++pvArmN, an = armAnim(true, null, a0), go = () => { if (n === pvArmN && S.pv === id) pvArmT = setTimeout(() => { if (n === pvArmN && S.pv === id) pvSound(id); }, ARM_LAND); }; an && an.ready ? an.ready.then(go, go) : go(); } // 11/12/2026: đếm ARM_LAND từ khung hình đầu của kim → tiếng luôn khớp lúc kim chạm đĩa dù máy chậm

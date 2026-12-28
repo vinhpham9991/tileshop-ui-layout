@@ -28,3 +28,5 @@ Prototype layout UI tĩnh (HTML + JS thuần, một file), giao diện tiếng A
 ## Lưu ý
 - Tài liệu nội bộ dự án Tiles Hop: chỉ đẩy lên repo **private**.
 - Chưa kiểm trên thiết bị thật; đã kiểm bằng Chrome headless (khung điện thoại).
+
+- v10.0: màn Tutorial Song lúc đầu không có đĩa; lần nghe thử đầu tiên đĩa hiện ra, đẩy danh sách xuống và ở lại luôn (`ftNoDisc`, `ftDiscIn`). Mọi màn Kết quả: 8 bài, [See More] mở đủ 20 (`rec8`, `recCut`). v14.0 không đổi.
