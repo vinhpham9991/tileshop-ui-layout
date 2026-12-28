@@ -7,9 +7,9 @@
 const PSC = {W:592, CX:296, VY:300, K:.5235, Z0:.00187, VZ:.00259, HL:.122, LANE:1.59, R:49, RUP:19, JUMP:333, JT:.9375,
   perfect:.2, edge:.14, drag:1, // perfect = lệch tâm tối đa (đơn vị tile) vẫn là PERFECT; edge = phần bóng chạm mép vẫn tính là trúng
   txt:{tip:'Jump on the TILES', fall1:'THE BALL FELL OFF THE TILE', fall2:"LET'S TRY AGAIN!", hold:'Hold and drag to control', sky:['READY TO GET', 'SERIOUS?'], praise:['NICE!', 'GREAT MOVE!', 'AWESOME!', 'AMAZING!', 'SUPERSTAR!']}};
-/* Bài tutorial, chỉ v14 (S.v14 → this.tn; v10 giữ chart cũ) (28/12/2026): n1 tile rộng bằng lane → n2 tile rộng 1/2 lane, so le trái-phải → bay lên trời ~air giây (tròn phách) kèm chữ txt.sky, tile trở về cỡ 1 → đáp xuống, chơi như thường.
-   Từ đoạn 1/2 trở đi mọi tile đều so le. pw = lệch tâm tối đa vẫn PERFECT ở tile 1/2 (đứng yên giữa lane chỉ được GREAT, phải kéo mới được khen); fly/cam = độ cao bóng / máy quay. */
-const PS_TUT = {n1:10, n2:10, w1:3.1, w2:1.55, x2:.8, pw:.5, air:3, landX:.35, landEdge:.35, fly:760, cam:340};
+/* Bài tutorial, chỉ v14 (S.v14 → this.tn; v10 giữ chart cũ) (28/12/2026): n1 tile rộng bằng lane → n2 tile rộng 3/5 lane (w2; x2 = độ lệch, để mép tile vừa chạm mép lane), so le trái-phải → bay lên trời ~air giây (tròn phách) kèm chữ txt.sky, tile trở về cỡ 1 → đáp xuống, chơi như thường.
+   Từ đoạn 3/5 trở đi mọi tile đều so le. pw = lệch tâm tối đa vẫn PERFECT ở tile 3/5 (đứng yên giữa lane chỉ được GREAT, phải kéo mới được khen); fly/cam = độ cao bóng / máy quay. */
+const PS_TUT = {n1:10, n2:10, w1:3.1, w2:1.86, x2:.65, pw:.5, air:3, landX:.35, landEdge:.35, fly:760, cam:340};
 const PS_COL = [ // [xanh, cam]
   {bg:'play/bg-green.jpg', face:[7,168,68], press:[3,122,44], glow:[15,227,122], edge:[53,160,30], lane:[0,74,37], fx:[120,255,218], hot:[190,255,240], leaf:'#2fae1e', body:'#030a04'},
   {bg:'play/bg-orange.jpg', face:[251,128,0], press:[167,49,0], glow:[255,138,26], edge:[128,62,14], lane:[62,8,18], fx:[255,190,120], hot:[255,232,190], leaf:'#c81e66', body:'#0d0210'}];
