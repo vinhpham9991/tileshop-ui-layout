@@ -2486,6 +2486,19 @@ pp-demo.used .pp-hint{opacity:0}
 #phone.v14.v10.v2 .sc.v2c .stx .tags button.sgen.slbc{z-index:1} /* đặt ở nút, không ở ::before: lúc :active nút thành stacking context, sao sẽ nổi lên che vùng chạm */
 #phone.v14.v10.v2 .sc.v2c .stx .tags button.sgen.slbc::before{inset:-20px -90px -8px -4px}
 #phone.v14.v10.v2 .sc.v2c .stx .tags button.sgen.slbc:active::before{inset:-28px -110px -14px -10px} /* bù phần nút co lại lúc bấm, nếu không bấm ở mép sẽ trượt */
+/* v10 (29/12/2026): Result có đĩa nhạc + vành tiến trình */
+.rs1.dk .rs-hd{margin-top:2px}.rs1.dk .rs-band{margin-top:8px}
+.rd{position:relative;flex:none;width:300px;height:262px;margin:14px auto 0;animation:rsIn .35s ease-out both}
+.rd>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rd-disc{position:absolute;left:72px;top:26px;width:156px;height:156px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#17101f 0 1.6px,#2b2138 1.6px 3.2px);box-shadow:0 6px 18px rgba(0,0,0,.55);animation:rdSpin 6s linear infinite}
+.rd-disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.2) 14%,transparent 21% 50%,rgba(255,255,255,.16) 63%,transparent 71%)}
+.rd-disc::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#12061f;box-shadow:0 0 0 3.5px #efe9f7}
+.rd-disc>i{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:52px;font-weight:900;color:#fff;background-repeat:no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+@keyframes rdSpin{to{transform:rotate(360deg)}}
+.rd-st{position:absolute;left:50%;top:128px;z-index:2;padding:4px 15px;border:3px solid currentColor;border-radius:10px;font-size:20px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6);animation:uxStampD .38s cubic-bezier(.2,1.2,.4,1) both}
+.rd-st.win{color:#5cf08f;background:rgba(6,48,26,.86)}.rd-st.fail{color:#ff9aac;background:rgba(66,8,24,.88)}.rd-st.en{color:#ffd84a;background:rgba(62,38,0,.88)}
+@keyframes uxStampD{0%{opacity:0;transform:translate(-50%,-50%) rotate(-7deg) scale(2)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-7deg)}}
+@media (prefers-reduced-motion:reduce){.rd-disc{animation:none}}
 @keyframes r3Stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(2.2)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}}
 .r3-song{max-width:340px;margin-top:0;font-size:28px;font-weight:900;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:font-size .55s,margin .55s}
 .r3-artist{font-size:14px;color:var(--mut);transition:font-size .55s}
@@ -3669,7 +3682,7 @@ const GENRES = [['Pop','#ff6fb1','#7a1a93'],['Hip-hop / Rap','#ffb347','#8a2a5a'
 
 const S = {
   ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-preplay') || '{}'); } catch (_) {} return {ppNew:o.ppNew !== false, ppIntro:o.ppIntro !== false, ppBoost:o.ppBoost !== false, ppPrep:o.ppPrep !== false, pre:null}; })(), // v13 pre-play: bật/tắt trong panel
-  ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-playscene') || '{}'); } catch (_) {} return {psScene:o.psScene !== false, psBanner:o.psBanner !== false, psAuto:!!o.psAuto, psBar:o.psBar === 'h' ? 'h' : 'v', psRun:0, psScore:null}; })(), ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-ux') || '{}'); } catch (_) {} return {uxFail:o.uxFail !== false, uxHome:o.uxHome !== false, hsN:0, hsForce:null, hsSeen:0, giftNx:null}; })(), // phương án thử v14 (panel: UX trial)
+  ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-playscene') || '{}'); } catch (_) {} return {psScene:o.psScene !== false, psBanner:o.psBanner !== false, psAuto:!!o.psAuto, psBar:o.psBar === 'h' ? 'h' : 'v', psRun:0, psScore:null, psBonus:['on', 'rule', 'off'].includes(o.psBonus) ? o.psBonus : 'rule', psDim:o.psDim !== false, bnOk:+o.bnOk || 0, bnStop:+o.bnStop || 0, bnSk:+o.bnSk || 0, bnEx:Array.isArray(o.bnEx) ? [+o.bnEx[0] || 0, +o.bnEx[1] || 0] : [0, 0], psPlus:!!o.psPlus, psZones:!!o.psZones, psNew:o.psNew !== false, psDisc:o.psDisc !== false, rd:null, rdG:{c:{}, e:{}}, bnClean:+o.bnClean || 0, bnOpen:!!o.bnOpen, bnMiss:+o.bnMiss || 0, bnHide:+o.bnHide || 0, bnSong:false}; })(), ...(() => { let o = {}; try { o = JSON.parse(localStorage.getItem('tileshop-layout-ux') || '{}'); } catch (_) {} return {uxFail:o.uxFail !== false, uxHome:o.uxHome !== false, hsN:0, hsForce:null, hsSeen:0, giftNx:null}; })(), // phương án thử v14 (panel: UX trial)
   ciOn:(() => { try { return localStorage.getItem('tileshop-layout-checkin') === '1'; } catch (_) { return false; } })(), // ciOn: Daily login (check-in) của v10, mặc định TẮT · màn chơi v10 theo video (panel: Play scene)
   trans:(() => { try { return localStorage.getItem('tileshop-layout-trans') === 'disc' ? 'disc' : 'curtain'; } catch (_) { return 'curtain'; } })(), // kiểu chuyển màn (editor)
   hexCta:true, adOff:true, rkPopOn:(() => { try { return localStorage.getItem('tileshop-layout-rkpop') === '1'; } catch (_) { return false; } })(), // popup mini leaderboard ở Kết quả (v10+): mặc định tắt, bật/tắt trong panel, nhớ lựa chọn
@@ -5188,6 +5201,51 @@ const artBg = (s, D) => s.img ? `background-image:url(${A[s.img]});background-si
 const rsEl = R => ((R.pausedAt || Date.now()) - R.t0) / 1000; // R.hold = đang xem QC thưởng → đồng hồ dừng
 const rsLeft = (R, el) => Math.max(1, Math.ceil(R.end + RS_T.cd - el - 1e-3)); // trừ 1e-3: tránh sai số dấu phẩy động (2.4000000000000004 → hiện 4)
 const rsScoreAt = (R, el) => { const t = Math.min(1, Math.max(0, (el - RS_T.score) / RS_T.scoreDur)); return Math.round(R.score * (1 - Math.pow(1 - t, 3))); };
+/* ===== v10 (29/12/2026): Result = đĩa nhạc + vành tiến trình (S.psDisc, panel: Score & Result disc; chỉ bản Kết quả 2 bước) =====
+   Vành chia 7 đoạn, 6 mốc. Casual: 3 mốc sao = 1/3, 2/3, hết bài (khớp thanh tiến trình lúc chơi) → 3 mốc gem = điểm đạt RD.at phần điểm tối đa của bài. Endless: xong loop 1–3 = 3 vương miện, loop 4–6 = 3 gem.
+   Mốc đạt được thì bay vào ô bên dưới (gem bay lên ví), lưu lại; lượt sau mốc đó không còn trên vành, ô sao giữ nguyên. Thua vẫn giữ sao đã qua. Tutorial: chỉ có mốc sao, không lưu. [GIẢ ĐỊNH-PROTO] số trong RD */
+const RD = {at:[.4, .6, .8], gem:[5, 10, 15], fly:.5}, RD_C = [150, 104, 92], RD_S = [[96, 232, 21], [150, 235, 27], [204, 232, 21]];
+const dkOn = () => !!(myTipV() && !S.v14 && S.psDisc && S.resVer === '2step');
+const rdScorePos = q => { const E = [0, ...RD.at, 1]; for (let i = 0; i < 4; i++) if (q < E[i + 1] || i === 3) return (3 + i + Math.min(1, (q - E[i]) / (E[i + 1] - E[i]))) / 7; };
+function rdMake({en, tut, pos, st, gm, lp}) { // st / gm = số sao (vương miện) / gem đã có từ trước
+  const hit = Math.floor(pos * 7 + 1e-6), D = {en, tut, pos, st, gm, lp, hit, nst:Math.max(st, Math.min(3, hit)), ngm:tut ? gm : Math.max(gm, hit - 3)}, inv = y => 1 - Math.pow(1 - Math.min(1, y), 1 / 1.6);
+  D.t0 = .4; D.T = pos > 0 ? .7 + 1.6 * pos : 0; D.at = [1, 2, 3, 4, 5, 6].map(k => (k <= 3 ? k > st && k <= D.nst : k - 3 > gm && k - 3 <= D.ngm) ? D.t0 + D.T * inv(k / 7 / pos) : Infinity);
+  D.stamp = Math.max(D.t0 + D.T, ...D.at.filter(isFinite).map(t => t + RD.fly)) + .05; D.end = D.stamp + .4; return D;
+}
+function rdCalc(win, n) {
+  const en = !!S.endless, tut = ftOn(), id = S.current, sc = psOn() && playScene && S.psScore != null && playScene.id === id, o = psOpt(), q = runScore(win) / psMax(o, sc ? playScene.N - 1 : 85), lp = sc ? playScene.lp : .45;
+  const seg = win ? n : Math.max(Math.min(2.97, S.progress * .03), sc ? playScene.got.slice(0, 2).filter(Boolean).length : 0), pos = en ? Math.min(lp, 7) / 7 : win && n >= 3 ? rdScorePos(q) : seg / 7;
+  return rdMake({en, tut, lp, pos:tut ? Math.min(pos, 3.6 / 7) : pos, st:tut ? 0 : en ? S.crowns[id] || 0 : (songById(id) || {}).stars || 0, gm:tut ? 0 : S.rdG[en ? 'e' : 'c'][id] || 0});
+}
+function rdMark(win, n) { // gọi 1 lần khi xong bài, trước khi lưu sao: chốt mốc mới + cộng gem
+  const D = S.rd = rdCalc(win, n), id = S.current; if (D.tut) return D;
+  if (D.en) S.crowns[id] = D.nst; else if (!win) songById(id).stars = D.nst; // thắng: finishSong tự lưu sao (cần sao cũ để biết vừa mở Endless)
+  if (!D.en) S.stars += D.nst - D.st; S.rdG[D.en ? 'e' : 'c'][id] = D.ngm; for (let i = D.gm; i < D.ngm; i++) S.gems += RD.gem[i];
+  if (D.nst > D.st || D.ngm > D.gm) Telemetry('result_milestone', {song_id:id, mode:D.en ? 'endless' : 'casual', stars_new:D.nst - D.st, gem_new:D.ngm - D.gm, loops:D.en ? +D.lp.toFixed(2) : null, ui_variant:UIV()}); return D;
+}
+const rdPend = (D, el) => D.at.slice(3).reduce((n, t, i) => n + (isFinite(t) && el < t + RD.fly ? RD.gem[i] : 0), 0); // gem đang bay, chưa vào ví
+const rdIc = (k, x, y, r, a = 1, x2 = '') => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${r.toFixed(2)})" opacity="${a.toFixed(2)}" ${x2}>${k === 'star' ? '<path d="M0-1L.22-.22 1 0 .22.22 0 1-.22.22-1 0-.22-.22z" fill="url(#rdSt)"/>' : `<g transform="scale(.0833) translate(-12 -12)" color="#ffcf3f">${IC[k]}</g>`}</g>`;
+function rdSvg(R, el) { // mọi thứ là hàm của el → vẽ lại / bỏ qua hoạt ảnh vẫn đúng
+  const D = R.dk, [cx, cy, r] = RD_C, u = D.T ? Math.min(1, Math.max(0, (el - D.t0) / D.T)) : 1, pos = D.pos * (1 - Math.pow(1 - u, 1.6)), P = (f, q = r) => [cx + Math.sin(f * 6.2832) * q, cy - Math.cos(f * 6.2832) * q], big = D.en ? 'crown' : 'star', h = P(pos), pulse = 1 + .07 * Math.sin(el * 5);
+  let o = `<defs><linearGradient id="rdSt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbd0"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#f59a00"/></linearGradient><linearGradient id="rdAr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset=".5" stop-color="#ff5ad0"/><stop offset="1" stop-color="#9b4bff"/></linearGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(12,2,26,.75)" stroke-width="15"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(214,170,255,.28)" stroke-width="10"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(#rdAr)" stroke-width="10" stroke-linecap="round" pathLength="1000" stroke-dasharray="${(pos * 1000).toFixed(1)} 1000" transform="rotate(-90 ${cx} ${cy})" style="filter:drop-shadow(0 0 5px rgba(255,120,220,.8))"${pos < .004 ? ' opacity="0"' : ''}/>`;
+  if (pos > .004) o += `<circle cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="${u < 1 ? 9 : 7.5}" fill="#fff" style="filter:drop-shadow(0 0 6px #fff)"/>`;
+  RD_S.forEach(([x, y, z], i) => { const t = D.at[i], on = i < D.st || el >= t + RD.fly, a = el - t - RD.fly, pop = on && isFinite(t) && a < .4 ? 1 + .55 * Math.pow(1 - a / .4, 2) : 1; o += on ? `<g style="filter:drop-shadow(0 0 7px rgba(255,190,40,.75))">${rdIc(big, x, y, (D.en ? z * .92 : z) * pop)}</g>` : `<g style="filter:grayscale(1) brightness(1.5)">${rdIc(big, x, y, D.en ? z * .92 : z, .24)}</g>`; if (pop > 1) o += `<circle cx="${x}" cy="${y}" r="${(z + 26 * a / .4).toFixed(1)}" fill="none" stroke="#ffe680" stroke-width="${(5 * (1 - a / .4)).toFixed(1)}"/>`; });
+  let fl = ''; for (let k = 1; k <= 6; k++) { const gem = k > 3, t = D.at[k - 1]; if (gem ? D.tut || k - 3 <= D.gm : k <= D.st) continue; const [x, y] = P(k / 7), kind = gem ? 'gem' : big, z = gem ? 12.5 : D.en ? 14 : 15;
+    if (el < t) o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="#2a0b45" stroke="${gem ? '#8fdcff' : '#ffd23f'}" stroke-width="2"/>${rdIc(kind, x, y, z * .82 * pulse)}`;
+    else if (el < t + RD.fly) { const q = (el - t) / RD.fly, e = q * q * (3 - 2 * q), to = gem ? R.rdPill || [330, -74] : RD_S[k - 1], bx = x + (to[0] - x) * e + (gem ? 0 : (x < cx ? -1 : 1) * 46 * Math.sin(q * 3.1416)), by = y + (to[1] - y) * e; fl += `<g style="filter:drop-shadow(0 0 8px ${gem ? '#8fdcff' : '#ffd23f'})">${rdIc(kind, bx, by, (z + ((gem ? 13 : RD_S[k - 1][2]) - z) * e) * (1 + .5 * Math.sin(q * 3.1416)))}</g>`; } }
+  return o + fl;
+}
+const rdHtml = (R, s, el, d) => { const D = R.dk, ok = R.win && R.n >= 3, tx = D.en ? `Loop ${Math.floor(D.lp) + 1}` : ok ? 'Completed' : 'Failed';
+  return `<div class="rd" role="img" aria-label="${D.nst}/3 ${D.en ? 'crowns' : 'stars'}, ${D.ngm}/3 gem rewards" data-slot="② disc + progress ring: 3 ${D.en ? 'crown' : 'star'} + 3 gem milestones"><div class="rd-disc"><i style="${artBg(s, 116)}">${s.img ? '' : esc(s.t[0])}</i></div><svg id="rdSvg" viewBox="0 0 300 262" aria-hidden="true">${rdSvg(R, el)}</svg><span class="rd-st ${D.en ? 'en' : ok ? 'win' : 'fail'}" style="${d(D.stamp)}" role="status">${tx}</span></div>`; };
+function rdTick(R, el) {
+  if (!R.dk || (R.rdDone && el > R.dk.end + .2)) return; const g = document.querySelector('.layer.result #rdSvg'); if (!g) return;
+  const p = document.querySelector('.layer.result .topbar .pill'), b = g.getBoundingClientRect(); if (p && b.width) { const q = p.getBoundingClientRect(), k = 300 / b.width; R.rdPill = [(q.left + 16 * b.width / 300 - b.left) * k, (q.top + q.height / 2 - b.top) * k]; const n = p.lastChild; if (n && n.nodeType === 3) n.data = fmt(S.gems - rdPend(R.dk, el)); }
+  g.innerHTML = rdSvg(R, el); R.rdDone = el > R.dk.end + .2;
+}
+function rdPreview(k) { // panel: xem thử, không lưu sao / gem
+  const X = {first:{pos:rdScorePos(.66), st:0, gm:0, win:1, q:.66}, replay:{pos:rdScorePos(.86), st:3, gm:1, win:1, q:.86}, fail:{pos:1.5 / 7, st:0, gm:0, q:.3, p:50}, fail2:{pos:2.4 / 7, st:1, gm:0, q:.42, p:80}, endless:{pos:4.6 / 7, st:1, gm:0, en:1, lp:4.6, q:2.9}}[k], o = psOpt();
+  if (S.ft8 && S.ft8.on) ftEnd(); S.ftue = false; S.resTut = false; S.resVer = '2step'; clearStack(); S.rs = null; S.current = 's27'; S.endless = !!X.en; S.lastFail = !X.win; S.runStars = X.win ? 3 : 0; S.progress = X.win ? 100 : X.p || 40; S.newBest = false; S.unlPend = null; S.unlockNow = false; S.psScore = Math.round(psMax(o, 85) * X.q / 10) * 10; S.rd = rdMake({...X, en:!!X.en, tut:false, lp:X.lp || 0}); S.rd.demo = 1; replaceAll('result', X.win ? 'win' : 'fail');
+}
 function rsState(a) {
   if (S.rs) return S.rs;
   const win = a === 'win', en = !!S.endless, n = win ? S.runStars : 0;
@@ -5198,9 +5256,10 @@ function rsState(a) {
   const le = leList.map(e => { const prev = S.le[e.id]; S.le[e.id] = prev + gain; return {prev, now:prev + gain, gain}; });
   // ④ Live Event hiện ngay sau dải điểm (đã bỏ ô Nhiệm vụ khỏi Kết quả)
   const rew0 = RS_T.rew;
-  const end = tut ? rew0 + 1.1 : !hsOk('ev') ? rew0 + .3 : rew0 + .1 + (leList.length - 1) * RS_T.rewGap + (win && S.leProg ? .95 : .45);
+  let end = tut ? rew0 + 1.1 : !hsOk('ev') ? rew0 + .3 : rew0 + .1 + (leList.length - 1) * RS_T.rewGap + (win && S.leProg ? .95 : .45);
+  const dk = dkOn() ? S.rd || rdCalc(win, n) : null; S.rd = null; if (dk) end = Math.max(end, dk.end);
   const unl = S.unlPend === S.current && !tut ? {phase:'wait'} : null; S.unlPend = null;
-  S.rs = {unl, tut, step:1, t0:Date.now(), win, en, n, prog:S.progress, score:runScore(win), newBest:!!S.newBest && (win || en), rew, le, leList, leStatic:!win, rew0, end, pausedAt:null, pendingBall:null, enter2:false};
+  S.rs = {unl, tut, step:1, t0:Date.now(), win, en, n, dk, prog:S.progress, score:runScore(win), newBest:!!S.newBest && (win || en), rew, le, leList, leStatic:!win, rew0, end, pausedAt:null, pendingBall:null, enter2:false};
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) S.rs.t0 -= end * 1000;
   Telemetry('result_step_view', {step:1, result:win ? 'win' : 'fail', endless:en, result_session_id:S.resultSession});
   if (tut) { Telemetry(win ? 'ftue_complete' : 'ftue_song_fail', {song_id:S.current, ui_variant:UIV()}); if (win) S.ft8.done = true; }
@@ -5305,19 +5364,20 @@ function result1(R, s) {
   const el = rsEl(R), d = x => `animation-delay:${(x - el).toFixed(2)}s`, full = el >= R.end;
   const best = R.tut ? R.score : Math.max(R.en ? (S.ebest[s.id] || 0) : (s.best || 0), R.score); // bài tutorial = lần chơi đầu: Best = điểm vừa đạt
   const ttl = R.en ? `${ic('infin')}Endless` : R.win ? 'Completed' : 'Failed';
+  const dk = dkOn() ? (R.dk = R.dk || rdCalc(R.win, R.n)) : null; if (dk) R.end = Math.max(R.end, dk.end);
   const spk = R.n ? [[6, 30, 1.0], [94, 26, 1.3], [16, 86, 1.5], [86, 84, 1.2], [50, -4, 1.7]].map(([x, y, t]) => `<i class="rs-spk" style="left:${x}%;top:${y}%;${d(t)}"></i>`).join('') : '';
   let vfx = ''; // v10: chỉ khi thắng (3 sao) – pháo hoa + đèn LED chiếu, phase 1
   if (S.v10 && !R.en && R.win && R.n >= 3) {
-    const t0 = RS_T.star + 2 * RS_T.starGap + .45;
+    const t0 = dk ? dk.stamp : RS_T.star + 2 * RS_T.starGap + .45;
     const fw = [[18, 15, '#ffd23f', 0], [82, 13, '#ff5ad0', .7], [50, 7, '#5ae6ff', 1.5], [12, 38, '#9bff6a', 2.3], [88, 36, '#ffd23f', 3.0], [50, 24, '#ff8a3a', 3.9]];
     const cols = ['#ffd23f', '#ff5ad0', '#5ae6ff', '#9bff6a'];
     vfx = '<div class="rs-vfx" aria-hidden="true">' + rsLedHtml(d(t0 - .2)) +
       fw.map(([x, y, c, t], b) => `<div class="rs-fw" style="left:${x}%;top:${y}%;--c:${c}"><b style="${d(t0 + t)}"></b>` + Array.from({length: 16}, (_, k) => { const ang = k / 16 * 6.2832, r = 64 + (k % 2) * 30 + b * 3; return `<i style="--dx:${(Math.cos(ang) * r).toFixed(0)}px;--dy:${(Math.sin(ang) * r).toFixed(0)}px;${k % 4 === 3 ? '--c:#fff;' : ''}${d(t0 + t)}"></i>`; }).join('') + '</div>').join('') + '</div>';
   }
-  return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div>${R.tut && myTipV() ? '<span class="tb-sp"></span>' : `<span class="pill">${ic('gem')}${fmt(S.gems)}</span>`}</div>
-    <div class="rs1" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? (rsBtn() ? 'Result' : 'Tap to continue') : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">${vfx}
+  return `<div class="topbar" data-slot="topbar"><span class="tb-sp"></span><div class="tb-title"></div>${R.tut && myTipV() ? '<span class="tb-sp"></span>' : `<span class="pill">${ic('gem')}${fmt(S.gems - (dk ? rdPend(dk, el) : 0))}</span>`}</div>
+    <div class="rs1${dk ? ' dk' : ''}" data-act="rs1tap" data-tok="tap_to_continue" role="button" aria-label="${full ? (rsBtn() ? 'Result' : 'Tap to continue') : 'Tap to skip the animation'}" data-slot="Result · step 1 (tap anywhere)">${vfx}
       <div class="rs-hd" style="${d(0)}" data-slot="① song name + status"><span class="rs-song">${esc(s.t)}</span>${S.v10 && !R.en ? '' : `<h2 class="rs-ttl">${ttl}</h2>`}</div>
-      <div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && (R.n >= 3 || uxF()) ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : uxF() ? (R.win ? 'Well done!' : 'So close!') : 'Failed'}</span>` : ''}</div>
+      ${dk ? rdHtml(R, s, el, d) : `<div class="rs-stars${el >= RS_T.star && R.n ? ' lit' : ''}" role="img" aria-label="${R.n}/3 ${R.en ? 'crowns' : 'sao'}" data-slot="② sao">${[0,1,2].map(i => `<span class="${i < R.n ? 'on' : 'off'}${i === 1 ? ' mid' : ''}" style="${d(i < R.n ? RS_T.star + i * RS_T.starGap : .3)}">${R.en ? ic('crown') : '<i class="st4"></i>'}</span>`).join('')}${spk}${S.v10 && !R.en ? `<span class="r3-stamp rs1-stamp ${R.win && (R.n >= 3 || uxF()) ? 'win' : 'fail'}" style="${d(R.n ? RS_T.star + 2 * RS_T.starGap + .45 : .7)}" role="status">${R.win && R.n >= 3 ? 'Completed' : uxF() ? (R.win ? 'Well done!' : 'So close!') : 'Failed'}</span>` : ''}</div>`}
       <div class="rs-band" style="${d(RS_T.score - .15)}" data-slot="③ score"><span class="rs-score" id="rsScore">${fmt(rsScoreAt(R, el))}</span>${R.newBest && !R.tut ? `<span class="rs-nb" style="${d(RS_T.best)}">${ic('trophy')}New best</span>` : `<span class="rs-bst" style="${d(RS_T.best)}">Best${R.en ? ' Endless' : ''}<b>${fmt(best)}</b></span>`}</div>
       ${uxF() && !R.win && !R.en && !R.tut ? `<div class="uxp-w" style="${d(RS_T.best)}">${uxBar(R.prog)}</div>` : ''}${R.tut && S.v8 ? rsTut(R, d) : R.le && hsOk('ev') ? `<div class="rs-rew" data-slot="④ Live Event"><h4 style="${d(R.rew0)}">${R.leStatic ? 'Events running' : 'Rewards earned'}</h4><div class="le-row${R.leStatic ? ' static' : ''}">${R.leList.map((e, k) => leItem(e, R.le[k], R, d, el, R.rew0 + .1 + k * RS_T.rewGap)).join('')}</div></div>` : ''}
       ${rsTokBar(R, el)}
@@ -5546,7 +5606,7 @@ function rsLoop() {
       if (cd) cd.textContent = rsLeft(R, el);
       if (box) box.setAttribute('aria-label', el >= R.end ? (rsBtn() ? 'Result' : 'Tap to continue') : 'Tap to skip the animation');
       const st = document.querySelector('.layer.result .rs-stars'); if (st && R.n) st.classList.toggle('lit', el >= RS_T.star);
-      rsTokTick(R, el); // v3.0+: token bay vào thanh sự kiện
+      rdTick(R, el); rsTokTick(R, el); // v3.0+: token bay vào thanh sự kiện
       if (S.rkPopOn && R.rk && !R.rkShown && el >= R.end) { R.rkShown = 1; Telemetry('daily_rank_popup', {passed:R.rk.N, rank_before:R.rk.before, rank_after:R.rk.after, result_session_id:S.resultSession}); push('rkPop'); setTimeout(rkLoop, 0); } // v10: xong hoạt ảnh bước 1 → popup mini ranking Daily
       if (S.resVer !== '2step' && el >= R.end + RS_T.cd) { rsNext('auto'); return; } // bản 2 bước: bỏ đếm ngược, chỉ sang bước 2 khi chạm
     }
@@ -6718,13 +6778,13 @@ function startPlay(id, endless = false) {
 function myDot10() { const s = songById(S.current); if (S.v10 && !S.v13 && s && S.adNew === s.id && !ftOn() && inMySong(s)) { S.myNew = 1; delete S.adFresh[s.id]; Telemetry('home_tab_badge', {tab:'my', song_id:s.id, reason:'ad_song_played', ui_variant:UIV()}); } S.adNew = null;
   if (myTipV() && s && S.unlPend === s.id && !ftOn() && inMySong(s)) S.myNew = 1; } // v10 (23/12/2026): nhận đĩa của bài mới → chấm đỏ + dialog ở My Song khi về Home
 function finishSong(stars) {
-  const tutRun = S.resTut = ftOn(); if (!tutRun) S.hsN++; unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
+  const tutRun = S.resTut = ftOn(); if (!tutRun) { S.hsN++; psBnSong(true); } unlMark(); // v8/v9 FTUE: bài hướng dẫn không ghi sao / điểm cao / mở Endless vào song card thường
   S.runStars = stars; S.progress = 100; if (tutRun) S.newBest = false; else saveBest(true);
   S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36);
   S.runStars = stars; S.progress = 100; S.lastFail = false; myDot10();
-  const s = songById(S.current); const first3 = !tutRun && (s.stars || 0) < 3 && stars >= 3; S.unlockNow = first3 && !S.v13; if (S.v8 && S.unlockNow) S.v8Fresh[s.id] = 1; if (S.v10 && first3) (S.e10Won = S.e10Won || {})[s.id] = 1; /* v8.0: lần đầu đạt 3★ → cụm thẻ tách đôi khi về Trang chủ */ if (!tutRun) s.stars = Math.max(s.stars || 0, stars);
+  const rd = dkOn() ? rdMark(true, stars) : null, s = songById(S.current); const first3 = !tutRun && (s.stars || 0) < 3 && stars >= 3; S.unlockNow = first3 && !S.v13; if (S.v8 && S.unlockNow) S.v8Fresh[s.id] = 1; if (S.v10 && first3) (S.e10Won = S.e10Won || {})[s.id] = 1; /* v8.0: lần đầu đạt 3★ → cụm thẻ tách đôi khi về Trang chủ */ if (!tutRun) s.stars = Math.max(s.stars || 0, stars);
   if (S.endless && !tutRun) S.crowns[s.id] = Math.max(S.crowns[s.id] || 0, stars);
-  S.stars += stars; S.gems += 5;
+  if (!rd) S.stars += stars; S.gems += 5; // có đĩa: rdMark chỉ cộng sao mới
   replaceAll('result', 'win');
   Telemetry('song_result', {song_id:S.current, result:'win', stars, result_session_id:S.resultSession, ui_variant:UIV()});
   interAfterSong();
@@ -6735,7 +6795,7 @@ function failSong() {
   if (!S.revived) { S.revT = revMax(); push('revive'); startRevive(); } // uxR (v10, v14): đếm 5 s, hết giờ → Kết quả
   else toResultFail();
 }
-function toResultFail() { S.resTut = ftOn(); if (!S.resTut) S.hsN++; unlMark(); S.lastFail = true; if (ftOn()) S.newBest = false; else saveBest(false); myDot10(); S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36); setTimeout(interAfterSong, 0); if ((songById(S.current) || {}).ext) dscPost('played', {id:S.current, win:false}); replaceAll('result', 'fail'); Telemetry('song_fail', {song_id:S.current, progress:S.progress, result_session_id:S.resultSession, ui_variant:UIV()}); }
+function toResultFail() { S.resTut = ftOn(); if (!S.resTut) { S.hsN++; psBnSong(false); } unlMark(); S.lastFail = true; if (ftOn()) S.newBest = false; else saveBest(false); if (dkOn()) rdMark(false, 0); myDot10(); S.plays = (S.plays || 0) + 1; S.recMore = false; S.resultSession = 'rs-' + Date.now().toString(36); setTimeout(interAfterSong, 0); if ((songById(S.current) || {}).ext) dscPost('played', {id:S.current, win:false}); replaceAll('result', 'fail'); Telemetry('song_fail', {song_id:S.current, progress:S.progress, result_session_id:S.resultSession, ui_variant:UIV()}); }
 function startRevive() {
   stopRevive();
   revIv = setInterval(() => {
@@ -6850,7 +6910,17 @@ function curDraw(G, sides, W, H) {
   });
 }
 /* Kiểu chuyển màn chọn ở editor (S.trans): 'curtain' = cánh gà (mặc định), 'disc' = đĩa nhạc. Mỗi kiểu là 1 bộ {step(dt), hold(), open(), shut() đã che kín?, gone() đã biến mất?}; curtain() lo phần chung: chặn bấm đúp, loading, đổi màn lúc che kín. */
-function psSave() { try { localStorage.setItem('tileshop-layout-playscene', JSON.stringify({psScene:S.psScene, psBanner:S.psBanner, psAuto:S.psAuto, psBar:S.psBar})); } catch (_) {} if (playScene) { playScene.opt = {banner:S.psBanner, bar:S.psBar, auto:S.psAuto}; if (!S.psBanner) playScene.ban = null; } }
+/* Lớp Bonus của v10 (29/12/2026, vẽ ở playscene.js): S.psBonus = 'on' mọi bài thường | 'rule' theo luật | 'off'. Luật [GIẢ ĐỊNH-PROTO]: mở khi xong 2 bài liền không hồi sinh; bỏ qua 3 lần liền → ẩn 5 bài rồi mời lại 1 lần. Tutorial và Endless không có. */
+const BN_R = {clean:2, miss:3, hide:5};
+const bnLvNow = () => typeof psLv === 'function' ? psLv() : 0, bnStopsMax = () => typeof PS_BN !== 'undefined' ? PS_BN.stops : 2; // playscene.js nạp sau script này → panel vẽ lần đầu chưa có PS_BN / psLv
+function psBnOn() { const on = psOn() && !S.v14 && (S.psBonus === 'on' || (S.psBonus === 'rule' && S.bnOpen && !S.bnHide)); S.bnSong = on; return on; }
+function psBnLog(a, p, q) {
+  const lv = q && q.lv !== undefined ? q.lv : psLv(); // 30/12/2026: dạy cơ chế hất bóng – bnOk = số lần người chơi tự vuốt (auto-play không tính); bnSk = số lần bỏ qua liền ở mức 2
+  if (a === 'launch') { S.bnMiss = 0; if (!p.opt.auto) { S.bnOk++; S.bnSk = 0; } } else if (a === 'skip') { if (lv === 2) S.bnSk++; if (S.psBonus === 'rule' && ++S.bnMiss >= BN_R.miss) { S.bnMiss = 0; S.bnHide = BN_R.hide; } }
+  Telemetry('bonus_flick', {action:a, song_id:p.id, song_progress:S.progress, ...(a === 'land' ? {gems:p.bnN, gems_max:PS_BN.n, score_air:p.bnAir} : {}), teach_level:lv, success_n:S.bnOk, paused:!!(q && q.pms != null), pause_ms:q && q.pms || 0, ui_variant:UIV()}); psSave(); setTimeout(renderPanel, 0);
+}
+function psBnSong(win) { if (S.psBonus !== 'rule' || S.endless || S.v14) return; if (S.bnHide && !S.bnSong && !--S.bnHide) S.bnMiss = BN_R.miss - 1; S.bnClean = win && !S.revived ? S.bnClean + 1 : 0; if (S.bnClean >= BN_R.clean) S.bnOpen = true; psSave(); }
+function psSave() { try { localStorage.setItem('tileshop-layout-playscene', JSON.stringify({psScene:S.psScene, psBanner:S.psBanner, psAuto:S.psAuto, psBar:S.psBar, psBonus:S.psBonus, psDim:S.psDim, bnOk:S.bnOk, bnStop:S.bnStop, bnSk:S.bnSk, bnEx:S.bnEx, bnOpen:S.bnOpen, bnHide:S.bnHide, bnClean:S.bnClean, bnMiss:S.bnMiss, psPlus:S.psPlus, psZones:S.psZones, psNew:S.psNew, psDisc:S.psDisc})); } catch (_) {} if (playScene) { playScene.opt = psOpt(); if (!S.psBanner) playScene.ban = null; } }
 const TRANS = [['curtain', 'Stage curtains'], ['disc', 'Vinyl disc']];
 function clothDrv(el, W, H) {
   const G = curGfx(); if (!G) return null; el.prepend(G.cv);
@@ -6980,8 +7050,8 @@ const resOff = (h, d) => { if (!h || h.off) return; h.off = true; try { const t 
 function resStart(x) { // x = phần tử stack của lần vào Result này
   resStop(); const ua = navigator.userActivation; if (!myTipV() || window.__fast || (ua ? !ua.hasBeenActive : !pvAC)) return;
   try { pvAC = pvAC || new (window.AudioContext || window.webkitAudioContext)(); if (pvAC.state !== 'running') pvAC.resume(); } catch (_) { return; }
-  const R = S.rs || S.r1 || {win:x.arg === 'win'}, n = R.n ?? S.runStars, ok = !!R.win && (R.en || !S.rs || n >= 3 || uxF()), stamp = ok || (S.rs && n) ? RS_T.star + 2 * RS_T.starGap + .45 : .7; // cùng điều kiện với chữ trên dấu mộc Completed / Failed
-  res = {x, ok, stamp, hit:null, bgAt:performance.now() + (stamp + .8) * 1000}; if (S.set.sound) res.hit = resPlay(ok ? 'win' : 'fail', ok ? RS_T.star : stamp - .5);
+  const R = S.rs || S.r1 || {win:x.arg === 'win'}, n = R.n ?? S.runStars, ok = !!R.win && (R.en || !S.rs || n >= 3 || uxF()), dk = S.rs && S.rs.dk, stamp = dk ? dk.stamp : ok || (S.rs && n) ? RS_T.star + 2 * RS_T.starGap + .45 : .7; // cùng điều kiện với chữ trên dấu mộc Completed / Failed
+  res = {x, ok, stamp, hit:null, bgAt:performance.now() + (stamp + .8) * 1000}; if (S.set.sound) res.hit = resPlay(ok ? 'win' : 'fail', ok ? (dk ? Math.max(.1, stamp - 1.15) : RS_T.star) : stamp - .5);
 }
 function resStop() { const q = res; if (!q) return; res = null; resOff(q.hit, .2); }
 let bgm = null, dscPv = false; // bgm = {k, h, on}; dscPv = Discover (iframe) đang nghe thử
@@ -7577,9 +7647,13 @@ function renderPanel() {
       ${(p => `<div class="opt">[Next Song] on Result: <b>${esc(p.song.t)}</b> · ${{open_unplayed:'1 · OPEN not played', video_ads_lt2:'2 · VIDEO needing < 2 ads', fallback_next_in_list:'fallback · next song in the list', v6_random_free:'v6 · random Free (play now)', v6_random_ads:'v6 · random Ads (needs an ad)'}[p.rule]}</div>`)(nextPick())}
       ${S.v10 ? `<div class="opt">Result · Daily rank: passes <span class="jump" style="display:inline-flex;gap:6px;margin-left:6px"><button data-j="rk34" class="${S.rkOvt === 0 ? '' : 'cur'}">3–4 players</button><button data-j="rk0" class="${S.rkOvt === 0 ? 'cur' : ''}">0 (no climb)</button></span></div>` : ''}
       <label class="opt"><input type="checkbox" data-o="leProg" ${S.leProg ? 'checked' : ''}>Live Event reward progress (off = token + amount only)</label>${S.v10 ? `<label class="opt"><input type="checkbox" data-o="rkPopOn" ${S.rkPopOn ? 'checked' : ''}>Mini leaderboard popup (Daily ranking) after Result step 1</label>` : ''}${myTipV() ? `<label class="opt"><input type="checkbox" data-o="tutReward" ${S.tutReward ? 'checked' : ''}><b>tutorial_reward</b>&nbsp;– tutorial Result: all songs unlocked, text instead of [Next Song]</label>` : ''}`;
-    if (myTipV()) h += `<h4>Play scene</h4><label class="opt"><input type="checkbox" data-o="psScene" ${S.psScene ? 'checked' : ''}>Play scene from game-play.mp4 (off = old simulated scene)</label>${S.psScene ? `<label class="opt"><input type="checkbox" data-o="psBanner" ${S.psBanner ? 'checked' : ''}>Instruction banner</label><label class="opt"><input type="checkbox" data-o="psAuto" ${S.psAuto ? 'checked' : ''}>Auto-play (ball follows the tiles)</label><div class="opt">Progress bar <span class="jump"><button data-j="psbar:v" class="${S.psBar !== 'h' ? 'cur' : ''}">Vertical</button><button data-j="psbar:h" class="${S.psBar === 'h' ? 'cur' : ''}">Horizontal</button></span></div><div class="jump"><button data-j="play">▶ Play current song</button>${curId() === 'play' ? `<button data-j="psend:3">Complete 3★</button>${ftOn() ? '' : '<button data-j="psend:1">Complete 1★</button><button data-j="psend:0">Fail</button>'}` : ''}</div>` : ''}`;
+    if (myTipV()) h += `<h4>Play scene</h4><label class="opt"><input type="checkbox" data-o="psScene" ${S.psScene ? 'checked' : ''}>Play scene from game-play.mp4 (off = old simulated scene)</label>${S.psScene ? `<label class="opt"><input type="checkbox" data-o="psBanner" ${S.psBanner ? 'checked' : ''}>Instruction banner</label><label class="opt"><input type="checkbox" data-o="psAuto" ${S.psAuto ? 'checked' : ''}>Auto-play (ball follows the tiles)</label><div class="opt">Progress bar <span class="jump"><button data-j="psbar:v" class="${S.psBar !== 'h' ? 'cur' : ''}">Vertical</button><button data-j="psbar:h" class="${S.psBar === 'h' ? 'cur' : ''}">Horizontal</button></span></div>${S.v14 ? '' : `<div class="opt">Bonus: swipe up to launch <span class="jump">${[['on', 'On'], ['rule', 'By rule'], ['off', 'Off']].map(([k, n]) => `<button data-j="psbn:${k}" class="${S.psBonus === k ? 'cur' : ''}">${n}</button>`).join('')}</span></div><div class="opt">Lesson: level <b id="bnLvNow">${bnLvNow()}</b> (self swipes ${S.bnOk}, stops ${S.bnStop}/${bnStopsMax()}, tips ${S.bnEx[0]}+${S.bnEx[1]}) <span class="jump">${[0, 1, 2].map(k => `<button data-j="bnlv:${k}" class="${bnLvNow() === k ? 'cur' : ''}">Level ${k}</button>`).join('')}</span><span class="jump"><button data-j="bnopen">Open now</button><button data-j="bnreset">Reset lesson</button></span></div><label class="opt"><input type="checkbox" data-o="psDim" ${S.psDim ? 'checked' : ''}>Dim &amp; pause (level 0, first ${bnStopsMax()} times the ball lands on a golden tile unswiped)</label><div class="opt">${S.psBonus === 'off' ? 'Classic only: hold and drag.' : S.psBonus === 'on' ? 'Up to 2 golden tiles per song (not in the tutorial or Endless). Tiles flown over score by themselves, as Perfect hits. Skipping changes nothing. Computer: flick the mouse up or press ↑.' : `Opens after ${BN_R.clean} songs in a row without revive; ${BN_R.miss} skips in a row hide it for ${BN_R.hide} songs. Now: <b>${S.bnHide ? `hidden, ${S.bnHide} songs left` : S.bnOpen ? `open, skipped ${S.bnMiss}/${BN_R.miss}` : `locked, clean songs ${S.bnClean}/${BN_R.clean}`}</b>`}</div>`}<div class="jump"><button data-j="play">▶ Play current song</button>${curId() === 'play' ? `<button data-j="psend:3">Complete 3★</button>${ftOn() ? '' : '<button data-j="psend:1">Complete 1★</button><button data-j="psend:0">Fail</button>'}` : ''}</div>` : ''}`;
     if (S.v14) h += `<h4>UX trial</h4><label class="opt"><input type="checkbox" data-o="uxFail" ${S.uxFail ? 'checked' : ''}>Friendly fail (5 s countdown, tap to skip, Try Again is the main button, first 3 songs continue free)</label>
       <label class="opt"><input type="checkbox" data-o="uxHome" ${S.uxHome ? 'checked' : ''}>Home opens gradually (first 3 songs: next song is easy and free, no ads in between)</label>${S.uxHome ? `<div class="opt">Songs finished: <b>${hsN()}</b> <span class="jump">${[0, 1, 2, 3, 5].map(n => `<button data-j="hs:${n}" class="${S.hsForce === n ? 'cur' : ''}">${n === 5 ? '5+ (all open)' : n}</button>`).join('')}<button data-j="hs:auto" class="${S.hsForce == null ? 'cur' : ''}">Real count</button></span></div>` : ''}`;
+    if (myTipV() && !S.v14) h += `<h4>Score &amp; Result disc</h4><div class="opt">Shared by Casual and Endless.</div>
+      <label class="opt"><input type="checkbox" data-o="psPlus" ${S.psPlus ? 'checked' : ''}>Perfect+ (3 hit zones, center to edge: Perfect+ · Perfect · Great)</label>${S.psPlus ? `<label class="opt"><input type="checkbox" data-o="psZones" ${S.psZones ? 'checked' : ''}>Show hit zones on tiles (gold Perfect+, pink Perfect, blue Great)</label>` : ''}
+      <label class="opt"><input type="checkbox" data-o="psNew" ${S.psNew ? 'checked' : ''}>New score formula (Great 10 · Perfect 20 · Perfect+ 30, × streak: 10+ ×1.2, 25+ ×1.5, 50+ ×2)</label>
+      <label class="opt"><input type="checkbox" data-o="psDisc" ${S.psDisc ? 'checked' : ''}>Result disc: progress ring with 3 star (crown) + 3 gem milestones</label>${S.psDisc ? `<div class="opt">Preview (nothing is saved)${S.resVer === '2step' ? '' : ' – switches to the 2-step Result'}</div><div class="jump">${[['first', 'First clear'], ['replay', 'Replay, 3★ done'], ['fail', 'Fail at 50%'], ['fail2', 'Fail at 80%, had 1★'], ['endless', 'Endless, loop 5']].map(([k, n]) => `<button data-j="rdp:${k}">${n}</button>`).join('')}</div>` : ''}`;
     if (myTipV()) h += `<h4>Daily login</h4><label class="opt"><input type="checkbox" data-o="ciOn" ${S.ciOn ? 'checked' : ''}>Daily login (check-in): popup on game open + row in Profile › Mission › Daily</label>`;
     h += `<h4>Screen transition</h4><div class="jump">${TRANS.map(([k, n]) => `<button data-j="tr:${k}" class="${S.trans === k ? 'cur' : ''}">${n}</button>`).join('')}</div><div class="opt">Tap = select and preview. Used when entering a song and going Home from Result. Vinyl disc plays a record-stop sound, then a whoosh (off with Settings › Sound, or Mute all sound).</div>`;
     h += `${S.v10 && !S.v11 ? `<h4>Sound</h4>
@@ -7656,6 +7730,11 @@ $('#pbody').addEventListener('click', e => {
   if (j === 'av:new') { const b = BALLS.find(x => !S.owned[x.id]) || BALLS.find(x => x.id !== S.avatar); S.owned[b.id] = 1; avNewAdd(b.id); S.frNew = {...(S.frNew || {}), [(S.frame + 3) % FRAMES.length]:1}; toast(`New avatar ${b.n} + new frame – see the red dots`); paint(false); renderPanel(); return; }
   if (j === 'ci:reset') { S.ci = null; S.ciShown = null; toast('Check-in reset'); paint(false); renderPanel(); return; }
   if (j === 'reset') { location.reload(); return; }
+  if (/^rdp:/.test(j)) { rdPreview(j.slice(4)); return; }
+  if (/^psbn:/.test(j)) { S.psBonus = j.slice(5); S.bnClean = S.bnMiss = S.bnHide = 0; S.bnOpen = false; psSave(); renderPanel(); return; }
+  if (/^bnlv:/.test(j)) { S.bnOk = +j.slice(5); S.bnSk = 0; psSave(); renderPanel(); return; } // chọn nhanh mức dạy: đặt bnOk = 0 / 1 / 2 (không đổi bnStop)
+  if (j === 'bnopen') { S.bnOpen = true; S.bnHide = S.bnMiss = 0; psSave(); renderPanel(); return; }
+  if (j === 'bnreset') { S.bnOk = S.bnStop = S.bnSk = 0; S.bnEx = [0, 0]; psSave(); renderPanel(); return; } // Reset lesson: về mức 0, xóa cả bnStop và số lần đã hiện dòng giải thích
   if (/^psbar:/.test(j)) { S.psBar = j.slice(6); psSave(); renderPanel(); return; }
   if (/^psend:/.test(j)) { if (curId() !== 'play') return; const n = +j.slice(6); if (playScene && playScene.score) S.psScore = playScene.score; if (n) finishSong(n); else failSong(); return; }
   if (/^tr:/.test(j)) { if (curBusy) return; S.trans = j.slice(3); try { localStorage.setItem('tileshop-layout-trans', S.trans); } catch (_) {} renderPanel(); curtain(() => {}); return; } // chọn kiểu chuyển màn + xem thử tại chỗ
